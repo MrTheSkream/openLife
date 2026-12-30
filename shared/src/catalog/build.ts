@@ -9,9 +9,9 @@
 // Overrides: p= s= e= m= a= h= t= (as above), `side`, `both`, g= (the exercise it is listed under; a ninth field in the header does it for a family).
 import type { EQUIPMENT, Exercise } from '../schema.ts'
 import { COMMON } from './common.ts'
+import type { ExerciseType } from './types.ts'
+export { TYPES, type ExerciseType } from './types.ts'
 
-export const TYPES = ['compound', 'isolation', 'hold', 'power', 'cardio', 'mobility'] as const
-export type ExerciseType = typeof TYPES[number]
 type Equip = typeof EQUIPMENT[number]
 export type CatalogExercise = Exercise & {
   id: string, en: string,
@@ -26,13 +26,13 @@ export const MODS: Record<string, Mod> = {
   kb: { fr: 'au kettlebell', en: 'Kettlebell', gear: 'kettlebell', a: 'kb' }, kb2: { fr: 'à deux kettlebells', en: 'Double-kettlebell', gear: 'kettlebell', a: 'kb' }, ez: { fr: 'à la barre EZ', en: 'EZ-bar', gear: 'ezBar', a: 'ez' },
   swiss: { fr: 'à la barre suisse', en: 'Swiss-bar', gear: 'barbell', a: 'bar' }, ssb: { fr: 'à la barre de sécurité', en: 'Safety-bar', gear: 'barbell', a: 'bar' }, camb: { fr: 'à la barre cambrée', en: 'Cambered-bar', gear: 'barbell', a: 'bar' }, axle: { fr: 'à la barre épaisse', en: 'Axle-bar', gear: 'barbell', a: 'bar' },
   trap: { fr: 'à la trap bar', en: 'Trap bar', gear: 'trapBar', a: 'bar' }, smith: { fr: 'à la Smith', en: 'Smith machine', gear: 'smith', a: 'smith' }, cable: { fr: 'à la poulie', en: 'Cable', gear: 'cable', a: 'cable' },
-  mach: { fr: 'à la machine', en: 'Machine', gear: 'machine' }, band: { fr: 'à l’élastique', en: 'Band', gear: 'band', m: 'r', a: 'band' }, plate: { fr: 'au disque', en: 'Plate', gear: 'plate', a: 'plate' },
+  mach: { fr: 'à la machine', en: 'Machine', gear: 'machine', a: 'none' }, band: { fr: 'à l’élastique', en: 'Band', gear: 'band', m: 'r', a: 'band' }, plate: { fr: 'au disque', en: 'Plate', gear: 'plate', a: 'plate' },
   ring: { fr: 'aux anneaux', en: 'Ring', gear: 'rings' }, trx: { fr: 'aux sangles', en: 'Suspension', gear: 'straps' },
   mb: { fr: 'au médecine-ball', en: 'Medicine-ball', gear: 'ball', a: 'ball' }, sand: { fr: 'au sandbag', en: 'Sandbag', gear: 'sandbag', a: 'sand' }, bw: { fr: 'au poids du corps', en: 'Bodyweight', gear: 'bodyweight', m: 'r', a: 'none' },
   slider: { fr: 'sur patins', en: 'Slider', gear: 'other', m: 'r' }, stick: { fr: 'au bâton', en: 'Stick', gear: 'other', m: 'r' },
   // Load added to a bodyweight exercise, or resistance added to a bar
-  w: { fr: 'avec lest', en: 'Weighted', extra: 'plate', m: 'w' }, bands: { fr: 'avec élastiques', en: 'Banded', extra: 'band' }, chains: { fr: 'avec chaînes', en: 'Chain-loaded', extra: 'other' },
-  mini: { fr: 'avec mini-élastique', en: 'Mini-band', extra: 'band' }, assist: { fr: 'avec élastique d’aide', en: 'Band-assisted', extra: 'band' },
+  w: { fr: 'avec lest', en: 'Weighted', extra: 'plate', m: 'w' }, bands: { fr: 'avec élastiques', en: 'Banded', extra: 'band', a: 'handBand' }, chains: { fr: 'avec chaînes', en: 'Chain-loaded', extra: 'other' },
+  mini: { fr: 'avec mini-élastique', en: 'Mini-band', extra: 'band', a: 'kneeBand' }, assist: { fr: 'avec élastique d’aide', en: 'Band-assisted', extra: 'band', a: 'topBand' },
   ankle: { fr: 'avec lests aux chevilles', en: 'Ankle-weighted', extra: 'other' },
   // Grip
   wide: { fr: 'prise large', en: 'Wide-grip' }, close: { fr: 'prise serrée', en: 'Close-grip' }, neutral: { fr: 'prise neutre', en: 'Neutral-grip' }, sup: { fr: 'prise supination', en: 'Underhand' },
@@ -51,6 +51,7 @@ export const MODS: Record<string, Mod> = {
 }
 const KEEP = /^(Romanian|Bulgarian|Arnold|Pendlay|Nordic|Copenhagen|Zercher|Spanish|Jefferson|Pallof|Russian|Turkish|Cuban|Bradford|Viking|Tate|Zottman|Meadows|Kroc|Kas|Larsen|Spoto|Smith|Sots|Svend|Superman|Jacob|Bayesian|Yates|Kelso|Lu |JM|W-|I-|Swiss|Pilates|Hatfield|Anderson|Kang|Gironda|Yates|Dimel|Steinborn|Scott|Gable|Hindu|Tibetan|Thai|Farmer|Conan|Atlas|Scottish|Peterson|Cossack|Bosu|Sissy|Olympic)/
 const lower = (s: string) => KEEP.test(s) || /^[A-Z][A-Z-]/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1)
+const LOADS = new Set<Equip>(['barbell', 'dumbbell', 'kettlebell', 'cable', 'band', 'ezBar', 'trapBar', 'smith', 'sandbag', 'machine'])
 const MEASURE = { w: 'weightReps', r: 'reps', t: 'time', d: 'distanceTime' } as const
 const list = (s: string | undefined) => (s ? s.split(',') : []) as any[]
 
@@ -69,7 +70,8 @@ export function build(table: string): CatalogExercise[] {
         const x = MODS[k]; if (!x) throw new Error(`${id}: unknown variant ${k}`)
         if (k === 'one' || k === 'leg') nameFr = nameFr.replace('aux haltères', 'à l’haltère').replace('aux kettlebells', 'au kettlebell')
         nameFr += x.fr!.startsWith(',') ? x.fr : ` ${x.fr}`; nameEn = x.after ? `${nameEn} ${x.en}` : `${x.en} ${lower(nameEn)}`
-        if (x.gear) gear = [[x.gear], ...gear]
+        // Another load takes the place of the first one: a barbell lift done with dumbbells needs no barbell.
+        if (x.gear) gear = [[x.gear], ...(LOADS.has(x.gear) || k === 'bw' ? gear.filter(g => !g.every(y => LOADS.has(y))) : gear)]
         if (x.extra && !gear.some(g => g.includes(x.extra!))) gear = [...gear, [x.extra]]
         if (x.m) measure = x.m
         if (x.side) each = true

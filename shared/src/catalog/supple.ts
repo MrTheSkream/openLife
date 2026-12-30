@@ -21,7 +21,7 @@ stretch-split-box|Grand écart antérieur, mains sur des blocs|Block-supported f
 stretch-split-wall|Grand écart debout contre un mur|Standing wall split||p=hamstrings,hipFlexors s=glutes a=standSplit
 stretch-split-needle|Grand écart debout, buste penché|Standing split fold||p=hamstrings s=glutes,calves a=standSplit g=stretch-split-wall
 stretch-split-pancake-active|Bascules de bassin en écart assis|Pancake good morning||both m=r h=dynamic p=hamstrings,adductors a=pancake g=stretch-pancake
-stretch-quad-band|Étirement des quadriceps à plat ventre avec élastique|Prone band quad stretch||p=quads s=hipFlexors e=band a=proneQuad
+stretch-quad-band|Étirement des quadriceps à plat ventre avec élastique|Prone band quad stretch||p=quads s=hipFlexors e=band a=proneQuad+footBandLow
 stretch-quad-prone|Étirement des quadriceps à plat ventre|Prone quad stretch||p=quads s=hipFlexors a=proneQuad
 stretch-quad-kneel-pull|Étirement du quadriceps à genoux, pied tenu|Kneeling quad stretch||p=quads,hipFlexors a=kneelQuad
 stretch-quad-bench|Étirement des quadriceps, pied sur un banc|Rear-foot-elevated quad stretch||p=quads,hipFlexors e=bodyweight,bench a=benchQuad g=stretch-couch
@@ -66,7 +66,7 @@ stretch-big-toe|Étirement du gros orteil contre un mur|Big toe stretch||a=toesW
 stretch-chest-high|Étirement des pectoraux, bras haut contre un mur|High-arm wall chest stretch||a=wallChestHigh g=stretch-chest
 stretch-chest-low|Étirement des pectoraux, bras bas contre un mur|Low-arm wall chest stretch||a=stretchChest g=stretch-chest
 stretch-chest-bench|Ouverture des pectoraux allongé sur banc|Bench chest opener||both e=bodyweight,bench a=benchOpen
-stretch-chest-dumbbell|Étirement des pectoraux avec haltères légers|Loaded chest stretch||both e=dumbbell,bench a=benchOpen g=stretch-chest-bench
+stretch-chest-dumbbell|Étirement des pectoraux avec haltères légers|Loaded chest stretch||both e=dumbbell,bench g=stretch-chest-bench a=benchOpen+db
 stretch-chest-roller|Ouverture de poitrine allongé sur rouleau|Roller chest opener||both e=roller a=rollerOpen
 stretch-chest-ball|Ouverture de poitrine sur swiss ball|Stability-ball chest opener||both s=frontDelts,abs e=ball a=ballOpen
 stretch-chest-floor-hands|Assis, mains au sol derrière soi|Seated hands-behind chest stretch||both p=frontDelts,chest s=biceps a=seatShoulder
@@ -272,7 +272,7 @@ yoga-shoulder-stand|Posture de la chandelle|Shoulder stand||p=abs,upperBack s=ne
 yoga-shoulder-stand-leg|Chandelle, une jambe descendue|One-legged shoulder stand||side p=abs,hamstrings s=upperBack a=shoulderStandOne g=yoga-shoulder-stand
 yoga-plow|Posture de la charrue|Plow pose||p=hamstrings,lowerBack s=upperBack,neck a=plow
 yoga-plow-knees|Genoux vers les oreilles|Knees-to-ears pose||p=lowerBack,upperBack s=neck a=plowKnees g=yoga-plow
-yoga-reclined-big-toe|Main au gros orteil, allongé|Reclining hand-to-big-toe||side s=calves a=hamBand+none g=stretch-hamstring-lying
+yoga-reclined-big-toe|Main au gros orteil, allongé|Reclining hand-to-big-toe||side s=calves g=stretch-hamstring-lying a=hamWall
 yoga-reclined-big-toe-side|Jambe tendue sur le côté, allongé|Reclining side leg stretch||side p=adductors s=hamstrings a=legOpenLying
 yoga-reclined-twist-eagle|Torsion allongé, jambes en aigle|Eagle-legged supine twist||side p=obliques,glutes s=lowerBack a=wiperBent g=stretch-spinal-twist
 yoga-corpse|Posture du cadavre, relaxation|Corpse pose||h=breath p=abs a=corpse

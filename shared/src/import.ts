@@ -1,4 +1,4 @@
-import { COMMON, EXERCISES, findExercises } from './exercises.ts'
+import { EXERCISES, findExercises, usual, type CatalogExercise } from './exercises.ts'
 import { plain } from './foods.ts'
 import { KINDS, type DoneSet, type Kind, type Nutrients, type Workout } from './schema.ts'
 
@@ -40,14 +40,16 @@ export const pick = (r: Record<string, string>, ...keys: string[]) => { for (con
 const lb = 0.45359237
 
 const EQUIP: Record<string, string[]> = { barbell: ['barbell'], dumbbell: ['dumbbell'], cable: ['cable'], machine: ['machine', 'cable'], smith: ['smith'], 'smith machine': ['smith'], bodyweight: ['bodyweight'], kettlebell: ['kettlebell'], band: ['band'], weighted: ['plate'], assisted: ['machine', 'band'] }
-const ALIAS: Record<string, string> = { 'squat barbell': 'squat', 'squat smith machine': 'smith-squat', 'bicep curl barbell': 'curl-barbell', 'bicep curl dumbbell': 'curl-db', 'bicep curl cable': 'curl-cable', 'bicep curl machine': 'curl-machine', 'shoulder press dumbbell': 'db-shoulder-press', 'chest dip': 'dip', 'triceps dip': 'dip', 'romanian deadlift barbell': 'rdl', 'romanian deadlift dumbbell': 'db-rdl', 'bent over row barbell': 'barbell-row', 'bent over one arm row dumbbell': 'db-row', 'dumbbell row': 'db-row', 'triceps extension dumbbell': 'overhead-triceps-db', 'hanging leg raise': 'leg-raise-hanging', 'strict military press barbell': 'ohp', 'seated row cable': 'seated-cable-row', 'incline curl dumbbell': 'curl-incline', 'lying leg curl machine': 'leg-curl-lying', 'seated leg curl machine': 'leg-curl-seated' }
+const ALIAS: Record<string, string> = { 'squat barbell': 'squat', 'incline bench press dumbbell': 'db-incline-press', 'overhead press dumbbell': 'db-shoulder-press-standing', 'seated overhead press dumbbell': 'db-shoulder-press', 'seated shoulder press dumbbell': 'db-shoulder-press', 'shoulder press barbell': 'ohp', 'decline bench press dumbbell': 'db-decline-press', 'triceps extension cable': 'overhead-triceps-cable', 'triceps extension': 'overhead-triceps-db', 'triceps pushdown cable': 'triceps-pushdown', 'calf raise': 'calf-raise', 'rowing machine': 'rowing-machine', 'rowing': 'rowing-machine', 'stiff leg deadlift': 'stiff-leg-deadlift-bb', 'snatch': 'snatch', 'snatch barbell': 'snatch', 'squat smith machine': 'smith-squat', 'bicep curl barbell': 'curl-barbell', 'bicep curl dumbbell': 'curl-db', 'bicep curl cable': 'curl-cable', 'bicep curl machine': 'curl-machine', 'shoulder press dumbbell': 'db-shoulder-press', 'chest dip': 'dip', 'triceps dip': 'dip', 'romanian deadlift barbell': 'rdl', 'romanian deadlift dumbbell': 'db-rdl', 'bent over row barbell': 'barbell-row', 'bent over one arm row dumbbell': 'db-row', 'dumbbell row': 'db-row', 'triceps extension dumbbell': 'overhead-triceps-db', 'hanging leg raise': 'leg-raise-hanging', 'strict military press barbell': 'ohp', 'seated row cable': 'seated-cable-row', 'incline curl dumbbell': 'curl-incline', 'lying leg curl machine': 'leg-curl-lying', 'seated leg curl machine': 'leg-curl-seated' }
 /** Other apps write "Squat (Barbell)": the gear in brackets decides between look-alikes. */
 export function matchExercise(name: string): string | null {
   const alias = ALIAS[plain(name)]; if (alias) return alias
   const gear = name.match(/\(([^)]*)\)/)?.[1]?.toLowerCase(), bare = name.replace(/\([^)]*\)/g, '').trim(), l = findExercises(EXERCISES, bare)
   const fit = gear && EQUIP[gear] ? l.filter(e => EQUIP[gear]!.some(x => (e.equipment as string[]).includes(x))) : l
   // An everyday exercise before a rare variant of it, then the plainest name.
-  return [...fit].sort((a, b) => +COMMON.has(b.id) - +COMMON.has(a.id) || a.en.length - b.en.length)[0]?.id ?? null
+  // Its very name first, then the usual exercises, then the plain ones, each group in the order the search gives.
+  const said = plain(bare), exact = (e: CatalogExercise) => plain(e.en) === said || plain(e.name) === said
+  return fit.map((e, i) => ({ e, r: (exact(e) ? 0 : 3 - usual(e)) * 1e5 + i })).sort((a, b) => a.r - b.r)[0]?.e.id ?? null
 }
 export function workouts(rows: Record<string, string>[], hevy: boolean): Preview {
   const m = new Map<string, { w: Workout, key: string }>(), custom = new Map<string, Imported>(), unknown = new Set<string>(); let skipped = 0

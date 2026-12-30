@@ -68,7 +68,7 @@ cable-fly-low|Écarté poulie basse|Low-to-high cable fly|. one pause split half
 cable-fly-high|Écarté poulie haute|High-to-low cable fly|. one pause split tall|a=cableFlyHigh
 cable-fly-seated|Écarté assis à la poulie|Seated cable fly|. one|e=cable,bench a=cableFlySeated
 band-fly|Écarté à l’élastique|Band fly|. one pause split tall|e=band m=r a=cableFly+sideBand
-svend-press|Svend press au disque|Plate Svend press||h=svend a=svend|
+svend-press|Svend press au disque|Plate Svend press||e=plate h=svend a=svend
 @pecDeck|isolation|chest|frontDelts|machine|w|pecDeck
 pec-deck|Butterfly à la machine|Pec deck|. one pause half1 tempo alt|
 @ringFly|compound|chest|frontDelts,abs|rings|r|ringFly
@@ -79,7 +79,7 @@ slider-fly|Écarté en position de pompe sur patins|Slider fly||e=other a=slider
 @pushup|compound|chest|triceps,frontDelts,abs|bodyweight|r|pushup
 push-up|Pompes|Push-up|. pause def neg tempo half1 top bot pulse chains|
 push-up-weighted|Pompes lestées|Weighted push-up|. pause tempo def|e=bodyweight,plate m=w
-push-up-band|Pompes avec élastique|Banded push-up|. pause close wide|e=bodyweight,band
+push-up-band|Pompes avec élastique|Banded push-up|. pause close wide|e=bodyweight,band a=pushup+backBand
 push-up-knees|Pompes sur les genoux|Knee push-up|. neg pause wide close tempo|s=triceps,frontDelts a=kneePushup
 push-up-knees-diamond|Pompes diamant sur les genoux|Knee diamond push-up||p=triceps s=chest,frontDelts a=kneePushup
 push-up-wall|Pompes contre un mur|Wall push-up|. one pause close wide|s=triceps,frontDelts a=wallPushup
@@ -177,7 +177,7 @@ cable-shoulder-press|Développé épaules à la poulie|Cable shoulder press|. on
 band-shoulder-press|Développé épaules à l’élastique|Band shoulder press|. one half tall seat alt one+half|e=band m=r a=dbShoulder+underBand
 @landminePress|compound|frontDelts,chest|triceps,abs|barbell,landmine|w|landmine|s
 landmine-press|Développé landmine|Landmine press|. pause split tempo|
-landmine-press-two|Développé landmine à deux mains|Two-hand landmine press|. pause split|both a=landmineTwo
+landmine-press-two|Développé landmine à deux mains|Two-hand landmine press|. pause split tempo|both a=landmineTwo
 landmine-press-kneeling|Développé landmine en chevalier servant|Half-kneeling landmine press|. pause|a=landmineHalf
 landmine-press-tall|Développé landmine à genoux, à deux mains|Tall-kneeling landmine press||both a=landmineTall
 landmine-push-press|Développé landmine avec élan des jambes|Landmine push press||t=power s=triceps,quads,glutes a=landminePush
@@ -198,8 +198,9 @@ cable-lateral-raise-behind|Élévation latérale, poulie derrière le dos|Behind
 cable-lateral-raise-cross|Élévations latérales aux poulies croisées|Crossed-cable lateral raise||e=cable a=lateralCross
 machine-lateral-raise|Élévations latérales à la machine|Machine lateral raise|. one pause tempo half1|s=- e=machine a=lateralMachine
 band-lateral-raise|Élévations latérales à l’élastique|Band lateral raise|. one pause pulse seat alt|e=band m=r a=lateralRaise+underBand
-y-raise|Élévations en Y|Y-raise|cable cable+one band trx|p=sideDelts,upperBack s=traps,frontDelts e= a=yRaise
-y-raise-incline|Élévations en Y sur banc incliné aux haltères|Incline dumbbell Y-raise||p=upperBack,sideDelts s=traps,rearDelts e=dumbbell,bench a=proneY
+y-raise|Élévations en Y|Y-raise|cable cable+one band|p=sideDelts,upperBack s=traps,frontDelts e= a=yRaise
+y-raise|Élévations en Y|Y-raise|trx|p=sideDelts,upperBack s=traps,frontDelts e= m=r a=yRaise+none+strapsTop
+y-raise-incline|Élévations en Y sur banc incliné aux haltères|Incline dumbbell Y-raise||p=upperBack,sideDelts s=traps,rearDelts e=dumbbell,bench a=proneY+db
 scaption|Élévations en V aux haltères, pouces vers le haut|Dumbbell scaption raise||p=sideDelts,frontDelts a=scaption
 lateral-raise-wall|Élévation latérale isométrique contre un mur|Isometric wall lateral raise||side t=hold e=bodyweight m=t a=lateralWall h=isoPush
 @frontRaise|isolation|frontDelts|sideDelts|dumbbell|w|frontRaise

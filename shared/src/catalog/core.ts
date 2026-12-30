@@ -105,8 +105,8 @@ torso-rotation-machine|Rotation du buste à la machine|Torso rotation machine||h
 windshield-wiper|Essuie-glaces allongé|Lying windshield wiper||h=wiper s=abs,hipFlexors a=wiperFloor
 @deadBug|compound|abs|hipFlexors|bodyweight|r|deadBug|s
 dead-bug|Dead bug|Dead bug|
-dead-bug-weighted|Dead bug avec charge|Weighted dead bug||e=dumbbell/kettlebell m=w
-dead-bug-band|Dead bug avec élastique|Band dead bug||s=hipFlexors,lats e=band a=deadBug
+dead-bug-weighted|Dead bug avec charge|Weighted dead bug||e=dumbbell/kettlebell m=w a=deadBug+db
+dead-bug-band|Dead bug avec élastique|Band dead bug||s=hipFlexors,lats e=band a=deadBug+lowRearBand
 dead-bug-ball|Dead bug avec swiss ball|Stability-ball dead bug||e=ball a=deadBugBall
 toe-tap|Touches de pied allongé, genoux à 90 degrés|Lying toe tap||both a=toeTap
 bird-dog|Bird dog|Bird dog|. pause|h=birdDog p=lowerBack,abs s=glutes a=birdDog
@@ -124,7 +124,7 @@ pike|Montée de bassin en position de pompe|Pike|trx slider=pike-slider|e= a=str
 @rollout|compound|abs|lats,lowerBack|other|r|abWheel
 ab-wheel|Roulette abdominale|Ab wheel rollout|
 ab-wheel-wall|Roulette abdominale face à un mur|Wall-stopped ab wheel rollout|
-ab-wheel-band|Roulette abdominale avec élastique|Band-assisted ab wheel rollout||e=other,band
+ab-wheel-band|Roulette abdominale avec élastique|Band-assisted ab wheel rollout||e=other,band a=abWheel+hipBandRear
 ab-wheel-standing|Roulette abdominale debout|Standing ab wheel rollout||s=lats,lowerBack,triceps a=abWheelStand
 rollout-barbell|Déroulé à genoux à la barre|Barbell rollout||e=barbell a=abWheel+bar
 rollout-ball|Déroulé à genoux sur swiss ball|Stability-ball rollout||e=ball a=ballRollout
@@ -138,7 +138,7 @@ pallof-hold|Maintien anti-rotation bras tendus|Pallof hold||m=t a=pallofHold
 woodchopper|Bûcheron à la poulie|Cable woodchopper|. half
 woodchopper-low|Bûcheron de bas en haut à la poulie|Low-to-high cable woodchopper||s=abs,frontDelts a=woodchopLow
 woodchopper-horizontal|Rotation du buste à la poulie|Horizontal cable rotation||a=woodchopMid
-woodchopper-band|Bûcheron à l’élastique|Band woodchopper||e=band m=r
+woodchopper-band|Bûcheron à l’élastique|Band woodchopper||e=band m=r a=woodchop+highSideBand1
 woodchopper-db|Bûcheron à l’haltère|Dumbbell woodchopper||e=dumbbell a=woodchopLow+db
 woodchopper-mb|Bûcheron au médecine-ball|Medicine-ball woodchopper||e=ball a=woodchopLow+ball
 @sideBend|isolation|obliques||dumbbell|w|sideBend|s
@@ -174,7 +174,7 @@ planche-full|Planche libre jambes serrées|Full planche|
 @carry|compound|forearms,traps|abs,glutes|dumbbell/kettlebell|w|farmer
 farmer-walk|Marche du fermier|Farmer’s walk|
 farmer-walk|Marche du fermier|Farmer’s walk|trap|e=
-farmer-walk-handles|Marche du fermier avec poignées lourdes|Farmer’s walk with handles||e=other
+farmer-walk-handles|Marche du fermier avec poignées lourdes|Farmer’s walk with handles||e=other a=farmer+bar
 suitcase-carry|Marche valise|Suitcase carry|. bb|side p=obliques,forearms s=traps,abductors,abs a=farmer+one
 rack-carry|Marche en rack|Front-rack carry|db kb2 bb|p=abs,upperBack s=frontDelts,glutes,quads e= a=rackCarry
 overhead-carry|Marche bras tendus en l’air|Overhead carry|db bb kb2 plate|p=frontDelts,abs s=traps,triceps,glutes e= a=overheadCarry

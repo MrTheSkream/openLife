@@ -23,7 +23,7 @@ run-parachute|Sprint avec parachute|Parachute sprint||s=glutes,hamstrings,quads,
 run-flying|Sprint lancé|Flying sprint||s=hamstrings,glutes,quads,calves a=sprint g=sprint
 run-sprint-30|Sprint sur 30 m départ arrêté|30 m standing sprint||s=glutes,quads,hamstrings,calves a=sprint g=sprint
 run-sprint-curve|Sprint en virage|Curve sprint||s=glutes,hamstrings,calves,adductors a=sprint g=sprint
-run-sprint-partner-band|Sprint assisté par élastique|Band-assisted sprint||s=hamstrings,glutes,quads,calves e=band a=sprint g=sprint
+run-sprint-partner-band|Sprint assisté par élastique|Band-assisted sprint||s=hamstrings,glutes,quads,calves e=band g=sprint a=sprint+hipBandFront
 run-suicides|Navettes à distances croissantes|Ladder shuttle run||s=quads,glutes,adductors a=cutTurn g=shuttle-run
 run-beep|Test navette de 20 m|20 m shuttle beep test||s=quads,glutes a=cutTurn g=shuttle-run
 run-treadmill-incline|Course sur tapis incliné|Incline treadmill run||s=glutes,quads,calves a=runTreadmill g=treadmill

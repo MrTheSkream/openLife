@@ -11,6 +11,8 @@ import { poseAt } from './rig.ts'
 import type { Move, P, Pose, Prop } from './types.ts'
 
 export const ALL_MOVES: Record<string, Move> = { ...MOVES, ...PUSH, ...PULL, ...LEGS, ...CORE, ...POWER, ...MOBILITY, ...MORE }
+/** The moves that come after the app has opened. */
+export const addMoves = (m: Record<string, Move>) => { Object.assign(ALL_MOVES, m); cache.clear() }
 const rad = Math.PI / 180, T = 52
 export const shoulder = (p: Pose): P => [p.h[0] + T * Math.sin(p.t * rad), p.h[1] - T * Math.cos(p.t * rad)]
 const inHand = (p: Prop) => ['bar', 'db', 'kb', 'plate', 'ball', 'club', 'mace', 'stick', 'bag'].includes(p.k) && (!('at' in p) || !p.at || p.at === 'hands')
@@ -20,11 +22,12 @@ const HAND: Record<string, Prop[]> = { bar: [{ k: 'bar' }], ez: [{ k: 'bar', r: 
 const FROM: Record<string, Prop> = {
   low: { k: 'cable', x: 190, y: 172 }, lowFar: { k: 'cable', x: 14, y: 172, one: true }, mid: { k: 'cable', x: 194, y: 92 }, high: { k: 'cable', x: 150, y: -22 }, lowRear: { k: 'cable', x: 6, y: 172 }, rear: { k: 'cable', x: 6, y: 70 },
   bandRear: { k: 'band', x: 6, y: 70 }, faceBand: { k: 'band', x: 194, y: 40 }, highBand: { k: 'band', x: 122, y: -22 }, sideBand: { k: 'band', x: 188, y: 44, both: true }, lowBand: { k: 'band', x: 64, y: 176 },
-  lowRearBand: { k: 'band', x: 6, y: 172 }, highRearBand: { k: 'band', x: 6, y: -20 }, rearBandUp: { k: 'band', x: 6, y: 34 }, lowSideBand: { k: 'band', x: 186, y: 172, both: true }, highSideBand: { k: 'band', x: 184, y: -16, both: true }, lowSideBand1: { k: 'band', x: 190, y: 172 }, midBand: { k: 'band', x: 194, y: 70 }, lowFootBand: { k: 'band', x: 150, y: 172 },
+  lowRearBand: { k: 'band', x: 6, y: 172 }, highRearBand: { k: 'band', x: 6, y: -20 }, rearBandUp: { k: 'band', x: 6, y: 34 }, lowSideBand: { k: 'band', x: 186, y: 172, both: true }, highSideBand1: { k: 'band', x: 190, y: 0 }, highSideBand: { k: 'band', x: 184, y: -16, both: true }, lowSideBand1: { k: 'band', x: 190, y: 172 }, midBand: { k: 'band', x: 194, y: 70 }, lowFootBand: { k: 'band', x: 150, y: 172 },
 }
 const ON: Record<string, Prop> = {
   footBand: { k: 'band', x: 98, y: -2, to: 'foot' }, footBandLow: { k: 'band', x: 6, y: 172, to: 'foot' }, footBandSide: { k: 'band', x: 14, y: 172, to: 'foot' }, footCable: { k: 'cable', x: 8, y: 172, to: 'foot' }, footDb: { k: 'db', at: 'foot' }, footKb: { k: 'kb', at: 'foot' },
-  neckBand: { k: 'band', x: 96, y: 176, to: 'shoulder' }, kneeBand: { k: 'ring' }, hipDb: { k: 'db', at: 'hips' }, hipKb: { k: 'kb', at: 'hips' }, hipPlate: { k: 'plate', at: 'hips', r: 11 }, hipBand: { k: 'band', x: 100, y: 178, to: 'hips' }, kneeBar: { k: 'bar', at: 'knee', r: 11 }, slide: { k: 'tray', on: 'foot' }, slides: { k: 'tray', on: 'both' }, slideFar: { k: 'tray', on: 'far' }, slideHand: { k: 'tray', on: 'hands' }, hipCable: { k: 'cable', x: 6, y: 150, to: 'hips' }, hipBandRear: { k: 'band', x: 4, y: 100, to: 'hips' }, hipBandFront: { k: 'band', x: 196, y: 150, to: 'hips' }, hipBandSide: { k: 'band', x: 6, y: 110, to: 'hips' }, footBandLowR: { k: 'band', x: 196, y: 172, to: 'foot' }, footCableR: { k: 'cable', x: 196, y: 172, to: 'foot' }, feetBand: { k: 'tray', on: 'both', w: 16 }, barHang: { k: 'bar', r: 12 }, barFix: { k: 'line', pts: [[60, 28], [140, 28]] }, sideBar: { k: 'bar', r: 14 }, wallShoe: { k: 'line', pts: [[132, 130], [132, 180]] }, neckBandLow: { k: 'band', x: 60, y: 176, to: 'shoulder' },
+  neckBand: { k: 'band', x: 96, y: 176, to: 'shoulder' }, kneeBand: { k: 'ring' }, hipDb: { k: 'db', at: 'hips' }, hipKb: { k: 'kb', at: 'hips' }, hipPlate: { k: 'plate', at: 'hips', r: 11 }, hipBand: { k: 'band', x: 100, y: 178, to: 'hips' }, kneeBar: { k: 'bar', at: 'knee', r: 11 }, slide: { k: 'tray', on: 'foot' }, slides: { k: 'tray', on: 'both' }, slideFar: { k: 'tray', on: 'far' }, slideHand: { k: 'tray', on: 'hands' }, hipCable: { k: 'cable', x: 6, y: 150, to: 'hips' }, hipBandRear: { k: 'band', x: 4, y: 100, to: 'hips' }, hipBandFront: { k: 'band', x: 196, y: 150, to: 'hips' }, hipBandSide: { k: 'band', x: 6, y: 110, to: 'hips' }, footBandLowR: { k: 'band', x: 196, y: 172, to: 'foot' }, footCableR: { k: 'cable', x: 196, y: 172, to: 'foot' }, feetBand: { k: 'tray', on: 'both', w: 16 }, barHang: { k: 'bar', r: 12 }, barFix: { k: 'line', pts: [[60, 28], [140, 28]] }, sideBar: { k: 'bar', r: 14 }, neckBandLow: { k: 'band', x: 60, y: 176, to: 'shoulder' },
+  handBand: { k: 'band', x: 96, y: 176 }, topBand: { k: 'band', x: 100, y: -30 }, bodyBand: { k: 'band', x: 104, y: -30, to: 'hips' }, backBand: { k: 'band', x: 150, y: 174, to: 'shoulder' }, overHips: { k: 'band', x: 104, y: 178, to: 'hips' }, floorBag: { k: 'box', x: 152, y: 162, w: 36, h: 18 }, floorBar: { k: 'wheelBig', x: 176, y: 164, r: 15 }, strapsTop: { k: 'cable', x: 120, y: -30, both: true }, farStrap: { k: 'cable', x: 44, y: -28, to: 'far' }, elbowStraps: { k: 'cable', x: 98, y: -30, to: 'shoulder' }, hangKb: { k: 'kb' },
   legCuff: { k: 'pad', on: 'calf', r: 5 }, bagUp: { k: 'bag', at: 'shoulder' }, ruckUp: { k: 'pad', on: 'back', r: 12 },
 }
 /** The upper body of a standing move, on other legs. Seen from the side or from the front. */
@@ -38,19 +41,20 @@ function apply(m: Move, w: string): Move {
   // Something held in one hand only stays in that hand.
   const solo = p.some(x => 'one' in x && x.one), mark = (l: Prop[]) => solo ? l.map(x => inHand(x) || line(x) ? { ...x, one: true } as Prop : x) : l
   if (m.onHips && ['bar', 'db1', 'band'].includes(w)) return { ...m, p: [...p, w === 'bar' ? { k: 'bar', at: 'hips', r: 15 } : ON[w === 'band' ? 'hipBand' : 'hipDb']!] }
+  if (w === 'db1' && p.some(x => x.k === 'bar' && x.at === 'hips')) return apply(m, 'hipDb')
   if (HAND[w]) {
     const rest = p.filter(x => !inHand(x) && !line(x) && !(w === 'none' && (x.k === 'cable' || x.k === 'skip')))
     if (w === 'none' || !m.onBack || !['bar', 'smith'].includes(w)) {
       // A bar already across the back or the hips stays there when only the machine changes.
       if (w === 'smith' && p.some(x => x.k === 'bar' && x.at)) return { ...m, p: [...p, { k: 'line', pts: [[14, -20], [14, 178]] }] }
-      return { ...m, p: [...rest.filter(x => (w !== 'none' || !((x.k === 'bar' || x.k === 'plate') && x.at)) && !(w === 'sand' && x.k === 'bar')), ...mark(w === 'kb' && front && m.k.every(x => x.b ? Math.abs(x.a[0] - x.b[0]) < 24 : x.a[0] < 112) ? [{ k: 'kb', at: 'mid' }] : HAND[w]!), ...(w === 'smith' && !front ? [{ k: 'line', pts: [[14, -20], [14, 178]] } as Prop] : [])] }
+      return { ...m, p: [...rest.filter(x => (w !== 'none' || !((x.k === 'bar' || x.k === 'plate' || x.k === 'db' || x.k === 'kb') && x.at)) && !(w === 'sand' && x.k === 'bar')), ...mark(w === 'kb' && front && m.k.every(x => x.b ? Math.abs(x.a[0] - x.b[0]) < 24 : x.a[0] < 112) ? [{ k: 'kb', at: 'mid' }] : HAND[w]!), ...(w === 'smith' && !front ? [{ k: 'line', pts: [[14, -20], [14, 178]] } as Prop] : [])] }
     }
     return pose(x => { const s = shoulder(x); return { ...x, a: front ? [s[0] + 34, s[1] + 2] : [s[0] + 7, s[1] + 4], ...(front ? { b: [s[0] - 34, s[1] + 2] as P } : {}), e: 1 } }, { p: [...rest, front ? { k: 'bar' } : { k: 'bar', at: 'back', r: 14 }, ...(w === 'smith' ? [{ k: 'line', pts: [[14, -20], [14, 178]] } as Prop] : [])] })
   }
   if (FROM[w]) return { ...m, p: [...p.filter(x => !inHand(x) && !line(x)), ...mark([FROM[w]!])] }
   if (w === 'cable') return { ...m, p: [...p.filter(x => !inHand(x) && !line(x)), ...mark([{ k: 'cable', x: m.c?.[0] ?? 190, y: m.c?.[1] ?? 172 }])] }
   if (w === 'band' || w === 'underBand') { const f = m.k[0]!.f; return { ...m, p: [...p.filter(x => !inHand(x) && !line(x)), { k: 'band', x: m.c?.[0] ?? f[0], y: m.c?.[1] ?? 176, ...(front && !solo ? { both: true } : {}), ...(solo ? { one: true } : {}) }] } }
-  if (ON[w]) return { ...m, p: [...(['hipDb', 'hipKb', 'hipPlate', 'hipBand'].includes(w) ? p.filter(x => !(x.k === 'bar' && x.at === 'hips')) : w.startsWith('footCable') || w.startsWith('footBand') ? p.filter(x => x.k !== 'pad' && x.k !== 'cable') : p), ON[w]!] }
+  if (ON[w]) return { ...m, p: [...(['hipDb', 'hipKb', 'hipPlate', 'hipBand'].includes(w) ? p.filter(x => !(x.k === 'bar' && x.at === 'hips')) : w.startsWith('footCable') || w.startsWith('footBand') ? p.filter(x => x.k !== 'pad' && x.k !== 'cable') : w === 'neckBand' ? p.filter(x => !(x.k === 'bar' && x.at === 'back')) : p), ON[w]!] }
   switch (w) {
     case 'one': return pose(x => x.b ? x : { ...x, b: front ? [x.h[0] - 24, x.h[1] - 2] : [x.h[0] + (x.t < -40 ? 14 : 8), x.h[1] - (x.t < -40 ? 16 : 6)], e2: front ? -1 : 1 }, { p: p.map(x => inHand(x) || line(x) ? { ...x, one: true } as Prop : x) })
     case 'alt': { const [a, b] = [m.k[0]!, m.k.at(-1)!]; return { ...m, loop: true, s: (m.s ?? 1.1) * 0.85, p: p.map(x => x.k === 'db' || x.k === 'kb' ? { ...x, pair: true } : x), k: [{ ...a, b: a.b ?? (front ? [200 - a.a[0], a.a[1]] : a.a) }, { ...a, ...b, b: front ? [200 - a.a[0], a.a[1]] : a.a }, { ...a, b: front ? [200 - a.a[0], a.a[1]] : a.a }, { ...a, a: a.a, b: front ? [200 - b.a[0], b.a[1]] : b.a }] } }

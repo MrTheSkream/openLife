@@ -88,7 +88,7 @@ leg-curl-band|Leg curl à l’élastique|Band leg curl|. uni|s=- e=band m=r a=le
 @bridgeCurl|compound|hamstrings|glutes,calves|ball,bodyweight|r|ballLegCurl
 leg-curl-ball|Leg curl au sol sur swiss ball|Stability-ball leg curl|. uni pause neg|
 leg-curl-slider|Leg curl au sol sur patins|Slider leg curl|. uni neg pause|e=other,bodyweight a=sliderLegCurl
-leg-curl-trx|Leg curl au sol aux sangles|Suspension leg curl|. uni neg pause|e=straps,bodyweight a=ballLegCurl+none
+leg-curl-trx|Leg curl au sol aux sangles|Suspension leg curl|. uni neg pause|e=straps,bodyweight a=strapLegCurl
 hamstring-walkout|Marche des talons en pont fessier|Hamstring walkout||e=bodyweight a=hamWalkout
 @nordic|isolation|hamstrings|glutes|bodyweight|r|nordic
 nordic-curl|Curl nordique|Nordic curl|. assist neg w pause tempo|
@@ -98,16 +98,16 @@ glute-ham-raise|Relevé de buste au banc GHD (glute-ham raise)|Glute-ham raise|.
 @lunge|compound|quads,glutes|hamstrings,adductors|bodyweight/dumbbell|w|lunge|s
 lunge|Fentes avant|Forward lunge|
 lunge|Fentes avant|Forward lunge|bb kb2 kb plate sand|e=
-lunge-front-rack|Fentes avant, barre sur les clavicules|Front-rack lunge||s=hamstrings,abs,upperBack e=barbell a=lungeFront
-lunge-goblet|Fentes avant en gobelet|Goblet lunge||e=dumbbell/kettlebell a=lungeGoblet
+lunge-front-rack|Fentes avant, barre sur les clavicules|Front-rack lunge|. pause|s=hamstrings,abs,upperBack e=barbell a=lungeFront
+lunge-goblet|Fentes avant en gobelet|Goblet lunge|. pause|e=dumbbell/kettlebell a=lungeGoblet
 lunge-overhead|Fentes avant bras tendus en l’air|Overhead lunge|plate db kb bb|s=hamstrings,frontDelts,abs e= a=lungeOverhead
 lunge-zercher|Fentes Zercher|Zercher lunge||s=hamstrings,abs,biceps e=barbell a=lungeZercher
 lunge-reverse|Fentes arrière|Reverse lunge||p=glutes,quads s=hamstrings a=lungeReverse
 lunge-reverse|Fentes arrière|Reverse lunge|bb kb2 smith cable trap kb plate sand ssb|p=glutes,quads s=hamstrings e= a=lungeReverse
-lunge-reverse-deficit|Fentes arrière en déficit|Deficit reverse lunge||p=glutes,quads s=hamstrings,adductors e=bodyweight/dumbbell,plate a=lungeReverse+def
-lunge-reverse-front-rack|Fentes arrière, barre sur les clavicules|Front-rack reverse lunge||s=hamstrings,abs,upperBack e=barbell a=lungeReverseFront
+lunge-reverse-deficit|Fentes arrière en déficit|Deficit reverse lunge|. pause|p=glutes,quads s=hamstrings,adductors e=bodyweight/dumbbell,plate a=lungeReverse+def
+lunge-reverse-front-rack|Fentes arrière, barre sur les clavicules|Front-rack reverse lunge|. pause|s=hamstrings,abs,upperBack e=barbell a=lungeReverseFront
 lunge-reverse-knee|Fentes arrière avec montée de genou|Reverse lunge to knee drive||p=glutes,quads s=hipFlexors,abs a=lungeKnee
-lunge-reverse-trx|Fentes arrière, pied dans la sangle|Suspension reverse lunge||p=glutes,quads s=hamstrings e=straps m=r a=lungeReverse+none
+lunge-reverse-trx|Fentes arrière, pied dans la sangle|Suspension reverse lunge||p=glutes,quads s=hamstrings e=straps m=r a=lungeReverse+none+farStrap
 lunge-reverse-slider|Fentes arrière sur patin|Slider reverse lunge||p=glutes,quads s=hamstrings e=other,bodyweight m=r a=lungeReverse+none
 lunge-walking|Fentes marchées|Walking lunge||a=lungeWalk
 lunge-walking|Fentes marchées|Walking lunge|bb kb2 sand trap plate kb|e= a=lungeWalk
@@ -118,7 +118,7 @@ lunge-lateral-slider|Fentes latérales sur patin|Slider lateral lunge||h=lateral
 lunge-curtsy|Fentes croisées derrière|Curtsy lunge|. kb bb smith mini|h=curtsy p=glutes,quads s=abductors,adductors a=curtsy
 lunge-curtsy-deficit|Fentes croisées en déficit|Deficit curtsy lunge||h=curtsy p=glutes,quads s=abductors,adductors e=bodyweight/dumbbell,plate a=curtsy
 lunge-pendulum|Fentes pendulaires, avant puis arrière|Pendulum lunge||a=lungePendulum
-lunge-twist|Fentes avec rotation du buste|Lunge with twist||s=hamstrings,obliques e=ball/plate/bodyweight a=lungeGoblet
+lunge-twist|Fentes avec rotation du buste|Lunge with twist||s=hamstrings,obliques e=ball/plate/bodyweight a=lungeGoblet+ball
 lunge-jump|Fentes sautées|Jumping lunge|. db|h=lungeJump t=power both s=hamstrings,calves e=bodyweight m=r a=lungeJump
 @splitSquat|compound|quads,glutes|hamstrings|bodyweight/dumbbell|w|splitSquat|s
 split-squat|Squat fendu|Split squat|. pause tempo half1 pulse w|
@@ -132,13 +132,13 @@ bulgarian-split-squat|Squat bulgare|Bulgarian split squat|. pause tempo half1 bo
 bulgarian-split-squat|Squat bulgare|Bulgarian split squat|bw bb kb smith bb+pause smith+pause kb2 trap cable ssb plate|e=bench
 bulgarian-split-squat-goblet|Squat bulgare en gobelet|Goblet Bulgarian split squat|. pause|e=dumbbell/kettlebell,bench a=bulgarianGoblet
 bulgarian-split-squat-deficit|Squat bulgare en déficit|Deficit Bulgarian split squat||e=dumbbell,bench,plate a=bulgarian+def
-bulgarian-split-squat-trx|Squat bulgare, pied dans la sangle|Suspension Bulgarian split squat||e=straps m=r a=bulgarian+none
+bulgarian-split-squat-trx|Squat bulgare, pied dans la sangle|Suspension Bulgarian split squat||e=straps m=r a=bulgarian+none+farStrap
 bulgarian-split-squat-jump|Squat bulgare sauté|Bulgarian split squat jump||t=power e=bench,bodyweight m=r a=bulgarian+none
 @stepUp|compound|quads,glutes|hamstrings|bench,bodyweight/dumbbell|w|stepUp|s
 step-up|Montées sur banc|Step-up|
 step-up|Montées sur banc|Step-up|bb kb2 kb plate sand smith cable|e=bench
 step-up-high|Montées sur banc haut|High step-up||p=glutes,quads a=stepUpHigh
-step-up-lateral|Montées latérales sur banc|Lateral step-up||s=abductors,adductors a=stepUpLateral
+step-up-lateral|Montées latérales sur banc|Lateral step-up|. db1 kb|s=abductors,adductors a=stepUpLateral
 step-up-crossover|Montées croisées sur banc|Crossover step-up||p=glutes,quads s=abductors a=stepUpLateral
 step-up-knee|Montées sur banc avec genou haut|Step-up with knee drive||s=hamstrings,hipFlexors a=stepUpKnee
 step-up-explosive|Montées explosives sur banc|Explosive step-up||t=power s=hamstrings,calves e=bench,bodyweight m=r a=stepUpKnee
@@ -153,7 +153,7 @@ stiff-leg-deadlift|Soulevé de terre jambes tendues|Stiff-leg deadlift|bb db kb2
 sumo-deadlift|Soulevé de terre sumo|Sumo deadlift|. def pause bands chains tempo speed|h=sumo p=glutes,adductors s=quads,hamstrings,lowerBack,traps a=sumoDeadlift
 sumo-deadlift|Soulevé de terre sumo|Sumo deadlift|db1 kb|h=sumo p=glutes,adductors s=quads,hamstrings,lowerBack e= a=sumoDeadlift
 trap-bar-deadlift|Soulevé de terre trap bar|Trap bar deadlift|. def pause bands chains tempo speed|p=glutes,quads s=hamstrings,lowerBack,traps e=trapBar a=trapDeadlift
-trap-bar-jump|Saut à la trap bar|Trap bar jump||h=jumpSquat t=power p=glutes,quads s=hamstrings,calves e=trapBar a=jumpSquatDb
+trap-bar-jump|Saut à la trap bar|Trap bar jump||h=jumpSquat t=power p=glutes,quads s=hamstrings,calves e=trapBar a=jumpSquatDb+bar
 db-deadlift|Soulevé de terre aux haltères|Dumbbell deadlift|. pause wst def|p=glutes,hamstrings s=quads,lowerBack,forearms e=dumbbell a=dbDeadlift
 deadlift|Soulevé de terre|Deadlift|kb kb2 smith cable band sand axle kb+pause smith+pause|p=glutes,hamstrings s=quads,lowerBack,forearms e= a=dbDeadlift
 suitcase-deadlift|Soulevé de terre valise|Suitcase deadlift|db1 kb bb|side p=glutes,hamstrings s=obliques,quads,forearms e= a=dbDeadlift
@@ -167,7 +167,7 @@ db-rdl|Soulevé de terre roumain aux haltères|Dumbbell Romanian deadlift|. paus
 band-rdl|Soulevé de terre roumain à l’élastique|Band Romanian deadlift|. pause|s=lowerBack e=band m=r a=dbRdl+underBand
 single-leg-rdl|Soulevé de terre sur une jambe|Single-leg Romanian deadlift|. pause tempo|h=singleRdl side s=lowerBack,abs e=dumbbell/kettlebell a=singleRdl
 single-leg-rdl|Soulevé de terre sur une jambe|Single-leg Romanian deadlift|bb cable bw smith kb2 band plate trap|h=singleRdl side s=lowerBack,abs e= a=singleRdl
-single-leg-rdl-landmine|Soulevé de terre sur une jambe à la landmine|Landmine single-leg Romanian deadlift||h=singleRdl side s=lowerBack,abs e=landmine,barbell a=singleRdl+bar
+single-leg-rdl-landmine|Soulevé de terre sur une jambe à la landmine|Landmine single-leg Romanian deadlift||h=singleRdl side s=lowerBack,abs e=landmine,barbell a=landmineSingle
 jefferson-curl|Enroulé de colonne lesté (Jefferson curl)|Jefferson curl||h=jeffersonCurl t=mobility p=hamstrings,lowerBack s=upperBack e=barbell/dumbbell/kettlebell,bench a=jeffersonCurl
 @goodMorning|compound|hamstrings,lowerBack|glutes|barbell|w|goodMorning
 good-morning|Good morning|Good morning|. pause wst nst tempo|
@@ -182,9 +182,9 @@ kb-swing-hand|Swing au kettlebell en changeant de main|Hand-to-hand kettlebell s
 kb-swing-american|Swing au kettlebell jusqu’au-dessus de la tête|American kettlebell swing||a=swingHigh
 kb-swing-double|Swing à deux kettlebells|Double-kettlebell swing||
 db-swing|Swing à l’haltère|Dumbbell swing||e=dumbbell a=swing+db
-band-swing|Swing à l’élastique|Band swing||e=band m=r a=swing+lowRear
+band-swing|Swing à l’élastique|Band swing||e=band m=r a=swing+lowRearBand
 cable-pull-through|Tirage entre les jambes|Cable pull-through||h=pullThrough t=compound s=lowerBack e=cable a=pullThrough
-band-pull-through|Tirage entre les jambes à l’élastique|Band pull-through||h=pullThrough t=compound s=lowerBack e=band m=r a=pullThrough
+band-pull-through|Tirage entre les jambes à l’élastique|Band pull-through||h=pullThrough t=compound s=lowerBack e=band m=r a=pullThrough+lowRearBand
 
 @hipThrust|compound|glutes|hamstrings,quads|barbell,bench|w|hipThrust
 hip-thrust|Hip thrust|Hip thrust|. pause bands tempo half1 top pulse wst nst chains mini|
@@ -211,7 +211,7 @@ glute-kickback-cable-standing|Kickback fessier debout à la poulie|Standing cabl
 glute-kickback-machine|Kickback fessier à la machine|Glute kickback machine|. pause tempo|e=machine a=kickStand+none
 glute-kickback-straight|Kickback fessier jambe tendue à quatre pattes|Straight-leg kickback||e=bodyweight m=r a=gluteKickStraight
 fire-hydrant|Ouverture de hanche à quatre pattes|Fire hydrant|. mini pause pulse ankle|h=hydrant p=glutes,abductors s=- e=bodyweight m=r a=fireHydrant
-standing-hip-extension-band|Extension de hanche debout à l’élastique|Standing band hip extension||e=band m=r a=kickStand+footBandLow
+standing-hip-extension-band|Extension de hanche debout à l’élastique|Standing band hip extension||e=band m=r a=kickStand+footBandLowR
 @hipAbduction|isolation|abductors|glutes|machine|w|hipAbduction
 hip-abduction|Abduction de hanche à la machine|Hip abduction|. pause tempo half1 pulse|
 hip-abduction-lean|Abduction de hanche à la machine, buste penché|Leaning-forward hip abduction||p=glutes,abductors s=-
@@ -222,7 +222,7 @@ hip-adduction|Adduction de hanche à la machine|Hip adduction|. pause tempo half
 hip-adduction-cable|Adduction de hanche debout à la poulie|Standing cable hip adduction|. pause|side p=adductors s=- e=cable a=hipAddStand+footCable
 hip-adduction-squeeze|Serrage de ballon entre les genoux|Ball squeeze||t=hold p=adductors s=- e=ball m=t a=ballSqueeze
 @sideWalk|isolation|abductors|glutes|band|r|sideWalk|s
-band-side-walk|Pas latéraux à l’élastique|Band side walk|
+band-side-walk|Pas latéraux à l’élastique|Band side walk||a=sideWalk+kneeBand
 monster-walk|Marche du monstre à l’élastique|Monster walk||both a=monsterWalk
 @sideLeg|isolation|abductors|glutes|bodyweight|r|sideLegRaise|s
 side-leg-raise|Élévation latérale de jambe|Side-lying leg raise|. mini pause pulse ankle|
@@ -266,7 +266,7 @@ back-extension-glutes|Extension de hanches au banc, dos arrondi|Glute-focused ba
 back-extension-hold|Maintien en extension lombaire au banc|Back extension hold||t=hold m=t a=backExtHold
 back-extension-ghd|Extension de hanches au GHD|GHD hip extension|. w pause|p=lowerBack,glutes,hamstrings s=- e=machine a=ghdExt
 back-extension-machine|Extension lombaire à la machine|Machine back extension|. pause tempo|s=glutes e=machine a=backExtMachine
-back-extension-ball|Extension lombaire sur swiss ball|Stability-ball back extension||e=ball m=r a=ballBackExt
+back-extension-ball|Extension lombaire sur swiss ball|Stability-ball back extension|. w pause|e=ball m=r a=ballBackExt
 reverse-hyper|Extension de hanches inversée à la machine|Reverse hyperextension|. uni pause|h=reverseHyper p=glutes,lowerBack s=hamstrings e=machine a=reverseHyper
 reverse-hyper-bench|Extension de hanches inversée sur banc|Bench reverse hyperextension||h=reverseHyper p=glutes,lowerBack s=hamstrings e=bench,bodyweight m=r a=reverseHyper
 @superman|isolation|lowerBack|glutes,upperBack|bodyweight|r|superman

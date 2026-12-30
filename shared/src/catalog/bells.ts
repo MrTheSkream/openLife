@@ -8,7 +8,7 @@ kb-swing-walk|Swing au kettlebell en avançant|Walking kettlebell swing||a=swing
 kb-swing-squat|Swing en squat, dos plus droit|Squat-style kettlebell swing||p=glutes,quads s=hamstrings,abs a=swingSquat g=kb-swing
 kb-swing-goblet|Swing puis squat gobelet|Kettlebell swing to goblet squat||h=kbFlow p=glutes,hamstrings,quads s=abs,frontDelts a=swingGoblet g=kb-swing
 kb-swing-tall|Swing au kettlebell à genoux|Tall-kneeling kettlebell swing||p=glutes s=abs,hamstrings,frontDelts a=swingKneel g=kb-swing
-kb-swing-band|Swing au kettlebell avec élastique|Banded kettlebell swing||e=kettlebell,band a=swing g=kb-swing
+kb-swing-band|Swing au kettlebell avec élastique|Banded kettlebell swing||e=kettlebell,band g=kb-swing a=swing+handBand
 kb-swing-american-one|Swing au-dessus de la tête à un bras|One-arm overhead kettlebell swing||side a=swingHigh+one g=kb-swing
 kb-swing-hike|Passe arrière au kettlebell, départ de swing|Kettlebell hike pass||s=lats,abs a=swingHike g=kb-swing
 kb-swing-heavy|Swing lourd, kettlebell à hauteur de taille|Heavy low kettlebell swing||a=swingLow g=kb-swing
@@ -17,7 +17,7 @@ plate-swing|Swing au disque|Plate swing||e=plate a=swing+plate
 sandbag-swing|Swing au sandbag|Sandbag swing||e=sandbag a=swing+sand
 landmine-swing|Swing à la landmine|Landmine swing||h=landmineRot e=landmine,barbell p=glutes,obliques s=hamstrings,abs a=landmineRot g=landmine-rotation
 @clean|power|glutes,hamstrings|traps,quads,biceps,abs|kettlebell|w|kbClean
-kb-clean-one|Épaulé au kettlebell à un bras|Single-arm kettlebell clean|. dead alt=kb-clean-hand|side
+kb-clean-one|Épaulé au kettlebell à un bras|Single-arm kettlebell clean|. dead alt=kb-clean-hand pause|side
 kb-clean-bottoms-up|Épaulé, kettlebell à l’envers|Bottoms-up kettlebell clean||side s=forearms,traps,abs a=kbCleanUp
 kb-clean-squat|Épaulé au kettlebell réception en squat|Kettlebell squat clean||p=glutes,quads,hamstrings s=traps,abs a=kbCleanSquat
 kb-clean-press-alt|Épaulé puis développé, un kettlebell après l’autre|Alternating kettlebell clean and press||p=glutes,frontDelts s=hamstrings,triceps,abs a=cleanPress+kb g=clean-and-press-kb-one
@@ -75,14 +75,14 @@ kb-push-press-alt|Développé avec élan aux kettlebells en alternance|Alternati
 kb-windmill-press|Moulin puis développé au kettlebell|Kettlebell windmill to press||h=windmill p=obliques,frontDelts s=triceps,glutes,hamstrings a=windmill g=kb-windmill
 kb-deadlift-suitcase-two|Soulevé de terre, kettlebells de chaque côté|Double-kettlebell suitcase deadlift||h=deadlift p=glutes,hamstrings s=quads,lowerBack,forearms a=dbDeadlift+kb g=deadlift-kb
 kb-deadlift-one-leg-switch|Soulevé de terre une jambe en changeant de main|Single-leg deadlift with hand switch||h=singleRdl side p=hamstrings,glutes s=abs,obliques,lowerBack a=singleRdl+kb+one g=single-leg-rdl
-kb-row-double|Rowing buste penché à deux kettlebells, coudes serrés|Double-kettlebell close row|. pause|h=barbellRow t=compound p=lats,upperBack s=biceps,rearDelts,lowerBack a=barbellRow+kb g=bent-row-kb2
+kb-row-double|Rowing buste penché à deux kettlebells, coudes serrés|Double-kettlebell close row|. pause tempo|h=barbellRow t=compound p=lats,upperBack s=biceps,rearDelts,lowerBack a=barbellRow+kb g=bent-row-kb2
 kb-renegade-push-up|Pompes sur kettlebells avec rowing|Kettlebell push-up to row||h=renegade p=chest,upperBack s=triceps,lats,abs a=renegade+kb g=push-up-row
 kb-push-up-handles|Pompes sur poignées de kettlebells|Kettlebell-handle push-up||h=pushup m=r p=chest s=triceps,frontDelts,abs e=kettlebell,bodyweight a=ringPushup+kb g=push-up
 kb-floor-press-bridge|Développé au sol à un kettlebell, hanches levées|Single-arm kettlebell bridge press||h=floorPress side p=chest,triceps s=glutes,frontDelts,abs a=bridgePress+kb+one g=bridge-floor-press-bb
 kb-sit-up|Relevé de buste, kettlebell sur la poitrine|Kettlebell sit-up||h=situp p=abs s=hipFlexors a=situpHold+kb g=sit-up
 kb-russian-twist|Russian twist au kettlebell|Kettlebell Russian twist||h=twist p=obliques s=abs a=russianTwist+kb g=russian-twist
 kb-pass-plank|Gainage bras tendus, kettlebell tiré sous le corps|Plank kettlebell pull-through||h=plankMove p=abs,obliques s=frontDelts,lats a=plankDrag
-kb-calf-raise|Mollets debout, kettlebell en gobelet|Goblet calf raise||h=calf t=isolation p=calves s=- a=calfGoblet g=calf-raise
+kb-calf-raise|Mollets debout, kettlebell en gobelet|Goblet calf raise|. pause|h=calf t=isolation p=calves s=- a=calfGoblet g=calf-raise
 @mace|compound|frontDelts,upperBack|abs,obliques,forearms,triceps|club|w|mace360
 mace-360|Rotation de mace autour de la tête|Mace 360|. alt
 mace-10-2|Balancier de mace derrière la nuque|Mace 10-to-2|. half tall|a=mace102
@@ -120,7 +120,7 @@ club-lunge-cast|Fente avec passage de massue derrière la tête|Lunge with club 
 club-gamma|Balancier de massue extérieur à l’épaule|Gamma cast||side p=frontDelts,upperBack s=forearms,obliques a=clubSide g=club-side-swing
 club-pullover|Pull-over au sol à la massue|Club floor pullover||h=pullover t=isolation p=lats,chest s=triceps,forearms a=pulloverFloor+club
 @strong|power|glutes,quads,lowerBack|hamstrings,upperBack,biceps,abs|sandbag|w|sandShoulder
-sandbag-clean|Épaulé au sandbag, coudes sous le sac|Sandbag power clean|. alt|h=clean p=glutes,hamstrings s=traps,quads,biceps a=sandClean g=clean-sand
+sandbag-clean|Épaulé au sandbag, coudes sous le sac|Sandbag power clean|. alt pause|h=clean p=glutes,hamstrings s=traps,quads,biceps a=sandClean g=clean-sand
 sandbag-clean-press|Épaulé puis développé au sandbag|Sandbag clean and press||h=clean p=glutes,frontDelts s=hamstrings,triceps,traps,quads a=sandCleanPress
 sandbag-ground-overhead|Sandbag du sol au-dessus de la tête|Sandbag ground to overhead||p=glutes,frontDelts,lowerBack s=quads,triceps,traps a=sandCleanPress
 sandbag-snatch|Arraché au sandbag|Sandbag snatch||h=snatch p=glutes,frontDelts s=hamstrings,traps a=snatch+sand
@@ -137,7 +137,7 @@ sandbag-halo|Halo au sandbag|Sandbag halo||h=halo t=compound p=frontDelts,sideDe
 sandbag-drag|Sandbag tiré sous le corps en planche|Plank sandbag drag||h=plankMove t=compound p=abs,obliques s=lats,frontDelts a=plankDrag+sand g=kb-pass-plank
 sandbag-hip-thrust|Hip thrust au sandbag|Sandbag hip thrust||h=hipThrust t=compound p=glutes s=hamstrings,quads e=sandbag,bench a=hipThrustBag g=hip-thrust
 sandbag-bridge|Pont fessier au sandbag|Sandbag glute bridge||h=gluteBridge t=isolation p=glutes s=hamstrings a=bridgeBag g=glute-bridge
-sandbag-burpee-over|Burpees par-dessus le sandbag|Burpee over sandbag||h=burpee t=cardio m=r p=cardio s=chest,quads,abs a=burpee g=burpee
+sandbag-burpee-over|Burpees par-dessus le sandbag|Burpee over sandbag||h=burpee t=cardio m=r p=cardio s=chest,quads,abs g=burpee a=burpee+floorBag
 sandbag-toss|Lancer de sandbag par-dessus la tête, en arrière|Sandbag backward toss||h=throw p=glutes,hamstrings s=lowerBack,frontDelts,traps a=scoopThrow+sand
 sandbag-lateral-step|Pas latéraux, sandbag serré|Sandbag bear-hug lateral walk||h=carry t=compound side p=glutes,abductors s=abs,upperBack a=sandSide
 sandbag-march|Montées de genou, sandbag serré|Sandbag bear-hug march||h=march t=compound p=abs,hipFlexors s=upperBack,glutes a=sandMarch
@@ -217,7 +217,7 @@ farmer-walk-uneven|Marche avec deux charges différentes|Uneven farmer’s walk|
 farmer-walk-backward|Marche du fermier à reculons|Backward farmer’s walk||p=forearms,quads s=traps,abs a=farmerBack g=farmer-walk
 farmer-walk-stairs|Marche du fermier dans les escaliers|Farmer’s stair climb||p=glutes,quads,forearms s=traps,calves a=farmerStairs g=farmer-walk
 rack-carry-one|Marche, un kettlebell à l’épaule|Single-kettlebell rack carry||side p=abs,obliques s=upperBack,glutes e=kettlebell a=rackCarry+kb+one g=rack-carry-kb2
-cross-carry|Marche, un poids en bas et un à l’épaule|Rack and suitcase carry||side p=abs,obliques s=forearms,traps,frontDelts a=crossCarry
+cross-carry|Marche, un poids en bas et un à l’épaule|Rack and suitcase carry|. kb|side p=abs,obliques s=forearms,traps,frontDelts a=crossCarry
 overhead-rack-carry|Marche, un poids en l’air et un à l’épaule|Overhead and rack carry||side p=frontDelts,abs s=triceps,obliques,traps a=overRackCarry
 overhead-farmer-carry|Marche, un poids en l’air et un en bas|Overhead and farmer’s carry||side p=frontDelts,forearms s=obliques,traps,abs a=overFarmCarry
 bottoms-up-carry|Marche, kettlebell à l’envers|Bottoms-up carry||side p=forearms,frontDelts s=abs,obliques e=kettlebell a=bottomCarry
@@ -226,6 +226,6 @@ plate-overhead-march|Montées de genou, disque au-dessus de la tête|Overhead pl
 hex-carry|Marche à la trap bar, poignées hautes|High-handle trap bar carry||e=trapBar a=farmer+bar g=farmer-walk
 medball-carry|Marche, médecine-ball lourd contre la poitrine|Medicine-ball bear-hug carry||p=abs,upperBack s=biceps,glutes e=ball a=stoneCarry
 suitcase-march|Montées de genou, une charge d’un côté|Suitcase march||h=march side p=obliques,hipFlexors s=abs,forearms,glutes a=loadedMarch+one g=march-in-place
-overhead-march|Montées de genou, charge bras tendus|Overhead march||h=march p=frontDelts,hipFlexors s=abs,triceps a=overMarch g=march-in-place
+overhead-march|Montées de genou, charge bras tendus|Overhead march||h=march p=frontDelts,hipFlexors s=abs,triceps g=march-in-place a=overMarch+kb
 duck-walk-loaded|Marche accroupie en gobelet|Goblet duck walk||h=goblet p=quads,glutes s=abs,calves a=duckWalk+kb g=duck-walk
 `

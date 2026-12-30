@@ -5,6 +5,7 @@ import { CalendarDays, Dumbbell, Heart, History, Play, Plus, Timer, TrendingUp, 
 import { Component, StrictMode, Suspense, lazy, useEffect, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { api, getSession, setSession, type Me } from './lib/api.ts'
+import { missingNames, wantCatalog } from './lib/catalog.ts'
 import { moduleOn, useProfile, useToday } from './lib/derive.ts'
 import { keepConnected, pullHealth } from './lib/health.ts'
 import { L, clock } from './lib/i18n.ts'
@@ -61,7 +62,7 @@ function Shell() {
     if (native) void import('@capacitor/app').then(({ App }) => App.addListener('backButton', () => { const s = document.querySelector<HTMLButtonElement>('.sheet header .ib:last-child'); if (s) s.click(); else if (location.hash.length > 2) back('/'); else void App.minimizeApp() })).then(h => { off = () => void h.remove() })
     return () => { document.removeEventListener('visibilitychange', vis); off?.() }
   }, [])
-  useEffect(() => { const i = setTimeout(() => void loadRest().catch(() => {}), 1500); return () => clearTimeout(i) }, [])
+  useEffect(() => { const i = setTimeout(() => void loadRest().catch(() => {}), 1500), j = setTimeout(() => void wantCatalog(), 400); return () => { clearTimeout(i); clearTimeout(j) } }, [])
   // Anything written before signing in can join the account.
   useEffect(() => { const s = getSession(); if (s && 'user' in s) void localRecords().then(async l => { if (!l.length || localStorage.getItem('ol.adopt') === 'no') return; if (await ask({ title: L('Reprendre les données de cet appareil ?', 'Bring over this device’s data?'), text: L(`${l.length} éléments notés sans compte peuvent rejoindre ton compte.`, `${l.length} items logged without an account can join your account.`), ok: L('Reprendre', 'Bring over') })) { save(l); await dropLocal() } else localStorage.setItem('ol.adopt', 'no') }) }, [])
   const tab = (to: string, icon: ReactNode, label: string) => <a href={`#${to}`} aria-current={here === to ? 'page' : undefined}>{icon}{label}</a>
@@ -79,7 +80,7 @@ function App() {
   const [ready, setReady] = useState(false), [s, setS] = useState(getSession())
   // Back from the identity provider with a cookie: ask who we are.
   useEffect(() => { const q = new URLSearchParams(location.search); if (q.get('sso') !== 'ok') return; void api<{ user: Me }>('/api/me', undefined, { server: '' }).then(r => { history.replaceState(null, '', '/'); setSession({ server: '', user: r.user }); location.reload() }, () => {}) }, [])
-  useEffect(() => { if (s) void start().then(() => setReady(true)) }, [s])
+  useEffect(() => { if (s) void start().then(() => missingNames() ? Promise.race([wantCatalog(), new Promise(ok => setTimeout(ok, 4000))]) : null).then(() => setReady(true)) }, [s])
   if (!s) return <LoginPage onDone={() => { const next = new URLSearchParams(location.search).get('next'); if (next?.startsWith('/oauth/authorize?')) location.href = next; else setS(getSession()) }} />
   return ready ? <><PhoneBridge /><Shell /></> : <Splash />
 }

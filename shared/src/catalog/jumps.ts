@@ -53,7 +53,7 @@ hop-hurdle-lateral|Sauts latéraux de petites haies|Lateral hurdle hop||p=quads,
 pogo-single|Rebonds sur une cheville|Single-leg pogo||side p=calves s=quads a=pogoOne g=pogo-jump
 pogo-forward|Rebonds de chevilles en avançant|Forward pogo||p=calves s=quads a=pogoForward g=pogo-jump
 pogo-lateral|Rebonds de chevilles sur le côté|Lateral pogo||p=calves s=abductors,adductors a=lateralHop g=pogo-jump
-pogo-band|Rebonds de chevilles allégés par élastique|Band-assisted pogo||p=calves s=quads e=band,pullupBar a=pogo g=pogo-jump
+pogo-band|Rebonds de chevilles allégés par élastique|Band-assisted pogo||p=calves s=quads e=band,pullupBar g=pogo-jump a=pogo+bodyBand
 pogo-db|Rebonds de chevilles avec haltères|Dumbbell pogo||p=calves s=quads,forearms e=dumbbell m=w a=pogo+db g=pogo-jump
 skater-jump-stick|Sauts de patineur, réception tenue|Skater jump with stick||p=glutes,abductors s=quads,adductors,calves a=skaterJump+pause g=skater-jump
 skater-jump-band|Sauts de patineur avec élastique à la taille|Band-resisted skater jump||p=glutes,abductors s=quads,adductors e=band a=skaterJump+hipBandSide g=skater-jump
@@ -79,7 +79,7 @@ burpee-kb-swing|Burpees puis swing au kettlebell|Burpee to kettlebell swing||h=b
 burpee-kb-deadlift|Burpees puis soulevé de terre|Burpee deadlift||h=burpee t=cardio m=w p=cardio s=chest,glutes,hamstrings e=dumbbell/kettlebell a=burpeeDead g=burpee
 burpee-medball|Burpees avec médecine-ball|Medicine-ball burpee||h=burpee t=cardio m=r p=cardio s=chest,quads,frontDelts e=ball a=burpee+ball g=burpee
 burpee-bosu|Burpees avec BOSU au-dessus de la tête|BOSU burpee||h=burpee t=cardio m=r p=cardio s=chest,quads,frontDelts e=bosu a=burpeeBosu g=burpee
-burpee-bar-over|Burpees par-dessus la barre|Bar-facing burpee||h=burpee t=cardio m=r p=cardio s=chest,quads,calves e=barbell a=burpee g=burpee-lateral
+burpee-bar-over|Burpees par-dessus la barre|Bar-facing burpee||h=burpee t=cardio m=r p=cardio s=chest,quads,calves e=barbell g=burpee-lateral a=burpee+floorBar
 burpee-muscle-up|Burpees avec muscle-up|Burpee muscle-up||h=burpee t=cardio m=r p=cardio s=lats,triceps,chest e=pullupBar,bodyweight a=burpeePull g=burpee-pull-up
 burpee-toes-bar|Burpees avec pointes de pieds à la barre|Burpee toes-to-bar||h=burpee t=cardio m=r p=cardio s=abs,lats,chest e=pullupBar,bodyweight a=burpeeT2B g=burpee-pull-up
 sprawl|Sprawl, sans pompe ni saut|Sprawl||h=burpee t=cardio m=r p=cardio s=quads,abs,chest a=sprawl g=burpee-no-push
@@ -110,7 +110,7 @@ medball-squat-jump-throw|Squat sauté avec lancer vertical|Squat jump throw||p=q
 medball-wall-ball-side|Wall ball latéral|Lateral wall ball||h=thruster side p=quads,obliques s=glutes,frontDelts a=wallBall g=wall-ball
 medball-wall-ball-one|Wall ball à un bras|Single-arm wall ball||h=thruster side p=quads,frontDelts s=glutes,triceps,obliques a=wallBall+one g=wall-ball
 medball-clean|Épaulé au médecine-ball|Medicine-ball clean||h=clean p=glutes,quads s=hamstrings,traps a=ballClean
-medball-squat|Squat, médecine-ball contre la poitrine|Medicine-ball squat||h=goblet t=compound p=quads,glutes s=abs a=gobletSquat+ball g=goblet-squat
+medball-squat|Squat, médecine-ball contre la poitrine|Medicine-ball squat|. pause|h=goblet t=compound p=quads,glutes s=abs a=gobletSquat+ball g=goblet-squat
 medball-squat-press|Squat et développé au médecine-ball|Medicine-ball thruster||h=thruster p=quads,frontDelts s=glutes,triceps a=thruster+ball g=thruster
 medball-halo|Halo au médecine-ball|Medicine-ball halo||h=halo t=compound p=frontDelts,sideDelts s=upperBack,abs a=halo+ball
 medball-figure-eight|Huit au médecine-ball entre les jambes|Medicine-ball figure eight||h=kbAround t=compound p=abs,glutes s=forearms,obliques a=kbFigure8+ball g=kb-figure-eight

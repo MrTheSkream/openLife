@@ -1,8 +1,8 @@
 // Cables, bands, plate-loaded and pin-loaded machines, landmine. See build.ts for how to read the table.
 export default `
 @chestCable|compound|chest|triceps,frontDelts|cable|w|cablePress||cable-press
-cable-press-low|Développé debout, poulies basses|Low-to-high cable press|. one|p=chest,frontDelts s=triceps,abs a=cablePressLow
-cable-press-high|Développé debout, poulies hautes|High-to-low cable press|. one|s=triceps,frontDelts,abs a=cablePressHigh
+cable-press-low|Développé debout, poulies basses|Low-to-high cable press|. one pause|p=chest,frontDelts s=triceps,abs a=cablePressLow
+cable-press-high|Développé debout, poulies hautes|High-to-low cable press|. one pause|s=triceps,frontDelts,abs a=cablePressHigh
 cable-press-lunge|Développé à la poulie avec fente|Cable lunge press||side p=chest,quads s=glutes,triceps,abs a=cablePressLunge
 cable-press-rotate|Développé à la poulie avec rotation du buste|Rotational cable press||side s=triceps,obliques,frontDelts a=cablePress+one
 cable-press-decline-bench|Développé décliné à la poulie|Decline cable press||e=cable,bench a=declinePress+lowRear
@@ -12,20 +12,20 @@ cable-fly-one-bench|Écarté à un bras à la poulie, dos appuyé|Supported sing
 cable-fly-under|Écarté à la poulie, mains sous le nombril|Decline cable fly|. pause|h=cableFly t=isolation s=frontDelts a=cableFlyHigh g=cable-fly-high
 cable-fly-cross|Écarté à la poulie, poignets croisés|Crossover cable fly|. pause|h=cableFly t=isolation s=frontDelts g=cable-fly a=cableFlyCross
 cable-fly-decline|Écarté décliné à la poulie|Decline bench cable fly||h=fly t=isolation s=frontDelts e=cable,bench a=flyCable g=cable-bench-fly
-cable-fly-floor|Écarté au sol à la poulie|Cable floor fly||h=fly t=isolation s=frontDelts a=flyCableFloor g=cable-bench-fly
+cable-fly-floor|Écarté au sol à la poulie|Cable floor fly|. one|h=fly t=isolation s=frontDelts a=flyCableFloor g=cable-bench-fly
 cable-fly-ball|Écarté à la poulie sur swiss ball|Stability-ball cable fly||h=fly t=isolation s=frontDelts,abs e=cable,ball a=flyCableFloor g=cable-bench-fly
 cable-pull-over-stand|Pull-over debout à la corde|Rope lat prayer|. pause half|h=straightArm t=isolation p=lats s=abs,triceps a=straightArm g=straight-arm-pulldown
-cable-pull-over-kneel|Tirage bras tendus à genoux|Kneeling straight-arm pulldown||h=straightArm t=isolation p=lats s=abs,triceps a=straightArmKneel g=straight-arm-pulldown
-cable-pull-over-incline|Tirage bras tendus, allongé sur banc incliné|Incline straight-arm pulldown||h=straightArm t=isolation p=lats s=triceps e=cable,bench a=inclinePulldown g=straight-arm-pulldown
+cable-pull-over-kneel|Tirage bras tendus à genoux|Kneeling straight-arm pulldown|. pause rope|h=straightArm t=isolation p=lats s=abs,triceps a=straightArmKneel g=straight-arm-pulldown
+cable-pull-over-incline|Tirage bras tendus, allongé sur banc incliné|Incline straight-arm pulldown|. pause|h=straightArm t=isolation p=lats s=triceps e=cable,bench a=inclinePulldown g=straight-arm-pulldown
 cable-pull-over-prone|Tirage bras tendus, buste appuyé|Chest-supported straight-arm pulldown||h=straightArm t=isolation p=lats s=triceps,rearDelts e=cable,bench a=pronePulldown g=straight-arm-pulldown
 cable-straight-arm-cross|Tirage bras tendus aux poulies croisées|Crossed-cable straight-arm pulldown||h=straightArm t=isolation p=lats s=rearDelts a=tricepsCross g=straight-arm-pulldown
 @pulldown|compound|lats|biceps,upperBack|cable|w|pulldown||lat-pulldown
 pulldown-v|Tirage vertical à la barre en V|V-bar pulldown|. pause|a=pulldownClose g=lat-pulldown-close
 pulldown-mag|Tirage vertical, poignée épaisse à prise neutre|Thick neutral-grip pulldown||a=pulldownClose g=lat-pulldown-neutral
-pulldown-lean|Tirage vertical, buste penché en arrière|Lean-back pulldown||p=upperBack,lats s=biceps,rearDelts a=pulldownLean
+pulldown-lean|Tirage vertical, buste penché en arrière|Lean-back pulldown|. pause|p=upperBack,lats s=biceps,rearDelts a=pulldownLean
 pulldown-standing|Tirage vertical debout, buste penché|Standing pulldown||s=biceps,upperBack,abs a=pulldownStand
-pulldown-kneeling|Tirage vertical à genoux|Kneeling pulldown|. one|s=biceps,upperBack,abs a=pulldownKneelCable
-pulldown-one-lat|Tirage vertical à un bras, coude vers la hanche|Single-arm lat pull-in|. pause|side a=pulldownCrossOne g=lat-pulldown-one-arm
+pulldown-kneeling|Tirage vertical à genoux|Kneeling pulldown|. one pause|s=biceps,upperBack,abs a=pulldownKneelCable
+pulldown-one-lat|Tirage vertical à un bras, coude vers la hanche|Single-arm lat pull-in|. pause half|side a=pulldownCrossOne g=lat-pulldown-one-arm
 pulldown-one-floor|Tirage vertical à un bras, assis au sol|Seated floor single-arm pulldown||side a=pulldownFloor g=lat-pulldown-one-arm
 pulldown-alt|Tirage vertical en alternant les bras|Alternating pulldown||a=pulldownClose+alt g=lat-pulldown-one-arm
 pulldown-incline|Tirage vertical allongé sur banc incliné|Incline bench pulldown||e=cable,bench a=inclinePulldown
@@ -39,9 +39,9 @@ pullover-machine-one|Pull-over à la machine à un bras|Single-arm pullover mach
 pullover-machine-pause|Pull-over à la machine avec arrêt en bas|Paused pullover machine||h=pullover t=isolation p=lats s=abs,triceps e=machine a=pulloverMachine+pause g=pullover-machine
 @seatedRow|compound|upperBack,lats|biceps,rearDelts|cable|w|seatedRow||seated-cable-row
 cable-row-v|Tirage horizontal à la barre en V|V-bar cable row|. pause|p=lats,upperBack
-cable-row-high-elbow|Tirage horizontal assis, coudes écartés|Elbows-out cable row||p=upperBack,rearDelts s=biceps,traps
+cable-row-high-elbow|Tirage horizontal assis, coudes écartés|Elbows-out cable row|. pause|p=upperBack,rearDelts s=biceps,traps
 cable-row-one-rotate|Tirage horizontal à un bras avec rotation|Rotational single-arm cable row||side s=biceps,rearDelts,obliques a=seatedRow+one
-cable-row-one-lat|Tirage horizontal à un bras vers la hanche|Single-arm cable row to hip||side p=lats s=biceps,upperBack a=seatedRow+one
+cable-row-one-lat|Tirage horizontal à un bras vers la hanche|Single-arm cable row to hip|. pause|side p=lats s=biceps,upperBack a=seatedRow+one
 cable-row-alt|Tirage horizontal en alternant les bras|Alternating cable row||a=seatedRow+alt
 cable-row-stretch|Tirage horizontal avec grand étirement|Deep-stretch cable row||s=biceps,rearDelts,lowerBack a=seatedRow
 cable-row-supported|Tirage horizontal à la poulie, buste appuyé|Chest-supported cable row|. one pause|s=biceps,rearDelts e=cable,bench a=machineRow+mid
@@ -50,21 +50,21 @@ cable-row-squat|Squat avec tirage à la poulie|Cable squat to row|. one|h=comple
 cable-row-split-one|Tirage à un bras en fente, poulie basse|Split-stance low cable row||side s=biceps,rearDelts,abs a=standRow+one+split g=cable-row-standing
 cable-row-single-leg|Tirage à un bras, debout sur une jambe|Single-leg cable row||side s=biceps,glutes,abs a=standRow+one+leg g=cable-row-standing
 cable-row-lean|Tirage haut à un bras, buste penché|Leaning single-arm high row||side p=lats s=biceps,upperBack a=highRowLean g=cable-high-row
-cable-row-kneel-both|Tirage horizontal à genoux à la poulie|Tall-kneeling cable row||s=biceps,rearDelts,abs a=standRow+kneel g=cable-row-kneeling
+cable-row-kneel-both|Tirage horizontal à genoux à la poulie|Tall-kneeling cable row|. pause|s=biceps,rearDelts,abs a=standRow+kneel g=cable-row-kneeling
 cable-row-bentover-one|Rowing à un bras à la poulie basse|Bent-over single-arm cable row||h=barbellRow side s=biceps,rearDelts,lowerBack a=splitRow+low g=bent-row-cable
 cable-row-corner|Rowing T-bar à la poulie|Cable T-bar row||h=barbellRow s=biceps,lowerBack a=barbellRow+low g=bent-row-cable
 machine-row-low|Tirage bas convergent à disques|Plate-loaded low row|. one alt pause sup|p=lats,upperBack e=machine a=machineRow g=machine-row
-machine-row-iso|Tirage horizontal à la machine, bras indépendants|Iso-lateral row machine|. one alt|e=machine a=machineRow g=machine-row
-machine-row-diverge|Tirage horizontal divergent à la machine|Diverging row machine|. one|e=machine a=machineRow g=machine-row
+machine-row-iso|Tirage horizontal à la machine, bras indépendants|Iso-lateral row machine|. one alt pause|e=machine a=machineRow g=machine-row
+machine-row-diverge|Tirage horizontal divergent à la machine|Diverging row machine|. one pause|e=machine a=machineRow g=machine-row
 machine-row-incline|Rowing à la machine, buste incliné appuyé|Incline lever row|. one pause wide|h=supportedRow p=upperBack s=lats,biceps e=machine a=supportedRow+rod g=machine-row-supported
 machine-row-tbar-lever|Rowing T-bar à la machine debout|Lever T-bar row machine|. wide neutral|h=barbellRow s=biceps,lowerBack e=machine a=tbarRow g=t-bar-row
 machine-row-shrug|Haussement scapulaire à la machine à tirage|Row machine scapular retraction||h=kelso t=isolation p=upperBack s=traps,rearDelts e=machine a=machineScap g=machine-row
 machine-high-row-kneel|Tirage haut à la machine, genou en appui|Kneeling lever high row||side p=lats,upperBack e=machine a=machineHighRow+one g=machine-high-row
 @facePull|isolation|rearDelts|upperBack,traps|cable|w|facePull||face-pull
 face-pull-low|Tirage visage, poulie basse|Low-to-high face pull|. pause|a=facePullLow
-face-pull-incline|Tirage visage, buste appuyé|Chest-supported face pull||e=cable,bench a=rearFlySupported+low
+face-pull-incline|Tirage visage, buste appuyé|Chest-supported face pull|. pause|e=cable,bench a=rearFlySupported+low
 face-pull-w|Tirage visage avec rotation externe|Face pull with external rotation|. pause|a=facePullRot
-face-pull-two-cables|Tirage visage à deux poulies|Dual-cable face pull|
+face-pull-two-cables|Tirage visage à deux poulies|Dual-cable face pull|. pause|
 cable-rear-delt-high|Oiseau à la poulie haute, bras croisés|High cable rear delt fly|. one pause|h=rearFly s=upperBack a=rearCable g=cable-rear-delt
 cable-rear-delt-lying|Oiseau allongé sur banc, poulies hautes|Lying cable rear delt fly|. |h=rearFly s=upperBack e=cable,bench a=rearCableLying g=cable-rear-delt
 cable-rear-delt-kneel|Oiseau à un bras à genoux à la poulie|Kneeling single-arm rear delt fly||h=rearFly side s=upperBack a=rearCable+one+kneel g=cable-rear-delt
@@ -88,14 +88,14 @@ machine-lateral-plate|Élévations latérales convergent à disques|Plate-loaded
 machine-front-raise|Élévations frontales à la machine|Front raise machine||h=frontRaise p=frontDelts s=- e=machine a=frontRaise+rod g=front-raise
 machine-rear-delt-row|Rowing coudes écartés à la machine|Rear delt row machine|. pause|h=rearRow t=compound p=rearDelts,upperBack s=biceps e=machine a=machineRow g=rear-delt-row-supported
 @shoulderMachine|compound|frontDelts|triceps,sideDelts|machine|w|machineShoulder||machine-shoulder-press
-machine-shoulder-behind|Développé nuque à la machine|Behind-the-neck shoulder press machine||p=frontDelts,sideDelts s=triceps,traps
+machine-shoulder-behind|Développé nuque à la machine|Behind-the-neck shoulder press machine|. pause|p=frontDelts,sideDelts s=triceps,traps
 machine-shoulder-face|Développé épaules à la machine, face au dossier|Reverse shoulder press machine||p=frontDelts,sideDelts s=triceps,upperBack a=machineShoulderRev
-machine-shoulder-iso|Développé épaules à la machine, bras indépendants|Iso-lateral shoulder press machine|. one alt|
+machine-shoulder-iso|Développé épaules à la machine, bras indépendants|Iso-lateral shoulder press machine|. one alt pause|
 machine-viking-press|Viking press à la machine|Viking press machine|. pause close|s=triceps,sideDelts,abs a=vikingPress+none g=viking-press
 machine-push-press|Développé avec élan à la machine Viking|Viking push press||h=pushPress t=power s=triceps,quads,glutes a=vikingPush g=viking-press
 machine-shoulder-standing|Développé épaules debout à la machine|Standing shoulder press machine||s=triceps,abs a=vikingPress+none g=plate-loaded-shoulder-press
 @chestMachine|compound|chest|triceps,frontDelts|machine|w|machinePress||machine-chest-press
-machine-press-iso|Développé assis à la machine, bras indépendants|Iso-lateral chest press machine|. one alt|
+machine-press-iso|Développé assis à la machine, bras indépendants|Iso-lateral chest press machine|. one alt pause|
 machine-press-converge|Développé assis à trajectoire convergente|Converging chest press machine|. one pause|
 machine-press-wide-lever|Développé couché convergent à disques|Plate-loaded lying bench press|. one pause|a=dbBench+rod g=plate-loaded-chest-press
 machine-press-decline-lever|Développé décliné convergent à disques|Plate-loaded decline press|. one alt pause neutral|a=machineDecline g=plate-loaded-chest-press
@@ -108,14 +108,14 @@ machine-fly-pads|Butterfly, avant-bras sur les coussins|Forearm-pad pec deck||h=
 machine-fly-hold|Maintien en butterfly fermé|Pec deck squeeze hold||h=pecDeck t=hold m=t s=frontDelts a=pecHold g=pec-deck
 machine-dip-lever|Dips assis convergent à disques|Plate-loaded dip machine|. one pause|h=dip p=triceps,chest s=frontDelts a=dipMachine g=dip-machine
 @curl|isolation|biceps|forearms|cable|w|curl+low||curl-cable
-curl-cable-ez|Curl à la poulie, barre EZ|EZ-bar cable curl|. pause wide close|
+curl-cable-ez|Curl à la poulie, barre EZ|EZ-bar cable curl|. pause wide close tempo|
 curl-cable-seated|Curl assis à la poulie basse|Seated cable curl||e=cable,bench a=curl+low+seat
 curl-cable-squat|Curl à la poulie, coudes sur les genoux|Squatting cable curl||s=- a=squatCurl
 curl-cable-drag|Curl drag à la poulie|Cable drag curl||a=curlDrag+low g=curl-drag
 curl-cable-shoulder-one|Curl à un bras, poulie à hauteur d’épaule|Shoulder-height single-arm cable curl||side s=- a=curlHigh+one g=curl-cable-high
 curl-cable-behind-two|Curl à deux bras, poulies derrière soi|Dual behind-the-body cable curl||a=curlBayesian g=curl-bayesian
 curl-cable-lying-bench|Curl allongé sur banc, poulie haute|Lying high cable curl||s=- e=cable,bench a=curlLyingHigh g=curl-cable-high
-curl-cable-spider|Curl araignée à la poulie|Cable spider curl|. rope|s=- e=cable,bench a=spiderCurl+low g=curl-spider
+curl-cable-spider|Curl araignée à la poulie|Cable spider curl|. rope pause|s=- e=cable,bench a=spiderCurl+low g=curl-spider
 curl-cable-reverse-ez|Curl inversé à la poulie, barre EZ|Reverse EZ cable curl||p=forearms s=biceps g=curl-reverse-cable
 curl-cable-hammer-one|Curl marteau à un bras à la corde|Single-arm rope hammer curl||side p=biceps,forearms s=- a=hammerCurl+low+one g=curl-cable-rope
 curl-cable-cross-hammer|Curl marteau croisé à la poulie|Cross-body cable hammer curl||side p=biceps,forearms s=- a=hammerCurl+low+one g=curl-cable-rope
@@ -127,20 +127,20 @@ curl-cheat|Curl à la barre avec élan contrôlé|Cheat curl||t=compound s=forea
 curl-seated-bb|Curl assis à la barre, moitié haute|Seated barbell curl||e=barbell,bench a=curl+bar+seat+top g=curl-barbell
 curl-bar|Curl|Curl|swiss axle trap|e= a=curl g=curl-barbell
 curl-bb-kneel|Curl à genoux à la barre|Kneeling barbell curl||e=barbell a=curl+bar+kneel g=curl-barbell
-curl-bb-prone|Curl à plat ventre sur banc incliné, à la barre|Prone incline barbell curl||s=- e=barbell,bench a=spiderCurl+bar g=curl-spider-bb
-curl-db-offset|Curl aux haltères, prise décalée|Offset-grip dumbbell curl||e=dumbbell a=curl+db g=curl-db
+curl-bb-prone|Curl à plat ventre sur banc incliné, à la barre|Prone incline barbell curl|. pause|s=- e=barbell,bench a=spiderCurl+bar g=curl-spider-bb
+curl-db-offset|Curl aux haltères, prise décalée|Offset-grip dumbbell curl|. pause|e=dumbbell a=curl+db g=curl-db
 curl-db-static-alt|Curl alterné, un bras tenu à 90 degrés|Isometric alternating curl||e=dumbbell side a=curl+db+alt g=curl-db
 curl-db-hold|Maintien des coudes à 90 degrés|90-degree curl hold||t=hold m=t e=dumbbell a=curlHold g=curl-db
-curl-db-lying|Curl allongé sur banc plat|Lying flat-bench dumbbell curl||e=dumbbell,bench a=lyingCurl g=curl-incline
+curl-db-lying|Curl allongé sur banc plat|Lying flat-bench dumbbell curl|. pause|e=dumbbell,bench a=lyingCurl g=curl-incline
 curl-db-wall|Curl strict aux haltères, dos au mur|Wall dumbbell curl||e=dumbbell a=curlWall+db g=curl-barbell-wall
 curl-db-wide|Curl aux haltères, coudes tournés vers l’extérieur|Outward dumbbell curl||e=dumbbell a=curlOut g=curl-db
-curl-db-drag|Curl drag aux haltères|Dumbbell drag curl||e=dumbbell a=curlDrag+db g=curl-drag
+curl-db-drag|Curl drag aux haltères|Dumbbell drag curl|. pause|e=dumbbell a=curlDrag+db g=curl-drag
 curl-db-standing-concentration|Curl concentré debout, buste penché|Standing concentration curl||side s=- e=dumbbell a=standConcentration g=curl-concentration
 curl-db-preacher-two|Curl au pupitre à deux haltères|Two-dumbbell preacher curl|. alt|h=preacher e=dumbbell,bench a=preacherCurl+db g=curl-preacher
 curl-db-preacher-incline|Curl à un bras sur dossier incliné|Incline-bench preacher curl||h=preacher side e=dumbbell,bench a=preacherCurl+db g=curl-preacher-one
 curl-preacher-band|Curl au pupitre à l’élastique|Band preacher curl||h=preacher e=band,bench m=r a=preacherCurl+underBand g=curl-preacher-cable
 curl-preacher-kb|Curl au pupitre au kettlebell|Kettlebell preacher curl||h=preacher side e=kettlebell,bench a=preacherCurl+kb g=curl-preacher-one
-curl-machine-hammer|Curl marteau à la machine|Machine hammer curl|. one|h=preacher p=biceps,forearms s=- e=machine a=preacherCurl+none g=curl-machine
+curl-machine-hammer|Curl marteau à la machine|Machine hammer curl|. one pause|h=preacher p=biceps,forearms s=- e=machine a=preacherCurl+none g=curl-machine
 curl-machine-lying|Curl allongé à la machine|Lying curl machine||s=- e=machine a=lyingCurl+none g=curl-machine
 curl-machine-plate|Curl au pupitre convergent à disques|Plate-loaded preacher curl|. one pause|h=preacher s=- e=machine a=preacherCurl+rod g=curl-machine
 curl-machine-reverse|Curl inversé à la machine|Reverse curl machine||h=preacher p=forearms s=biceps e=machine a=preacherCurl+none g=curl-machine
@@ -151,45 +151,45 @@ curl-trx-hammer|Curl aux sangles prise marteau|Suspension hammer curl||p=biceps,
 curl-towel-self|Curl avec sa propre résistance, serviette sous le pied|Self-resisted towel curl||side e=other,bodyweight m=r a=curl+underBand g=curl-band
 curl-plate-pinch|Curl au disque tenu par le bord|Plate-pinch curl||p=biceps,forearms s=- e=plate a=curl+plate g=curl-plate
 @pushdown|isolation|triceps||cable|w|pushdown||triceps-pushdown
-pushdown-ez|Extension triceps à la poulie, barre EZ|EZ-bar pushdown|. pause|
+pushdown-ez|Extension triceps à la poulie, barre EZ|EZ-bar pushdown|. pause tempo|
 pushdown-one-rope|Extension triceps à un bras, sans poignée|Handle-free single-arm pushdown||side a=pushdown+one
 pushdown-back|Extension triceps, dos à la poulie|Back-facing pushdown||a=pushdownBack
 pushdown-incline|Extension triceps à la poulie, dos sur banc incliné|Incline-bench pushdown||e=cable,bench a=pushdownIncline
-pushdown-kneel|Extension triceps à la poulie à genoux|Kneeling pushdown||a=pushdown+kneel
+pushdown-kneel|Extension triceps à la poulie à genoux|Kneeling pushdown|. pause|a=pushdown+kneel
 pushdown-lean|Extension triceps à la poulie, buste penché|Bent-over pushdown||s=abs a=pushdownLean
-pushdown-press|Extension triceps, coudes mobiles, buste au-dessus|Cable triceps press-down|. |t=compound s=chest,frontDelts a=pushdownPress
+pushdown-press|Extension triceps, coudes mobiles, buste au-dessus|Cable triceps press-down|. pause|t=compound s=chest,frontDelts a=pushdownPress
 pushdown-cross-body|Extension triceps en croisant devant soi|Cross-body cable triceps extension|. pause|side a=tricepsCross+one g=triceps-cross-cable
 pushdown-cross-behind|Extension triceps, poulies croisées, coudes en arrière|Behind-the-body crossed pushdown||a=tricepsCross g=triceps-cross-cable
 pushdown-kick-two|Kickback triceps à deux bras à la poulie|Two-arm cable kickback||h=kickback a=kickback+low g=triceps-kickback-cable
 pushdown-hold|Maintien bras tendus à la poulie|Pushdown hold||t=hold m=t a=pushdownHold
-overhead-cable-low|Extension triceps au-dessus de la tête, poulie basse|Low-pulley overhead extension|. one|h=overheadTriceps a=overheadTriceps+lowRear g=overhead-triceps-cable
+overhead-cable-low|Extension triceps au-dessus de la tête, poulie basse|Low-pulley overhead extension|. one pause|h=overheadTriceps a=overheadTriceps+lowRear g=overhead-triceps-cable
 overhead-cable-mid|Extension triceps, poulie à hauteur d’épaule|Horizontal cable triceps extension|. half|h=overheadTriceps a=overheadCable g=overhead-triceps-cable
 overhead-cable-lying|Extension triceps allongé, poulie derrière la tête|Lying overhead cable extension||h=skullCrusher e=cable,bench a=skullCrusher+lowRear g=cable-skull-crusher
-overhead-cable-incline|Extension triceps sur banc incliné à la poulie|Incline cable triceps extension|. one|h=skullCrusher e=cable,bench a=skullIncline+lowRear g=cable-skull-crusher
+overhead-cable-incline|Extension triceps sur banc incliné à la poulie|Incline cable triceps extension|. one pause|h=skullCrusher e=cable,bench a=skullIncline+lowRear g=cable-skull-crusher
 overhead-cable-kneel-bench|Extension triceps à genoux, coudes sur un banc|Kneeling cable triceps extension||h=overheadTriceps e=cable,bench a=kneelBenchTri g=overhead-triceps-cable
-machine-triceps-overhead|Extension triceps au-dessus de la tête à la machine|Overhead triceps machine|. one|h=overheadTriceps e=machine a=machineOverTri g=machine-triceps
-machine-triceps-plate|Extension triceps convergent à disques|Plate-loaded triceps extension|. one|e=machine a=machineTriceps g=machine-triceps
+machine-triceps-overhead|Extension triceps au-dessus de la tête à la machine|Overhead triceps machine|. one pause|h=overheadTriceps e=machine a=machineOverTri g=machine-triceps
+machine-triceps-plate|Extension triceps convergent à disques|Plate-loaded triceps extension|. one pause|e=machine a=machineTriceps g=machine-triceps
 skull-bar|Extension triceps couchée|Lying triceps extension|swiss axle|h=skullCrusher e=bench a=skullCrusher g=skull-crusher
 skull-behind-head|Extension triceps couchée, barre derrière la tête|Overhead skull crusher|. pause|h=skullCrusher e=ezBar/barbell,bench a=skullBehind g=skull-crusher
-skull-reverse|Extension triceps couchée prise inversée|Reverse-grip skull crusher||h=skullCrusher s=forearms e=ezBar/barbell,bench g=skull-crusher a=skullCrusher
+skull-reverse|Extension triceps couchée prise inversée|Reverse-grip skull crusher|. pause|h=skullCrusher s=forearms e=ezBar/barbell,bench g=skull-crusher a=skullCrusher
 skull-press-combo|Barre au front puis développé serré|Skull crusher to close-grip press||h=skullCrusher t=compound s=chest,frontDelts e=ezBar/barbell,bench a=skullPress g=skull-crusher
 skull-pullover-press|Pull-over, extension et développé enchaînés|Pullover, extension and press||h=skullCrusher t=compound p=triceps,lats s=chest,frontDelts e=ezBar,bench a=pulloverPress+ez g=skull-crusher
 skull-dead|Extension triceps couchée, barre reposée derrière la tête|Dead-stop skull crusher||h=skullCrusher e=ezBar/barbell,bench a=skullBehind g=skull-crusher
-skull-decline-db|Extension triceps déclinée aux haltères|Decline dumbbell skull crusher|. one|h=skullCrusher e=dumbbell,bench a=skullDecline+db g=skull-crusher-decline
+skull-decline-db|Extension triceps déclinée aux haltères|Decline dumbbell skull crusher|. one pause|h=skullCrusher e=dumbbell,bench a=skullDecline+db g=skull-crusher-decline
 skull-ball|Extension triceps aux haltères sur swiss ball|Stability-ball dumbbell triceps extension||h=skullCrusher s=abs e=dumbbell,ball a=skullBall g=db-skull-crusher
 skull-cross|Extension triceps couchée, haltère vers l’épaule opposée|Cross-body dumbbell extension||h=skullCrusher side e=dumbbell,bench a=skullCross g=db-skull-crusher
 skull-plate|Extension triceps couchée au disque|Plate skull crusher||h=skullCrusher e=plate,bench a=skullCrusher+plate g=skull-crusher
 skull-band|Extension triceps couchée à l’élastique|Lying band triceps extension||h=skullCrusher e=band,bench m=r a=skullCrusher+bandRear g=cable-skull-crusher
-skull-smith|Extension triceps au poids du corps à la Smith|Smith bodyweight triceps extension||h=skullCrusher s=abs e=smith,bodyweight m=r a=bodySkull g=bodyweight-skull-crusher
-overhead-tri-incline|Extension triceps nuque sur banc incliné|Incline overhead triceps extension|ez db db+one|h=overheadTriceps e=bench a=inclineOverTri g=skull-crusher-incline
+skull-smith|Extension triceps au poids du corps à la Smith|Smith bodyweight triceps extension||h=skullCrusher s=abs e=smith,bodyweight m=r g=bodyweight-skull-crusher a=bodySkull+smith
+overhead-tri-incline|Extension triceps nuque sur banc incliné|Incline overhead triceps extension|ez db db+one ez+pause|h=overheadTriceps e=bench a=inclineOverTri g=skull-crusher-incline
 overhead-tri-lm|Extension triceps nuque à la landmine|Landmine overhead triceps extension||h=overheadTriceps e=landmine,barbell a=lmTri g=overhead-triceps-db
 overhead-tri-trx|Extension triceps aux sangles à un bras|Single-arm suspension triceps extension||h=skullCrusher side s=abs e=straps m=r a=ringSkull+one g=bodyweight-skull-crusher-trx
 close-press-california|Développé serré et barre au front mélangés|California press||h=skullCrusher t=compound s=chest,frontDelts e=barbell/ezBar,bench a=jmPress g=jm-press
 tate-press-incline|Développé Tate incliné aux haltères|Incline Tate press|. |h=skullCrusher s=chest e=dumbbell,bench a=tatePress g=tate-press
 tate-press-floor|Développé Tate au sol aux haltères|Floor Tate press||h=skullCrusher s=chest e=dumbbell a=tateFloor g=tate-press
 @wrist|isolation|forearms||cable|w|wristCurl||wrist-curl
-wrist-curl-bench|Flexion des poignets, avant-bras sur un banc|Bench wrist curl|bb db one+db ez|e=bench a=wristBench
-wrist-extension-bench|Extension des poignets, avant-bras sur un banc|Bench wrist extension|bb db ez|e=bench a=wristBench g=wrist-extension
+wrist-curl-bench|Flexion des poignets, avant-bras sur un banc|Bench wrist curl|bb db one+db ez bb+pause|e=bench a=wristBench
+wrist-extension-bench|Extension des poignets, avant-bras sur un banc|Bench wrist extension|bb db ez bb+pause|e=bench a=wristBench g=wrist-extension
 wrist-curl-one|Flexion du poignet à l’haltère|One-dumbbell wrist curl||side e=dumbbell a=wristCurl+one
 wrist-extension-one|Extension du poignet à l’haltère|One-dumbbell wrist extension||side e=dumbbell a=wristCurl+one g=wrist-extension
 wrist-curl-standing-cable|Flexion des poignets debout, poulie derrière soi|Behind-the-back cable wrist curl||a=wristBehind+cable g=wrist-curl-behind
@@ -233,12 +233,12 @@ band-triceps-cross|Extension triceps, élastique tenu à l’épaule|Shoulder-an
 band-curl-lying|Curl allongé au sol à l’élastique|Lying band curl||h=curl p=biceps s=forearms a=curlLying+lowFootBand g=curl-band
 band-curl-overhead|Curl double biceps à l’élastique|High band curl||h=curl p=biceps s=- a=curlHigh+sideBand g=curl-cable-high
 @legCurl|isolation|hamstrings|calves|machine|w|legCurl||leg-curl-lying
-leg-curl-kneeling|Leg curl à genoux à la machine|Kneeling leg curl machine|. pause|side a=kneelLegCurl g=leg-curl-standing
+leg-curl-kneeling|Leg curl à genoux à la machine|Kneeling leg curl machine|. pause tempo|side a=kneelLegCurl g=leg-curl-standing
 leg-curl-lying-toes|Leg curl allongé, pointes tendues|Plantar-flexed lying leg curl||s=-
 leg-curl-lying-two-one|Leg curl allongé, montée à deux, descente à une|Two-up one-down leg curl||a=legCurl+tempo
 leg-curl-seated-lean|Leg curl assis, buste penché en avant|Forward-lean seated leg curl|. pause|a=seatedLegCurlLean g=leg-curl-seated
-leg-curl-iso|Leg curl allongé convergent à disques|Plate-loaded iso-lateral leg curl|. uni|
-leg-curl-ball-weighted|Leg curl sur swiss ball, haltère sur le bassin|Weighted stability-ball leg curl||h=bridgeCurl t=compound e=ball,dumbbell p=hamstrings s=glutes a=ballLegCurl g=leg-curl-ball
+leg-curl-iso|Leg curl allongé convergent à disques|Plate-loaded iso-lateral leg curl|. uni pause|
+leg-curl-ball-weighted|Leg curl sur swiss ball, haltère sur le bassin|Weighted stability-ball leg curl||h=bridgeCurl t=compound e=ball,dumbbell p=hamstrings s=glutes g=leg-curl-ball a=ballLegCurl+hipDb
 leg-curl-rower|Leg curl au sol sur rameur|Rower hamstring curl||h=bridgeCurl t=compound e=cardio m=r p=hamstrings s=glutes,calves a=sliderLegCurl g=leg-curl-slider
 leg-curl-prone-band-stand|Leg curl debout à l’élastique|Standing band leg curl|. pause|side e=band m=r s=glutes a=standingLegCurl+footBandLow g=leg-curl-band
 leg-curl-ankle|Leg curl debout avec lests aux chevilles|Ankle-weight standing leg curl||side e=other m=r s=glutes a=standLegCurlFree g=leg-curl-standing
@@ -256,19 +256,19 @@ leg-extension-toes-out|Extension des jambes, pointes ouvertes|Toes-out leg exten
 leg-extension-toes-in|Extension des jambes, pointes vers l’intérieur|Toes-in leg extension|
 leg-extension-hold|Maintien genoux tendus à la machine|Leg extension hold|. uni|t=hold m=t a=legExtHold
 leg-extension-two-one|Extension des jambes, montée à deux, descente à une|Two-up one-down leg extension||a=legExtension+tempo
-leg-extension-plate|Extension des jambes convergent à disques|Plate-loaded leg extension|. uni|
+leg-extension-plate|Extension des jambes convergent à disques|Plate-loaded leg extension|. uni pause|
 leg-extension-lying-cable|Extension de jambe allongé, poulie basse|Lying cable leg extension||side e=cable a=lyingLegExt g=leg-extension-cable
 leg-extension-trx|Extension des genoux en planche inversée aux sangles|Suspension kneeling leg extension||e=straps m=r s=abs,hipFlexors a=sissyStrap g=reverse-nordic
 terminal-knee-extension|Verrouillage du genou à l’élastique|Terminal knee extension||side e=band m=r s=- a=tke
 terminal-knee-cable|Verrouillage du genou à la poulie|Cable terminal knee extension||side e=cable s=- a=tkeCable g=terminal-knee-extension
 @legPress|compound|quads,glutes|hamstrings,adductors|machine|w|legPress||leg-press
-leg-press-bst|Presse à cuisses pieds décalés|B-stance leg press||side a=legPress
-leg-press-frog|Presse à cuisses pieds joints, genoux ouverts|Frog leg press||p=adductors,glutes,quads s=-
+leg-press-bst|Presse à cuisses pieds décalés|B-stance leg press|. pause|side a=legPress
+leg-press-frog|Presse à cuisses pieds joints, genoux ouverts|Frog leg press|. pause|p=adductors,glutes,quads s=-
 leg-press-side|Presse à cuisses allongé sur le côté|Side-lying leg press||side p=glutes,abductors s=quads
 leg-press-toes|Presse à cuisses sur la pointe des pieds|Tiptoe leg press||p=quads,calves s=glutes
 leg-press-jump|Presse horizontale sautée|Explosive horizontal leg press|. uni|t=power s=calves,hamstrings a=legPressH+fast g=leg-press-horizontal
-leg-press-seated|Presse assise à charge guidée|Seated pin-loaded leg press|. uni hi pause|a=legPressH g=leg-press-horizontal
-leg-press-iso|Presse à cuisses, plateaux indépendants|Iso-lateral leg press|. alt|a=legPress+leg
+leg-press-seated|Presse assise à charge guidée|Seated pin-loaded leg press|. uni hi pause tempo|a=legPressH g=leg-press-horizontal
+leg-press-iso|Presse à cuisses, plateaux indépendants|Iso-lateral leg press|. alt pause|a=legPress+leg
 leg-press-band|Presse à cuisses à l’élastique, allongé|Lying band leg press|. uni|e=band m=r a=bandLegPress
 leg-press-squat-machine|Squat à la machine à leviers|Lever squat machine|. nst wst pause|h=hackMachine p=quads,glutes s=hamstrings a=leverSquat g=v-squat
 leg-press-squat-lunge|Fentes arrière à la machine à squat|V-squat reverse lunge||h=lunge side p=glutes,quads s=hamstrings a=leverLunge g=v-squat
@@ -276,7 +276,7 @@ leg-press-hack-calf|Hack squat talons surélevés|Heel-elevated hack squat||h=ha
 hack-rdl|Soulevé roumain au hack squat|Hack squat Romanian deadlift||h=goodMorning p=hamstrings,glutes s=lowerBack a=hackRdl
 pendulum-reverse|Good morning au pendulum squat|Pendulum good morning||h=goodMorning p=hamstrings,glutes s=lowerBack a=hackRdl g=hack-rdl
 @hipAbduction|isolation|abductors|glutes|machine|w|hipAbduction||hip-abduction
-hip-abduction-stand-machine|Abduction de hanche debout à la machine|Standing hip abduction machine|. pause|side a=hipAbdStand
+hip-abduction-stand-machine|Abduction de hanche debout à la machine|Standing hip abduction machine|. pause pulse|side a=hipAbdStand
 hip-abduction-tall|Abduction à la machine, fesses décollées|Hovering hip abduction||p=glutes,abductors s=quads a=hipAbdHover
 hip-abduction-lying|Abduction de hanche allongé sur le dos, à l’élastique|Lying band hip abduction||e=band m=r a=lyingAbd
 hip-abduction-hold|Maintien genoux ouverts à la machine|Hip abduction hold||t=hold m=t a=hipAbdHold
@@ -291,15 +291,15 @@ hip-adduction-squeeze-long|Serrage de ballon jambes tendues|Straight-leg ball sq
 hip-adduction-squeeze-standing|Serrage de ballon debout|Standing ball squeeze||h=ballSqueeze2 t=hold m=t p=adductors s=glutes e=ball a=ballSqueezeStand g=hip-adduction-squeeze
 @gluteKick|isolation|glutes|hamstrings|cable|w|kickStand|s|glute-kickback
 kickback-cable-knee-bent|Kickback fessier genou plié à la poulie|Bent-knee cable kickback|. pause|a=kickBentCable g=glute-kickback-cable-standing
-kickback-cable-bench|Kickback fessier à la poulie, genou sur un banc|Bench-supported cable kickback||e=cable,bench a=kickBench g=glute-kickback-cable-standing
+kickback-cable-bench|Kickback fessier à la poulie, genou sur un banc|Bench-supported cable kickback|. pause|e=cable,bench a=kickBench g=glute-kickback-cable-standing
 kickback-cable-quad|Kickback fessier à quatre pattes à la poulie|Quadruped cable kickback||a=gluteKick+footCableR g=glute-kickback-cable-standing
 kickback-machine-kneel|Kickback fessier à la machine, à genoux|Kneeling glute kickback machine|. pause|e=machine a=gluteKick g=glute-kickback-machine
 kickback-machine-plate|Poussée de jambe arrière convergent à disques|Plate-loaded glute drive|. pause|e=machine a=kickStand+none g=glute-kickback-machine
 kickback-machine-stepper|Poussée arrière à la machine à traction assistée|Assisted pull-up machine leg press-down||p=glutes,quads e=machine a=pressDown g=glute-kickback-machine
 kickback-smith|Kickback fessier à quatre pattes à la Smith|Smith machine kickback||e=smith a=gluteKick+smith g=glute-kickback-machine
-kickback-band-standing-diag|Kickback en diagonale à l’élastique|Diagonal band kickback|. pulse|p=glutes,abductors s=- e=band m=r a=kickStand+kneeBand g=glute-kickback
+kickback-band-standing-diag|Kickback en diagonale à l’élastique|Diagonal band kickback|. pulse|p=glutes,abductors s=- e=band m=r g=glute-kickback a=kickStand+footBandLowR
 kickback-db|Kickback fessier, haltère derrière le genou|Dumbbell donkey kick|. pulse|e=dumbbell a=gluteKickDb g=glute-kickback
-kickback-ankle|Kickback fessier avec lest à la cheville|Ankle-weighted donkey kick|. pulse|e=other m=r a=gluteKick g=glute-kickback
+kickback-ankle|Kickback fessier avec lest à la cheville|Ankle-weighted donkey kick|. pulse pause|e=other m=r a=gluteKick g=glute-kickback
 kickback-rainbow|Kickback en arc de cercle|Rainbow kickback||p=glutes,abductors s=- e=bodyweight m=r a=gluteRainbow g=glute-kickback
 kickback-prone-bench|Levées de jambes tendues à plat ventre sur banc|Bench prone leg lift|. pulse|h=reverseHyper both p=glutes s=hamstrings,lowerBack e=bench,bodyweight m=r a=reverseHyper g=reverse-hyper-bench
 kickback-prone-frog|Levées de jambes genoux ouverts, à plat ventre|Prone frog lift|. pause|both h=reverseHyper p=glutes,adductors s=lowerBack e=bodyweight m=r a=proneFrog
@@ -316,11 +316,11 @@ calf-raise-toes-in|Mollets debout, pointes vers l’intérieur|Toes-in calf rais
 calf-raise-press-seated|Mollets à la presse horizontale|Horizontal leg press calf raise|. uni pause|a=calfPressH g=calf-press
 calf-raise-press-bent|Mollets à la presse, genoux fléchis|Bent-knee leg press calf raise|. uni|a=calfPressBent g=calf-press
 calf-raise-seated-db-one|Mollets assis à un haltère, une jambe|Single-leg seated dumbbell calf raise||side e=dumbbell,bench a=seatedCalfDb g=calf-raise-seated
-calf-raise-seated-kb|Mollets assis, kettlebells sur les genoux|Seated kettlebell calf raise|. |e=kettlebell,bench a=seatedCalfDb g=calf-raise-seated
+calf-raise-seated-kb|Mollets assis, kettlebells sur les genoux|Seated kettlebell calf raise|. |e=kettlebell,bench g=calf-raise-seated a=seatedCalfDb+kb
 calf-raise-seated-band|Mollets assis à l’élastique|Seated band plantar flexion|. |side e=band m=r a=bandPlantar
-calf-raise-cable|Mollets debout à la poulie basse|Cable calf raise|. uni|e=cable a=calfRaise+cable g=calf-raise-machine
+calf-raise-cable|Mollets debout à la poulie basse|Cable calf raise|. uni pause|e=cable a=calfRaise+cable g=calf-raise-machine
 calf-raise-trap|Mollets debout à la trap bar|Trap bar calf raise|. pause|e=trapBar a=calfRaise+sideBar g=calf-raise-bb
-calf-raise-wall|Mollets inclinés, mains contre un mur|Leaning wall calf raise|. leg|e=bodyweight m=r a=calfWall g=calf-raise
+calf-raise-wall|Mollets inclinés, mains contre un mur|Leaning wall calf raise|. leg pause|e=bodyweight m=r a=calfWall g=calf-raise
 calf-raise-wall-iso|Poussée isométrique du mollet sous une barre fixe|Isometric calf press||t=hold e=barbell m=t a=calfHold+barFix g=calf-raise-hold
 calf-raise-jump-rope|Rebonds de mollets sur une marche|Calf bounces on a step||t=power e=bodyweight,plate m=r a=calfStep+fast g=pogo-jump
 calf-raise-walk|Marche sur la pointe des pieds|Tiptoe walk||e=bodyweight m=t a=tiptoeWalk
@@ -339,11 +339,11 @@ landmine-split-jerk|Jeté en fente à un bras à la landmine|Landmine split jerk
 landmine-clean-press|Épaulé-développé à la landmine|Landmine clean and press||h=clean t=power side p=glutes,frontDelts s=triceps,quads,upperBack a=landmineClean
 landmine-squat-press|Squat puis développé à deux mains à la landmine|Landmine squat to press||h=thruster t=power p=quads,frontDelts s=glutes,triceps,abs a=landmineThruster g=landmine-thruster
 landmine-deadlift|Soulevé de terre à la landmine|Landmine deadlift|. pause|h=deadlift p=glutes,quads s=hamstrings,lowerBack a=landmineDead
-landmine-rdl|Soulevé roumain à la landmine|Landmine Romanian deadlift|. |h=rdl p=hamstrings,glutes s=lowerBack a=landmineRdl
-landmine-hinge-rotate|Soulevé roumain une jambe avec rotation à la landmine|Landmine single-leg deadlift to press||h=singleRdl side p=hamstrings,glutes s=frontDelts,abs a=singleRdl+bar g=single-leg-rdl-landmine
+landmine-rdl|Soulevé roumain à la landmine|Landmine Romanian deadlift|. pause|h=rdl p=hamstrings,glutes s=lowerBack a=landmineRdl
+landmine-hinge-rotate|Soulevé roumain une jambe avec rotation à la landmine|Landmine single-leg deadlift to press||h=singleRdl side p=hamstrings,glutes s=frontDelts,abs g=single-leg-rdl-landmine a=landmineSingle
 landmine-lateral-lunge|Fentes latérales à la landmine|Landmine lateral lunge||h=lateralLunge side p=adductors,glutes s=quads a=landmineSideLunge g=lunge-lateral
 landmine-curtsy|Fentes croisées à la landmine|Landmine curtsy lunge||h=curtsy side p=glutes,quads s=abductors,adductors a=landmineCurtsy g=lunge-curtsy
-landmine-row-two|Rowing à deux mains à la landmine|Two-hand landmine row||h=barbellRow p=upperBack,lats s=biceps,lowerBack a=tbarRow g=landmine-row-one-arm
+landmine-row-two|Rowing à deux mains à la landmine|Two-hand landmine row|. pause|h=barbellRow p=upperBack,lats s=biceps,lowerBack a=tbarRow g=landmine-row-one-arm
 landmine-row-rotational|Rowing en rotation à la landmine|Rotational landmine row||h=barbellRow side p=lats,obliques s=biceps,upperBack a=landmineRow g=landmine-row-one-arm
 landmine-floor-press|Développé au sol à la landmine|Landmine floor press||h=floorPress side p=chest,triceps s=frontDelts a=landmineFloorPress
 landmine-chest-press-squeeze|Développé debout serré à la landmine|Landmine squeeze press||h=landminePress p=chest s=frontDelts,triceps a=landmineTwo g=landmine-press-two

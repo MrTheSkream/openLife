@@ -2,7 +2,7 @@ import type { Hono } from 'hono'
 import { z } from 'zod'
 import { checkProposals, coachAnswer, shares, type Proposal } from '@openlife/shared/coach.ts'
 import { addDays, isoIn, startOfWeek, weekdayOf } from '@openlife/shared/dates.ts'
-import { EXERCISES, exerciseById } from '@openlife/shared/exercises.ts'
+import { EXERCISES, exerciseById, usual } from '@openlife/shared/exercises.ts'
 import { reasonText } from '@openlife/shared/reasons.ts'
 import * as S from '@openlife/shared/schema.ts'
 import { bodyOf, report, targetsOn, type Source } from '@openlife/shared/summary.ts'
@@ -52,8 +52,10 @@ export function coachData(store: Store, user: string, workoutId?: string) {
   return { w, body, data: out }
 }
 function catalogue(store: Store, user: string) {
-  const gear = store.list(user, 'gym').find(g => g.data.current)?.data.equipment, l = EXERCISES.filter(e => !gear || e.equipment.every(x => gear.includes(x) || x === 'bodyweight' || x === 'other'))
-  return [...l.map(e => e.id), ...store.list(user, 'exercise').map(e => `${e.id} (${e.data.name})`)].slice(0, 1600).join(' ')
+  const gear = store.list(user, 'gym').find(g => g.data.current)?.data.equipment, used = new Set([...store.list(user, 'routine').flatMap(r => r.data.items.map(i => i.exerciseId)), ...store.list(user, 'workout').slice(-60).flatMap(w => w.data.exercises.map(e => e.exerciseId))])
+  // The thousands of variants would only drown the model: it gets the plain exercises, and whatever this person does.
+  const l = EXERCISES.filter(e => used.has(e.id) || usual(e) > 0 && (!gear || e.equipment.every(x => gear.includes(x) || x === 'bodyweight' || x === 'other')))
+  return [...store.list(user, 'exercise').map(e => `${e.id} (${e.data.name})`), ...l.map(e => e.id)].slice(0, 1600).join(' ')
 }
 export async function askCoach(ai: Ai, store: Store, user: string, messages: { role: 'me' | 'coach', text: string }[], workoutId?: string): Promise<{ reply: string, proposals: Proposal[], dropped: number }> {
   const { w, body, data } = coachData(store, user, workoutId)

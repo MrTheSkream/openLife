@@ -32,6 +32,7 @@ export function list<K extends Kind>(kind: K): Rec<K>[] {
   if (!l) lists.set(kind, l = [...mem.get(kind)!.values()].sort((a, b) => a.id < b.id ? -1 : 1))
   return l as unknown as Rec<K>[]
 }
+export const all = <K extends Kind>(kind: K) => [...mem.get(kind)!.values()] as Rec<K>[]
 export const get = <K extends Kind>(kind: K, id: string) => mem.get(kind)!.get(id)?.data as DataOf<K> | undefined
 export const useList = <K extends Kind>(kind: K) => useSyncExternalStore(subscribe, () => list(kind))
 export const useRec = <K extends Kind>(kind: K, id: string | undefined) => useSyncExternalStore(subscribe, useCallback(() => id ? get(kind, id) : undefined, [kind, id]))

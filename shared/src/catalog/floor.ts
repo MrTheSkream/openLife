@@ -4,7 +4,7 @@ export default `
 plank-wall|Gainage debout contre un mur|Wall plank||s=obliques a=wallPlank
 plank-incline|Gainage planche avant-bras surélevés|Incline plank||s=obliques e=bodyweight,bench a=plankIncline
 plank-high-incline|Gainage bras tendus, mains surélevées|Incline high plank||s=obliques,frontDelts e=bodyweight,bench a=plankHighIncline
-plank-high-feet|Gainage bras tendus pieds surélevés|Feet-elevated high plank||s=obliques,frontDelts e=bodyweight,bench a=highPlankFeet
+plank-high-feet|Gainage bras tendus pieds surélevés|Feet-elevated high plank|. w|s=obliques,frontDelts e=bodyweight,bench a=highPlankFeet
 plank-high-close|Gainage bras tendus, mains jointes|Diamond high plank||s=triceps,obliques a=highPlank
 plank-high-wide|Gainage bras tendus, mains et pieds écartés|Wide-stance high plank||s=obliques,frontDelts a=highPlank
 plank-high-one-leg|Gainage bras tendus une jambe levée|Single-leg high plank||side s=obliques,glutes a=highPlankLeg
@@ -21,7 +21,7 @@ plank-trx-high|Gainage bras tendus, mains dans les sangles|Suspension high plank
 plank-trx-one|Gainage, un pied dans la sangle|One-foot suspension plank||side e=straps,bodyweight a=plankStrapOne g=plank-trx
 plank-band|Gainage bras tendus avec tirage à l’élastique|Plank with band row|. |h=plankMove t=compound m=r side p=abs,upperBack s=obliques,lats e=band,bodyweight a=plankBandRow
 plank-squeeze|Gainage, ballon serré entre les genoux|Ball-squeeze plank||p=abs,adductors s=obliques e=bodyweight,ball a=plankSqueeze
-plank-reverse-knees|Table inversée tenue|Reverse tabletop hold||h=reversePlank p=glutes,lowerBack s=triceps,hamstrings a=tableHold g=reverse-plank
+plank-reverse-knees|Table inversée tenue|Reverse tabletop hold|. w|h=reversePlank p=glutes,lowerBack s=triceps,hamstrings a=tableHold g=reverse-plank
 plank-reverse-forearm|Gainage dos au sol sur les avant-bras|Forearm reverse plank||h=reversePlank p=lowerBack,glutes s=hamstrings,abs a=reversePlankLow g=reverse-plank
 plank-reverse-leg|Gainage dos au sol, une jambe levée|Single-leg reverse plank||h=reversePlank side p=glutes,lowerBack s=hipFlexors,triceps a=reversePlankLeg g=reverse-plank
 plank-reverse-feet|Gainage dos au sol pieds surélevés|Feet-elevated reverse plank||h=reversePlank p=lowerBack,glutes s=hamstrings,triceps e=bodyweight,bench a=reversePlankFeet g=reverse-plank
@@ -78,7 +78,7 @@ ab-wheel-one|Roulette abdominale à un bras|Single-arm ab wheel rollout||side p=
 ab-wheel-pause|Roulette abdominale avec arrêt devant|Paused ab wheel rollout||a=abWheel+pause
 ab-wheel-negative|Roulette abdominale en négatif|Negative ab wheel rollout||a=abWheel+tempo
 ab-wheel-incline|Roulette abdominale sur pente montante|Uphill ab wheel rollout|
-ab-wheel-standing-band|Roulette abdominale debout avec élastique|Band-assisted standing rollout||e=other,band s=lats,lowerBack,triceps a=abWheelStand g=ab-wheel-standing
+ab-wheel-standing-band|Roulette abdominale debout avec élastique|Band-assisted standing rollout||e=other,band s=lats,lowerBack,triceps g=ab-wheel-standing a=abWheelStand+hipBandRear
 ab-wheel-standing-wall|Roulette abdominale debout face à un mur|Wall-stopped standing rollout||s=lats,lowerBack,triceps a=abWheelStand g=ab-wheel-standing
 ab-wheel-feet|Roulette abdominale, pieds sur la roue|Ab wheel feet tuck||h=kneeTuck s=hipFlexors,frontDelts a=wheelTuck
 ab-wheel-pike|Montée de bassin, pieds sur la roulette|Ab wheel pike||h=kneeTuck s=hipFlexors,frontDelts a=wheelPike
@@ -90,7 +90,7 @@ fallout-kneeling|Déroulé à genoux aux sangles|Kneeling suspension fallout||e=
 fallout-one|Déroulé debout à un bras aux sangles|Single-arm suspension fallout||side e=straps p=abs,obliques s=lats,frontDelts a=fallout+one g=fallout-trx
 fallout-y|Déroulé en Y aux sangles|Suspension Y-fallout||e=straps s=lats,frontDelts,upperBack a=fallout g=fallout-trx
 @sidePlank|hold|obliques|abs,abductors|bodyweight|t|sidePlank|s|side-plank
-side-plank-feet|Gainage latéral pieds surélevés|Feet-elevated side plank||e=bodyweight,bench a=sidePlankFeet
+side-plank-feet|Gainage latéral pieds surélevés|Feet-elevated side plank|. w|e=bodyweight,bench a=sidePlankFeet
 side-plank-bosu|Gainage latéral sur BOSU|BOSU side plank||e=bodyweight,bosu a=sidePlankBosu
 side-plank-ball|Gainage latéral, pieds sur swiss ball|Stability-ball side plank||e=bodyweight,ball a=sidePlankBall
 side-plank-trx|Gainage latéral, pieds dans les sangles|Suspension side plank|. |e=straps,bodyweight a=sidePlankTrx
@@ -114,9 +114,9 @@ copenhagen-trx|Copenhague aux sangles|Suspension Copenhagen plank||h=copenhagen 
 crunch-arms-crossed|Crunch bras croisés|Arms-crossed crunch||a=crunchCross
 crunch-reach-knees|Crunch mains vers les genoux|Knee-reach crunch||a=crunchKnees
 crunch-reach-through|Crunch mains entre les jambes|Reach-through crunch||a=crunchKnees
-crunch-90|Crunch genoux à 90 degrés|90-90 crunch||a=crunch90
-crunch-feet-wall|Crunch pieds contre un mur|Feet-on-wall crunch||a=crunchWall
-crunch-feet-bench|Crunch jambes posées sur un banc|Feet-on-bench crunch||e=bodyweight,bench a=crunchFeetBench
+crunch-90|Crunch genoux à 90 degrés|90-90 crunch|. w pause|a=crunch90
+crunch-feet-wall|Crunch pieds contre un mur|Feet-on-wall crunch|. w|a=crunchWall
+crunch-feet-bench|Crunch jambes posées sur un banc|Feet-on-bench crunch|. w|e=bodyweight,bench a=crunchFeetBench
 crunch-pulse|Crunch en petites pulsations|Crunch pulse||a=crunch+pulse
 crunch-hold|Maintien en crunch|Crunch hold||t=hold m=t a=crunchHold
 crunch-tempo|Crunch, descente lente|Slow-eccentric crunch||a=crunch+tempo
@@ -152,8 +152,8 @@ reverse-crunch-extend|Crunch inversé puis jambes tendues|Reverse crunch with le
 reverse-crunch-bench|Crunch inversé sur banc plat|Bench reverse crunch||h=reverseCrunch s=hipFlexors e=bench,bodyweight a=revCrunchBench g=reverse-crunch
 reverse-crunch-oblique|Crunch inversé en diagonale|Oblique reverse crunch||h=reverseCrunch p=obliques,abs s=hipFlexors a=reverseCrunch g=reverse-crunch
 @situp|compound|abs|hipFlexors|bodyweight|r|situp||sit-up
-sit-up-anchored|Relevé de buste pieds bloqués|Anchored sit-up||
-sit-up-straight-leg|Relevé de buste jambes tendues|Straight-leg sit-up||s=hipFlexors,hamstrings a=situpStraight
+sit-up-anchored|Relevé de buste pieds bloqués|Anchored sit-up|. w|
+sit-up-straight-leg|Relevé de buste jambes tendues|Straight-leg sit-up|. w|s=hipFlexors,hamstrings a=situpStraight
 sit-up-arms-crossed|Relevé de buste bras croisés|Arms-crossed sit-up||a=situpHold
 sit-up-cross-punch|Relevé de buste avec coups de poing|Sit-up with punches||p=abs,obliques s=hipFlexors,frontDelts a=situpPunch
 sit-up-get-up|Se relever sans les mains|Hands-free get-up||s=hipFlexors,quads,glutes a=situpStand
@@ -196,7 +196,7 @@ dragon-flag-straddle|Drapeau du dragon jambes écartées|Straddle dragon flag||h
 dragon-flag-one-leg|Drapeau du dragon, une jambe pliée|Single-leg dragon flag||h=dragonFlag side p=abs s=lats,hipFlexors e=bodyweight,bench a=dragonOne g=dragon-flag
 dragon-flag-hold|Maintien en drapeau du dragon|Dragon flag hold||h=dragonFlag t=hold m=t p=abs s=lats,hipFlexors e=bodyweight,bench a=dragonHold g=dragon-flag
 @twist|compound|obliques|abs|bodyweight|r|russianTwist||russian-twist
-russian-twist-feet-up|Russian twist pieds décollés|Feet-up Russian twist||s=abs,hipFlexors a=russianTwist
+russian-twist-feet-up|Russian twist pieds décollés|Feet-up Russian twist|. w|s=abs,hipFlexors a=russianTwist
 russian-twist-medball|Russian twist au médecine-ball, ballon au sol|Medicine-ball Russian twist||e=ball a=russianTwist+ball
 russian-twist-slam|Assis, frappe de ballon de chaque côté|Seated rotational slam||t=power e=ball a=russianTwist+ball+fast
 russian-twist-decline|Russian twist sur banc décliné|Decline Russian twist|. w|e=bodyweight,bench s=abs,hipFlexors a=russianTwist
@@ -243,16 +243,16 @@ mountain-climber-push-up|Pompe et mountain climbers enchaînés|Push-up to mount
 back-extension-bb|Extension lombaire au banc à la barre|Barbell back extension||e=bench,barbell m=w a=backExtension+barHang g=back-extension-weighted
 back-extension-band|Extension lombaire au banc à l’élastique|Band back extension||e=bench,band a=backExtension+neckBandLow g=back-extension-weighted
 back-extension-twist|Extension lombaire au banc avec rotation|Twisting back extension||p=lowerBack,obliques s=glutes
-back-extension-row|Extension lombaire au banc avec rowing|Back extension row||t=compound p=lowerBack,upperBack s=glutes,lats e=bench,dumbbell m=w a=backExtRow
+back-extension-row|Extension lombaire au banc avec rowing|Back extension row|. pause|t=compound p=lowerBack,upperBack s=glutes,lats e=bench,dumbbell m=w a=backExtRow
 back-extension-round|Enroulé et déroulé du dos au banc|Rounded-back extension||p=lowerBack s=upperBack,glutes a=backExtRound
 back-extension-bench-flat|Extension lombaire, buste hors d’un banc plat|Flat-bench back extension||a=benchBackExt
 back-extension-iso-one|Maintien au banc sur une jambe|Single-leg back extension hold||t=hold side m=t p=lowerBack,glutes s=hamstrings a=backExtHold+leg g=back-extension-hold
 back-extension-90|Extension lombaire au banc horizontal|Horizontal back extension|. w|e=machine a=ghdExt g=back-extension-ghd
 back-extension-bosu|Extension lombaire sur BOSU|BOSU back extension||e=bosu s=glutes a=bosuBackExt g=back-extension-ball
 back-extension-ball-twist|Extension lombaire sur swiss ball avec rotation|Twisting stability-ball back extension||p=lowerBack,obliques s=glutes e=ball a=ballBackExt g=back-extension-ball
-back-extension-ball-w|Élévations en W sur swiss ball|Stability-ball W-raise|. |h=proneRaise p=upperBack,rearDelts s=lowerBack e=ball a=ballBackExt g=prone-w-raise
-back-extension-ball-y|Élévations en Y sur swiss ball|Stability-ball Y-raise||h=proneRaise p=upperBack,rearDelts s=traps e=ball a=ballY g=prone-y-raise
-back-extension-ball-t|Élévations en T sur swiss ball|Stability-ball T-raise||h=proneRaise p=rearDelts,upperBack s=traps e=ball a=ballT g=prone-t-raise
+ball-w-raise|Élévations en W sur swiss ball|Stability-ball W-raise|. |h=proneRaise p=upperBack,rearDelts s=lowerBack e=ball a=ballBackExt g=prone-w-raise
+ball-y-raise|Élévations en Y sur swiss ball|Stability-ball Y-raise||h=proneRaise p=upperBack,rearDelts s=traps e=ball a=ballY g=prone-y-raise
+ball-t-raise|Élévations en T sur swiss ball|Stability-ball T-raise||h=proneRaise p=rearDelts,upperBack s=traps e=ball a=ballT g=prone-t-raise
 @superman|isolation|lowerBack|glutes,upperBack|bodyweight|r|superman||superman
 superman-w|Superman, coudes tirés en arrière|Superman pull||p=lowerBack,upperBack s=lats,glutes a=supermanPull
 superman-legs|Levées de jambes à plat ventre|Prone leg lift||p=glutes,lowerBack s=hamstrings a=proneLegs

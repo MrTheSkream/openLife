@@ -2,11 +2,11 @@
 export default `
 @pullup|compound|lats|biceps,upperBack,forearms|pullupBar,bodyweight|r|pullup||pull-up
 pull-up-behind-neck|Tractions nuque|Behind-the-neck pull-up||a=pullupBehind
-pull-up-sternum|Tractions buste renversé, sternum à la barre|Sternum pull-up||p=upperBack,lats s=biceps,forearms a=pullupSternum
+pull-up-sternum|Tractions buste renversé, sternum à la barre|Sternum pull-up|. pause|p=upperBack,lats s=biceps,forearms a=pullupSternum
 pull-up-mixed|Tractions prise mixte|Mixed-grip pull-up||side a=chinup
 pull-up-rope|Tractions à la corde|Rope pull-up||p=lats,forearms s=biceps,upperBack e=other,bodyweight a=chinup
 pull-up-fingertip|Tractions sur réglettes|Fingerboard pull-up||p=lats,forearms s=biceps,upperBack e=other,bodyweight a=pullup
-pull-up-fat|Tractions sur barre épaisse|Thick-bar pull-up||p=lats,forearms s=biceps,upperBack
+pull-up-fat|Tractions sur barre épaisse|Thick-bar pull-up|. pause|p=lats,forearms s=biceps,upperBack
 pull-up-clap|Tractions claquées|Clapping pull-up||t=power a=pullupHigh
 pull-up-knee-raise|Tractions avec montée de genoux|Pull-up with knee raise||s=biceps,abs,hipFlexors a=pullupKnee
 pull-up-toes-bar|Traction puis pieds à la barre|Pull-up to toes-to-bar||s=biceps,abs,hipFlexors a=pullupToes
@@ -21,7 +21,7 @@ pull-up-eccentric-weighted|Descente lestée après montée assistée|Weighted ec
 chin-up-one-arm|Tractions supination à un bras|One-arm chin-up|. neg assist|side p=lats,biceps s=upperBack,forearms a=pullupOne g=chin-up
 chin-up-wide|Tractions supination prise large|Wide-grip chin-up||p=lats,biceps s=upperBack,forearms a=chinup g=chin-up
 chin-up-behind|Curl des biceps suspendu|Pelican chin curl||t=isolation p=biceps s=lats,forearms a=barCurl g=chin-up
-ring-pull-up-neutral|Tractions aux anneaux prise neutre|Neutral-grip ring pull-up||e=rings,bodyweight a=ringPullup g=pull-up-ring
+ring-pull-up-neutral|Tractions aux anneaux prise neutre|Neutral-grip ring pull-up|. w|e=rings,bodyweight a=ringPullup g=pull-up-ring
 ring-pull-up-archer|Tractions archer aux anneaux|Ring archer pull-up||side e=rings,bodyweight a=pullupArcherRing g=pull-up-ring
 ring-pull-up-l|Tractions aux anneaux à l’équerre|Ring L-sit pull-up||e=rings,bodyweight s=biceps,abs,hipFlexors a=ringPullupL g=pull-up-ring
 ring-chin-up-rotate|Tractions aux anneaux avec rotation des mains|Rotating ring pull-up||e=rings,bodyweight a=ringPullup g=pull-up-ring
@@ -49,10 +49,10 @@ dip-ring-muscle-turn|Dips aux anneaux, mains tournées vers l’extérieur|Rings
 @hang|hold|forearms|lats|pullupBar,bodyweight|t|hang||dead-hang
 hang-weighted|Suspension lestée|Weighted dead hang||e=pullupBar,plate m=t
 hang-mixed|Suspension prise mixte|Mixed-grip hang||side
-hang-wide|Suspension prise large|Wide-grip hang||a=hangWide
+hang-wide|Suspension prise large|Wide-grip hang|. w|a=hangWide
 hang-false-grip|Suspension en fausse prise|False-grip hang||e=rings/pullupBar
 hang-fat|Suspension sur barre épaisse|Thick-bar hang||
-hang-ring|Suspension aux anneaux|Ring hang||e=rings a=ringHang
+hang-ring|Suspension aux anneaux|Ring hang|. w|e=rings a=ringHang
 hang-knees-up|Suspension genoux levés|Knee-tuck hang||p=forearms,abs s=lats,hipFlexors a=hangTuck
 hang-inverted|Suspension tête en bas, corps droit|Inverted hang||p=lats,abs s=forearms,traps e=rings/pullupBar a=invHang
 hang-german|Suspension arrière, épaules ouvertes|German hang||h=skinCat p=chest,frontDelts s=biceps,lats e=rings/pullupBar a=germanHang
@@ -70,7 +70,7 @@ campus-board|Montée de réglettes sans les pieds|Campus board||t=power p=lats,f
 front-lever-negative|Descente en front lever|Negative front lever||t=compound m=r a=frontLeverNeg
 front-lever-tuck-raise|Montées en front lever groupé|Tuck front lever raise||t=compound m=r a=frontLeverTuckRaise
 front-lever-row-adv|Tirage en front lever dos plat|Advanced tuck front lever row||t=compound m=r s=abs,upperBack,biceps a=frontLeverRowAdv
-front-lever-band|Front lever avec élastique|Band-assisted front lever||e=pullupBar/rings,band
+front-lever-band|Front lever avec élastique|Band-assisted front lever||e=pullupBar/rings,band a=frontLever+bodyBand
 front-lever-half|Front lever, une jambe pliée|Half-lay front lever||side a=frontLeverOne
 front-lever-touch|Front lever éclair, montée et retenue|Front lever touch||t=power a=frontLeverRaise
 back-lever-adv|Back lever groupé dos plat|Advanced tuck back lever||h=backLever p=lats,chest s=frontDelts,biceps,abs a=backLeverAdv g=back-lever
@@ -79,22 +79,22 @@ back-lever-one-leg|Back lever une jambe tendue|One-leg back lever||h=backLever s
 back-lever-pull|Remontée du back lever à la suspension renversée|Back lever pull-out||h=backLever t=compound m=r p=lats,chest s=frontDelts,abs a=backLeverPull g=back-lever
 human-flag-straddle|Drapeau jambes écartées|Straddle human flag||h=flag p=obliques,lats s=frontDelts,abs side e=pullupBar,bodyweight a=humanFlag g=human-flag
 human-flag-raise|Montées en drapeau|Human flag raise||h=flag t=compound m=r p=obliques,lats s=frontDelts,abs side e=pullupBar,bodyweight a=humanFlagRaise g=human-flag
-iron-cross-assisted|Croix de fer avec élastique|Band-assisted iron cross||h=ringStrength p=lats,chest s=biceps,frontDelts e=rings,band a=ironCross
+iron-cross-assisted|Croix de fer avec élastique|Band-assisted iron cross||h=ringStrength p=lats,chest s=biceps,frontDelts e=rings,band a=ironCross+bodyBand
 iron-cross|Croix de fer|Iron cross||h=ringStrength p=lats,chest s=biceps,frontDelts e=rings a=ironCross
-maltese-hold|Hirondelle aux anneaux|Maltese||h=ringStrength p=frontDelts,chest s=biceps,abs e=rings a=planche
-victorian-row|Tirage aux anneaux, corps à l’horizontale|Straddle front lever pull||t=compound m=r s=abs,upperBack,biceps e=rings a=frontLeverPull g=front-lever-row
+maltese-hold|Hirondelle aux anneaux|Maltese||h=ringStrength p=frontDelts,chest s=biceps,abs e=rings a=maltese
+victorian-row|Tirage aux anneaux, corps à l’horizontale|Straddle front lever pull||t=compound m=r s=abs,upperBack,biceps e=rings g=front-lever-row a=frontLeverPullRing
 @invertedRow|compound|upperBack,lats|biceps,rearDelts|bodyweight,pullupBar/barbell/smith|r|invertedRow||inverted-row
 inverted-row-archer|Traction australienne archer|Archer inverted row||side a=invertedRowArcher
-inverted-row-one-leg|Traction australienne une jambe levée|Single-leg inverted row||side s=biceps,rearDelts,glutes a=invertedRow+leg
+inverted-row-one-leg|Traction australienne une jambe levée|Single-leg inverted row|. pause|side s=biceps,rearDelts,glutes a=invertedRow+leg
 inverted-row-towel|Traction australienne à la serviette|Towel inverted row||p=upperBack,forearms s=lats,biceps
-inverted-row-chin|Traction australienne menton à la barre|High inverted row||p=upperBack,rearDelts s=biceps,lats a=invertedRow
+inverted-row-chin|Traction australienne menton à la barre|High inverted row|. pause|p=upperBack,rearDelts s=biceps,lats a=invertedRow
 inverted-row-dips-bars|Traction australienne entre deux barres|Parallel-bar inverted row||e=bodyweight,dipBars
 inverted-row-explosive|Traction australienne explosive|Explosive inverted row||t=power
 inverted-row-hold|Maintien en haut de traction australienne|Inverted row hold||t=hold m=t a=invRowHold
 inverted-row-typewriter|Traction australienne en machine à écrire|Typewriter inverted row||a=invertedRowArcher
-ring-row-feet|Tirage aux anneaux pieds surélevés|Feet-elevated ring row||e=rings,bench a=ringRowFeet g=ring-row
-ring-row-one|Tirage aux anneaux à un bras|Single-arm ring row||side e=rings a=ringRow+one g=ring-row
-ring-row-wide|Tirage aux anneaux coudes écartés|Elbows-out ring row||e=rings p=rearDelts,upperBack s=biceps,traps a=ringRow g=ring-row
+ring-row-feet|Tirage aux anneaux pieds surélevés|Feet-elevated ring row|. pause|e=rings,bench a=ringRowFeet g=ring-row
+ring-row-one|Tirage aux anneaux à un bras|Single-arm ring row|. pause|side e=rings a=ringRow+one g=ring-row
+ring-row-wide|Tirage aux anneaux coudes écartés|Elbows-out ring row|. pause|e=rings p=rearDelts,upperBack s=biceps,traps a=ringRow g=ring-row
 trx-row-archer|Tirage archer aux sangles|Suspension archer row||side e=straps a=ringRow g=trx-row
 trx-row-feet|Tirage aux sangles pieds surélevés|Feet-elevated suspension row||e=straps,bench a=ringRowFeet g=trx-row
 trx-power-pull|Tirage explosif à un bras aux sangles|Suspension power pull||side t=power e=straps s=biceps,obliques,abs a=ringRow+one g=trx-row
@@ -112,26 +112,26 @@ push-up-clap-behind|Pompes claquées dans le dos|Behind-the-back clap push-up||t
 push-up-depth|Pompes en contrebas avec rebond|Depth push-up||t=power e=bodyweight,bench a=depthPushup
 push-up-plyo-box|Pompes sautées sur supports|Box plyo push-up||t=power e=bodyweight,bench a=plyoBoxPushup
 push-up-around|Pompes en tournant sur soi|Clock push-up||s=triceps,frontDelts,obliques
-push-up-elbows-out|Pompes coudes ouverts, mains hautes|Elbows-out push-up||s=frontDelts,triceps
+push-up-elbows-out|Pompes coudes ouverts, mains hautes|Elbows-out push-up|. pause|s=frontDelts,triceps
 push-up-cobra|Pompes cobra, bassin au sol|Cobra push-up||t=mobility p=triceps,lowerBack s=chest,frontDelts a=cobraPush
-push-up-floor-bars|Pompes sur poignées|Push-up handles||e=bodyweight,other a=handlesPushup
+push-up-floor-bars|Pompes sur poignées|Push-up handles|. pause w|e=bodyweight,other a=handlesPushup
 push-up-parallette-deep|Pompes profondes entre deux supports|Deep push-up between supports||e=bodyweight,bench/other a=deepPushup g=push-up-def
 push-up-forward-lean|Pompes en appui avant, épaules avancées|Forward-lean push-up||p=frontDelts,chest s=triceps,abs a=pseudoPushup g=push-up-pseudo-planche
 push-up-plank-elbow|Pompes des avant-bras aux mains|Elbow push-up||p=triceps s=frontDelts,abs a=sphinxPushup g=push-up-sphinx
 push-up-ring-rto|Pompes aux anneaux, mains tournées|Rings-turned-out push-up||e=bodyweight,rings a=ringPushup g=push-up-ring
 push-up-ring-pseudo|Pompes pseudo-planche aux anneaux|Ring pseudo planche push-up||p=frontDelts,chest s=triceps,abs e=bodyweight,rings a=ringPseudo g=push-up-ring
-push-up-ring-feet|Pompes aux anneaux pieds surélevés|Feet-elevated ring push-up||e=bodyweight,rings,bench a=ringPushupFeet g=push-up-ring
+push-up-ring-feet|Pompes aux anneaux pieds surélevés|Feet-elevated ring push-up|. pause|e=bodyweight,rings,bench a=ringPushupFeet g=push-up-ring
 push-up-ring-fly-combo|Pompe puis écarté aux anneaux|Ring push-up to fly||e=bodyweight,rings a=ringPushFly g=ring-fly
 push-up-trx-one-leg|Pompes aux sangles sur une jambe|Single-leg suspension push-up||side e=bodyweight,straps s=triceps,abs,glutes a=ringPushup+leg g=push-up-trx
 push-up-trx-archer|Pompes archer aux sangles|Suspension archer push-up||side e=bodyweight,straps a=ringPushup g=push-up-trx
 push-up-trx-atomic|Pompes et ramené de genoux, pieds aux sangles|Atomic push-up||e=bodyweight,straps s=triceps,abs,hipFlexors a=atomicPushup g=push-up-trx-feet
 push-up-trx-pike|Pompe puis montée de bassin, pieds aux sangles|Suspension push-up to pike||e=bodyweight,straps s=triceps,abs,frontDelts a=atomicPike g=push-up-trx-feet
 push-up-trx-one-foot|Pompes, un seul pied dans la sangle|One-foot suspended push-up||side e=bodyweight,straps a=pushStrapOne g=push-up-trx-feet
-push-up-ball-hands|Pompes mains sur swiss ball|Stability-ball hands push-up||e=bodyweight,ball s=triceps,abs,frontDelts a=ballHandsPushup
+push-up-ball-hands|Pompes mains sur swiss ball|Stability-ball hands push-up|. pause close|e=bodyweight,ball s=triceps,abs,frontDelts a=ballHandsPushup
 push-up-two-balls|Pompes mains sur deux médecine-balls|Two-ball push-up||e=bodyweight,ball s=triceps,abs,frontDelts a=ballPushupTwo g=push-up-medball
 push-up-medball-close|Pompes serrées sur un médecine-ball|Close-grip medicine-ball push-up||e=bodyweight,ball p=triceps,chest s=frontDelts,abs a=ballPushupTwo g=push-up-medball
 push-up-medball-roll|Pompes en passant le ballon d’une main à l’autre|Medicine-ball crossover push-up||e=bodyweight,ball s=triceps,abs,obliques a=ballPushup g=push-up-medball
-push-up-bosu|Pompes sur BOSU, côté plat en haut|BOSU push-up||e=bodyweight,bosu a=bosuPushup
+push-up-bosu|Pompes sur BOSU, côté plat en haut|BOSU push-up|. pause|e=bodyweight,bosu a=bosuPushup
 push-up-bosu-dome|Pompes sur le dôme du BOSU|BOSU dome push-up||e=bodyweight,bosu a=bosuDomePushup g=push-up-bosu
 push-up-bosu-feet|Pompes pieds sur BOSU|BOSU decline push-up||e=bodyweight,bosu a=bosuFeetPushup g=push-up-bosu
 push-up-slider|Pompes avec une main qui glisse devant|Slider reach push-up||side e=bodyweight,other s=triceps,abs,lats a=sliderPushup
@@ -142,7 +142,7 @@ push-up-hold-mid|Maintien à mi-pompe|Half-way push-up hold||t=hold m=t a=lowPus
 push-up-wide-ring|Pompes larges aux anneaux|Wide ring push-up||e=bodyweight,rings a=ringPushup g=push-up-ring
 push-up-crocodile|Marche du crocodile, au ras du sol|Crocodile walk push-up||h=crawl s=triceps,frontDelts,obliques a=lowCrawl
 push-up-down-dog|Pompe puis chien tête en bas|Push-up to downward dog||p=chest,frontDelts s=triceps,hamstrings a=pushDog
-push-up-knees-incline|Pompes à genoux mains surélevées|Kneeling incline push-up||s=triceps,frontDelts e=bodyweight,bench a=kneeInclinePushup g=push-up-knees
+push-up-knees-incline|Pompes à genoux mains surélevées|Kneeling incline push-up|. pause|s=triceps,frontDelts e=bodyweight,bench a=kneeInclinePushup g=push-up-knees
 push-up-knees-explosive|Pompes explosives sur les genoux|Explosive knee push-up||t=power s=triceps,frontDelts a=kneeClapPushup g=push-up-knees
 push-up-knees-one|Pompes à un bras sur les genoux|One-arm knee push-up||side s=triceps,frontDelts,obliques a=kneePushupOne g=push-up-one-arm
 push-up-planche-adv|Pompes en planche groupée dos plat|Advanced tuck planche push-up||p=frontDelts,chest s=triceps,abs a=planchePushup g=push-up-planche
@@ -162,7 +162,7 @@ press-to-handstand|Montée en équilibre à la force|Press to handstand|. |h=hsp
 press-to-handstand-tuck|Montée en équilibre groupée|Tuck press to handstand||h=hspu p=frontDelts s=abs,triceps,traps a=pressHsTuck g=press-to-handstand
 press-to-handstand-wall|Montée en équilibre, dos contre le mur|Wall-assisted press to handstand||h=hspu p=frontDelts s=abs,hipFlexors a=pressHs g=press-to-handstand
 @dip|compound|chest,triceps|frontDelts|dipBars,bodyweight|r|dip||dip
-dip-bar-l|Dips jambes à l’équerre|L-sit dip||s=frontDelts,abs,hipFlexors a=dipL
+dip-bar-l|Dips jambes à l’équerre|L-sit dip|. pause|s=frontDelts,abs,hipFlexors a=dipL
 dip-explosive|Dips explosifs|Explosive dip||t=power
 dip-knee-raise|Dips avec montée de genoux|Dip with knee raise||s=frontDelts,abs,hipFlexors a=dipKnee
 dip-archer-ring|Dips archer aux anneaux|Ring archer dip||side e=rings,bodyweight a=ringDip g=dip-ring
@@ -199,7 +199,7 @@ toes-to-bar-one|Un pied à la barre en alternance|Alternating toe to bar||s=lats
 toes-to-bar-ring|Pointes de pieds aux anneaux|Toes to rings||s=lats,forearms e=rings a=toesToRing g=toes-to-bar
 leg-raise-hanging-medball|Relevé de genoux suspendu, ballon entre les pieds|Hanging knee raise with ball||e=pullupBar,ball a=hangKneeBall g=knee-raise-hanging
 leg-raise-hanging-db|Relevé de genoux suspendu, haltère entre les pieds|Hanging knee raise with dumbbell||e=pullupBar,dumbbell m=w a=hangingKneeRaise+footDb g=knee-raise-hanging-w
-leg-raise-straps|Relevé de genoux suspendu, coudes dans les sangles|Ab-strap knee raise||s=- e=pullupBar,straps a=hangingKneeRaise g=knee-raise-hanging
+leg-raise-straps|Relevé de genoux suspendu, coudes dans les sangles|Ab-strap knee raise||s=- e=pullupBar,straps g=knee-raise-hanging a=hangingKneeRaise+elbowStraps
 leg-raise-captain-one|Relevé d’un genou à la chaise romaine|Captain’s chair single-knee raise||side s=- e=machine/dipBars a=captainOne g=knee-raise-captain
 leg-raise-captain-twist|Relevé de genoux en oblique à la chaise romaine|Captain’s chair oblique raise||p=obliques,abs s=hipFlexors e=machine/dipBars a=captainKnee g=knee-raise-captain
 leg-raise-dip-support|Relevé de genoux en appui aux barres|Parallel-bar knee raise||s=triceps e=dipBars a=dipKneeRaise g=knee-raise-captain
@@ -207,7 +207,7 @@ leg-raise-ring-support|Relevé de genoux en appui aux anneaux|Ring support knee 
 candlestick-hang|Relevé jusqu’à la suspension renversée|Hanging raise to inverted||s=lats,forearms a=invertRaise
 @planche|hold|frontDelts,chest|triceps,abs|bodyweight|t|planche||planche-straddle
 planche-one-leg|Planche libre, une jambe tendue|One-leg planche||side a=plancheOne
-planche-band|Planche libre avec élastique|Band-assisted planche||e=bodyweight,band/pullupBar
+planche-band|Planche libre avec élastique|Band-assisted planche||e=bodyweight,band/pullupBar a=planche+bodyBand
 planche-lean-feet|Appui penché vers l’avant, pieds surélevés|Feet-elevated planche lean||e=bodyweight,bench a=plancheLeanFeet
 planche-rings|Planche groupée aux anneaux|Ring tuck planche||e=rings,bodyweight a=plancheTuckRing
 planche-press|Du groupé à la planche|Tuck to planche press||t=compound m=r a=planchePress
@@ -268,7 +268,7 @@ side-kickthrough|Jambe passée sous le corps, bras levé|Side kick-through||m=r 
 pistol-squat-trx|Squat sur une jambe aux sangles|Suspension pistol squat||e=bodyweight,straps a=pistolAssist g=pistol-squat-assisted
 pistol-squat-roll|Roulade arrière puis squat sur une jambe|Rolling pistol squat||s=abs a=deckSquat+none
 pistol-squat-jump|Squat sur une jambe sauté|Jumping pistol squat||t=power s=calves,abs
-pistol-squat-kb|Squat sur une jambe en gobelet|Goblet pistol squat||e=kettlebell/dumbbell m=w a=pistolGoblet g=pistol-squat-w
+pistol-squat-kb|Squat sur une jambe en gobelet|Goblet pistol squat|. pause|e=kettlebell/dumbbell m=w a=pistolGoblet g=pistol-squat-w
 pistol-squat-band|Squat sur une jambe avec élastique d’aide|Band-assisted pistol squat||e=bodyweight,band a=pistolAssist+band g=pistol-squat-assisted
 pistol-squat-partial|Squat sur une jambe, demi-amplitude|Half pistol squat||a=pistol+top
 shrimp-squat-adv|Squat crevette, pied tenu à deux mains|Advanced shrimp squat||s=hamstrings a=shrimpHold g=shrimp-squat

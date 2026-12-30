@@ -17,7 +17,7 @@ pull-up-archer|Tractions archer|Archer pull-up|. neg|side a=pullupArcher
 pull-up-typewriter|Tractions machine à écrire|Typewriter pull-up||a=pullupArcher
 pull-up-commando|Tractions commando|Commando pull-up|. w|a=chinup
 pull-up-towel|Tractions à la serviette|Towel pull-up|. w pause|p=lats,forearms s=biceps,upperBack e=pullupBar,bodyweight,other a=chinup
-pull-up-ring|Tractions aux anneaux|Ring pull-up|. w pause neg tempo|e=rings,bodyweight a=pullup
+pull-up-ring|Tractions aux anneaux|Ring pull-up|. w pause neg tempo|e=rings,bodyweight a=ringPullup
 pull-up-one-arm-assisted|Tractions à un bras avec élastique|Band-assisted one-arm pull-up||side e=pullupBar,band a=pullupOne+footBand
 pull-up-one-arm-negative|Tractions à un bras en négatif|Negative one-arm pull-up||side a=pullupOne h=negative
 pull-up-one-arm|Tractions à un bras|One-arm pull-up||side a=pullupOne
@@ -78,7 +78,7 @@ straight-arm-pulldown-band|Tirage bras tendus à l’élastique|Band straight-ar
 @pullover|isolation|lats,chest|triceps|dumbbell,bench|w|pullover
 db-pullover|Pull-over à l’haltère|Dumbbell pullover|. pause tempo|
 pullover|Pull-over|Pullover|bb ez kb|e=bench
-pullover-cable|Pull-over couché à la poulie|Cable pullover||p=lats e=cable,bench a=pullover+lowRear
+pullover-cable|Pull-over couché à la poulie|Cable pullover|. pause rope|p=lats e=cable,bench a=pullover+lowRear
 pullover-machine|Pull-over à la machine|Machine pullover||p=lats s=abs,triceps e=machine a=pulloverMachine
 
 @barbellRow|compound|upperBack,lats|biceps,rearDelts,lowerBack|barbell|w|barbellRow
@@ -96,7 +96,7 @@ meadows-row|Rowing Meadows|Meadows row|. pause|side s=biceps,rearDelts e=landmin
 db-row|Rowing haltère à un bras|One-arm dumbbell row|. pause dead tempo sup half1 neutral|
 kroc-row|Rowing Kroc, haltère lourd avec élan contrôlé|Kroc row||s=biceps,rearDelts,forearms,traps
 kb-row|Rowing kettlebell à un bras|One-arm kettlebell row|. pause dead sup|e=kettlebell,bench a=dbRow+kb
-db-row-split|Rowing haltère à un bras en fente|Split-stance one-arm dumbbell row||s=biceps,rearDelts,lowerBack e=dumbbell a=splitRow
+db-row-split|Rowing haltère à un bras en fente|Split-stance one-arm dumbbell row|. pause|s=biceps,rearDelts,lowerBack e=dumbbell a=splitRow
 kb-gorilla-row|Rowing gorille aux kettlebells|Kettlebell gorilla row||both s=biceps,rearDelts,lowerBack e=kettlebell a=gorillaRow
 renegade-row|Rowing en position de pompe|Renegade row|db kb2|both h=renegade p=upperBack,abs s=lats,biceps,obliques,triceps e= a=renegade
 push-up-row|Pompes avec rowing aux haltères|Push-up to renegade row||both h=renegade p=chest,upperBack s=triceps,lats,abs e=dumbbell a=renegade
@@ -118,8 +118,8 @@ band-row|Tirage horizontal à l’élastique|Band row|. one sup wide pause split
 @curl|isolation|biceps|forearms|dumbbell|w|curl+db
 curl-db|Curl aux haltères|Dumbbell curl|. one alt seat tempo pause half1 alt+seat bot top tall split|
 curl-barbell|Curl à la barre|Barbell curl|. close wide pause tempo half1 bot top|e=barbell a=curl+bar
-curl-barbell-wall|Curl strict à la barre, dos au mur|Strict barbell curl||e=barbell a=curlWall
-curl-drag|Curl drag, barre contre le buste|Barbell drag curl||e=barbell a=curlDrag
+curl-barbell-wall|Curl strict à la barre, dos au mur|Strict barbell curl|. pause|e=barbell a=curlWall
+curl-drag|Curl drag, barre contre le buste|Barbell drag curl|. ez pause|e=barbell a=curlDrag
 curl-ez|Curl à la barre EZ|EZ-bar curl|. close wide pause tempo half1|e=ezBar a=curl+ez
 curl-cable|Curl à la poulie|Cable curl|. one pause tempo half1 wide close one+pause tall|e=cable a=curl+low
 curl-cable-rope|Curl marteau à la corde|Rope hammer curl|. pause tempo|p=biceps,forearms s=- e=cable a=hammerCurl+low

@@ -157,7 +157,7 @@ ankle-circle|Cercles de cheville|Ankle circles||side h=dynamic p=calves s=- a=an
 neck-half-circle|Demi-cercles de la tête|Neck half circles||h=dynamic p=neck s=traps a=neckSideStretch
 torso-twist-standing|Rotations du buste debout|Standing torso twist||h=dynamic p=obliques s=lowerBack a=torsoTwist
 ankle-knee-wall|Genou vers le mur, talon au sol|Knee-to-wall ankle mobilisation||side h=ankle p=calves s=- a=kneeWall
-ankle-band|Mobilisation de cheville à l’élastique|Band ankle mobilisation||side h=ankle p=calves s=- e=band a=kneeWall
+ankle-band|Mobilisation de cheville à l’élastique|Band ankle mobilisation||side h=ankle p=calves s=- e=band a=kneeWall+footBandLow
 shoulder-pass-through|Passage de bras au-dessus de la tête|Shoulder pass-through|band stick=shoulder-pass-through-stick|h=passThrough p=frontDelts,chest s=upperBack e= a=passThrough
 world-greatest-stretch|Fente avec rotation du buste, main au sol|World’s greatest stretch||side p=hipFlexors,upperBack s=hamstrings,glutes,adductors a=worldGreatest
 walking-knee-hug|Marche en serrant le genou|Walking knee hug||h=dynamic p=glutes s=hamstrings,calves a=kneeHug

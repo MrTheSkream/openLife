@@ -61,7 +61,7 @@ pilates-ring-arms|Cercle pressé devant la poitrine|Pilates ring chest press||h=
 pilates-ring-hundred|Le cent avec cercle|Ring hundred||t=hold m=t s=adductors,hipFlexors e=other a=pilHundred g=pilates-hundred
 pilates-ring-overhead|Cercle pressé au-dessus de la tête|Overhead Pilates ring press||h=svend t=isolation p=chest,frontDelts s=triceps e=other a=ringArmsUp g=pilates-ring-arms
 pilates-ring-roll-up|Enroulement avec cercle|Ring roll-up||s=hipFlexors,chest e=other a=pilRollUp g=pilates-roll-up
-pilates-band-roll-down|Enroulement arrière avec élastique|Band roll-down||s=hipFlexors,biceps e=band a=pilRollBack g=pilates-roll-down
+pilates-band-roll-down|Enroulement arrière avec élastique|Band roll-down||s=hipFlexors,biceps e=band g=pilates-roll-down a=pilRollBack+lowFootBand
 pilates-ball-hundred|Le cent, ballon entre les chevilles|Ball hundred||t=hold m=t s=adductors,hipFlexors e=ball a=pilHundred g=pilates-hundred
 @reformer|compound|quads,glutes|hamstrings,calves,abs|reformer|r|refFoot|
 reformer-footwork-toes|Reformer, poussées sur les orteils|Reformer footwork on toes||
@@ -154,7 +154,7 @@ barre-diamond|Position en losange, petites descentes|Diamond thigh work||p=quads
 barre-seat-fold|Fessiers debout penché, jambe derrière|Fold-over seat work|. pulse|side p=glutes s=hamstrings a=kickStandBar
 barre-leg-side|Jambe levée sur le côté à la barre|Barre side leg lift|. pulse|side p=abductors s=glutes a=barreSide
 barre-pretzel|Position bretzel au sol, levée de jambe|Pretzel leg lift||side p=glutes,abductors s=- a=pretzel
-barre-curtsy|Révérence en pulsations|Curtsy pulse||h=curtsy side p=glutes,quads s=abductors a=curtsy+pulse
+barre-curtsy|Révérence en pulsations|Curtsy pulse||h=curtsy side p=glutes,quads s=abductors a=curtsy+none+pulse
 barre-arms|Bras en croix, petites pulsations|Light-weight arm pulses||h=lateral p=sideDelts s=traps e=dumbbell a=armSmall+db
 @rehab|isolation|quads||bodyweight|r|quadSet|s
 rehab-quad-set|Contraction du quadriceps, jambe tendue|Quad set||h=isoPush t=hold m=t a=quadSet
@@ -184,7 +184,7 @@ rehab-hip-ext-prone|Extension de hanche à plat ventre, genou plié|Prone bent-k
 rehab-ankle-dorsi|Flexion du pied vers soi à l’élastique|Band ankle dorsiflexion||h=ankleBand p=calves e=band a=tibialisBand g=tibialis-raise-band
 rehab-ankle-ever|Pied vers l’extérieur à l’élastique|Band ankle eversion||h=ankleBand p=calves e=band a=ankleSideOut
 rehab-ankle-inv|Pied vers l’intérieur à l’élastique|Band ankle inversion||h=ankleBand p=calves e=band a=ankleSideIn g=rehab-ankle-ever
-rehab-ankle-iso|Poussée isométrique du pied contre un mur|Isometric ankle eversion||h=isoPush t=hold m=t p=calves a=ankleSideOut+wallShoe
+rehab-ankle-iso|Poussée isométrique du pied contre un mur|Isometric ankle eversion||h=isoPush t=hold m=t p=calves a=ankleIso
 rehab-calf-ecc|Descente lente du mollet sur une jambe|Eccentric heel drop||h=calf p=calves e=bodyweight,bench a=calfOneStep+tempo g=calf-raise-single-step
 rehab-calf-ecc-floor|Descente lente du mollet, au sol|Floor eccentric heel drop||h=calf p=calves a=calfOne+tempo g=calf-raise-single
 rehab-shoulder-pendulum|Balancier du bras, buste penché|Shoulder pendulum||h=dynamic t=mobility p=frontDelts s=rearDelts a=pendulumArm
@@ -362,7 +362,7 @@ grip-rolling|Soulevé d’une poignée tournante épaisse|Rolling thick-handle l
 grip-fat-hold|Maintien d’haltères à poignée épaisse|Thick-handle dumbbell hold||h=grip e=dumbbell a=gripHold g=grip-hold-db
 grip-fat-deadlift|Soulevé de terre à une main, poignée épaisse|One-hand thick-bar deadlift||h=deadlift side t=compound m=w p=forearms,glutes s=traps,hamstrings e=barbell a=deadlift+one
 grip-towel-hold|Kettlebell tenu par une serviette|Towel kettlebell hold||h=grip side e=kettlebell,other a=towelHold
-grip-finger-db|Haltère hexagonal tenu par la tête|Hex dumbbell head hold||h=grip e=dumbbell a=gripHoldHead
+grip-finger-db|Haltère hexagonal tenu par la tête|Hex dumbbell head hold||h=grip e=dumbbell a=gripHold
 grip-finger-one|Suspension d’une charge sur un doigt|Single-finger lift||h=grip side t=compound m=r a=pinchLift
 grip-gripper-hold|Pince à main tenue fermée|Closed gripper hold||h=grip side a=gripper g=hand-gripper
 grip-gripper-negative|Pince à main, ouverture freinée|Negative gripper||h=gripper side t=isolation m=r a=gripper+tempo g=hand-gripper
