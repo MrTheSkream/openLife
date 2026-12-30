@@ -76,7 +76,7 @@ svg.ch{display:block;width:100%;height:auto;overflow:visible}svg text{font:560 1
 .fg .b,.fg .t,.fg .k{stroke:var(--fig-ink);stroke-width:2}.fg .b{fill:var(--fig)}.fg .t{fill:var(--fig-wear)}.fg .k{fill:var(--fig-hair)}.fg .b.far{fill:var(--fig-far)}.fg .t.far{fill:var(--fig-wear-far)}
 .fg .q{fill:var(--fig-lift);stroke:var(--fig-line);stroke-width:.7;paint-order:normal}.fg .q.far{fill:none;stroke:var(--fig-far-line)}
 .fg .h{fill:var(--hot);stroke:var(--hot-ink);stroke-width:1.6}.fg .w{fill:var(--warm);stroke:var(--warm-ink);stroke-width:1.4}.fg .h.far,.fg .w.far{opacity:.62}
-.fg .thru{fill:var(--hot);fill-opacity:.32;stroke:var(--hot-ink);stroke-width:.9;stroke-opacity:.55}.fg .x{stroke:var(--hot-ink);stroke-width:.7;opacity:.6}.fg .s{fill:var(--fig-shade)}.fg .l{stroke:var(--fig-ink);stroke-width:.8;opacity:.7}
+.fg .thru{fill:var(--hot);fill-opacity:.24}.fg .x{stroke:var(--hot-ink);stroke-width:.7;opacity:.6}.fg .s{fill:var(--fig-shade)}.fg .l{stroke:var(--fig-ink);stroke-width:.8;opacity:.7}
 .fg .g{fill:var(--fig-prop)}.fg .see{fill-opacity:.7;stroke:var(--fig-prop);stroke-width:1.6}.fg .gt{stroke:var(--fig-metal)}.fg .gd{stroke:var(--fig-prop);opacity:.5}.fg .gl{stroke:var(--fig-shine)}.fg .gp{fill:var(--fig-pad)}.fg .gc{stroke:var(--fig-prop)}.fg .gb{stroke:var(--act)}.fg .gs{fill:var(--fig-metal);fill-opacity:.35;stroke:var(--fig-metal);stroke-width:2.4}
 /* Muscles of the map: outlines show where they are even at rest. */
 .map .z{stroke:var(--fig-line);stroke-width:.6;stroke-linejoin:round;pointer-events:all}.map .z.on{stroke:var(--fig-ink);stroke-width:.55}.map .z:focus{outline:0}.map .z:focus-visible{stroke:var(--act);stroke-width:2.4}.map .b,.map .t,.map .k{stroke-width:1.1!important}.map .q{stroke-width:.55}
