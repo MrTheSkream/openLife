@@ -7,4 +7,5 @@
     <string name="none">Inizia un allenamento sul telefono</string>
     <string name="all_done">Tutto fatto</string>
     <string name="finish">Termina sul telefono</string>
+    <string name="next">Poi %s</string>
 </resources>

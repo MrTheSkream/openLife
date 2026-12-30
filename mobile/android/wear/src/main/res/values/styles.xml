@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Watch" parent="@android:style/Theme.DeviceDefault"><item name="android:windowBackground">@android:color/black</item></style>
-    <color name="ink">#EDF1FA</color><color name="act">#93A8FF</color><color name="on_act">#0D1433</color><color name="heart">#FF86A5</color><color name="launcher">#1F3FD6</color><color name="card">#273149</color>
+    <color name="ink">#EDF1FA</color><color name="act">#93A8FF</color><color name="on_act">#0D1433</color><color name="heart">#FF86A5</color><color name="launcher">#1F3FD6</color><color name="card">#273149</color><color name="soft">#9BA6BF</color><color name="ok">#5FE0CC</color>
     <string-array name="android_wear_capabilities" translatable="false"><item>openlife_watch</item></string-array>
 </resources>

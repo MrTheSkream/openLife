@@ -7,4 +7,5 @@
     <string name="none">Commence une séance sur ton téléphone</string>
     <string name="all_done">Tout est fait</string>
     <string name="finish">Termine sur le téléphone</string>
+    <string name="next">Puis %s</string>
 </resources>

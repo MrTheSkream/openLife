@@ -25,11 +25,11 @@ import androidx.wear.ambient.AmbientLifecycleObserver
 import app.openlife.live.LiveEvent
 import app.openlife.live.countdown
 
-/** One screen: the current set and a large button. During a rest, the time left goes round the edge. */
+/** One screen: the current set and a large button. Round the edge goes the workout so far, or the time left of a rest. */
 class WorkoutActivity : ComponentActivity() {
     private val main = Handler(Looper.getMainLooper())
     private var ambient = false
-    private lateinit var ring: Ring; lateinit var title: TextView; lateinit var set: TextView; lateinit var big: TextView; lateinit var pulse: TextView
+    private lateinit var ring: Ring; lateinit var title: TextView; lateinit var set: TextView; lateinit var big: TextView; lateinit var pulse: TextView; lateinit var next: TextView
     lateinit var done: Button; lateinit var skip: Button; lateinit var add: Button; private lateinit var rest: LinearLayout
     private val changed: () -> Unit = { main.post { draw(); begin() } }
     private val tick = object : Runnable { override fun run() { draw(); if (!ambient) main.postDelayed(this, 500) } }
@@ -50,14 +50,16 @@ class WorkoutActivity : ComponentActivity() {
         super.onCreate(b); val dp = resources.displayMetrics.density
         fun text(size: Float, color: Int, bold: Boolean = false, lines: Int = 1) = TextView(this).apply { textSize = size; setTextColor(ContextCompat.getColor(this@WorkoutActivity, color)); gravity = Gravity.CENTER; maxLines = lines; ellipsize = TextUtils.TruncateAt.END; if (bold) setTypeface(typeface, android.graphics.Typeface.BOLD) }
         fun button(label: Int, main: Boolean) = Button(this).apply { text = getString(label); isAllCaps = false; textSize = 16f; setTextColor(ContextCompat.getColor(this@WorkoutActivity, if (main) R.color.on_act else R.color.ink)); setBackgroundResource(if (main) R.drawable.button_main else R.drawable.button); stateListAnimator = null; minWidth = 0; minimumWidth = 0; setPadding(0, 0, 0, 0) }
-        ring = Ring(this); title = text(15f, R.color.ink, true, 2); set = text(18f, R.color.ink, true); big = text(30f, R.color.ink, true).apply { includeFontPadding = false }; pulse = text(13f, R.color.heart)
-        done = button(R.string.done, true); skip = button(R.string.skip, false); add = button(R.string.add, false)
+        ring = Ring(this); title = text(15f, R.color.ink, true, 2); set = text(18f, R.color.ink, true); big = text(30f, R.color.ink, true).apply { includeFontPadding = false }; pulse = text(14f, R.color.heart, true); next = text(13f, R.color.soft)
+        done = button(R.string.done, true).apply { textSize = 20f; setTypeface(typeface, android.graphics.Typeface.BOLD) }; skip = button(R.string.skip, false); add = button(R.string.add, false)
         rest = LinearLayout(this).apply { gravity = Gravity.CENTER; addView(skip, LinearLayout.LayoutParams(0, (48 * dp).toInt(), 1f)); addView(View(context), LinearLayout.LayoutParams((6 * dp).toInt(), 1)); addView(add, LinearLayout.LayoutParams(0, (48 * dp).toInt(), 1f)) }
         // On a round screen the corners are not there: everything stays inside.
         val round = resources.configuration.isScreenRound; val w = resources.displayMetrics.widthPixels; val side = (w * if (round) 0.15 else 0.06).toInt(); val top = (w * if (round) 0.07 else 0.05).toInt()
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setPadding(side, top, side, top)
             addView(pulse, MATCH_PARENT, WRAP_CONTENT); addView(title, MATCH_PARENT, WRAP_CONTENT); addView(big, MATCH_PARENT, WRAP_CONTENT); addView(set, MATCH_PARENT, WRAP_CONTENT)
-            addView(rest, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = (4 * dp).toInt(); marginStart = (8 * dp).toInt(); marginEnd = marginStart }); addView(done, LinearLayout.LayoutParams(MATCH_PARENT, (52 * dp).toInt()).apply { topMargin = (6 * dp).toInt() }) }
+            addView(rest, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = (4 * dp).toInt(); marginStart = (8 * dp).toInt(); marginEnd = marginStart }); addView(done, LinearLayout.LayoutParams(MATCH_PARENT, (60 * dp).toInt()).apply { topMargin = (6 * dp).toInt() })
+            // Low on a round screen there is less width: a shorter line.
+            addView(next, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = (5 * dp).toInt(); marginStart = (w * if (round) 0.08 else 0.0).toInt(); marginEnd = marginStart }) }
         setContentView(FrameLayout(this).apply { addView(ring, MATCH_PARENT, MATCH_PARENT); addView(col, MATCH_PARENT, MATCH_PARENT) })
         done.setOnClickListener { press(it) { s -> s.current?.let { step -> LiveEvent.done(s, step, System.currentTimeMillis(), Pulse.take()) } } }
         skip.setOnClickListener { press(it) { s -> LiveEvent.of(s, "skip", System.currentTimeMillis()) } }
@@ -86,16 +88,23 @@ class WorkoutActivity : ComponentActivity() {
         rest.visibility = if (resting && !ambient) View.VISIBLE else View.GONE
         // No room for both on a round screen: skip the rest first, then the button is back.
         done.visibility = if (step != null && !resting && !ambient) View.VISIBLE else View.GONE
+        // A long name matters more than what comes next: with the pulse on, there is no room for both.
+        val then = if (resting || ambient || step == null || (hr > 0 && step.title.length > 19)) null else s.steps.firstOrNull { it.title != step.title }?.title
+        next.text = if (then == null) "" else getString(R.string.next, then); next.visibility = if (then == null) View.GONE else View.VISIBLE
         title.maxLines = if (resting) 1 else 2
-        ring.part = if (resting && s!!.restTotal > 0) ((s.restEnd - now) / (s.restTotal * 1000f)).coerceIn(0f, 1f) else 0f; ring.ambient = ambient; ring.invalidate()
+        ring.rest = resting; ring.part = if (s == null) 0f else if (resting && s.restTotal > 0) ((s.restEnd - now) / (s.restTotal * 1000f)).coerceIn(0f, 1f) else if (s.total > 0) (s.done / s.total.toFloat()).coerceIn(0f, 1f) else 0f; ring.shown = s != null; ring.ambient = ambient; ring.invalidate()
     }
 }
 class Ring(c: android.content.Context) : View(c) {
-    var part = 0f; var ambient = false
+    var part = 0f; var ambient = false; var rest = false; var shown = false
     private val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND }
     override fun onDraw(g: Canvas) {
+        if (!shown) return
+        val w = width * 0.028f; p.strokeWidth = if (ambient) 2f else w
+        // The whole way round first, dark, so that the bright part can be read as a share of it.
+        if (!ambient) { p.color = ContextCompat.getColor(context, R.color.card); g.drawArc(w, w, width - w, height - w, 0f, 360f, false, p) }
         if (part <= 0f) return
-        val w = width * 0.028f; p.strokeWidth = if (ambient) 2f else w; p.color = ContextCompat.getColor(context, R.color.act)
+        p.color = ContextCompat.getColor(context, if (rest) R.color.act else R.color.ok)
         g.drawArc(w, w, width - w, height - w, -90f, 360f * part, false, p)
     }
 }
