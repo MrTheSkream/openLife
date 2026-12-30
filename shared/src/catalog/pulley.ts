@@ -15,7 +15,7 @@ cable-fly-cross|Écarté à la poulie, poignets croisés|Crossover cable fly|. p
 cable-fly-decline|Écarté décliné à la poulie|Decline bench cable fly||h=fly t=isolation s=frontDelts e=cable,bench a=flyCable g=cable-bench-fly
 cable-fly-floor|Écarté au sol à la poulie|Cable floor fly|. one|h=fly t=isolation s=frontDelts a=flyCableFloor g=cable-bench-fly
 cable-fly-ball|Écarté à la poulie sur swiss ball|Stability-ball cable fly||h=fly t=isolation s=frontDelts,abs e=cable,ball a=flyCableFloor g=cable-bench-fly
-cable-pull-over-stand|Pull-over debout à la corde|Rope lat prayer|. pause half|h=straightArm t=isolation p=lats s=abs,triceps a=straightArm g=straight-arm-pulldown
+cable-pull-over-stand|Pull-over debout à la corde|Rope lat prayer|. pause|h=straightArm t=isolation p=lats s=abs,triceps a=straightArm g=straight-arm-pulldown
 cable-pull-over-kneel|Tirage bras tendus à genoux|Kneeling straight-arm pulldown|. pause rope|h=straightArm t=isolation p=lats s=abs,triceps a=straightArmKneel g=straight-arm-pulldown
 cable-pull-over-incline|Tirage bras tendus, allongé sur banc incliné|Incline straight-arm pulldown|. pause|h=straightArm t=isolation p=lats s=triceps e=cable,bench a=inclinePulldown g=straight-arm-pulldown
 cable-pull-over-prone|Tirage bras tendus, buste appuyé|Chest-supported straight-arm pulldown||h=straightArm t=isolation p=lats s=triceps,rearDelts e=cable,bench a=pronePulldown g=straight-arm-pulldown
@@ -225,6 +225,8 @@ band-upright-row-one|Tirage menton à un bras à l’élastique|Single-arm band 
 band-shrug-overhead|Haussements d’épaules bras levés à l’élastique|Overhead band shrug||h=shrug p=traps s=frontDelts a=shrugOverhead+band g=shrug-overhead
 band-fly-low|Écarté à l’élastique de bas en haut|Low-to-high band fly|. one|h=cableFly p=chest,frontDelts s=- a=cableFlyLow+lowSideBand g=band-fly
 band-fly-high|Écarté à l’élastique de haut en bas|High-to-low band fly|. one|h=cableFly p=chest s=frontDelts a=cableFlyHigh+highSideBand g=band-fly
+band-press-kneel|Développé à l’élastique à genoux|Tall-kneeling band chest press||h=chestCable t=compound p=chest s=triceps,frontDelts,abs a=cablePress+bandRear+kneel g=band-press
+band-press-half-kneel|Développé à l’élastique en chevalier servant|Half-kneeling band chest press|one|h=chestCable t=compound p=chest s=triceps,frontDelts,abs a=cablePressHalf+bandRear g=band-press
 band-press-incline|Développé incliné debout à l’élastique|Standing incline band press|. one|h=chestCable t=compound p=chest,frontDelts s=triceps,abs a=cablePressLow+lowRearBand g=band-press
 band-press-decline|Développé vers le bas à l’élastique|Standing decline band press||h=chestCable t=compound p=chest s=triceps,abs a=cablePressHigh+highRearBand g=band-press
 band-press-lying-floor|Développé au sol à l’élastique|Band floor press|. one|h=floorPress t=compound p=chest,triceps s=frontDelts a=floorPress+lowBand g=band-bench-press

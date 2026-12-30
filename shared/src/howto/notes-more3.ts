@@ -133,7 +133,8 @@ hop-stick,skater-jump-stick,jump-broad-stick|Tiens la réception deux secondes s
 hop-triple,bounding-single|Trois à cinq sauts vers l’avant sur la même jambe, bras actifs.|Three to five hops forward on the same leg, arms active.
 hop-front-back,hop-dots,hop-zigzag,hop-hexagon,hop-lateral-single|Trace des repères au sol et reste sur l’avant des pieds, sauts bas et rapides.|Mark the floor and stay on the balls of your feet, hops low and quick.
 pogo-single,pogo-forward,pogo-lateral|Genoux presque tendus, talons qui ne touchent pas, rebond court.|Knees almost straight, heels off the floor, short bounce.
-stair-hops,stair-sprint,box-jump-lateral-over|Marches sèches et larges ; redescends en marchant.|Dry, wide steps; walk back down.
+box-jump-lateral-over|Boîte stable et assez basse pour passer par-dessus sans la toucher, ou en posant les pieds dessus.|Stable box, low enough to clear it, or touch it with both feet on the way.
+stair-hops,stair-sprint|Marches sèches et larges ; redescends en marchant.|Dry, wide steps; walk back down.
 star-jump-squat,squat-jack|Reste bas : seuls les pieds s’écartent et se resserrent.|Stay low: only your feet move out and in.
 burpee-half,burpee-incline|La version à prendre quand le dos se creuse ou que le souffle manque.|The version to use when your back sags or you run out of breath.
 burpee-navy|Trois pompes, avec un genou vers chaque coude entre elles, puis debout.|Three push-ups with a knee to each elbow in between, then stand.

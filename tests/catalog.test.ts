@@ -40,7 +40,15 @@ test('every exercise is explained in both languages, in the same shape', () => {
     expect(fr.setup, e.id).not.toBe(en.setup)
     for (const h of [fr, en]) { const l = [h.setup, ...h.steps, ...h.mistakes, ...h.variant]; expect(new Set(l).size, `${e.id} says a thing twice`).toBe(l.length); for (const t of l) { expect(t, e.id).toMatch(/^[\p{Lu}\d].*[.!)]$/u); expect(t, e.id).not.toMatch(/ {2}|'|\.\.| [,.]/) } }
   }
-  const used = new Set(EXERCISES.map(e => e.how)), stems = new Set(EXERCISES.map(e => e.stem)); expect(families().filter(f => !used.has(f))).toEqual([]); expect(noteIds().filter(n => !n.startsWith('~') && !stems.has(n))).toEqual([])
+  const used = new Set(EXERCISES.map(e => e.how)), stems = new Set(EXERCISES.map(e => e.stem)); expect(families().filter(f => !used.has(f))).toEqual([]); expect(noteIds().filter(n => !n.startsWith('~') && !stems.has(n.split('+')[0]))).toEqual([])
+})
+test('a name says one position only', () => {
+  const at = [/\bdebout\b/i, /à genoux|chevalier servant/i, /\bassis\b/i, /allongé|à plat ventre/i], en = [/standing/i, /kneeling/i, /seated/i, /\blying|prone/i]
+  for (const e of EXERCISES) if (e.id !== 'spinning') { expect(at.filter(r => r.test(e.name)).length, e.name).toBeLessThan(2); expect(en.filter(r => r.test(e.en)).length, e.en).toBeLessThan(2) }
+})
+test('the instructions name no gear the exercise does not use', () => {
+  const RULES: [RegExp, string[], RegExp?][] = [[/poulie|câble/i, ['cable'], /^rehab-shoulder-pulley/], [/haltères?\b/i, ['dumbbell']], [/kettlebell/i, ['kettlebell']], [/siège|la machine\b|plateau/i, ['machine', 'smith', 'cardio', 'cable']], [/swiss ball/i, ['ball']]]
+  for (const e of EXERCISES) { const h = howTo(e, 'fr')!, text = [h.setup, ...h.steps].join(' '); for (const [word, gear, fine] of RULES) if (word.test(text) && !fine?.test(e.id)) expect(e.equipment.some(x => gear.includes(x)), `${e.id}: ${word.exec(text)![0]}`).toBe(true) }
 })
 test('every exercise has an animation, and no figure leaves the frame or bends its bones', () => {
   for (const a of new Set(EXERCISES.map(e => e.anim!))) {

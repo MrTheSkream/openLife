@@ -104,7 +104,7 @@ zercher-deadlift|=Barre dans le creux des coudes, prise depuis un support bas. C
 rdl-b-stance|Un pied derrière sur la pointe, qui sert seulement d’appui : tout le travail va à la jambe avant.|One foot behind on its toes, only for balance: the front leg does the work.
 db-rdl|Haltères devant les cuisses, qui glissent le long des jambes.|Dumbbells in front of your thighs, sliding along your legs.
 band-rdl|Marche sur l’élastique, un bout dans chaque main.|Stand on the band with an end in each hand.
-single-leg-rdl|Tiens la charge du côté de la jambe levée pour l’équilibre.|Hold the weight on the side of the raised leg for balance.
+single-leg-rdl|Avec une charge, tiens-la du côté de la jambe levée pour l’équilibre.|If you use a weight, hold it on the side of the raised leg for balance.
 single-leg-rdl-landmine|Bout de la barre dans la main opposée à la jambe d’appui.|End of the bar in the hand opposite the standing leg.
 good-morning-seated|=Assis à cheval sur un banc, pieds larges, barre sur le haut du dos.|=Sit astride a bench, feet wide, bar on your upper back.
 good-morning-safety|Barre de sécurité : tiens les poignées sans tirer dessus.|Safety bar: hold the handles without pulling on them.

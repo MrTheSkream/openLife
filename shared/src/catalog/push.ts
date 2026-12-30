@@ -49,7 +49,7 @@ cable-press-seated|Développé assis à la poulie|Seated cable chest press|. one
 cable-press-kneeling|Développé à la poulie en chevalier servant|Half-kneeling cable chest press|one|s=triceps,frontDelts,abs a=cablePressHalf
 cable-bench-press|Développé couché à la poulie|Cable bench press|. one pause alt|e=cable,bench a=dbBench+lowRear
 cable-incline-press|Développé incliné à la poulie|Incline cable press|. one pause alt|p=chest,frontDelts s=triceps e=cable,bench a=dbIncline+lowRear
-band-press|Développé debout à l’élastique|Standing band chest press|. one alt split one+split one+half tall|e=band m=r a=cablePress+bandRear
+band-press|Développé debout à l’élastique|Standing band chest press|. one alt split one+split|e=band m=r a=cablePress+bandRear
 band-bench-press|Développé couché à l’élastique|Band bench press|. one alt pause|e=band,bench m=r a=dbBench+lowBand
 
 @fly|isolation|chest|frontDelts|dumbbell,bench|w|fly

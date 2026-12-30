@@ -141,7 +141,6 @@ rotation-carry-90|=Debout, coude à hauteur d’épaule ou au corps, plié à 90
 pull-up-behind-neck|Descends la tête vers l’avant et monte jusqu’à la nuque. À éviter si les épaules coincent.|Tuck your head forward and pull to the back of your neck. Skip it if your shoulders are stiff.
 pull-up-sternum|Renverse le buste en arrière et amène le bas de la poitrine à la barre.|Lean back and bring your lower chest to the bar.
 pull-up-mixed,hang-mixed|Une paume vers toi, l’autre vers l’avant. Inverse à chaque série.|One palm facing you, the other away. Swap every set.
-pull-up-rope,pull-up-towel|Serre la corde très fort, mains l’une au-dessus de l’autre, et inverse-les.|Grip the rope hard, one hand above the other, then swap.
 pull-up-fingertip|Doigts échauffés depuis longtemps et réglettes profondes seulement.|Only with well-warmed fingers and deep edges.
 pull-up-clap,push-up-clap-behind|Tire ou pousse assez fort pour lâcher un instant. Maîtrise d’abord dix répétitions strictes.|Pull or push hard enough to let go for a moment. Own ten strict reps first.
 pull-up-knee-raise,dip-knee-raise|Monte les genoux vers la poitrine en même temps que les bras travaillent.|Bring your knees to your chest as your arms work.

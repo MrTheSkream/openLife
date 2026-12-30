@@ -113,7 +113,7 @@ cable-high-row|Tirage haut à la poulie|High cable row|. one tall half pause sup
 machine-row|Tirage horizontal à la machine|Machine row|. one wide close neutral sup pause tempo alt half1|e=machine a=machineRow
 machine-row-supported|Rowing convergent à disques, buste appuyé|Plate-loaded chest-supported row|. one wide neutral pause alt sup|e=machine a=machineRow
 machine-high-row|Tirage haut convergent à disques|Plate-loaded high row|. one alt pause sup tempo|p=lats,upperBack e=machine a=machineHighRow
-band-row-stand|Tirage horizontal debout à l’élastique|Standing band row|. one split one+split tall pause sup|e=band m=r s=biceps,rearDelts,abs a=standRow+midBand g=band-row
+band-row-stand|Tirage horizontal debout à l’élastique|Standing band row|. one split one+split pause sup|e=band m=r s=biceps,rearDelts,abs a=standRow+midBand g=band-row
 band-row|Tirage horizontal à l’élastique|Band row|. one sup wide pause alt|e=band m=r a=bandRow
 
 @curl|isolation|biceps|forearms|dumbbell|w|curl+db

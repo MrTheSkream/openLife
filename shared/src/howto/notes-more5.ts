@@ -53,7 +53,6 @@ russian-twist-bosu|=Assis au sommet du BOSU, genoux pliés, pieds au sol, buste 
 vacuum-lying|=Sur le dos, genoux pliés, bras relâchés.|=Lie on your back, knees bent, arms relaxed.
 vacuum-seated,prenatal-breath|=Assis au bord d’une chaise, dos droit, mains sur les cuisses.|=Sit on the edge of a chair, back straight, hands on your thighs.
 vacuum-quad|=À quatre pattes, dos plat, bras tendus.|=On all fours, back flat, arms straight.
-wrist-roller-reverse,wrist-roller-bar|=Debout, bras devant toi, corde déroulée, poids au sol.|=Stand with your arms in front of you, cord unrolled, weight on the floor.
 grip-finger-push|=Debout ou assis, bras le long du corps, haltère dans la main, paume vers l’avant.|=Stand or sit with your arm at your side, dumbbell in hand, palm forward.
 yoga-boat,yoga-half-boat|=Assis, genoux pliés, mains derrière les cuisses, dos long.|=Sit with bent knees, hands behind your thighs, back long.
 crunch-starfish|=Sur le dos, bras et jambes tendus en étoile.|=Lie on your back, arms and legs out in a star.
@@ -105,4 +104,118 @@ balance-swing,balance-knee-hold|L’autre jambe bouge lentement ou reste levée,
 defensive-slide,ladder-lateral|Reste bas, pieds jamais joints ni croisés.|Stay low, feet never touching or crossing.
 yoke-overhead-carry,frame-carry,hex-carry,medball-carry|Fais 10 à 20 mètres, pose la charge, souffle, puis repars.|Cover 10 to 20 metres, put the load down, breathe, then go again.
 pulldown-hold|Garde la barre sous le menton, omoplates basses.|Keep the bar under your chin, shoulder blades down.
+band-fly|=Dos à l’attache, à hauteur de poitrine, un pied devant, une extrémité de l’élastique dans chaque main, bras ouverts.|=Back to an anchor at chest height, one foot forward, one end of the band in each hand, arms open.
+band-fly-low|=Dos à l’attache, près du sol, un pied devant, une extrémité de l’élastique dans chaque main, bras ouverts vers le bas.|=Back to an anchor near the floor, one foot forward, one end of the band in each hand, arms open and low.
+band-fly-high|=Dos à l’attache, au-dessus de la tête, un pied devant, une extrémité de l’élastique dans chaque main, bras ouverts vers le haut.|=Back to an anchor above your head, one foot forward, one end of the band in each hand, arms open and high.
+sled-fly|=Dos au traîneau, une poignée dans chaque main, bras ouverts, sangles tendues. Avance d’un petit pas après chaque répétition.|=Back to the sled, a handle in each hand, arms open, straps tight. Take a small step after each rep.
+sled-chest-press|=Dos au traîneau, une poignée dans chaque main près de la poitrine, sangles tendues, un pied devant.|=Back to the sled, a handle in each hand by your chest, straps tight, one foot forward.
+sled-face-pull|=Face au traîneau, une poignée dans chaque main, bras tendus, sangles tendues, genoux souples.|=Face the sled, a handle in each hand, arms straight, straps tight, knees soft.
+sled-pull-through|=Dos au traîneau, poignées entre les jambes, hanches en arrière, dos plat, sangles tendues.|=Back to the sled, handles between your legs, hips back, back flat, straps tight.
+sled-triceps|=Dos au traîneau, une poignée dans chaque main, coudes pliés près de la tête, sangles tendues.|=Back to the sled, a handle in each hand, elbows bent by your head, straps tight.
+crunch-band|=À genoux dos ou face à l’attache haute, élastique tenu près des tempes, hanches immobiles.|=Kneel facing or away from a high anchor, band held near your temples, hips still.
+face-pull-band,face-pull-press-band|=Accroche l’élastique à hauteur du visage. Une extrémité dans chaque main, recule jusqu’à le tendre, buste droit.|=Anchor the band at face height. One end in each hand, step back until it is tight, torso upright.
+face-pull+ring,face-pull+trx|=Une poignée dans chaque main, bras tendus devant le visage, corps droit et incliné vers l’arrière.|=A handle in each hand, arms straight in front of your face, body straight and leaning back.
+straight-arm-pulldown-band|=Debout face à l’attache haute, buste légèrement penché, bras tendus devant toi, élastique déjà tendu.|=Stand facing a high anchor, leaning forward slightly, arms straight ahead, band already tight.
+triceps-pushdown-band|=Debout face à l’attache haute, coudes collés aux côtes, avant-bras repliés, élastique déjà tendu.|=Stand facing a high anchor, elbows glued to your ribs, forearms folded, band already tight.
+band-triceps-cross|=Debout, élastique tenu en travers de la poitrine, une main contre l’épaule, coude de l’autre bras près du corps.|=Stand with the band across your chest, one hand at your shoulder, the other elbow by your side.
+band-pull-through|=Dos à l’attache basse, élastique entre les jambes, avance jusqu’à le tendre, genoux à peine pliés.|=Back to a low anchor, band between your legs, step forward until it is tight, knees barely bent.
+hip-thrust-standing-cable|=Dos à la poulie basse, ceinture ou sangle sur le pli des hanches, pieds à largeur de bassin, mains en appui.|=Back to the low pulley, belt or strap across your hip crease, feet hip-width apart, hands on a support.
+hip-thrust-kneeling|=À genoux, résistance contre le pli des hanches ou sur le haut du dos, fesses vers les talons, dos plat.|=Kneel with the resistance across your hip crease or on your upper back, hips towards your heels, back flat.
+machine-row,machine-row-supported,machine-high-row,machine-row-low,machine-row-iso,machine-row-diverge|=Assis, poitrine contre le support s’il y en a un, pieds à plat, bras tendus vers les poignées.|=Sit with your chest on the pad if there is one, feet flat, arms reaching for the handles.
+machine-high-row-kneel|=Un genou sur l’appui, l’autre pied au sol, dos plat, bras tendu vers la poignée haute.|=One knee on the pad, the other foot down, back flat, arm reaching for the high handle.
+band-row-seated-high|=Assis au sol face à l’attache haute, dos droit, bras tendus vers le haut.|=Sit on the floor facing a high anchor, back straight, arms reaching up.
+shoulder-pass-through,shoulder-dislocate-lying|=Bâton ou serviette tenu bien plus large que les épaules, bras tendus. Fais-le passer au-dessus de la tête sans forcer.|=Hold a stick or towel much wider than your shoulders, arms straight. Take it over your head without forcing.
+shoulder-dislocate-lying|À plat ventre, front au sol : le dos ne peut pas compenser.|Face down, forehead on the floor: your back cannot help.
+pullover-ball|=Haut du dos sur le ballon, bassin haut, pieds larges, charge au-dessus de la poitrine, coudes légèrement pliés.|=Upper back on the ball, hips high, feet wide, weight over your chest, elbows slightly bent.
+copenhagen-trx|=Allongé sur le côté, avant-bras au sol, pied du haut dans la sangle, l’autre jambe dessous.|=Lie on your side, forearm down, top foot in the strap, the other leg underneath.
+hip-thrust-ball|=Haut du dos sur le ballon, pieds à plat à largeur de bassin, tibias verticaux en haut.|=Upper back on the ball, feet flat and hip-width apart, shins vertical at the top.
+hip-thrust-trx|=Dos au sol, talons dans les sangles, bras le long du corps, genoux pliés.|=Lie on your back, heels in the straps, arms by your sides, knees bent.
+ball-db-floor-press,bosu-db-press|=Haut du dos sur le ballon ou le BOSU, bassin haut, pieds larges, haltères au-dessus de la poitrine.|=Upper back on the ball or BOSU, hips high, feet wide, dumbbells over your chest.
+seal-row,row-swiss-seal,row-camb-seal|=À plat ventre sur un banc assez haut pour que tes bras pendent, jambes allongées ou pieds posés.|=Lie face down on a bench high enough for your arms to hang, legs long or feet down.
+calf-raise-seated,calf-raise-smith-seated|=Assis, avant du pied sur une cale, talons libres, charge posée juste au-dessus des genoux.|=Sit with the balls of your feet on a block, heels free, load just above your knees.
+calf-raise-press-seated,calf-raise-press-bent|=Assis dans la presse, avant du pied en bas du plateau, talons libres. Garde les sécurités en place.|=Sit in the leg press, balls of your feet at the bottom of the plate, heels free. Keep the safeties on.
+landmine-rotation-kneel|=À genoux, fessiers serrés, bout de la barre tenu à deux mains devant le visage.|=Tall-kneeling, glutes tight, end of the bar in both hands in front of your face.
+landmine-rotation-half|=Un genou au sol, l’autre pied devant, bout de la barre tenu à deux mains devant le visage.|=One knee down, the other foot forward, end of the bar in both hands in front of your face.
+rollout-barbell-standing|=Debout, penche-toi pour poser les mains sur la barre, disques ronds au sol. Réservé aux déroulés à genoux parfaitement maîtrisés.|=Stand and bend to put your hands on the bar, round plates on the floor. Only once kneeling rollouts are perfect.
+cable-pull-over-kneel|=À genoux face à la poulie haute, buste légèrement penché, bras tendus devant toi.|=Kneel facing the high pulley, leaning forward slightly, arms straight ahead.
+cable-pull-over-incline|=Allongé sur un banc incliné, dos à la poulie haute, bras tendus au-dessus de la tête.|=Lie on an incline bench facing away from the high pulley, arms straight overhead.
+back-extension-ball,back-extension-ball-twist,back-extension-bosu|=Ventre et bassin sur le ballon ou le BOSU, pieds calés contre un mur ou écartés, mains près des tempes.|=Belly and hips on the ball or BOSU, feet braced against a wall or wide, hands near your temples.
+back-extension-bench-flat|=À plat ventre, bassin au bord du banc, jambes tenues par un partenaire ou une sangle, bras croisés.|=Lie face down with your hips at the edge of the bench, legs held by a partner or strap, arms crossed.
+machine-back-lever|=Assis, dos contre le rouleau, pieds calés, ceinture bouclée si la machine en a une.|=Sit with your back on the pad, feet braced, belt on if the machine has one.
+cat-cow-standing|=Debout, genoux pliés, mains sur les cuisses. Arrondis le dos en soufflant, puis creuse-le doucement en inspirant.|=Stand with bent knees, hands on your thighs. Round your back as you breathe out, then gently arch as you breathe in.
+stretch-back-side|=Debout près d’un mur ou d’un appui, pieds croisés.|=Stand near a wall or support, feet crossed.
+wrist-curl-bench,wrist-extension-bench|=À genoux derrière un banc, avant-bras posés dessus, poignets dans le vide.|=Kneel behind a bench, forearms on it, wrists hanging over the edge.
+db-t-raise-incline|=Poitrine contre un banc incliné, bras pendants, haltères légers.|=Chest on an incline bench, arms hanging, light dumbbells.
+rehab-neck-iso-side,rehab-neck-iso-back,rehab-neck-iso-rotate|=Assis ou debout, regard devant toi, une main contre la tête. Pousse la tête dans la main sans qu’elle bouge.|=Sit or stand looking ahead, one hand against your head. Push your head into your hand without it moving.
+crunch-90,crunch-feet-wall|=Sur le dos, genoux à 90 degrés, pieds en l’air ou contre un mur, mains près des tempes.|=Lie on your back, knees at 90 degrees, feet in the air or on a wall, hands near your temples.
+yoga-reclined-big-toe|=Sur le dos, prends ton gros orteil ou une sangle, jambe levée, l’autre au sol.|=Lie on your back and hold your big toe or a strap, one leg up, the other on the floor.
+stretch-quad-prone|=À plat ventre, attrape une cheville avec la main du même côté. Genoux serrés, bassin au sol.|=Lie face down and hold one ankle with the hand on the same side. Knees together, hips down.
+reformer-tendon-stretch|=Debout sur le bord du chariot, mains sur la barre de pieds, dos rond, talons bas.|=Stand on the edge of the carriage, hands on the footbar, back rounded, heels low.
+club-pullover|=Allongé au sol, genoux pliés, bas du dos plaqué, massue tenue à deux mains au-dessus de la poitrine.|=Lie on the floor, knees bent, lower back flat, club in both hands over your chest.
+pullover-machine|=Assis, dos plaqué, coudes ou mains contre les coussins, ceinture bouclée si la machine en a une.|=Sit with your back flat, elbows or hands on the pads, belt on if the machine has one.
+machine-twist-kneel|=À genoux sur le plateau, buste calé contre les coussins, mains sur les poignées. Règle un départ sans torsion forcée.|=Kneel on the platform, torso braced against the pads, hands on the handles. Set a start without a forced twist.
+stretch-hang|=Prends une barre solide à largeur d’épaule, une caisse sous les pieds si besoin.|=Hold a solid bar at shoulder width, a box under your feet if needed.
+db-lateral-prone|=Allongé de côté ou à plat ventre sur un banc incliné, bras pendants, haltères légers.|=Lie on your side or face down on an incline bench, arms hanging, light dumbbells.
+barbell-shrug-prone|=À plat ventre sur un banc incliné, bras pendants, barre à largeur d’épaule.|=Lie face down on an incline bench, arms hanging, bar at shoulder width.
+db-row-seal-incline|=À plat ventre sur un banc incliné à 30 ou 45 degrés, bras pendants, coudes prêts à s’ouvrir.|=Lie face down on a 30 to 45 degree bench, arms hanging, elbows ready to flare.
+cable-y-raise-lying|=Allongé sur le dos, tête côté poulie basse ou pieds côté poulie, une poignée dans chaque main, bras tendus.|=Lie on your back in front of the low pulleys, a handle in each hand, arms straight.
+cable-lateral-incline|=De côté sur un banc incliné ou en appui contre lui, poulie basse derrière le banc, bras le long du corps.|=Lie side-on against an incline bench, low pulley behind it, arm along your body.
+overhead-cable-incline|=Allongé sur un banc incliné, dos à la poulie basse, corde derrière la tête, coudes vers le plafond.|=Lie on an incline bench facing away from the low pulley, rope behind your head, elbows to the ceiling.
+bench-press-close-incline,incline-press-pin,incline-press-bar|=Banc à 30 ou 45 degrés, les yeux sous la barre, pieds à plat, omoplates serrées.|=Bench at 30 to 45 degrees, eyes under the bar, feet flat, shoulder blades squeezed.
+db-fly-high-incline|=Banc à 60 degrés environ, bras presque tendus au-dessus du haut de la poitrine, paumes face à face.|=Bench at about 60 degrees, arms almost straight above your upper chest, palms facing.
+db-fly-press-incline|=Banc à 30 ou 45 degrés, bras presque tendus au-dessus de la poitrine, paumes face à face.|=Bench at 30 to 45 degrees, arms almost straight above your chest, palms facing.
+curl-db-preacher-incline|=Debout derrière un banc incliné, arrière du bras posé sur le dossier, haltère en main.|=Stand behind an incline bench, back of your arm on the backrest, dumbbell in hand.
+curl-db-wall|=Debout, tête, dos et coudes contre un mur, pieds à 20 cm devant, haltères le long du corps.|=Stand with your head, back and elbows against a wall, feet 20 cm in front, dumbbells at your sides.
+cable-press-ball|=Assis au milieu du ballon, dos aux poulies, pieds larges, une poignée dans chaque main près de la poitrine.|=Sit in the middle of the ball, back to the pulleys, feet wide, a handle in each hand by your chest.
+cable-press-tall|=À genoux sur un tapis, dos aux poulies à hauteur de poitrine, une poignée dans chaque main, fessiers serrés.|=Kneel on a mat, back to pulleys at chest height, a handle in each hand, glutes tight.
+kickback-machine-kneel|=Un genou sur le coussin, avant-bras en appui, plante de l’autre pied contre la plateforme, dos plat.|=One knee on the pad, forearms supported, sole of the other foot on the platform, back flat.
+machine-hip-extension|=Debout, mains en appui, rouleau derrière la cuisse, axe en face de la hanche, dos plat.|=Stand with your hands on the support, pad behind your thigh, pivot level with your hip, back flat.
+woodchop-seated|=Assis de profil à la poulie, pieds à plat, dos droit, mains jointes sur la poignée.|=Sit side-on to the pulley, feet flat, back tall, both hands on the handle.
+woodchop-tall,woodchop-tall-lift|=À genoux de profil à la poulie, fessiers serrés, mains jointes sur la poignée.|=Kneel side-on to the pulley, glutes tight, both hands on the handle.
+woodchop-kneel-low|=De profil à la poulie basse, genou extérieur devant, l’autre au sol, mains jointes sur la poignée.|=Side-on to the low pulley, outside knee forward, the other one down, both hands on the handle.
+cable-side-crunch-kneel|=À genoux, de profil sous la poulie haute, poignée près de l’oreille, hanches immobiles.|=Kneel side-on under the high pulley, handle by your ear, hips still.
+ab-wheel-standing-band|=Debout face à l’attache haute, élastique autour de la taille, penche-toi pour poser la roue devant tes pieds. Il te retient en bas.|=Stand facing a high anchor with the band around your waist, bend to put the wheel in front of your feet. It holds you at the bottom.
+ab-wheel-standing-wall|=Debout face à un mur, à la distance où la roue le touche avant que ton dos se creuse. Pose-la devant tes pieds.|=Stand facing a wall, far enough for the wheel to touch it before your back arches. Set it in front of your feet.
+kb-halo-kneel|=À genoux, fessiers serrés, kettlebell tenu à deux mains devant le visage.|=Tall-kneeling, glutes tight, kettlebell in both hands in front of your face.
+kb-halo-half|=Un genou au sol, l’autre pied devant, kettlebell tenu à deux mains devant le visage.|=One knee down, the other foot forward, kettlebell in both hands in front of your face.
+side-plank-clam|=Sur le côté, coude sous l’épaule, genoux pliés l’un sur l’autre, pieds derrière toi.|=Lie on your side, elbow under your shoulder, knees bent and stacked, feet behind you.
+push-up-knees-incline|=Mains sur un banc ou un support stable, genoux au sol, corps droit des genoux aux épaules.|=Hands on a bench or solid support, knees down, body straight from knees to shoulders.
+push-up-trx|=Mains dans les sangles, bras tendus, corps droit et incliné. Plus tu es bas, plus c’est dur.|=Hands in the straps, arms straight, body straight and leaning. The lower you are, the harder.
+trx-squat|=Face à l’attache, sangles tendues, bras devant toi, pieds à largeur d’épaule.|=Face the anchor, straps tight, arms in front of you, feet shoulder-width apart.
+battle-seated|=Assis au sol, jambes devant toi, buste droit ou un peu en arrière, une extrémité de corde dans chaque main.|=Sit on the floor, legs in front of you, torso tall or leaning back a little, one end of the rope in each hand.
+bike-pedal-chair|=Assis sur une chaise stable, pédalier devant toi, calé pour ne pas glisser, genoux jamais complètement tendus.|=Sit on a stable chair with the pedals in front of you, wedged so they cannot slide, knees never fully straight.
+recumbent-bike|=Recule le siège : genou à peine plié quand la pédale est au plus loin, dos contre le dossier.|=Slide the seat back until your knee is barely bent at the far point, back against the rest.
+box-jump-weighted-seated|=Assis au bord d’un banc, haltères légers le long du corps, pieds à largeur de bassin, boîte devant toi.|=Sit on the edge of a bench, light dumbbells at your sides, feet hip-width apart, box in front of you.
+box-jump-high,box-jump-180,box-jump-db,box-jump-step|=Boîte stable à 30 cm devant toi, pieds à largeur de bassin, bras en arrière.|=Stable box 30 cm in front of you, feet hip-width apart, arms back.
+aqua-noodle-bike|=À califourchon sur la frite, buste droit, épaules hors de l’eau. Pédale comme sur un vélo.|=Straddle the noodle, torso upright, shoulders out of the water. Pedal as on a bike.
+stretch-ham-nerve-sit|=Assis au bord d’une chaise, dos rond, menton rentré. Tends le genou et relève la tête en même temps, puis reviens.|=Sit on the edge of a chair, back rounded, chin tucked. Straighten your knee as you lift your head, then return.
+stretch-ham-nerve|=Sur le dos, mains derrière une cuisse. Tends le genou jusqu’à sentir un léger étirement, puis replie-le aussitôt.|=Lie on your back, hands behind one thigh. Straighten your knee to a light stretch, then bend it at once.
+stretch-split-pancake-active|=Assis, jambes ouvertes et tendues, mains devant toi. Bascule le bassin vers l’avant puis vers l’arrière.|=Sit with your legs open and straight, hands in front of you. Tilt your hips forwards, then back.
+stretch-hip-flexor-dynamic|=Un genou au sol, l’autre pied devant, fessier serré. Avance et recule le bassin de quelques centimètres.|=One knee down, the other foot forward, glute tight. Move your hips a few centimetres forwards and back.
+stretch-ham-seated-side,stretch-butterfly-fold|=Assis sur un tapis ou un petit coussin, dos long.|=Sit on a mat or a small cushion, back long.
+stretch-side-seated|=Assis en tailleur ou sur une chaise, dos droit, les deux fesses posées.|=Sit cross-legged or on a chair, back tall, both hips down.
+stretch-glute-cross,stretch-it-band-lying|=Allongé sur le dos, nuque longue, l’autre jambe posée au sol.|=Lie on your back, neck long, the other leg on the floor.
+shoulder-dislocate-band-low|=Assis, dos droit, élastique tenu large derrière le dos.|=Sit tall, band held wide behind your back.
+stretch-chest-high,stretch-chest-low|=De profil contre un mur ou dans une porte, avant-bras ou main en appui.|=Stand side-on to a wall or in a doorway, forearm or hand against it.
+chair-glute-squeeze|=Assis sur une chaise, dos droit, pieds à plat.|=Sit on a chair, back tall, feet flat.
+chair-knee-squeeze|=Assis sur une chaise, dos droit, ballon ou coussin entre les genoux.|=Sit on a chair, back tall, ball or cushion between your knees.
+handstand-weight-shift,handstand-scap,handstand-wall-run|=En équilibre, ventre ou talons contre le mur, mains à largeur d’épaule, bras tendus, corps serré.|=In a handstand, belly or heels against the wall, hands shoulder-width apart, arms straight, body tight.
+bird-dog-bench|=Mains et genoux sur un banc, genoux sous les hanches, dos plat.|=Hands and knees on a bench, knees under your hips, back flat.
+burpee-incline|=Debout face à un banc ou un support stable à hauteur de genou.|=Stand facing a bench or solid support at knee height.
+db-squat-box|=Un haltère dans chaque main le long du corps, banc juste derrière toi, pieds à largeur d’épaule.|=A dumbbell in each hand at your sides, bench just behind you, feet shoulder-width apart.
+squat-safety-box,squat-camb-box,squat-high-box,squat-low-box,squat-smith-box|=Barre posée sur les trapèzes, boîte juste derrière toi, pieds un peu plus larges que les épaules.|=Bar on your traps, box just behind you, feet a little wider than your shoulders.
+squat-zercher-box|=Barre dans le creux des coudes, collée au ventre, boîte juste derrière toi.|=Bar in the crook of your elbows, tight to your stomach, box just behind you.
+mountain-climber-medball|=Mains sur le ballon, bras tendus, corps gainé, pieds écartés pour l’équilibre.|=Hands on the ball, arms straight, body tight, feet apart for balance.
+glute-bridge-squeeze|=Allongé sur le dos, genoux pliés, pieds à plat, ballon ou coussin entre les genoux.|=Lie on your back, knees bent, feet flat, ball or cushion between your knees.
+postnatal-bridge-squeeze|=Sur le dos, genoux pliés, petit ballon entre eux. Attends l’accord de ta sage-femme ou de ton médecin.|=Lie on your back, knees bent, small ball between them. Wait for your midwife or doctor to agree.
+postnatal-toe-tap|=Sur le dos, genoux en table au-dessus des hanches. Attends l’accord de ta sage-femme ou de ton médecin.|=Lie on your back, knees above your hips. Wait for your midwife or doctor to agree.
+belly-breathing|=Allongé sur le dos, genoux pliés, une main sur le ventre, l’autre sur la poitrine.|=Lie on your back, knees bent, one hand on your belly, the other on your chest.
+neck-curl-plate|=Allongé sur un banc, tête dans le vide, disque léger sur une serviette posée sur le front, tenu à deux mains.|=Lie on a bench with your head over the edge, a light plate on a towel on your forehead, held in both hands.
+neck-extension-plate|=À plat ventre sur un banc, tête dans le vide, disque léger derrière la tête, tenu à deux mains.|=Lie face down on a bench, head over the edge, light plate behind your head, held in both hands.
+leg-curl-lying-toes,leg-curl-lying-two-one,leg-curl-iso|=À plat ventre, genoux juste après le bord du coussin et en face de l’axe, boudin au-dessus des talons.|=Lie face down, knees just past the edge of the pad and level with the pivot, roller above your heels.
+leg-curl-seated-lean|=Assis, cuisses bloquées, genoux en face de l’axe, buste penché vers l’avant, mains sur les poignées.|=Sit with your thighs locked, knees level with the pivot, torso leaning forward, hands on the handles.
+rehab-calf-ecc-floor|=Debout, mains contre un mur. Monte sur deux pieds, puis redescends sur un seul en 3 secondes.|=Stand with your hands on a wall. Rise on both feet, then lower on one over 3 seconds.
+stretch-back-ball|=Ventre ou dos sur le ballon, pieds bien larges au sol, bras relâchés.|=Belly or back on the ball, feet wide on the floor, arms relaxed.
+band-press-kneel|=À genoux sur un tapis, dos à l’attache, une extrémité de l’élastique dans chaque main près de la poitrine.|=Kneel on a mat, back to the anchor, one end of the band in each hand by your chest.
+band-press-half-kneel|=Un genou au sol, l’autre pied devant, dos à l’attache, élastique tenu près de la poitrine.|=One knee down, the other foot forward, back to the anchor, band held by your chest.
 `
