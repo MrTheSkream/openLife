@@ -1,4 +1,4 @@
-import { memo, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
+import { Fragment, memo, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import type { Exercise, Muscle } from '@openlife/shared/schema.ts'
 import { around } from '../anim/frame.ts'
 import { bodyMap, muscleAt } from '../anim/map.ts'
@@ -59,9 +59,10 @@ export function BodyMap({ values, color = 'var(--hot)', onPick, picked, label, h
   const tap = (e: MouseEvent<SVGSVGElement>) => { const c = e.currentTarget.getScreenCTM(); if (!c || !onPick) return; const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(c.inverse()), m = (e.target as Element).getAttribute?.('data-m') as Muscle | null ?? muscleAt(q.x, q.y); if (m) onPick(m) }
   const key = (e: KeyboardEvent, m: Muscle) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick!(m) } }
   const draws = (arm: boolean) => zones.filter(z => z.arm === arm).map(z => { const v = Math.min(1, values[z.m] ?? 0), on = picked === z.m, first = !seen.has(z.m); seen.add(z.m)
-      return <path key={z.m + z.back} d={z.d} data-m={z.m} className={v || on ? 'z on' : 'z'} fill={on ? 'var(--act)' : hatch && v && v < 1 ? `url(#${id})` : color} fillOpacity={on || hatch && v ? 1 : v ? 0.3 + 0.7 * v : 0}
-        {...(onPick ? first ? { role: 'button', tabIndex: 0, 'aria-label': muscleName(z.m), 'aria-pressed': on || v > 0, onKeyDown: (e: KeyboardEvent) => key(e, z.m) } : { 'aria-hidden': true } : {})} /> })
-  return <svg viewBox="8 4 184 184" className="ch map" style={{ maxHeight: '21rem', ...(onPick ? { cursor: 'pointer' } : {}) }} role={onPick ? 'group' : 'img'} aria-label={label} onClick={onPick ? tap : undefined}>
+      // Its own light ground first: a pale colour over the dark shorts would look like another one.
+      return <Fragment key={z.m + z.back}>{(v > 0 || on) && <path d={z.d} fill="var(--fig)" pointerEvents="none" />}<path d={z.d} data-m={z.m} className={v || on ? 'z on' : 'z'} fill={on ? 'var(--act)' : hatch && v && v < 1 ? `url(#${id})` : color} fillOpacity={on || hatch && v ? 1 : v ? 0.3 + 0.7 * v : 0}
+        {...(onPick ? first ? { role: 'button', tabIndex: 0, 'aria-label': muscleName(z.m), 'aria-pressed': on || v > 0, onKeyDown: (e: KeyboardEvent) => key(e, z.m) } : { 'aria-hidden': true } : {})} /></Fragment> })
+  return <svg viewBox="10 1 180 185" className="ch map" style={{ maxHeight: '21rem', ...(onPick ? { cursor: 'pointer' } : {}) }} role={onPick ? 'group' : 'img'} aria-label={label} onClick={onPick ? tap : undefined}>
     {hatch && <pattern id={id} width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H3V3H0Z" fill={color} opacity=".28" /><path d="M0 1.5H3" stroke={color} strokeWidth="1.3" /></pattern>}
     <Art part="base" />{draws(false)}<Art part="lines" /><Art part="arms" />{draws(true)}</svg>
 }

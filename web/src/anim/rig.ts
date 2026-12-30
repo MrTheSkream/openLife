@@ -150,12 +150,14 @@ function outside(s: P, [e, h]: [P, P], side: number): [P, P] {
 /** Half an outline and its mirror. */
 const both = (a: number[]) => { let r = WHOLE.get(a); if (!r) { r = [...a]; for (let i = a.length - 2; i >= 0; i -= 2) r.push(-a[i]!, a[i + 1]!); WHOLE.set(a, r) } return r }, WHOLE = new Map<number[], number[]>()
 
+/** Seen from the front, a leg that is nearly straight is straight: the pixel or two left over would bow it. */
+const straight = (h: P, foot: P, l: [P, P]): [P, P] => { const d = Math.hypot(foot[0] - h[0], foot[1] - h[1]) / (TH + SH), k = smooth(d, 0.93, 0.975); return k ? [mid(l[0], mid(h, l[1], TH / (TH + SH)), k), l[1]] : l }
 export function drawFront(m: Move, p: Pose, lit: Lit, small: boolean, behind: boolean): Seg[] {
   const back: Seg[] = [], held: Seg[] = [], over: Seg[] = [], lift = p.hd ?? 0, B = behind ? BACK : FRONT, fist = grips(m)
   const ux = Math.sin(p.t * R), uy = -Math.cos(p.t * R), top = add(p.h, ux * T, uy * T)
   const S = [add(top, -uy * 17, ux * 17 + 3 - lift * 5), add(top, uy * 17, -ux * 17 + 3 - lift * 5)] as [P, P], H = [add(p.h, 9, 0), add(p.h, -9, 0)] as [P, P]
   const mirror = (q: P): P => [200 - q[0], q[1]], hands = [p.a, m.k.some(k => k.b) ? p.b! : mirror(p.a)] as [P, P], feet = [p.f, m.k.some(k => k.g) ? p.g! : mirror(p.f)] as [P, P]
-  const A = hands.map((h, i): [P, P] => i && p.b && p.el2 ? [p.el2, h] : p.el && !(i && p.b) ? [i ? mirror(p.el) : p.el, h] : outside(S[i]!, solve(S[i]!, h, UA, FA, (p.e ?? -1) * (i ? -1 : 1)), i ? -1 : 1)), L = feet.map((q, i): [P, P] => p.kl === 2 || p.kl === 1 && i ? [[H[i]![0] + (i ? -2 : 2), H[i]![1] + 42], [H[i]![0] + (i ? -2 : 2), H[i]![1] + 46]] : p.kl ? [add(H[i]!, 5, 12), q] : solve(H[i]!, q, TH, SH, i ? 1 : -1))
+  const A = hands.map((h, i): [P, P] => i && p.b && p.el2 ? [p.el2, h] : p.el && !(i && p.b) ? [i ? mirror(p.el) : p.el, h] : outside(S[i]!, solve(S[i]!, h, UA, FA, (p.e ?? -1) * (i ? -1 : 1)), i ? -1 : 1)), L = feet.map((q, i): [P, P] => p.kl === 2 || p.kl === 1 && i ? [[H[i]![0] + (i ? -2 : 2), H[i]![1] + 42], [H[i]![0] + (i ? -2 : 2), H[i]![1] + 46]] : p.kl ? [add(H[i]!, 5, 12), q] : straight(H[i]!, q, solve(H[i]!, q, TH, SH, i ? 1 : -1)))
   gear(m.p ?? [], back, held, over, { hand: A[0]![1], hand2: A[1]![1], sh: top, hip: p.h, kn: L[0]![0], an: L[0]![1], an2: L[1]![1], el: A[0]![0], el2: A[1]![0], kn2: L[1]![0], ux, uy, front: true, apart: m.k.some(k => !!k.b) })
   const legs = new Layer(lit, small), body = new Layer(lit, small), arms = new Layer(lit, small), grip = new Layer(lit, small)
   L.forEach(([k, a], i) => {
