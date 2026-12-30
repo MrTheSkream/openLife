@@ -57,6 +57,26 @@ test('the map has every muscle, on the right side, inside its box, and gives the
   expect(muscleAt(57, 53)).toBe('chest'); expect(muscleAt(100, 10)).toBeNull()
 })
 
+test('on the muscle map, no muscle covers another or leaves the body', () => {
+  type Poly = [number, number][]
+  const { zones, base, arms } = bodyMap()
+  const polys = (d: string): Poly[] => d.split('M').filter(Boolean).map(s => {
+    const n = s.replace(/[CZ]/g, ' ').trim().split(/\s+/).map(Number), out: Poly = []; let [x, y] = n as [number, number]
+    for (let i = 2; i + 5 < n.length; i += 6) { const [a, b, c, e, f, g] = n.slice(i, i + 6) as [number, number, number, number, number, number]
+      for (let k = 0; k < 8; k++) { const t = k / 8, u = 1 - t; out.push([u ** 3 * x + 3 * u * u * t * a + 3 * u * t * t * c + t ** 3 * f, u ** 3 * y + 3 * u * u * t * b + 3 * u * t * t * e + t ** 3 * g]) } [x, y] = [f, g] }
+    return out })
+  const inside = (p: Poly, x: number, y: number) => { let r = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [a, b] = p[i]!, [c, d] = p[j]!; if ((b > y) !== (d > y) && x < (c - a) * (y - b) / (d - b) + a) r = !r } return r }
+  const step = 0.25, trunk = base.filter(s => s.c === 'b').flatMap(s => polys(s.d)), limbs = arms.filter(s => s.c === 'b').flatMap(s => polys(s.d)), bad = new Map<string, number>(), add = (k: string) => bad.set(k, (bad.get(k) ?? 0) + step * step)
+  // The chest and the back run under the arm on purpose: muscles are compared with those of the same layer.
+  for (const back of [false, true]) for (const arm of [false, true]) {
+    const mine = zones.filter(z => z.back === back && z.arm === arm).flatMap(z => polys(z.d).map((p, i) => ({ k: `${z.m} ${i}`, p, x0: Math.min(...p.map(q => q[0])), x1: Math.max(...p.map(q => q[0])), y0: Math.min(...p.map(q => q[1])), y1: Math.max(...p.map(q => q[1])) }))), body = arm ? limbs : trunk
+    for (let x = back ? 150 : 50; x < (back ? 184 : 84); x += step) for (let y = 20; y < 186; y += step) {
+      const hit = mine.filter(z => x >= z.x0 && x <= z.x1 && y >= z.y0 && y <= z.y1 && inside(z.p, x, y)); if (!hit.length) continue
+      if (hit.length > 1) add(hit.map(z => z.k).join(' + ')); if (!body.some(p => inside(p, x, y))) add(`${hit[0]!.k} outside`) }
+  }
+  expect([...bad].filter(([, v]) => v > 0.2)).toEqual([])
+})
+
 test('the picture holds the whole body, in every pose of every move', async () => {
   const { around } = await import('../web/src/anim/frame.ts')
   for (const [k, m] of Object.entries(ALL_MOVES)) { const [x, y, w, h] = around(m).split(' ').map(Number) as [number, number, number, number]
