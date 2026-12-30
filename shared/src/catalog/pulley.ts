@@ -1,6 +1,7 @@
 // Cables, bands, plate-loaded and pin-loaded machines, landmine. See build.ts for how to read the table.
 export default `
 @chestCable|compound|chest|triceps,frontDelts|cable|w|cablePress||cable-press
+cable-press-tall|Développé à la poulie à genoux|Tall-kneeling cable chest press||s=triceps,frontDelts,abs a=cablePress+kneel
 cable-press-low|Développé debout, poulies basses|Low-to-high cable press|. one pause|p=chest,frontDelts s=triceps,abs a=cablePressLow
 cable-press-high|Développé debout, poulies hautes|High-to-low cable press|. one pause|s=triceps,frontDelts,abs a=cablePressHigh
 cable-press-lunge|Développé à la poulie avec fente|Cable lunge press||side p=chest,quads s=glutes,triceps,abs a=cablePressLunge
@@ -25,7 +26,7 @@ pulldown-mag|Tirage vertical, poignée épaisse à prise neutre|Thick neutral-gr
 pulldown-lean|Tirage vertical, buste penché en arrière|Lean-back pulldown|. pause|p=upperBack,lats s=biceps,rearDelts a=pulldownLean
 pulldown-standing|Tirage vertical debout, buste penché|Standing pulldown||s=biceps,upperBack,abs a=pulldownStand
 pulldown-kneeling|Tirage vertical à genoux|Kneeling pulldown|. one pause|s=biceps,upperBack,abs a=pulldownKneelCable
-pulldown-one-lat|Tirage vertical à un bras, coude vers la hanche|Single-arm lat pull-in|. pause half|side a=pulldownCrossOne g=lat-pulldown-one-arm
+pulldown-one-lat|Tirage vertical à un bras, coude vers la hanche|Single-arm lat pull-in|. pause|side a=pulldownCrossOne g=lat-pulldown-one-arm
 pulldown-one-floor|Tirage vertical à un bras, assis au sol|Seated floor single-arm pulldown||side a=pulldownFloor g=lat-pulldown-one-arm
 pulldown-alt|Tirage vertical en alternant les bras|Alternating pulldown||a=pulldownClose+alt g=lat-pulldown-one-arm
 pulldown-incline|Tirage vertical allongé sur banc incliné|Incline bench pulldown||e=cable,bench a=inclinePulldown

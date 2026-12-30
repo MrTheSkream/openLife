@@ -46,7 +46,7 @@ machine-lying-press|Développé couché à la machine|Lying machine chest press|
 @chestCable|compound|chest|triceps,frontDelts|cable|w|cablePress
 cable-press|Développé debout à la poulie|Standing cable chest press|. one alt split one+split pause|s=triceps,frontDelts,abs
 cable-press-seated|Développé assis à la poulie|Seated cable chest press|. one alt pause|e=cable,bench a=machinePress+rear
-cable-press-kneeling|Développé à la poulie en chevalier servant|Half-kneeling cable chest press|one tall|s=triceps,frontDelts,abs a=cablePressHalf
+cable-press-kneeling|Développé à la poulie en chevalier servant|Half-kneeling cable chest press|one|s=triceps,frontDelts,abs a=cablePressHalf
 cable-bench-press|Développé couché à la poulie|Cable bench press|. one pause alt|e=cable,bench a=dbBench+lowRear
 cable-incline-press|Développé incliné à la poulie|Incline cable press|. one pause alt|p=chest,frontDelts s=triceps e=cable,bench a=dbIncline+lowRear
 band-press|Développé debout à l’élastique|Standing band chest press|. one alt split one+split one+half tall|e=band m=r a=cablePress+bandRear

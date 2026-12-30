@@ -228,7 +228,7 @@ roll-lat|Sur le côté, rouleau sous l’aisselle, bras tendu devant toi.|On you
 ball-foot|Debout ou assis, balle sous la plante du pied.|Standing or sitting, ball under the arch of your foot.
 ball-chest|Face au mur, balle sous la clavicule, jamais sur l’os.|Face a wall, ball below your collarbone, never on the bone.
 ball-upper-back|Dos au mur, balle entre l’omoplate et la colonne, jamais sur la colonne.|Back to a wall, ball between shoulder blade and spine, never on the spine.
-~tempo|Descends en 3 à 5 secondes en comptant, puis remonte à vitesse normale. Prends 10 à 20 % de moins.|Take 3 to 5 seconds to lower, counting, then come up at normal speed. Use 10 to 20% less.
+~tempo|Freine 3 à 5 secondes pendant que la charge ou le corps redescend, puis repars à vitesse normale. Prends 10 à 20 % de moins.|Take 3 to 5 seconds while the weight or your body comes down, then go at normal speed. Use 10 to 20% less.
 ~half1|Une répétition compte ainsi : le mouvement complet, la moitié du chemin, puis de nouveau jusqu’au bout.|One rep goes like this: the full movement, half of the way back, then all the way again.
 ~top|Travaille seulement dans la moitié haute du mouvement, sans élan.|Work only in the upper half of the movement, without momentum.
 ~bot|Travaille seulement dans la moitié basse du mouvement, là où le muscle est étiré.|Work only in the lower half of the movement, where the muscle is stretched.

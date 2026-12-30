@@ -15,7 +15,6 @@ kb-swing-heavy|Swing lourd, kettlebell à hauteur de taille|Heavy low kettlebell
 db-swing-one|Swing à l’haltère à un bras|One-arm dumbbell swing||side e=dumbbell a=swing+db+one g=db-swing
 plate-swing|Swing au disque|Plate swing||e=plate a=swing+plate
 sandbag-swing|Swing au sandbag|Sandbag swing||e=sandbag a=swing+sand
-landmine-swing|Swing à la landmine|Landmine swing||h=landmineRot e=landmine,barbell p=glutes,obliques s=hamstrings,abs a=landmineRot g=landmine-rotation
 @clean|power|glutes,hamstrings|traps,quads,biceps,abs|kettlebell|w|kbClean
 kb-clean-one|Épaulé au kettlebell à un bras|Single-arm kettlebell clean|. dead alt=kb-clean-hand pause|side
 kb-clean-bottoms-up|Épaulé, kettlebell à l’envers|Bottoms-up kettlebell clean||side s=forearms,traps,abs a=kbCleanUp

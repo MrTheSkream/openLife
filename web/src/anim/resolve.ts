@@ -41,6 +41,8 @@ function apply(m: Move, w: string): Move {
   // Something held in one hand only stays in that hand.
   const solo = p.some(x => 'one' in x && x.one), mark = (l: Prop[]) => solo ? l.map(x => inHand(x) || line(x) ? { ...x, one: true } as Prop : x) : l
   if (m.onHips && ['bar', 'db1', 'band'].includes(w)) return { ...m, p: [...p, w === 'bar' ? { k: 'bar', at: 'hips', r: 15 } : ON[w === 'band' ? 'hipBand' : 'hipDb']!] }
+  // Safety bar, cambered bar… : the bar is already on the back or in the elbows.
+  if (w === 'bar' && p.some(x => x.k === 'bar' && x.at)) return m
   if (w === 'db1' && p.some(x => x.k === 'bar' && x.at === 'hips')) return apply(m, 'hipDb')
   if (HAND[w]) {
     const rest = p.filter(x => !inHand(x) && !line(x) && !(w === 'none' && (x.k === 'cable' || x.k === 'skip')))
