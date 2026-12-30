@@ -176,7 +176,7 @@ rehab-step-tap|Descente d’une petite marche, talon effleuré|Heel tap step-dow
 rehab-decline-squat|Squat sur une jambe, plan incliné|Single-leg decline squat|. |h=singleSquat t=compound p=quads s=glutes e=other,bodyweight a=declineSquat
 rehab-decline-squat-two|Squat sur plan incliné|Decline board squat||h=airSquat both t=compound p=quads s=glutes e=other,bodyweight a=airSquat+heels g=rehab-decline-squat
 rehab-hip-abd-iso|Poussée de la cuisse contre un mur|Standing wall hip abduction hold||h=isoPush t=hold m=t p=abductors s=glutes a=wallAbd
-rehab-clam-iso|Genoux ouverts contre sangle|Isometric clamshell||h=isoPush both t=hold m=t p=abductors,glutes e=band a=gluteBridgeHold+kneeBand2
+rehab-clam-iso|Genoux ouverts contre sangle|Isometric clamshell||h=isoPush both t=hold m=t p=abductors,glutes e=band a=gluteBridgeHold+kneeBand
 rehab-bridge-band-march|Pont fessier et montées de genou avec élastique|Banded bridge march||h=gluteBridge both p=glutes,abductors s=hamstrings,abs e=band a=gluteBridgeMarch+kneeBand
 rehab-hip-ir|Rotation interne de hanche assis à l’élastique|Seated band hip internal rotation||p=abductors s=- e=band,bench a=seatHipRot+feetBand
 rehab-hip-er|Rotation externe de hanche assis à l’élastique|Seated band hip external rotation||p=glutes s=- e=band,bench a=seatHipRot+feetBand

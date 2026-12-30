@@ -18,7 +18,11 @@ type O = Partial<Pose>
 // Poses made to be seen from the front or from above say so themselves.
 const FRONT = new WeakSet<Pose>(), ABOVE = new WeakSet<Pose>(), tag = (w: WeakSet<Pose>, p: Pose) => { w.add(p); if (w === ABOVE) FRONT.add(p); return p }
 export const front = (a: P, o: O = {}): Pose => tag(FRONT, facing(a, o)), sitF = (a: P, o: O = {}): Pose => tag(FRONT, sitting(a, o)), above = (a: P, o: O = {}): Pose => tag(ABOVE, over(a, o)), top = (a: P, o: O = {}): Pose => tag(ABOVE, { h: [100, 98], t: 0, a, f: [108, 180], e: 1, ...o })
-export const mv = (p: Prop[], k: Pose[], o: Partial<Move> = {}): Move => ({ ...(p.length ? { p } : {}), ...(k.some(x => FRONT.has(x)) ? { v: 'front' as const } : {}), ...(k.some(x => ABOVE.has(x)) ? { top: true } : {}), k, ...o })
+export const mv = (p: Prop[], k: Pose[], o: Partial<Move> = {}): Move => {
+  const v = o.v ?? (k.some(x => FRONT.has(x)) ? 'front' : undefined), m = (q: P): P => [200 - q[0], q[1]], [arms, feet] = [k.some(x => x.b), k.some(x => x.g)]
+  // Facing us, a pose that says nothing of the other side is symmetrical, even next to one that is not.
+  return { ...(p.length ? { p } : {}), ...(v ? { v } : {}), ...(k.some(x => ABOVE.has(x)) ? { top: true } : {}), k: v !== 'front' ? k : k.map(x => ({ ...x, ...(arms && !x.b ? { b: m(x.a), ...(x.el ? { el2: m(x.el) } : {}) } : {}), ...(feet && !x.g ? { g: m(x.f) } : {}) })), ...o }
+}
 export const to = (m: Move, f: (x: Pose, i: number) => O, o: Partial<Move> = {}): Move => ({ ...m, ...o, k: m.k.map((x, i) => ({ ...x, ...f(x, i) })) })
 export const add = (m: Move, ...p: Prop[]): Move => ({ ...m, p: [...(m.p ?? []), ...p] }), rev = (m: Move): Move => ({ ...m, k: [...m.k].reverse() }), only = (m: Move, ...i: number[]): Move => ({ ...m, k: i.map(j => m.k.at(j)!) })
 export const still = (p: Pose, dy = 1): Pose[] => [p, { ...p, h: [p.h[0], p.h[1] + dy] }], keep = (p: Prop[], x: Pose, o: Partial<Move> = {}): Move => mv(p, still(x), { s: 2, ...o })
