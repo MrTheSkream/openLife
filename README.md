@@ -36,7 +36,7 @@ Most people who look after themselves end up with one app for meals, one for the
 ## Features
 
 ### Food
-- 3,400 everyday foods in French and English with up to 30 nutrients, from the official French table (Ciqual 2025)
+- 13,700 foods in French and English with up to 30 nutrients, from five official tables, all searchable offline. The 3,400 everyday foods of the French table (Ciqual 2025) come first, then Switzerland, Canada, the United Kingdom and the United States for the rest of the world's dishes. Each food says [where its values come from](docs/FOODS.md)
 - Branded products and barcode scanner through Open Food Facts, with Nutri-Score, NOVA and allergen warnings
 - Type or say a meal in plain words: "two eggs, 150 g of potatoes and half a courgette"
 - Your own tables of foods, or one shared with everybody on the server
@@ -154,6 +154,7 @@ TypeScript everywhere, so a calculation is written once and gives the same resul
 ## Credits
 
 - Foods: **Ciqual 2025**, Anses, CC BY 4.0 ([doi 10.5281/zenodo.17550133](https://doi.org/10.5281/zenodo.17550133)), and [Open Food Facts](https://openfoodfacts.org), ODbL
+- More foods, details in [docs/FOODS.md](docs/FOODS.md): **Canadian Nutrient File 2026**, Health Canada. Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). **Swiss Food Composition Database 7.1**, Federal Food Safety and Veterinary Office. **CoFID 2021**, Office for Health Improvement and Disparities. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). **FoodData Central**, U.S. Department of Agriculture, public domain (CC0)
 - Caffeine per drink and daily guide: figures from the EFSA opinion on the safety of caffeine, 2015. Other usual values of drinks were entered by us
 - Fonts: Bricolage Grotesque and Figtree, OFL. Icons: Lucide, ISC. Barcode reading: zxing-wasm, MIT
 

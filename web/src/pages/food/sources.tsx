@@ -4,7 +4,7 @@ import type { CatalogRow } from '@openlife/shared/foods.ts'
 import type { Nutrient } from '@openlife/shared/schema.ts'
 import { AVOID, sourcesOf, type Avoid, type Source } from '@openlife/shared/sources.ts'
 import { setProfile, slotsOf, useProfile, useSource, useToday } from '../../lib/derive.ts'
-import { foodById, loadCatalog, type Hit } from '../../lib/foods.ts'
+import { foodById, loadEveryday, type Hit } from '../../lib/foods.ts'
 import { L, fmt, getLang } from '../../lib/i18n.ts'
 import { buzz } from '../../lib/native.ts'
 import { add, get, list, remove, save } from '../../lib/store.ts'
@@ -17,13 +17,13 @@ const avoidName = (a: Avoid) => ({ meat: L('Viande', 'Meat'), fish: L('Poisson e
 /** Best sources of one nutrient for a usual portion: what the person already eats first, then everyday foods. */
 export function Sources({ k, target, unit }: { k: Nutrient, target: number, unit: string }) {
   const s = useSource(), p = useProfile(), today = useToday(), slots = slotsOf(p), [rows, setRows] = useState<CatalogRow[] | null>(null), [bad, setBad] = useState(false), [more, setMore] = useState(false), [pick, setPick] = useState<{ f: Hit, g?: number | undefined } | null>(null), { toast } = useUi()
-  useEffect(() => { loadCatalog().then(setRows, () => setBad(true)) }, [])
+  useEffect(() => { loadEveryday().then(setRows, () => setBad(true)) }, [])
   if (bad) return <p className="soft">{L('La table des aliments n’est pas encore sur cet appareil. Réessaie avec du réseau.', 'The food table is not on this device yet. Try again with a network.')}</p>
   if (!rows) return <p className="soft">…</p>
   const r = sourcesOf(k, { rows, diary: s.diary.map(d => d.data), today, target, lang: getLang(), allergens: p.allergens, avoid: p.avoid, food: id => get('food', id) }), slot = guessSlot(slots), where = slots.find(x => x.id === slot)!.name
   const log = (x: Source) => { const { date: _, slot: __, ...e } = x.entry; buzz(); toast(L(`Ajouté (${where}) : ${x.name}`, `Added (${where}): ${x.name}`), save(logEdits({ date: today, slot }, today, [e]))) }
   const buy = (x: Source) => { if (list('shopping').some(i => !i.data.checked && i.data.name === x.shop)) return toast(L('Déjà sur ta liste de courses', 'Already on your shopping list')); const id = add('shopping', { name: x.shop }); buzz(); toast(L(`${x.shop} : sur ta liste de courses`, `${x.shop}: on your shopping list`), () => void remove('shopping', id)) }
-  const line = (x: Source) => <div className="item" key={x.key} style={{ gap: '.3rem', paddingRight: '.4rem' }}><button type="button" className="t" onClick={() => { const f = x.foodId && foodById(x.foodId); if (f) setPick({ f, g: x.g }); else log(x) }}>{x.name}<small className="tn">{[x.g != null && U.amount(x.g, x.entry.ml != null), `${fmt(x.value, x.value < 10 ? 1 : 0)} ${unit}`].filter(Boolean).join(' · ')}</small></button><b className="tn">{Math.round(x.share * 100)} %</b><Icon label={`${L('Acheter', 'Buy')} ${x.name}`} onClick={() => buy(x)}><ShoppingBasket size={20} className="soft" /></Icon><Icon label={`${L('Ajouter', 'Add')} ${x.name}`} onClick={() => log(x)}><Plus color="var(--food)" /></Icon></div>
+  const line = (x: Source) => <div className="item" key={x.key} style={{ gap: '.3rem', paddingRight: '.4rem' }}><button type="button" className="t" onClick={async () => { const f = x.foodId && await foodById(x.foodId); if (f) setPick({ f, g: x.g }); else log(x) }}>{x.name}<small className="tn">{[x.g != null && U.amount(x.g, x.entry.ml != null), `${fmt(x.value, x.value < 10 ? 1 : 0)} ${unit}`].filter(Boolean).join(' · ')}</small></button><b className="tn">{Math.round(x.share * 100)} %</b><Icon label={`${L('Acheter', 'Buy')} ${x.name}`} onClick={() => buy(x)}><ShoppingBasket size={20} className="soft" /></Icon><Icon label={`${L('Ajouter', 'Add')} ${x.name}`} onClick={() => log(x)}><Plus color="var(--food)" /></Icon></div>
   return <>
     <p className="soft">{L(`Où en trouver : la part de ton repère (${fmt(target, 1)} ${unit}) dans une portion habituelle.`, `Where to find it: the share of your reference (${fmt(target, 1)} ${unit}) in a usual portion.`)}</p>
     {r.mine.length > 0 && <><h3 className="sec">{L('Dans ce que tu manges déjà', 'In what you already eat')}</h3><div className="list">{r.mine.slice(0, more ? 20 : 5).map(line)}</div></>}

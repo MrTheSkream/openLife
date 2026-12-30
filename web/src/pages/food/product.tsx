@@ -1,5 +1,6 @@
 import { Barcode, Camera, Pencil, Sparkles, Star } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { CREDITS } from '@openlife/shared/foods.ts'
 import { copyFood, fillGaps, gapsOf, per100From } from '@openlife/shared/complete.ts'
 import { energyFromMacros, scale } from '@openlife/shared/nutrition.ts'
 import { newId, type Food, type Nutrient, type Nutrients } from '@openlife/shared/schema.ts'
@@ -36,7 +37,7 @@ export function Portion({ f, grams, t, left, onClose, onPick }: { f: Hit, grams?
     <div className="chips">{f.portions.map(x => <Chip key={x.name + x.g} on={g === x.g} onClick={() => setG(x.g)}>{x.name} ({U.amount(x.g, f.liquid)})</Chip>)}{(f.liquid && U.imperial('ml') ? glasses(units()) : [50, 100, 150, 200]).filter(x => !f.portions.some(y => y.g === x)).map(x => <Chip key={x} on={g === x} onClick={() => setG(x)}>{U.amount(x, f.liquid)}</Chip>)}</div>
     <div className="tiles" style={{ gridTemplateColumns: 'repeat(4,1fr)', gap: '.4rem', textAlign: 'center' }}>{([['energy', U.kcal.u()], ['protein', L('prot.', 'prot.')], ['carbs', L('gluc.', 'carbs')], ['fat', L('lip.', 'fat')]] as const).map(([k, l]) => <div key={k}><div className="num" style={{ fontSize: '1.35rem' }}>{n[k] == null ? '?' : APPROX(f, k) + (k === 'energy' ? U.kcal.n(n[k]) : fmt(n[k]!, 1))}</div><small className="soft">{l}</small></div>)}</div>
     {left != null && <p className="tn" role="status">{left - (n.energy ?? 0) >= 0 ? L(`Après ça, il te restera ${U.kcal.s(left - (n.energy ?? 0))}.`, `After this you will have ${U.kcal.s(left - (n.energy ?? 0))} left.`) : L(`Après ça, tu seras ${U.kcal.s((n.energy ?? 0) - left)} au-dessus.`, `After this you will be ${U.kcal.s((n.energy ?? 0) - left)} over.`)}</p>}
-    <p className="small soft">{f.source === 'ciqual' ? 'Ciqual 2025, Anses' : f.source === 'off' ? 'Open Food Facts' : f.from ? `${L('Table', 'Table')} : ${f.from}` : L('Ton aliment', 'Your food')}{f.nova ? ` · NOVA ${f.nova}` : ''}{f.nutriScore ? ` · Nutri-Score ${f.nutriScore.toUpperCase()}` : ''}{f.filled?.length ? ` · ≈ ${L('valeurs complétées', 'completed values')}` : ''}</p>
+    <p className="small soft">{CREDITS[f.source ?? ''] ? CREDITS[f.source!]![getLang()] : f.source === 'off' ? 'Open Food Facts' : f.from ? `${L('Table', 'Table')} : ${f.from}` : L('Ton aliment', 'Your food')}{f.nova ? ` · NOVA ${f.nova}` : ''}{f.nutriScore ? ` · Nutri-Score ${f.nutriScore.toUpperCase()}` : ''}{f.filled?.length ? ` · ≈ ${L('valeurs complétées', 'completed values')}` : ''}</p>
     {gaps.length > 0 && <div className="row between"><span className="small soft grow">{L('Non indiqué', 'Not stated')} : {gaps.map(k => nutrientLabel(k).replace(/ \(.*/, '').toLowerCase()).join(', ')}</span><Btn sm onClick={() => setEdit('copy')}>{L('Compléter une copie', 'Complete a copy')}</Btn></div>}
     <Btn k="p" wide onClick={log}>{onPick || t.plan != null || t.date <= today ? L('Ajouter', 'Add') : L('Prévoir', 'Plan')}</Btn>
   </Sheet>

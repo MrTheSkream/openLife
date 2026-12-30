@@ -1,0 +1,2061 @@
+11-001 Arrow-root (fécule de maranta)
+11-003 Orge perlé, cuit à l'eau
+11-006 Sarrasin, graines décortiquées
+11-011 Farine de maïs, tamisée
+11-016 Farine de millet des oiseaux
+11-023 Sagou, cru
+11-1000 Farce à la sauge et à l'oignon, maison
+11-1005 Cake aux fruits, riche, maison
+11-1007 Tarte aux fruits couverte d'une pâte, maison
+11-1008 Tourte aux fruits, pâte dessus et dessous, maison
+11-1009 Petits pains briochés aux raisins de Corinthe
+11-1010 Pâte brisée complète, crue, maison
+11-1011 Pizza au poisson, à emporter
+11-1012 Pizza au poulet
+11-1013 Pizza jambon et ananas
+11-1014 Pizza végétarienne
+11-1015 Pizza à la viande
+11-1016 Fond de pizza, cru
+11-1017 Pâte brisée, crue, maison
+11-1019 Céréales du petit-déjeuner, anneaux multicéréales, enrichies
+11-1020 Crumble aux fruits, du commerce
+11-1021 Pudding éponge (sponge pudding), en conserve
+11-1022 Christmas pudding, du commerce
+11-1023 Chips de crevettes, à emporter
+11-1024 Tarte aux pommes couverte d'une pâte, maison
+11-1025 Tourte aux pommes, pâte dessus et dessous, maison
+11-1026 Tarte aux pommes couverte d'une pâte complète, maison
+11-1027 Tourte aux pommes, pâte complète dessus et dessous, maison
+11-1028 Tarte Bakewell (amande et confiture), maison
+11-1030 Bannock (galette écossaise) à la farine d'orge, maison
+11-1034 Biscuits complets, maison
+11-1035 Biscuits sablés à l'avoine (melting moments), maison
+11-1036 Tuiles au gingembre (brandy snaps), maison
+11-1037 Pudding au pain et au beurre, maison
+11-1038 Pudding au pain, maison
+11-1041 Carrot cake avec glaçage, maison
+11-1043 Chelsea buns (brioches roulées aux raisins), maison
+11-1044 Cake aux cerises, maison
+11-1045 Amidon de maïs (Maïzena)
+11-1046 Gâteau au chocolat, sans garniture, maison
+11-1047 Gâteau au chocolat, crème au beurre, maison
+11-1048 Pâte à choux, crue, maison
+11-1049 Pâte à choux, cuite, maison
+11-1050 Choux à la crème, maison
+11-1051 Christmas pudding, maison
+11-1052 Pâte brisée, cuite, maison
+11-1053 Gâteau à la noix de coco, maison
+11-1056 Crumble aux fruits, maison
+11-1057 Crumble avec garniture aux fruits en conserve, maison
+11-1058 Tarte à la crème aux œufs (custard tart), maison
+11-1060 Biscuits à l'avoine à demi enrobés de chocolat
+11-1064 Éclairs au chocolat, frais, maison
+11-1065 Eve's pudding (pommes et génoise), maison
+11-1066 Fond de tarte en pâte brisée, maison
+11-1067 Fond de génoise, maison
+11-1069 Tarte aux fruits, pâte brisée, maison
+11-1070 Génoise garnie de fruits, maison
+11-1071 Flapjacks (barres d'avoine au sirop), maison
+11-1072 Cake aux fruits à la farine complète, maison
+11-1073 Tourte au cassis, pâte dessus et dessous, maison
+11-1074 Tourte au cassis, pâte complète, maison
+11-1075 Tarte aux fruits couverte d'une pâte complète, maison
+11-1076 Tourte aux fruits, pâte complète dessus et dessous, maison
+11-1081 Gulab jamun, maison
+11-1083 Gulab jamun, du commerce
+11-1084 Hot cross buns (brioches de Pâques), maison
+11-1085 Tartelettes à la confiture, maison
+11-1086 Tartelettes à la confiture, pâte complète, maison
+11-1088 Jalebi, maison
+11-1090 Lardy cake (gâteau au saindoux et raisins), maison
+11-1092 Mince pies (tartelettes de Noël aux fruits secs), maison
+11-1093 Tarte au mincemeat (fruits secs épicés), maison
+11-1094 Muffins aux pépites de chocolat, maison
+11-1095 Muffins au son, maison
+11-1096 Nouilles aux œufs sautées aux oignons nouveaux, maison
+11-1097 Queen of puddings (pudding meringué à la confiture), maison
+11-1100 Galettes d'avoine (oatcakes), maison
+11-1101 Pakoras, maison
+11-1103 Crêpes salées à la farine complète et au lait entier, maison
+11-1104 Paratha, maison
+11-1105 Pinni (sucrerie indienne), maison
+11-1106 Porridge au lait et à l'eau
+11-1107 Porridge à l'eau
+11-1108 Porridge au lait entier
+11-1109 Rock cakes (petits gâteaux aux raisins), maison
+11-1111 Baba au rhum, maison
+11-1112 Scones au fromage, maison
+11-1113 Scones aux pommes de terre, maison
+11-1114 Scones complets, maison
+11-1115 Scones complets aux fruits, maison
+11-1116 Pancakes écossais, maison
+11-1117 Pain au bicarbonate (soda bread), farine blanche, maison
+11-1118 Génoise à la crème au beurre, maison
+11-1119 Pudding éponge (sponge pudding), maison
+11-1120 Pudding éponge aux fruits secs, maison
+11-1121 Pudding éponge à la confiture ou à la mélasse, maison
+11-1122 Spotted dick (pudding aux raisins), maison
+11-1123 Tartelettes aux fraises, maison
+11-1124 Pudding à la graisse de bœuf (suet pudding), maison
+11-1125 Gâteau roulé, maison
+11-1126 Tarte à la mélasse (treacle tart), maison
+11-1127 Brownies au chocolat, maison
+11-1128 Flapjacks (barres d'avoine) enrobés de chocolat
+11-1129 Pâtes blanches sèches, cuites à l'eau
+11-1131 Welsh cakes (galettes galloises aux raisins), maison
+11-1132 Cheesecake gallois, maison
+11-1134 Crackers complets, maison
+11-1136 Pain bis, grillé
+11-1137 Pain de mie blanc, frit à l'huile de colza
+11-1138 Poudre pour crème anglaise (custard)
+11-1139 Pâte feuilletée, cuite, maison
+11-1140 Pâte feuilletée, crue, maison
+11-1142 Crêpes sucrées au lait entier, maison
+11-1143 Crêpes sucrées au lait demi-écrémé, maison
+11-1144 Petits pains bis croustillants
+11-1146 Yorkshire pudding au lait entier
+11-230 Pâtisseries indiennes
+11-444 Riz cantonais (riz frit aux œufs), à emporter
+11-450 Pâtes fraîches nature, cuites
+11-459 Chapatis préparés sans matière grasse
+11-462 Pain au malt et aux fruits secs
+11-526 Entremets au chocolat, surgelé
+11-527 Gâteau fondant au chocolat (fudge cake)
+11-530 Entremets aux fruits, surgelé
+11-532 Génoise crème et confiture, surgelée
+11-717 Pâtes colorées et aromatisées, sèches, crues
+11-719 Nouilles aux œufs, sèches, crues
+11-720 Pâtes fusilli, cuites à l'eau
+11-722 Spaghettis, cuits à l'eau
+11-723 Spaghettis complets, cuits à l'eau
+11-724 Nouilles aux œufs moyennes, cuites à l'eau
+11-725 Vermicelles de riz fins, cuits à l'eau
+11-727 Tagliatelles fraîches aux œufs, cuites à l'eau
+11-728 Pâtes fraîches farcies au fromage, cuites à l'eau
+11-729 Pâtes fraîches farcies au fromage et à la tomate, cuites à l'eau
+11-730 Pâtes fraîches farcies aux champignons, cuites à l'eau
+11-731 Pâtes fraîches farcies aux légumes verts et au fromage, cuites à l'eau
+11-732 Pâtes fraîches farcies à la viande, cuites à l'eau
+11-734 Préparation pour pâtes en sauce, sèche
+11-735 Spaghettis à la sauce tomate, en conserve
+11-736 Raviolis à la viande, sauce tomate, en conserve
+11-737 Muffins au chocolat, du commerce
+11-738 Muffins sans chocolat, du commerce
+11-739 Génoises à l'orange nappées de chocolat (Jaffa cakes)
+11-740 Barres de gâteau au chocolat
+11-742 Corn flakes, enrichis
+11-745 Corn flakes, non enrichis
+11-746 Corn flakes au miel et aux noix, enrichis
+11-749 Corn flakes glacés au sucre, enrichis
+11-750 Riz soufflé croustillant, enrichi
+11-753 Riz soufflé au chocolat, enrichi
+11-755 Anneaux de céréales au miel, enrichis
+11-756 Blé soufflé, non enrichi
+11-760 Pétales de blé malté, enrichis
+11-761 Céréales de blé malté, enrichies
+11-762 Céréales de blé et multicéréales au chocolat, enrichies
+11-763 Pétales de son, enrichis
+11-767 Céréales au son, enrichies
+11-773 Biscuits de blé complet type Weetabix, enrichis
+11-774 Biscuits de blé complet type Weetabix, non enrichis
+11-775 Blé filamenté (shredded wheat), non enrichi
+11-777 Blé filamenté aux fruits, non enrichi
+11-778 Blé filamenté au miel et aux noix
+11-780 Muesli suisse, non enrichi
+11-781 Muesli suisse sans sucre ni sel ajoutés
+11-788 Flocons d'avoine pour porridge
+11-789 Porridge au lait demi-écrémé
+11-792 Porridge instantané nature, sec, enrichi
+11-793 Porridge instantané nature, préparé au lait demi-écrémé
+11-795 Porridge instantané aromatisé, préparé au lait demi-écrémé
+11-796 Biscuits sablés sucrés
+11-797 Biscuits secs peu sucrés
+11-798 Biscuits au gingembre
+11-799 Biscuits digestive, nature
+11-800 Gaufrettes à glace, non fourrées
+11-801 Biscuits secs, allégés en matières grasses
+11-802 Shortbread (sablé écossais)
+11-804 Biscuits fourrés à la confiture
+11-805 Biscuits fourrés à la figue
+11-806 Biscuits sablés à demi enrobés de chocolat
+11-807 Biscuits digestive à demi enrobés de chocolat
+11-808 Biscuits glacés au sucre
+11-809 Biscuits entièrement enrobés de chocolat
+11-810 Biscuits à la crème, entièrement enrobés de chocolat
+11-811 Biscuits à la guimauve, entièrement enrobés de chocolat
+11-812 Gaufrette enrobée de chocolat
+11-813 Biscuits fourrés à la crème
+11-815 Cookies aux pépites de chocolat
+11-816 Cookies aux pépites de chocolat, à l'américaine
+11-818 Barres de céréales aux fruits ou fruits à coque, avec chocolat
+11-819 Barres de céréales aux fruits ou fruits à coque, sans chocolat
+11-820 Crackers (cream crackers)
+11-821 Biscuits apéritif au fromage
+11-822 Pain croustillant suédois au seigle
+11-823 Galettes d'avoine (oatcakes), nature
+11-824 Torsades au fromage
+11-825 Mini-toasts grillés
+11-826 Gressins, nature
+11-828 Petits pains au lait glacés au sucre
+11-830 Gâteau au chocolat fourré et glacé
+11-831 Génoise confiture et crème au beurre
+11-832 Génoise au glaçage fondant
+11-833 Cake quatre-quarts
+11-834 Gâteau roulé fourré et enrobé de chocolat
+11-835 Gâteau Battenberg (damier à la pâte d'amande)
+11-836 Carrot cake glacé, du commerce
+11-837 Millionaire's shortbread (sablé caramel et chocolat)
+11-838 Eccles cakes (feuilletés aux raisins)
+11-839 Petits gâteaux glacés individuels
+11-840 Gâteaux allégés
+11-841 Viennoiserie danoise
+11-842 Baklava
+11-843 Pâtisseries fourrées à la crème
+11-844 Éclairs au chocolat fourrés à la crème, du commerce
+11-845 Tartelettes Bakewell glacées
+11-846 Tartelettes à la confiture, du commerce
+11-847 Tourte aux fruits individuelle
+11-848 Mince pies (tartelettes de Noël aux fruits secs), du commerce
+11-849 Beignets à la confiture
+11-850 Donuts glacés
+11-851 Pâte brisée du commerce, crue
+11-852 Pâte feuilletée du commerce, crue
+11-853 Pâte brisée du commerce, cuite
+11-854 Pâte feuilletée du commerce, cuite
+11-855 Pâte filo, crue
+11-856 Pâte filo, cuite
+11-858 Riz basmati blanc, cuit
+11-859 Riz basmati étuvé, cru
+11-860 Riz basmati étuvé, cuit
+11-861 Riz blanc long grain, cru
+11-863 Riz blanc long grain étuvé, cru
+11-864 Riz blanc long grain étuvé, cuit
+11-866 Riz basmati complet, cru
+11-867 Riz basmati complet, cuit
+11-869 Riz complet, cuit à l'eau
+11-870 Riz complet étuvé, cru
+11-871 Riz complet étuvé, cuit
+11-873 Riz sauvage, cuit à l'eau
+11-874 Riz thaï parfumé, cru
+11-875 Riz thaï parfumé, cuit
+11-878 Riz arborio à risotto, cru
+11-879 Riz arborio à risotto, cuit
+11-880 Riz cuisiné aromatisé (poulet, bœuf, légumes), sec
+11-881 Riz cuisiné aromatisé (poulet, bœuf, légumes), cuit
+11-884 Riz précuit nature, réchauffé
+11-885 Riz cantonais précuit, réchauffé
+11-886 Farine de blé blanche ordinaire
+11-887 Farine à pain blanche (blé de force)
+11-889 Farine de blé complète
+11-890 Farine à pain complète (blé de force)
+11-892 Farine de blé bise
+11-893 Farine à pain bise (blé de force)
+11-894 Farine à chapati, blanche
+11-895 Farine à chapati, bise
+11-896 Farine de pois chiche (gram)
+11-898 Farine de soja
+11-901 Couscous nature, cru
+11-902 Couscous nature, cuit
+11-903 Semoule, crue
+11-905 Polenta hydratée
+11-907 Germe de blé
+11-910 Naan peshwari (fruits secs et noix de coco)
+11-911 Puri (pain indien frit), maison
+11-912 Paratha au radis (mooli paratha), maison
+11-913 Gajar halwa (dessert indien à la carotte)
+11-915 Seviyan (vermicelles sucrés au lait), maison
+11-916 Biscottes sucrées (cake rusks)
+11-919 Strudel aux fruits, surgelé
+11-920 Tourte aux pommes, garniture épaisse, du commerce
+11-921 Tourte aux pommes, du commerce
+11-922 Crêpes pour canard laqué, sans garniture
+11-923 Pain blanc croustillant (bloomer), non tranché
+11-925 Tortilla de blé, souple
+11-937 Pain à l'ail et aux herbes
+11-938 Muesli croustillant (granola), sans fruits à coque
+11-939 Muesli croustillant (granola), avec fruits à coque
+11-941 Nouilles aux œufs fines, cuites à l'eau
+11-942 Nouilles aux œufs épaisses, cuites à l'eau
+11-947 Pain aux graines
+11-948 Petits pains aux raisins de Corinthe, grillés
+11-951 Bannock (galette écossaise) à la farine de blé, maison
+11-952 Biscuits au gingembre, maison
+11-954 Macaronis au fromage (mac and cheese), maison
+11-955 Sandwich bacon, laitue et tomate (BLT), pain blanc
+11-957 Génoise sans matière grasse, maison
+11-958 Scones nature, maison
+11-959 Crêpes salées au lait demi-écrémé, maison
+11-960 Yorkshire pudding au lait demi-écrémé, maison
+11-961 Pâte brisée complète, cuite, maison
+11-963 Sandwich cheddar et pickles, pain blanc
+11-964 Sandwich poulet crudités, pain blanc
+11-965 Sandwich jambon crudités, pain blanc
+11-966 Sandwich œuf mayonnaise, pain blanc
+11-967 Sandwich thon mayonnaise, pain blanc
+11-968 Riz pilaf nature, maison
+11-969 Pain ciabatta
+11-970 Bagels nature
+11-972 Pain de blé malté
+11-974 Pain pita blanc
+11-975 Pain au germe de blé
+11-976 Pain de mie blanc, style danois
+11-977 Pain blanc de campagne anglais (farmhouse)
+11-978 Baguette blanche, style français
+11-979 Pain de mie blanc supérieur
+11-981 Pain complet, moyenne
+11-982 Pain complet, grillé
+11-983 Petits pains bis moelleux
+11-984 Petits pains de blé malté
+11-985 Petits pains blancs croustillants
+11-986 Petits pains complets
+11-987 Chapatis préparés avec matière grasse
+11-989 Crumpets, grillés
+11-990 Gâteaux croustillants aux céréales et chocolat, maison
+11-991 Cake aux fruits riche, glacé, maison
+11-992 Pâte brisée au fromage, maison
+11-993 Scones aux fruits, du commerce
+11-994 Crumble complet aux fruits, maison
+11-995 Quiche au fromage, pâte complète, maison
+11-997 Feuilletés au fromage et à l'oignon
+11-998 Papadums, à emporter
+11-999 Risotto nature, maison
+12-112 Crème légère (half cream), fraîche
+12-132 Fromage Caerphilly
+12-152 Fromage Derby
+12-173 Fromage fondu fumé
+12-175 Fromage Red Windsor
+12-178 Fromage Derby à la sauge
+12-181 Stilton blanc
+12-184 Yaourt nature au lait entier
+12-232 Fool aux fruits (crème et purée de fruits), maison
+12-237 Gelée anglaise (jelly), préparée à l'eau
+12-240 Gelée anglaise (jelly), préparée au lait écrémé
+12-321 Lait entier de vaches jersiaises et guernesiaises
+12-324 Lait concentré non sucré, allégé
+12-326 Lait aromatisé fraise ou banane, pasteurisé
+12-327 Milk-shake épais, à emporter
+12-332 Crème fraîche liquide légère (single cream)
+12-333 Crème fraîche à fouetter
+12-334 Crème double fraîche
+12-335 Crème fraîche épaisse entière
+12-336 Crème fraîche épaisse allégée
+12-337 Crème extra-épaisse, 24 % MG
+12-338 Crème chantilly UHT en bombe
+12-339 Crème allégée UHT en bombe
+12-342 Substitut de crème double
+12-344 Brie sans la croûte
+12-346 Cheddar anglais
+12-348 Fromage type cheddar, allégé de moitié en matières grasses
+12-354 Bleu danois (danablu)
+12-355 Edam
+12-357 Fromage de chèvre à croûte blanche, pâte molle
+12-360 Mozzarella fraîche
+12-363 Stilton bleu
+12-368 Fromage blanc à pâte pressée anglais, moyenne
+12-372 Fromage frais aux fruits, 0 % MG
+12-373 Lassi sucré
+12-375 Yaourt aux fruits au lait entier
+12-377 Yaourt à la grecque aux fruits
+12-379 Yaourt nature allégé
+12-380 Yaourt aux fruits allégé
+12-384 Bâtonnets glacés végétaux enrobés de chocolat
+12-385 Desserts glacés
+12-389 Glaces à l'eau au vrai jus de fruits
+12-390 Glaces à l'eau avec crème glacée
+12-394 Tarte banoffee (banane et caramel)
+12-395 Cheesecake aux fruits, surgelé
+12-397 Crème caramel, du commerce
+12-398 Dessert lacté au chocolat
+12-401 Mousse au chocolat allégée
+12-402 Mousse aux fruits
+12-405 Profiteroles avec sauce, surgelées
+12-408 Entremets aux fruits (torte)
+12-409 Trifle aux fruits, du commerce
+12-461 Tartelettes à la crème aux œufs (custard)
+12-467 Sambar, maison
+12-468 Dahl de haricot urd, maison
+12-472 Riz pilaf aux légumes, maison
+12-475 Pavlova caramel ou chocolat, sans fruits
+12-482 Glace allégée, presque sans matière grasse
+12-485 Fromage Red Leicester
+12-486 Fromage Cheshire blanc
+12-487 Fromage Double Gloucester
+12-488 Fromage Lancashire
+12-489 Fromage Wensleydale
+12-492 Port-salut, saint-paulin
+12-494 Dolcelatte sans la croûte
+12-495 Paneer
+12-496 Halloumi
+12-497 Matière grasse à tartiner, 26 à 39 % MG, non polyinsaturée
+12-498 Matière grasse à tartiner, 26 à 39 % MG, à l'huile d'olive
+12-499 Matière grasse à tartiner, 26 à 39 % MG, polyinsaturée
+12-500 Margarine de cuisson en bloc, 75 à 90 % MG
+12-501 Graisse de cuisson composée
+12-502 Ghee végétal
+12-504 Matière grasse à tartiner, 41 à 62 % MG, non polyinsaturée
+12-505 Matière grasse à tartiner, 41 à 62 % MG, à l'huile d'olive
+12-506 Matière grasse à tartiner, 62 à 75 % MG, non polyinsaturée
+12-508 Crème glacée à la vanille
+12-509 Glace végétale à la vanille
+12-510 Bâtonnets glacés enrobés de chocolat, haut de gamme
+12-511 Crème glacée chocolat ou caramel, haut de gamme
+12-512 Lait à 1 % MG, pasteurisé
+12-513 Lait fermenté à boire aux probiotiques
+12-514 Riz au lait demi-écrémé, maison
+12-515 Yaourt bicompartiment au lait entier, sans fruits
+12-516 Gelée anglaise (jelly) sans sucre, préparée à l'eau
+12-518 Sundae chocolat et noix
+12-519 Crème anglaise en poudre (custard), préparée au lait demi-écrémé
+12-521 Lait écrémé en poudre, enrichi
+12-522 Lait concentré non sucré, entier
+12-523 Boisson au soja sucrée, enrichie
+12-524 Boisson au soja sans sucres, enrichie
+12-527 Fromage fondu nature
+12-528 Fromage frais nature, 0 % MG
+12-531 Yaourt crémeux bicompartiment aux fruits
+12-532 Yaourt aux fruits, 0 % MG
+12-533 Yaourt nature, 0 % MG
+12-534 Petits-suisses aux fruits pour enfants, enrichis
+12-535 Lait chocolaté, pasteurisé
+12-537 Fromage à tartiner nature, allégé
+12-538 Fromage frais à tartiner, mi-gras
+12-539 Cottage cheese nature
+12-540 Fromage à tartiner nature
+12-541 Fromage frais à tartiner, maigre
+12-542 Cheesecake aux fruits, individuel
+12-543 Crème anglaise (custard) prête à consommer
+12-544 Substitut de crème liquide légère
+12-545 Cacao en poudre
+12-546 Poudre blanchissante pour café (crème végétale)
+12-547 Tzatziki
+12-548 Fromage type cheddar, allégé de 30 % en matières grasses
+12-549 Fromage fondu en tranches, allégé
+12-550 Cottage cheese nature, allégé
+12-551 Fromage frais à tartiner, entier
+12-552 Pavlova aux fruits et à la crème
+12-553 Riz au lait allégé, en conserve
+12-556 Banana split, maison
+12-557 Blanc-manger, maison
+12-560 Gratin de pommes de terre au fromage (cheese and potato pie), maison
+12-561 Pudding au fromage, maison
+12-563 Cacao en poudre préparé au lait demi-écrémé
+12-564 Cacao en poudre préparé au lait écrémé
+12-565 Cacao en poudre préparé au lait entier
+12-571 Crème caramel, maison
+12-572 Crème pâtissière
+12-573 Crème aux œufs (egg custard)
+12-574 Crème anglaise en poudre (custard), préparée au lait écrémé
+12-575 Crème anglaise en poudre (custard), préparée au lait entier
+12-580 Riz au lait, en conserve
+12-581 Cornet de glace végétale à la vanille
+12-582 Glace végétale à la vanille avec gaufrettes
+12-583 Dessert instantané en poudre, préparé au lait écrémé
+12-584 Dessert instantané en poudre, préparé au lait entier
+12-585 Meringue à la crème, maison
+12-589 Milk-shake en poudre, préparé au lait demi-écrémé
+12-591 Milk-shake en poudre, préparé au lait entier
+12-592 Clotted cream (crème caillée anglaise)
+12-593 Sauce au fromage en sachet, sèche
+12-594 Pêche Melba, maison
+12-595 Raita au yaourt et à la farine de pois chiche, maison
+12-600 Trifle, maison
+12-602 Welsh rarebit (toast au cheddar), maison
+12-603 Welsh rarebit au pain complet, maison
+12-605 Knickerbocker glory (coupe glacée aux fruits), maison
+12-606 Kulfi, maison
+12-608 Riz au lait entier, maison
+12-609 Yaourt au soja aux fruits, enrichi
+12-814 Œufs de cane, durs et salés
+12-904 Yaourt allégé à la noisette
+12-905 Yaourt allégé au caramel
+12-936 Quiche lorraine du commerce, pâte brisée
+12-941 Blanc d'œuf, cuit
+12-944 Œufs frits à l'huile de tournesol
+12-945 Œufs brouillés au lait demi-écrémé
+12-948 Quiche au fromage, maison
+12-949 Quiche aux légumes, du commerce
+12-950 Egg foo young (omelette chinoise)
+12-951 Macaron à l'amande (macaroon), maison
+12-952 Quiche lorraine, maison
+12-953 Quiche lorraine, pâte complète, maison
+12-954 Quiche aux champignons, maison
+12-955 Quiche aux champignons, pâte complète, maison
+12-956 Omelette au curry, maison
+12-957 Omelette espagnole (tortilla), maison
+12-959 Soufflé nature, maison
+12-963 Œufs brouillés sans lait
+13-024 Frites ondulées surgelées, frites à l'huile de maïs
+13-025 Frites droites surgelées, frites à l'huile de maïs
+13-026 Frites fines surgelées, frites à l'huile de maïs
+13-027 Frites épaisses surgelées, frites à l'huile de maïs
+13-038 Croquettes de pommes de terre, frites
+13-041 Haricots azuki, secs, crus
+13-042 Haricots azuki, cuits à l'eau
+13-049 Haricots balor (épinard de Malabar), crus
+13-056 Haricots urd noirs entiers, secs, crus
+13-057 Haricots urd noirs entiers, cuits à l'eau
+13-058 Haricots urd cassés avec peau, secs, crus
+13-059 Haricots urd cassés avec peau, cuits à l'eau
+13-060 Haricots urd cassés et décortiqués, secs, crus
+13-061 Haricots urd cassés et décortiqués, cuits à l'eau
+13-062 Haricots cornilles (à œil noir), secs, crus
+13-063 Haricots cornilles (à œil noir), cuits à l'eau
+13-064 Fèves entières en gousse, crues
+13-067 Fèves sèches, crues
+13-070 Haricots beurre de Lima, secs, crus
+13-074 Pois chiches Kabuli, secs, crus
+13-076 Pois chiches cassés, secs, crus
+13-077 Pois chiches cassés, cuits à l'eau
+13-080 Haricots de guar, crus
+13-086 Haricots blancs, secs, crus
+13-087 Haricots blancs, cuits à l'eau
+13-089 Lentilles vertes et brunes, sèches, crues
+13-096 Haricots mungo, secs, crus
+13-098 Dahl de haricot mungo, sec, cru
+13-099 Dahl de haricot mungo, cuit à l'eau
+13-100 Haricots papri, crus
+13-102 Pois d'Angole, secs, crus
+13-103 Pois d'Angole, cuits à l'eau
+13-104 Dahl de pois d'Angole (toor dal), sec, cru
+13-105 Dahl de pois d'Angole (toor dal), cuit à l'eau
+13-106 Haricots pinto, secs, crus
+13-107 Haricots pinto, cuits à l'eau
+13-108 Haricots pinto frits en purée (refried beans)
+13-109 Haricots rouges, secs, crus
+13-112 Haricots d'Espagne (runner beans), crus
+13-115 Haricots de soja, secs, crus
+13-116 Haricots de soja, cuits à l'eau
+13-117 Haricots sabre, crus
+13-122 Pois mange-tout, crus
+13-130 Pois secs, crus
+13-131 Pois secs, cuits à l'eau
+13-141 Pois cassés, secs, crus
+13-142 Pois cassés, cuits à l'eau
+13-143 Pois croquants (sugar snaps), crus
+13-145 Akée, en conserve, égoutté
+13-146 Agar-agar, séché
+13-147 Agar-agar séché, réhydraté et égoutté
+13-148 Pousses de luzerne (alfalfa), crues
+13-149 Feuilles d'amarante, crues
+13-150 Feuilles d'amarante, cuites à l'eau
+13-151 Sagittaire (arrowhead), crue
+13-152 Sagittaire (arrowhead), cuite à l'eau
+13-155 Artichaut, fond et base des feuilles, cuit à l'eau
+13-156 Topinambour, chair, cuit à l'eau
+13-162 Aubergine frite à l'huile de maïs
+13-166 Betterave au vinaigre, égouttée
+13-168 Fruit à pain, cuit à l'eau
+13-174 Brocoli violet à jets, cru
+13-176 Brocoli violet à jets, cuit à l'eau
+13-209 Manioc, cuit au four
+13-210 Manioc, cuit à l'eau
+13-212 Manioc surgelé, cru
+13-229 Feuilles de colza séchées, cuites à l'eau
+13-232 Courgette frite à l'huile de maïs
+13-236 Feuilles de moringa, crues
+13-237 Feuilles de moringa, cuites à l'eau
+13-239 Gousses de moringa, cuites à l'eau
+13-243 Feuilles de fenugrec, crues
+13-245 Cornichons frais, crus
+13-248 Courge cireuse, crue
+13-249 Calebasse (lauki), crue
+13-250 Courge kantola, crue
+13-252 Margose (melon amer), crue
+13-254 Luffa anguleux (courge torchon), cru
+13-255 Courge serpent, crue
+13-256 Courge tinda, crue
+13-259 Jacquier, cru
+13-261 Chou-rave, cru
+13-271 Racine de lotus, crue
+13-273 Mangue verte (non mûre), crue
+13-274 Courge à la moelle (marrow), crue
+13-276 Courge à la moelle (marrow), cuite à l'eau
+13-277 Courge parwal, crue
+13-279 Matoke (banane à cuire), cru
+13-288 Champignons parfumés chinois, séchés
+13-289 Champignons noirs tendres, séchés
+13-290 Champignons noirs tendres, séchés puis réhydratés
+13-291 Champignons noirs fermes, séchés
+13-292 Champignons noirs fermes, séchés puis réhydratés
+13-294 Shiitakés séchés
+13-298 Feuilles de moutarde, crues
+13-299 Feuilles de moutarde, cuites à l'eau
+13-302 Gombos sautés à l'huile de maïs
+13-311 Papaye verte (non mûre), crue
+13-315 Feuilles de taro (patra), crues
+13-324 Banane plantain, cuite à l'eau
+13-329 Radicchio (chicorée rouge), cru
+13-331 Radis blanc (daïkon), cru
+13-332 Feuilles de radis, crues
+13-333 Feuilles de colza, crues
+13-336 Choucroute (chou fermenté)
+13-337 Chou marin, tiges, cuit à l'eau
+13-338 Algue carragheen (mousse d'Irlande), crue
+13-339 Algue kombu, séchée
+13-340 Algue nori, séchée
+13-341 Algue wakamé, séchée
+13-348 Chou de printemps, cru
+13-350 Chou de printemps, cuit à l'eau
+13-351 Bulbes d'oignons nouveaux, crus
+13-359 Rutabaga, cru
+13-375 Chou caraïbe (tannia), cru
+13-377 Taro, cuit au four
+13-392 Fanes de navet, cuites à l'eau
+13-398 Igname, cuite au four
+13-412 Aubergine frite au beurre
+13-414 Courgette frite au beurre
+13-426 Pousses de haricot mungo, crues
+13-448 Jeunes carottes, crues
+13-449 Jeunes carottes, cuites à l'eau
+13-483 Potatoes (quartiers de pommes de terre), du commerce, cuites
+13-484 Dahl de légumes secs mélangés, maison
+13-485 Frites de fish and chips, à emporter
+13-486 Frites fines de restauration rapide
+13-487 Frites au four, sans pâte
+13-489 Pommes de terre de conservation, chair, crues
+13-490 Pommes de terre de conservation, chair, cuites à l'eau
+13-491 Pomme de terre au four, avec la peau
+13-492 Pommes de terre rôties à l'huile de tournesol
+13-493 Potatoes avec la peau, à l'huile de colza, maison
+13-494 Pomme de terre au micro-ondes, avec la peau
+13-498 Carottes, cuites au micro-ondes
+13-501 Oignons frits à l'huile de tournesol
+13-506 Champignons de Paris, cuits à l'eau
+13-507 Champignons de Paris poêlés à l'huile de colza
+13-508 Épi de maïs, cuit à l'eau, grains
+13-516 Pak choï, cuit à la vapeur
+13-518 Tomates grillées
+13-525 Poivron rouge, cuit à l'eau
+13-527 Petits pois surgelés, crus
+13-528 Petits pois surgelés, cuits au micro-ondes
+13-533 Pommes de terre façonnées surgelées, cuites au four
+13-534 Pommes de terre rôties à l'huile de colza
+13-535 Haricots blancs à la sauce tomate, allégés en sucre et en sel, en conserve
+13-537 Poivron jaune, cuit à l'eau
+13-545 Champignons de Paris poêlés au beurre salé
+13-546 Champignons de Paris poêlés à l'huile de maïs
+13-548 Poivron vert, cuit à l'eau
+13-549 Potiron, cuit à l'eau
+13-553 Purée de pommes de terre au beurre
+13-554 Purée de pommes de terre à la margarine allégée
+13-555 Frites maison, à l'huile de colza
+13-556 Houmous
+13-557 Frites pour micro-ondes, cuites
+13-558 Purée de pommes de terre en flocons, préparée à l'eau
+13-559 Haricots beurre de Lima, en conserve, réchauffés
+13-562 Pois marrowfat, en conserve, réchauffés
+13-563 Purée de pois à l'anglaise (mushy peas), en conserve
+13-564 Petits pois en conserve, réchauffés
+13-565 Jeunes carottes en conserve, réchauffées
+13-566 Potatoes avec la peau, à l'huile de tournesol, maison
+13-567 Pousses de haricot mungo sautées à l'huile de colza
+13-569 Banane plantain mûre, frite à l'huile de colza
+13-570 Tofu, cuit à la vapeur
+13-571 Tofu frit
+13-572 Épinards à grandes feuilles, crus
+13-573 Épinards à grandes feuilles, cuits à l'eau
+13-574 Quorn (mycoprotéine), en morceaux
+13-576 Chou-rave, cuit à l'eau
+13-577 Aubergine frite à l'huile de colza
+13-578 Haricots blancs à la sauce barbecue, en conserve
+13-579 Haricots blancs à la sauce tomate et saucisses de porc, en conserve
+13-580 Pousses de haricot mungo, cuites à l'eau
+13-586 Endive, cuite à l'eau
+13-587 Courgette frite à l'huile de colza
+13-588 Matoke (banane à cuire), cuit à l'eau
+13-589 Oignons, cuits au four
+13-590 Oignons séchés
+13-591 Oignons frits à l'huile de colza
+13-592 Oignons frits à l'huile de maïs
+13-593 Oignons frits au saindoux
+13-594 Pois croquants (sugar snaps), cuits à l'eau
+13-595 Frites maison, à l'huile de maïs
+13-596 Frites maison, à la graisse de bœuf
+13-597 Frites maison, à l'huile de tournesol
+13-598 Purée de pommes de terre en flocons, sèche
+13-599 Pommes de terre rôties à l'huile de maïs
+13-600 Pommes de terre rôties au saindoux
+13-602 Tomates poêlées à l'huile de colza
+13-603 Tomates poêlées à l'huile de maïs
+13-604 Légumes pour wok, surgelés, sautés à l'huile de colza
+13-607 Jus de carotte
+13-608 Haricots verts séchés
+13-609 Maïs doux séché
+13-611 Oignons frits au beurre
+13-612 Frites à emporter, à l'huile de palme
+13-613 Frites à emporter, à la graisse de bœuf
+13-614 Frites à emporter, à l'huile de colza
+13-615 Purée de pommes de terre en flocons, préparée au lait demi-écrémé
+13-617 Purée de pommes de terre en flocons, préparée au lait entier
+13-618 Pommes de terre nouvelles, sans peau, crues
+13-619 Pommes de terre nouvelles surgelées, rissolées à l'huile de maïs
+13-620 Pomme de terre au four, sans la peau
+13-622 Maïs doux en grains, cru
+13-626 Poireaux rôtis à l'huile de colza
+13-629 Courgettes rôties à l'huile de colza
+13-632 Panais rôti à l'huile de colza
+13-639 Asperges grillées
+13-640 Asperges rôties à l'huile de colza
+13-641 Pois mange-tout, cuits à l'eau
+13-642 Pois mange-tout sautés à l'huile de colza
+13-647 Quartiers de patate douce au four, à l'huile de colza
+13-650 Rutabaga, cuit à l'eau
+13-654 Haricots d'Espagne (runner beans), cuits à l'eau
+13-655 Igname, cuite à l'eau
+13-657 Lentilles corail, sèches, crues
+13-658 Lentilles corail, cuites à l'eau
+13-659 Haricots rouges, cuits à l'eau
+13-660 Haricots rouges en conserve, réchauffés
+13-661 Lentilles vertes et brunes, cuites à l'eau
+13-662 Pois chiches Kabuli, cuits à l'eau
+13-663 Haricots beurre de Lima, cuits à l'eau
+13-665 Haricots blancs en conserve, réchauffés
+13-666 Haricots cannellini en conserve, réchauffés
+13-667 Edamame surgelés, cuits à l'eau
+13-668 Courgette séchée
+13-669 Aubergine rôtie à l'huile de colza
+13-670 Pois chiches en conserve, réchauffés
+13-672 Patate douce, cuite au four
+13-805 Basilic séché, moulu
+13-807 Feuilles de bétel, fraîches
+13-818 Feuilles de coriandre, séchées
+13-821 Feuilles de curry, fraîches
+13-823 Curry en poudre, mélanges divers
+13-829 Garam masala
+13-830 Ail en poudre
+13-832 Gingembre moulu
+13-847 Piment de Cayenne moulu
+13-854 Sauge séchée, moulue
+13-855 Feuilles de tamarin, fraîches
+13-856 Pulpe de tamarin
+13-857 Estragon frais
+13-858 Estragon séché, moulu
+13-883 Thym séché, moulu
+13-884 Herbes mélangées, séchées
+14-001 Amla (groseille indienne)
+14-016 Pommes séchées
+14-027 Abricots cuits, avec sucre
+14-029 Abricots cuits, sans sucre
+14-032 Abricots secs cuits, avec sucre
+14-033 Abricots secs cuits, sans sucre
+14-039 Avocat Fuerte
+14-043 Babaco
+14-049 Mûres cuites, avec sucre
+14-050 Mûres cuites, sans sucre
+14-054 Cassis cuit, avec sucre
+14-055 Cassis cuit, sans sucre
+14-060 Pomme de cajou
+14-063 Cerises cuites, avec sucre
+14-065 Cerises cuites, sans sucre
+14-074 Raisins de Corinthe
+14-075 Cœur de bœuf (anone réticulée)
+14-076 Pomme cannelle
+14-077 Prunes de Damas, crues
+14-079 Prunes de Damas cuites, avec sucre
+14-081 Prunes de Damas cuites, sans sucre
+14-083 Dattes fraîches
+14-087 Mélange de fruits secs
+14-088 Durian
+14-089 Baies de sureau
+14-090 Feijoa
+14-093 Figues sèches cuites, avec sucre
+14-094 Figues sèches cuites, sans sucre
+14-097 Cocktail de fruits au sirop, en conserve
+14-100 Groseilles à maquereau à cuire, crues
+14-101 Groseilles à maquereau cuites, avec sucre
+14-102 Groseilles à maquereau cuites, sans sucre
+14-103 Groseilles à maquereau de table, crues
+14-107 Pamplemousse au jus, en conserve
+14-113 Prunes reines-claudes cuites, avec sucre
+14-115 Prunes reines-claudes cuites, sans sucre
+14-117 Grenadille
+14-121 Jamblon
+14-122 Jujube
+14-125 Kumquats, crus
+14-128 Citron entier, sans pépins
+14-133 Mûres-framboises (loganberries), crues
+14-134 Mûres-framboises (loganberries) cuites, avec sucre
+14-135 Mûres-framboises (loganberries) cuites, sans sucre
+14-137 Longanes séchés
+14-138 Longanes au sirop, égouttés
+14-139 Longanes au sirop, avec le sirop
+14-140 Nèfles du Japon, crues
+14-145 Abricot des Antilles
+14-146 Mandarines au jus, en conserve
+14-151 Mangoustan
+14-152 Nèfles
+14-159 Melon Galia
+14-168 Mûres du mûrier, crues
+14-169 Mûres du mûrier cuites, avec sucre
+14-170 Mûres du mûrier cuites, sans sucre
+14-177 Ortanique (orange et tangerine)
+14-188 Pêches au jus, en conserve
+14-189 Pêches au sirop, en conserve
+14-197 Poires au jus, en conserve
+14-205 Nashi (poire japonaise), avec la peau
+14-207 Physalis
+14-211 Ananas au jus, en conserve
+14-220 Prunes Victoria, crues
+14-222 Prunes Victoria cuites, sans sucre
+14-224 Prunes jaunes, crues
+14-226 Grenade, pulpe et pépins
+14-228 Pomélo
+14-233 Pruneaux cuits, avec sucre
+14-235 Pruneaux cuits, sans sucre
+14-237 Pruneaux au jus, en conserve
+14-241 Coing, chair
+14-243 Ramboutan
+14-245 Framboises cuites, avec sucre
+14-246 Framboises cuites, sans sucre
+14-250 Groseilles rouges cuites, avec sucre
+14-251 Groseilles rouges cuites, sans sucre
+14-253 Rhubarbe cuite, avec sucre
+14-256 Sapotille
+14-259 Kaki Sharon
+14-263 Raisins secs de Smyrne (sultanines)
+14-264 Tamarillo
+14-268 Groseilles blanches, crues
+14-269 Groseilles blanches cuites, avec sucre
+14-270 Groseilles blanches cuites, sans sucre
+14-272 Jus de pomme concentré, sans sucres ajoutés
+14-286 Jus d'ananas, sans sucres ajoutés
+14-314 Prunes cuites, avec sucre
+14-315 Prunes cuites, sans sucre
+14-320 Pommes à cuire, cuites, sans sucre
+14-326 Petits agrumes (clémentine, mandarine, satsuma)
+14-328 Melon à chair jaune
+14-329 Jus d'orange réfrigéré
+14-330 Jus d'orange UHT
+14-331 Jus de pomme limpide
+14-332 Pommes à cuire, cuites, avec sucre
+14-333 Salade de fruits, maison
+14-335 Cerises confites
+14-336 Cocktail de fruits au jus, en conserve
+14-338 Écorces d'agrumes confites
+14-339 Melon cantaloup
+14-342 Pommes au four, sans sucre
+14-344 Pommes au four, avec sucre
+14-349 Mûres et pommes cuites, avec sucre
+14-354 Melon, moyenne
+14-362 Pommes à cuire, sans peau, crues
+14-364 Mûres et pommes cuites, sans sucre
+14-365 Poire sans peau, crue
+14-367 Poires cuites, avec sucre
+14-368 Poires cuites, sans sucre
+14-369 Jus d'orange pressé
+14-372 Prunes de table, crues
+14-386 Avocat Hass
+14-389 Rhubarbe cuite, sans sucre
+14-391 Pruneaux moelleux, prêts à manger
+14-392 Abricots moelleux, prêts à manger
+14-395 Figues moelleuses, prêtes à manger
+14-396 Ananas séché
+14-804 Noisettes de Barcelone
+14-806 Noix d'arec (bétel)
+14-812 Noix de cajou grillées et salées
+14-815 Châtaignes séchées
+14-826 Graines de melon
+14-840 Pistaches grillées et salées
+14-846 Graines de tournesol, grillées
+14-847 Tahini (purée de sésame)
+14-848 Souchet (noix tigrée)
+14-849 Mélange de fruits secs et graines (trail mix)
+14-870 Amandes effilées ou en poudre
+14-875 Pâte d'amande blanche ou jaune
+14-880 Mélange de fruits à coque
+14-882 Cacahuètes et raisins secs
+14-890 Lait de coco allégé
+14-892 Beurre de cacahuète lisse
+14-894 Cacahuètes, raisins secs et pépites de chocolat
+14-895 Graines de noix-pain, séchées
+14-897 Amandes grillées
+15-001 Aubergine farcie aux lentilles et légumes
+15-016 Bhaji de chou et épinards
+15-021 Bhaji de chou-fleur, pomme de terre et petits pois, au beurre
+15-022 Bhaji de chou-fleur, pomme de terre et petits pois, à l'huile
+15-024 Bhaji de haricots verts
+15-025 Bhaji de margose au ghee, maison
+15-026 Bhaji de margose à l'huile, maison
+15-040 Bhaji de pomme de terre, épinards et chou-fleur, maison
+15-047 Bhaji de légumes du Pendjab, au beurre
+15-048 Bhaji de légumes du Pendjab, à l'huile
+15-095 Curry de haricots cornilles du Pendjab, maison
+15-107 Curry de pois chiches et tomate, au beurre, maison
+15-108 Curry de pois chiches et tomate, à l'huile, maison
+15-125 Curry de lentilles corail, dahl de mungo et tomate, maison
+15-132 Curry de dahl de mungo et tomate, maison
+15-146 Curry de haricots rouges du Pendjab (rajma), maison
+15-186 Lasagnes complètes aux épinards, maison
+15-188 Lasagnes complètes aux légumes, maison
+15-190 Laverbread (purée d'algue galloise)
+15-198 Pain de lentilles, maison
+15-199 Pain de lentilles à l'œuf, maison
+15-200 Pain de lentilles et noix, maison
+15-201 Pain de lentilles et noix à l'œuf, maison
+15-208 Croquettes de noix, frites à l'huile de tournesol, maison
+15-209 Croquettes de noix, frites à l'huile végétale, maison
+15-210 Galettes de noix, frites à l'huile de tournesol
+15-211 Galettes de noix, frites à l'huile végétale
+15-212 Galettes de noix, grillées
+15-214 Pain de noix à l'œuf (nut roast), maison
+15-215 Pain de noix et riz, maison
+15-216 Pain de noix et riz à l'œuf, maison
+15-217 Pain de noix et graines de tournesol, maison
+15-218 Pain de noix et graines de tournesol à l'œuf, maison
+15-219 Pain de noix et légumes, maison
+15-220 Pain de noix et légumes à l'œuf, maison
+15-221 Pain de noix, champignons et riz, maison
+15-255 Pizza à la tomate, maison
+15-259 Gratin de pommes de terre, poireau et céleri
+15-261 Pommes de terre sautées aux oignons et aux œufs
+15-262 Korma au Quorn
+15-279 Rissoles de lentilles, frites à l'huile de tournesol
+15-280 Rissoles de lentilles, frites à l'huile végétale
+15-281 Rissoles de riz complet, frites à l'huile de tournesol
+15-282 Rissoles de riz complet, frites à l'huile végétale
+15-294 Salade de pâtes complètes, légumes et mayonnaise
+15-305 Samoussas aux légumes
+15-321 Tomates farcies au riz
+15-344 Mélange de légumes pour wok, sauté à l'huile de maïs
+15-345 Mélange de légumes pour wok, sauté à l'huile de tournesol
+15-364 Légumes sautés au wok, à emporter
+15-397 Bhaji de chou et pomme de terre, à l'huile de colza, maison
+15-490 Curry de haricots mungo du Pendjab, maison
+15-511 Dal dhokli, maison
+15-513 Garniture de légumes pour dosa, maison
+15-528 Khichdi (riz et lentilles) au ghee
+15-529 Khichdi (riz et lentilles) à l'huile
+15-619 Curry de légumes, plat préparé, sans riz
+15-620 Pakoras de légumes, restaurant ou à emporter
+15-621 Légumes mélangés cuits aux oignons, épices et tomates, maison
+15-625 Curry de courge luffa (turi ki sabzi), maison
+15-626 Curry de courge tinda (tinda sabzi), maison
+15-627 Curry de gombos (bhindi sabzi), maison
+15-628 Pommes de terre au fenugrec (methi aloo), maison
+15-629 Saag (épinards à l'indienne), maison
+15-634 Curry thaï de légumes sautés, restaurant ou à emporter
+15-635 Coleslaw, du commerce
+15-636 Coleslaw à la sauce allégée, du commerce
+15-637 Gratin de chou-fleur au fromage, du commerce
+15-638 Ragoût de légumes, maison
+15-639 Gratin de chou-fleur au fromage, lait demi-écrémé, maison
+15-640 Chili aux légumes, maison
+15-641 Dahl de pois chiches cassés (chana dal), maison
+15-642 Champignons à l'ail, maison
+15-643 Pain de noix (nut roast), maison
+15-645 Crêpes farcies aux légumes, maison
+15-646 Chausson aux légumes (pasty), maison
+15-647 Tourte aux légumes, maison
+15-648 Salade verte composée
+15-649 Salade de riz, maison
+15-650 Gratin de légumes, maison
+15-652 Moussaka aux légumes, du commerce
+15-653 Pakoras et bhajias de légumes, du commerce
+15-654 Salade de pommes de terre à la mayonnaise, du commerce
+15-655 Hachis parmentier végétarien, du commerce
+15-656 Burger végétarien (steak végétal), grillé
+15-657 Galette panée aux légumes et au fromage, au four
+15-658 Saucisses végétariennes, au four ou grillées
+15-661 Mélange de légumes pour wok, sauté à l'huile de colza
+15-662 Aubergine farcie au riz
+15-663 Aubergine farcie aux légumes, gratinée au fromage
+15-664 Pain de haricots mélangés, maison
+15-665 Galette de haricots azuki, frite à l'huile de colza, maison
+15-666 Galette de haricots de Lima, frite à l'huile de colza, maison
+15-667 Galette de haricots rouges, frite à l'huile de colza
+15-668 Galette de soja, frite à l'huile de colza
+15-669 Bhaji d'aubergine et pomme de terre, maison
+15-670 Bhaji d'aubergine, petits pois, pomme de terre et chou-fleur, maison
+15-671 Bhaji de chou, maison
+15-672 Bhaji de chou et petits pois au ghee, maison
+15-673 Bhaji de chou et petits pois à l'huile de colza, maison
+15-674 Bhaji de chou et pomme de terre au beurre, maison
+15-675 Bhaji de chou et pomme de terre à l'huile végétale
+15-676 Bhaji de carotte, pomme de terre et petits pois au beurre, maison
+15-677 Bhaji de carotte, pomme de terre et petits pois à l'huile, maison
+15-678 Bhaji de chou-fleur, maison
+15-679 Bhaji de chou-fleur et pomme de terre (aloo gobi), maison
+15-680 Bhaji de chou-fleur et légumes, maison
+15-681 Bhaji de champignons, maison
+15-682 Bhaji de feuilles de moutarde, maison
+15-683 Bhaji de feuilles de moutarde et épinards, maison
+15-684 Bhaji de gombos du Bangladesh au ghee, maison
+15-685 Bhaji de gombos du Bangladesh à l'huile, maison
+15-686 Bhaji de gombos à l'islami, maison
+15-687 Bhaji de petits pois, maison
+15-688 Bhaji de pomme de terre et feuilles de fenugrec, maison
+15-689 Bhaji de pomme de terre et poivron vert, maison
+15-690 Bhaji de pomme de terre et oignon, maison
+15-691 Bhaji de pomme de terre, oignon et champignons, maison
+15-692 Bhaji de pomme de terre au ghee, maison
+15-693 Bhaji de pomme de terre à l'huile, maison
+15-694 Bhaji d'épinards, maison
+15-695 Bhaji d'épinards et pomme de terre (saag aloo), maison
+15-696 Bhaji de navet, maison
+15-697 Bhaji de navet et oignon, maison
+15-698 Bhaji de légumes au beurre, maison
+15-699 Bhaji de légumes à l'huile de colza, maison
+15-700 Brocoli en sauce au fromage, lait demi-écrémé, maison
+15-702 Brocoli en sauce au fromage, lait entier, maison
+15-703 Bubble and squeak (galette de pommes de terre et chou), huile de tournesol, maison
+15-704 Bubble and squeak (galette de pommes de terre et chou), huile de colza, maison
+15-705 Chou rouge aux pommes, cuit
+15-706 Calalou à la chayote, maison
+15-707 Calalou aux gombos, maison
+15-708 Cannellonis aux épinards, maison
+15-709 Cannellonis aux légumes, maison
+15-711 Gratin de chou-fleur au fromage, lait entier, maison
+15-712 Ragoût de haricots et légumes, maison
+15-713 Ragoût de haricots et légumes racines, maison
+15-714 Ragoût de patate douce et banane verte, maison
+15-715 Chou-fleur en sauce blanche, lait demi-écrémé, maison
+15-717 Chou-fleur en sauce blanche, lait entier, maison
+15-718 Chou-fleur aux oignons et au piment, maison
+15-719 Chili de haricots et lentilles, maison
+15-720 Chili au Quorn, maison
+15-721 Beignets de chayote, frits à l'huile de colza, maison
+15-722 Beignets de taro, frits à l'huile de colza, maison
+15-723 Coo-coo (polenta aux gombos), maison
+15-724 Beignets de maïs, frits à l'huile de colza, maison
+15-726 Courgettes aux œufs, maison
+15-727 Crumble de légumes à la sauce blanche, maison
+15-728 Crumble complet de légumes à la sauce blanche, maison
+15-729 Crumble de légumes à la tomate, maison
+15-730 Crumble complet de légumes à la tomate, maison
+15-731 Curry aux amandes, maison
+15-734 Moussaka aux légumes, maison
+15-735 Curry de haricots urd et haricots rouges, maison
+15-736 Curry de haricots urd du Bengale, maison
+15-737 Curry de haricots urd du Gujarat, maison
+15-738 Curry de haricots cornilles, maison
+15-739 Pommes de terre à la Bombay (Bombay potatoes), maison
+15-740 Curry de chou au masala, maison
+15-741 Curry de chou-fleur et pomme de terre, maison
+15-742 Curry de dahl de pois chiches et épinards, au beurre, maison
+15-743 Curry de dahl de pois chiches et épinards, à l'huile, maison
+15-744 Curry de pois chiches du Gujarat, maison
+15-745 Curry de pois chiches et pomme de terre, maison
+15-746 Curry de pois chiches et tomate du Gujarat, au ghee, maison
+15-747 Curry de pois chiches et tomate du Gujarat, à l'huile, maison
+15-748 Curry de pois chiches à l'anglaise, maison
+15-749 Curry de courgette et pomme de terre, maison
+15-750 Curry d'œufs et pomme de terre, maison
+15-751 Sauce curry douce à l'anglaise, maison
+15-752 Œufs en sauce curry douce, maison
+15-753 Curry d'œufs au beurre, maison
+15-754 Curry d'œufs à l'huile de colza, maison
+15-755 Curry de haricots verts au masala, maison
+15-756 Curry de margose, maison
+15-757 Curry de lentilles corail et dahl de mungo, maison
+15-758 Curry de lentilles corail et tomate du Pendjab, maison
+15-759 Curry de lentilles corail et tomate, au beurre, maison
+15-760 Curry de lentilles corail et tomate, à l'huile, maison
+15-761 Curry de lentilles corail et légumes, maison
+15-762 Dahl de lentilles corail du Pendjab, maison
+15-763 Dahl de lentilles corail au beurre, maison
+15-764 Dahl de lentilles corail à l'huile, maison
+15-765 Curry de lentilles brunes du Gujarat, maison
+15-766 Curry de lentilles brunes du Pendjab, maison
+15-767 Curry de dahl de mungo et épinards, maison
+15-768 Dahl de mungo du Bengale, maison
+15-769 Curry de haricots mungo et fanes de navet, maison
+15-771 Curry de haricots mungo du Gujarat, maison
+15-774 Kofta de calebasse en sauce, maison
+15-776 Curry de petits pois et pomme de terre, maison
+15-777 Curry de dahl de pois d'Angole et tomate, maison
+15-778 Curry de dahl de pois d'Angole, tomates et cacahuètes, maison
+15-779 Curry de dahl de pois d'Angole au beurre, maison
+15-780 Curry de dahl de pois d'Angole à l'huile, maison
+15-781 Curry de pomme de terre et petits pois (aloo matar), maison
+15-782 Curry de pomme de terre du Gujarat, maison
+15-783 Curry de pomme de terre du Pendjab, maison
+15-784 Curry de haricots rouges et haricots mungo, maison
+15-785 Curry de haricots rouges du Gujarat, maison
+15-787 Curry d'épinards et pomme de terre au masala, maison
+15-788 Curry de courge tinda et pomme de terre, maison
+15-789 Curry de légumes mélangés surgelés, maison
+15-790 Curry de légumes en sauce douce, maison
+15-791 Curry de légumes à l'islami, maison
+15-792 Curry de légumes du Pakistan, maison
+15-793 Curry de légumes des Antilles, maison
+15-794 Curry de légumes au yaourt, maison
+15-795 Falafels frits à l'huile de colza, maison
+15-796 Tarte au fromage et aux champignons, maison
+15-797 Tarte complète au fromage et aux champignons, maison
+15-798 Tarte au fromage, oignon et pomme de terre, maison
+15-799 Tarte complète au fromage, oignon et pomme de terre, maison
+15-800 Tarte aux lentilles et à la tomate, maison
+15-801 Tarte complète aux lentilles et à la tomate, maison
+15-802 Tarte aux épinards, maison
+15-803 Tarte complète aux épinards, maison
+15-804 Tarte aux légumes, maison
+15-805 Tarte complète aux légumes, maison
+15-806 Foufou de patate douce, maison
+15-807 Foufou d'igname, maison
+15-809 Kadhi (soupe de yaourt indienne)
+15-810 Khatiyu (soupe de légumes indienne)
+15-813 Poireaux en sauce au fromage, lait demi-écrémé, maison
+15-815 Poireaux en sauce au fromage, lait entier, maison
+15-816 Tourte aux lentilles et au fromage, maison
+15-817 Gratin de lentilles et pommes de terre, maison
+15-818 Pain de lentilles et riz, maison
+15-819 Pain de lentilles et riz à l'œuf, maison
+15-820 Galettes de lentilles frites, maison
+15-821 Tourte aux lentilles, maison
+15-822 Mchicha (épinards à la cacahuète), maison
+15-823 Feuilles de vigne farcies au riz (dolmas)
+15-824 Gombos à la tomate et à l'oignon, à la grecque, maison
+15-825 Gombos à la tomate et à l'oignon, à l'antillaise, maison
+15-826 Pakoras d'aubergine, maison
+15-827 Pakoras de chou-fleur, maison
+15-828 Bhajias d'oignon (onion bhaji), maison
+15-829 Pakoras de pomme de terre et chou-fleur, maison
+15-830 Pakoras de pomme de terre, carotte et petits pois, maison
+15-831 Pakoras de pomme de terre, maison
+15-832 Pakoras d'épinards, maison
+15-833 Crêpes complètes farcies aux légumes, maison
+15-835 Pastitsio (gratin de macaronis grec)
+15-836 Chausson complet aux légumes (pasty), maison
+15-837 Poivrons verts farcis au riz, maison
+15-839 Tourte au Quorn et aux légumes
+15-840 Tourte aux épinards, maison
+15-841 Tourte complète aux légumes, maison
+15-842 Riz pilaf aux épinards, maison
+15-843 Riz pilaf à la tomate, maison
+15-844 Riz pilaf aux œufs et pommes de terre, maison
+15-845 Riz complet pilaf aux œufs et pommes de terre, maison
+15-846 Riz pilaf aux champignons, maison
+15-849 Galettes de pommes de terre, frites à l'huile de colza
+15-850 Pommes duchesse
+15-852 Poivrons verts farcis aux légumes et gratinés au fromage, maison
+15-853 Pain de haricots rouges antillais
+15-854 Haricots frits en purée (refried beans)
+15-855 Riz aux haricots cornilles
+15-856 Riz complet aux haricots cornilles
+15-857 Riz aux pois d'Angole
+15-858 Riz complet aux pois d'Angole
+15-859 Riz aux haricots rouges
+15-860 Riz complet aux haricots rouges
+15-861 Riz aux pois cassés
+15-862 Riz complet aux pois cassés
+15-863 Risotto aux légumes, maison
+15-864 Risotto de riz complet aux légumes
+15-865 Rissoles de pois chiches, frites à l'huile de tournesol
+15-866 Rissoles de pois chiches, frites à l'huile végétale
+15-867 Rissoles de légumes, frites à l'huile de tournesol
+15-868 Rissoles de légumes, frites à l'huile végétale
+15-869 Roulé aux épinards
+15-870 Salade de betterave et oignon à la vinaigrette
+15-872 Salade de pâtes, légumes et mayonnaise
+15-873 Salade de pommes de terre à la vinaigrette
+15-874 Salade de pommes de terre à la mayonnaise
+15-875 Salade de riz complet
+15-876 Salade de tomates et oignon
+15-878 Salade Waldorf (pomme, céleri, noix)
+15-879 Sauce curry à l'oignon, au beurre, maison
+15-880 Sauce curry à l'oignon, à l'huile, maison
+15-881 Sauce curry à la tomate et à l'oignon, maison
+15-883 Hachis parmentier végétarien
+15-884 Gratin de patate douce et oignon
+15-885 Taboulé
+15-886 Galettes de tempeh, frites à l'huile
+15-887 Galette de tofu, au four
+15-888 Tofu à tartiner
+15-889 Tomates farcies aux légumes
+15-892 Curry de légumes avec riz, du commerce
+16-005 Bombay duck (poisson bummalo séché)
+16-006 Dorade, crue
+16-007 Poisson-chat, cru
+16-008 Poisson-chat, cuit à la vapeur
+16-010 Poisson salé chinois, cuit à la vapeur
+16-015 Cabillaud poché au lait et au beurre
+16-035 Congre, cru
+16-036 Congre, grillé
+16-039 Sole, crue
+16-041 Flet, cuit à la vapeur
+16-043 Poisson volant, cru
+16-052 Églefin en pâte à beignet, frit
+16-053 Églefin en pâte à beignet, frit à la graisse de bœuf
+16-055 Églefin en pâte à beignet, frit à l'huile de tournesol
+16-058 Filet d'églefin fariné, frit à la graisse de bœuf
+16-060 Filet d'églefin fariné, frit à l'huile de tournesol
+16-062 Églefin pané surgelé, cru
+16-063 Églefin pané surgelé, frit
+16-071 Merlu, grillé
+16-073 Flétan, cru
+16-074 Flétan, grillé
+16-076 Flétan, poché
+16-078 Hoki (grenadier bleu), cru
+16-079 Hoki (grenadier bleu), grillé
+16-087 Goujonnettes de limande-sole, au four
+16-092 Lotte, crue
+16-093 Lotte, grillée
+16-095 Mulet (muge), cru
+16-096 Mulet (muge), grillé
+16-098 Rouget-barbet, cru
+16-099 Rouget-barbet, grillé
+16-101 Poisson-perroquet, cru
+16-124 Castagnoline noire (pomfret), crue
+16-125 Castagnoline blanche (pomfret), crue
+16-129 Vivaneau rouge, frit à l'huile de tournesol
+16-131 Sébaste, cru
+16-132 Rohu (carpe indienne), cru
+16-133 Roussette, crue
+16-134 Roussette en pâte à beignet, frite
+16-136 Roussette en pâte à beignet, frite à la graisse de bœuf
+16-140 Roussette en pâte à beignet, frite à l'huile de tournesol
+16-143 Raie, crue
+16-144 Raie, grillée
+16-156 Turbot, grillé
+16-158 Poisson blanc séché et salé
+16-162 Merlan pané, frit
+16-164 Merlan pané, frit à la graisse de bœuf
+16-166 Merlan pané, frit à l'huile de tournesol
+16-170 Hareng bouffi (bloater), grillé
+16-173 Anguille jaune, crue
+16-176 Hareng, grillé
+16-183 Hareng au vinaigre
+16-184 Hilsa (alose indienne), crue
+16-185 Carangue, crue
+16-186 Catla (carpe indienne), crue
+16-199 Hoplostète orange (empereur), cru
+16-219 Sprats, frits
+16-221 Espadon, cru
+16-222 Espadon, grillé
+16-224 Truite fario, crue
+16-231 Petite friture de poisson, farinée et frite
+16-245 Crevettes grises, cuites à l'eau
+16-247 Crevettes en conserve, égouttées
+16-249 Crevettes séchées
+16-259 Poulpe, cru
+16-262 Noix de Saint-Jacques, cuites à la vapeur
+16-267 Calamar séché
+16-272 Caviar en bocal, égoutté
+16-279 Boulettes de poisson, cuites à la vapeur
+16-299 Œufs de cabillaud, crus
+16-301 Œufs de cabillaud en pâte à beignet, frits
+16-302 Laitance de hareng, crue
+16-333 Curry de crevettes, à emporter
+16-335 Crevettes du Sichuan aux légumes, à emporter
+16-357 Saumon d'élevage, grillé
+16-358 Saumon d'élevage, cuit à la vapeur
+16-361 Sushi nigiri au saumon
+16-362 Sushi nigiri au thon
+16-364 Curry de poisson, maison
+16-365 Crevettes bhuna, à emporter
+16-366 Crevettes madras, à emporter
+16-367 Toasts de crevettes au sésame, à emporter
+16-368 Cabillaud en pâte à beignet, frit, à emporter
+16-369 Cabillaud en pâte à beignet, au four
+16-370 Cabillaud pané, au four
+16-371 Bâtonnets de colin panés, grillés
+16-373 Cabillaud, cuit au four
+16-374 Cabillaud, cuit au micro-ondes
+16-376 Églefin, grillé
+16-378 Colin d'Alaska, cru
+16-380 Limande-sole, grillée
+16-381 Plie (carrelet), crue
+16-382 Panga, cru
+16-383 Lieu noir, cru
+16-384 Crevettes roses, cuites
+16-385 Bar (loup de mer), cru
+16-386 Bar (loup de mer), cuit au four
+16-387 Gambas, crues
+16-388 Gambas, grillées
+16-389 Gambas, vendues cuites
+16-390 Moules, vendues cuites
+16-391 Crabe, chair brune, cuite
+16-392 Crabe, chair blanche, cuite
+16-394 Maquereau, grillé
+16-395 Truite arc-en-ciel, crue
+16-397 Kipper (hareng fumé), grillé
+16-398 Kipper (hareng fumé) au beurre, cuit en sachet
+16-400 Thon, cuit au four
+16-403 Plie panée, au four
+16-404 Calamars en beignets, au four
+16-405 Bâtonnets de cabillaud panés, grillés ou au four
+16-406 Bâtonnets de saumon panés, grillés ou au four
+16-407 Croquettes de poisson blanc panées, au four
+16-408 Croquettes de saumon panées, au four
+16-409 Langoustines panées (scampi), au four
+16-410 Parmentier de poisson blanc, du commerce
+16-411 Moules au vin blanc, cuites
+16-415 Bâtonnets de surimi
+16-417 Thon à l'huile de tournesol, en conserve, égoutté
+16-418 Saumon rouge en conserve, égoutté
+16-419 Saumon rouge en conserve, sans peau ni arêtes, égoutté
+16-420 Saumon rose en conserve, égoutté
+16-422 Sardines à la sauce tomate, en conserve
+16-424 Sardines au naturel, en conserve, égouttées
+16-425 Langoustine, cuite à l'eau
+16-426 Cabillaud en pâte à beignet, frit à l'huile de colza
+16-427 Cabillaud en pâte à beignet, frit à la graisse de bœuf, à emporter
+16-429 Lieu noir, cuit au four
+16-430 Lieu noir, grillé
+16-431 Lieu noir, poché
+16-432 Panga, cuit au four
+16-433 Panga, poché
+16-434 Plie (carrelet), cuite au four
+16-435 Plie (carrelet), cuite à la vapeur
+16-436 Colin d'Alaska, cuit au four
+16-437 Colin d'Alaska, cuit à la vapeur
+16-438 Sardines grillées
+16-441 Crabe, vendu cuit
+16-442 Langoustines panées (scampi) surgelées, frites à l'huile de colza
+16-443 Langoustines panées (scampi), frites à l'huile de tournesol
+16-444 Bâtonnets de cabillaud panés, frits à l'huile de colza
+16-445 Bâtonnets de cabillaud panés, frits à l'huile de tournesol
+16-446 Curry de poisson du Bangladesh, maison
+16-447 Kedgeree (riz, haddock fumé et œufs), maison
+16-448 Anchois à l'huile, égouttés
+16-449 Tarama
+16-450 Pâte de poisson à tartiner
+16-451 Rillettes de thon
+16-452 Crabe en conserve, égoutté
+16-453 Saumon en croûte, du commerce
+16-454 Mélange de fruits de mer
+16-455 Curry d'églefin du Bengale, maison
+16-456 Curry de hareng du Bengale, maison
+16-457 Curry de crevettes et champignons, maison
+16-458 Croquettes de cabillaud, maison
+16-459 Croquettes de saumon, maison
+16-460 Parmentier de poisson blanc, maison
+16-461 Riz pilaf aux crevettes, maison
+16-462 Curry de poisson et légumes du Bangladesh, maison
+16-466 Cabillaud, grillé
+16-478 Limande-sole, cuite à la vapeur
+16-485 Saumon sauvage, cuit au four
+16-486 Saumon sauvage, grillé
+16-487 Saumon sauvage, cuit à la vapeur
+16-490 Morue salée, cuite à l'eau
+16-491 Cabillaud salé et fumé, cru
+16-498 Plie en pâte à beignet, frite
+16-500 Plie en pâte à beignet, frite à l'huile de tournesol
+17-011 Graisse de rognon de bœuf (suet), râpée
+17-035 Huile d'onagre
+17-048 Huile de germe de blé
+17-049 Sirop de glucose
+17-051 Miel en rayon
+17-061 Sucre demerara
+17-062 Sucre glace
+17-065 Golden syrup (sirop de sucre doré)
+17-073 Confiture de fruits à petits grains (fraise, framboise)
+17-075 Confiture allégée en sucre
+17-078 Marmelade d'agrumes
+17-091 Chocolat blanc
+17-096 Dragées au chocolat
+17-098 Truffes au café, maison
+17-101 Bonbons durs (sucre cuit)
+17-107 Bonbons gélifiés aux fruits
+17-122 Loukoum sans fruits à coque
+17-132 Grattons de porc (pork scratchings)
+17-153 Café filtre, fort
+17-154 Café filtre, léger
+17-155 Café filtre à la crème liquide
+17-156 Café filtre au lait entier
+17-157 Café filtre au lait demi-écrémé
+17-159 Café soluble, préparé à l'eau
+17-160 Café soluble, au lait entier
+17-161 Café soluble, au lait demi-écrémé
+17-163 Boisson à l'essence de café et chicorée
+17-166 Thé noir infusé, léger
+17-167 Thé noir infusé, fort
+17-168 Thé noir au lait entier
+17-169 Thé noir au lait demi-écrémé
+17-170 Thé de Chine, infusé
+17-172 Tisane, infusée
+17-179 Limonade
+17-200 Sirop de citron vert, non dilué
+17-201 Sirop de citron vert, dilué
+17-208 Bière anglaise bitter, premium
+17-212 Bière blonde sans alcool
+17-223 Cidre faiblement alcoolisé
+17-233 Vin blanc doux
+17-234 Porto
+17-236 Xérès demi-sec
+17-239 Vermouth sec
+17-244 Liqueur à fort degré d'alcool
+17-245 Liqueur à degré d'alcool faible ou moyen
+17-247 Alcool fort (spiritueux), 40 % vol.
+17-299 Sauces apéritif à la crème aigre
+17-314 Sauce au raifort
+17-330 Sauce pour ragoût en sachet, préparée
+17-336 Sauce aigre-douce, à emporter
+17-343 Chutney de mangue, doux
+17-345 Chutney de tomate
+17-354 Relish à la tomate
+17-355 Levure chimique
+17-356 Bicarbonate de soude
+17-360 Gélatine
+17-362 Moutarde en poudre
+17-363 Moutarde en poudre, préparée
+17-364 Moutarde lisse
+17-365 Moutarde à l'ancienne
+17-372 Farce en sachet, préparée
+17-377 Eau distillée
+17-378 Levure de boulanger fraîche
+17-416 Champignon séché
+17-417 Épinards séchés
+17-487 Graisse de bœuf (dripping)
+17-491 Chocolat noir
+17-498 Chocolat en poudre pour boisson
+17-499 Chocolat en poudre pour boisson, allégé en matières grasses
+17-506 Bière anglaise bitter, moins de 4 % vol.
+17-514 Extrait de bœuf
+17-583 Glaçage au sucre glace, maison
+17-593 Loukoum aux fruits à coque, maison
+17-594 Irish coffee
+17-618 Sauce tomate pour bolognaise
+17-619 Sauce tomate napolitaine pour pâtes
+17-620 Sauce tomate pour pâtes, allégée en matières grasses
+17-621 Sauce tomate aux légumes pour pâtes
+17-623 Pesto rouge
+17-624 Sauce aux quatre fromages pour pâtes
+17-625 Sauce carbonara pour pâtes
+17-626 Sauce korma ou tikka masala, à cuisiner
+17-627 Sauces indiennes à cuisiner
+17-628 Sauce aigre-douce chinoise, à cuisiner
+17-629 Sauce chinoise pour wok
+17-630 Sauce cuisinée à base de tomate
+17-631 Sauce cuisinée à base de sauce blanche
+17-632 Cappuccino, café latte
+17-634 Soupe de carotte à la coriandre, fraîche en brique
+17-635 Velouté de champignons, frais en brique
+17-636 Soupe de tomate, fraîche en brique
+17-637 Soupe brocoli et stilton, fraîche en brique
+17-640 Ghee (beurre clarifié)
+17-642 Chips tuiles de pommes de terre reconstituées
+17-643 Anneaux soufflés de pomme de terre
+17-644 Chips tortilla, frites à l'huile de tournesol
+17-645 Biscuits soufflés au maïs
+17-646 Caramels durs (toffees)
+17-647 Bonbons tendres à mâcher
+17-648 Chocolat au lait
+17-649 Barres et bouchées au caramel enrobées de chocolat
+17-650 Chocolat noir fourré à la crème ou à la menthe
+17-651 Billes de lait malté enrobées de chocolat
+17-652 Velouté de tomate, en conserve
+17-653 Soupe instantanée, sèche
+17-655 Beurre à tartiner, 75 à 80 % MG
+17-656 Beurre à tartiner allégé, 60 % MG
+17-657 Biscuits bâtonnets au caramel enrobés de chocolat
+17-658 Barre au caramel et aux céréales enrobée de chocolat
+17-659 Pâte à tartiner au chocolat
+17-660 Soupe instantanée, préparée
+17-664 Sauce au pain (bread sauce), lait demi-écrémé, maison
+17-665 Sauce au fromage, lait demi-écrémé, maison
+17-666 Sauce au fromage en sachet, préparée au lait demi-écrémé
+17-667 Sauce béchamel, lait demi-écrémé, maison
+17-668 Barre chocolatée au nougat et caramel
+17-669 Barre chocolatée au nougat léger
+17-670 Barre chocolatée au nougat, caramel et cacahuètes
+17-671 Chips, frites à l'huile de tournesol
+17-672 Boisson énergisante gazeuse
+17-673 Boisson gazeuse aux fruits, sans sucres ajoutés
+17-674 Sirop riche en fruits, sans sucres ajoutés, non dilué
+17-676 Bière blonde extra-forte
+17-677 Sauces apéritif à la crème aigre, allégées
+17-678 Sauce brune anglaise, allégée en sel et en sucre
+17-680 Fond gélifié pour bouillon
+17-681 Bouillon de poulet, prêt à l'emploi
+17-682 Nouilles ou riz instantanés en pot, préparés
+17-683 Fudge, maison
+17-684 Soupe de légumes, maison
+17-687 Pâte à tartiner chocolat et noisettes
+17-688 Confiture de fruits à noyau
+17-689 Nappage pour glace, fraise ou chocolat
+17-690 Chocolats fourrés assortis
+17-691 Popcorn caramélisé
+17-692 Popcorn salé
+17-693 Chips allégées en matières grasses
+17-694 Bâtonnets apéritif à l'extrait de levure
+17-698 Soupe de lentilles, en conserve
+17-699 Soupe peu calorique, en conserve
+17-700 Soupe de queue de bœuf, en conserve
+17-701 Vinaigrette
+17-702 Piccalilli
+17-703 Salad cream (sauce salade anglaise)
+17-704 Salad cream (sauce salade anglaise), allégée
+17-706 Sauce brune aux fruits
+17-707 Sauce à la menthe
+17-708 Relish de maïs, concombre ou oignon
+17-714 Soupe poulet et vermicelles en sachet, préparée
+17-715 Sauce salade au bleu
+17-716 Vinaigrette sans matière grasse
+17-717 Sauce salade mille-îles
+17-718 Pickles sucrés à l'anglaise
+17-719 Sauce au piment
+17-720 Pâte de curry
+17-721 Sauce soja, claire ou foncée
+17-724 Granulés pour sauce de viande (gravy)
+17-725 Sauce de viande en granulés (gravy), préparée à l'eau
+17-731 Poudre maltée pour boisson
+17-732 Poudre chocolatée instantanée, peu calorique
+17-733 Poudre pour milk-shake
+17-734 Poudre maltée cacaotée pour boisson
+17-735 Boisson gazeuse aux fruits
+17-736 Tonic (eau tonique)
+17-737 Sirop de cassis, non dilué
+17-738 Sirop de fruits, non dilué
+17-739 Sirop de fruits sans sucres ajoutés, non dilué
+17-740 Sirop riche en fruits, non dilué
+17-741 Boisson aux fruits, prête à boire
+17-742 Boisson aux fruits sans sucres ajoutés, prête à boire
+17-743 Sirop d'orge (barley water), non dilué
+17-745 Jus de raisin, sans sucres ajoutés
+17-747 Smoothies
+17-748 Bière anglaise bitter, plus de 5 % vol.
+17-749 Bière blonde (lager)
+17-750 Bière blonde faiblement alcoolisée
+17-751 Bière blonde premium
+17-756 Vin blanc demi-sec
+17-758 Prémix alcoolisé
+17-759 Graisse végétale râpée, allégée
+17-760 Panaché, moitié bière, maison
+17-761 Boisson énergétique au glucose
+17-763 Œuf en chocolat fourré à la crème
+17-764 Mélange apéritif indien (Bombay mix)
+17-765 Mincemeat (garniture de fruits secs épicés)
+17-766 Barre chocolatée à la noix de coco
+17-767 Bière brune stout
+17-768 Liqueurs à la crème
+17-770 Bouillabaisse, maison
+17-772 Sauce au pain (bread sauce), lait entier, maison
+17-775 Sauce au fromage, lait entier, maison
+17-776 Soupe carotte et orange, maison
+17-777 Bonbons assortis à la réglisse
+17-779 Sauce béchamel, lait entier, maison
+17-780 Sauce au fromage en sachet, préparée au lait écrémé
+17-781 Sauce au fromage en sachet, préparée au lait entier
+17-782 Chevda (mélange apéritif indien), maison
+17-783 Crème au beurre, maison
+17-784 Chutney de pomme, maison
+17-785 Chutney de tomate, maison
+17-786 Confiserie à la noix de coco (coconut ice), maison
+17-787 Vinaigrette, maison
+17-788 Sauce huile et citron, maison
+17-789 Sauce salade au yaourt, maison
+17-790 Chocolat en poudre pour boisson, préparé au lait demi-écrémé
+17-791 Chocolat en poudre pour boisson, préparé au lait écrémé
+17-792 Chocolat en poudre pour boisson, préparé au lait entier
+17-793 Lait de poule (eggnog), maison
+17-794 Soupe à l'oignon, maison
+17-798 Halva de carotte, maison
+17-799 Halva de semoule, maison
+17-801 Boisson maltée, préparée au lait demi-écrémé
+17-803 Boisson maltée, préparée au lait entier
+17-804 Pâte à sucre, maison
+17-805 Glaçage royal, maison
+17-807 Citronnade, maison
+17-809 Mayonnaise, maison
+17-811 Sauce à la menthe, maison
+17-812 Vin chaud, maison
+17-813 Soupe mulligatawny (au curry), maison
+17-814 Nougat, maison
+17-815 Sauce à l'oignon, lait demi-écrémé, maison
+17-817 Sauce à l'oignon, lait entier, maison
+17-818 Boisson maltée cacaotée, préparée au lait demi-écrémé
+17-820 Boisson maltée cacaotée, préparée au lait entier
+17-821 Panaché, en bouteille ou canette
+17-822 Cidre fort
+17-824 Pastilles gélifiées aux fruits
+17-826 Mélasse noire
+17-827 Sauce blanche au jambon et aux champignons pour pâtes, maison
+17-828 Bonbons acidulés à la poudre (sherbet)
+17-830 Fondants à la menthe, maison
+17-831 Soupe poireau et pomme de terre, maison
+17-832 Raïta, maison
+17-834 Sauce tomate cuisinée, maison
+17-835 Scotch broth (soupe d'orge et mouton), maison
+17-836 Sev (vermicelles frits de pois chiche), maison
+17-837 Truffes au rhum, maison
+17-841 Sauce blanche sucrée, lait demi-écrémé, maison
+17-843 Sauce blanche sucrée, lait entier, maison
+17-844 Sirop d'orge (barley water), dilué
+17-845 Sirop de cassis, dilué
+17-846 Sirop de fruits sans sucres ajoutés, dilué
+17-847 Sirop de fruits, dilué
+17-848 Sirop riche en fruits, dilué
+17-849 Nouilles ou riz instantanés en pot, secs
+17-850 Soupe poulet et vermicelles en sachet, sèche
+17-851 Compote de pommes (sauce), maison
+17-852 Mincemeat végétarien, maison
+18-003 Gras de bœuf, cru
+18-005 Gras de bœuf, cuit
+18-006 Bœuf à braiser, maigre, cru
+18-007 Bœuf à braiser, maigre et gras, cru
+18-008 Bœuf à braiser, maigre, braisé
+18-009 Bœuf à braiser, maigre et gras, braisé
+18-010 Bœuf à braiser, maigre, mijoté à basse température
+18-011 Bœuf à braiser, maigre et gras, mijoté à basse température
+18-012 Poitrine de bœuf, maigre, crue
+18-013 Poitrine de bœuf, maigre et gras, crue
+18-014 Poitrine de bœuf, maigre, bouillie
+18-015 Poitrine de bœuf, maigre et gras, bouillie
+18-016 Filet de bœuf, maigre, cru
+18-017 Filet de bœuf, maigre et gras, cru
+18-018 Filet de bœuf, maigre, poêlé à l'huile
+18-019 Filet de bœuf, maigre et gras, poêlé à l'huile
+18-020 Filet de bœuf, maigre, grillé
+18-021 Filet de bœuf, maigre et gras, grillé
+18-025 Flanchet de bœuf, maigre et gras, cru
+18-026 Flanchet de bœuf, maigre, cuit en cocotte
+18-027 Flanchet de bœuf, maigre et gras, cuit en cocotte
+18-028 Côte de bœuf, maigre, crue
+18-029 Côte de bœuf, maigre et gras, crue
+18-030 Côte de bœuf, maigre, cuite au micro-ondes
+18-031 Côte de bœuf, maigre et gras, cuite au micro-ondes
+18-034 Côte de bœuf, maigre et gras, rôtie
+18-037 Bœuf haché, cuit au micro-ondes
+18-039 Bœuf haché surgelé, mijoté
+18-042 Steak haché de bœuf, au barbecue
+18-045 Rumsteck de bœuf, maigre, au barbecue
+18-046 Rumsteck de bœuf, maigre et gras, au barbecue
+18-052 Lanières de rumsteck, maigre, sautées à l'huile
+18-053 Lanières de rumsteck, maigre et gras, sautées à l'huile
+18-054 Gîte à la noix de bœuf, maigre, cru
+18-055 Gîte à la noix de bœuf, maigre et gras, cru
+18-056 Gîte à la noix de bœuf, maigre, cuit en cocotte
+18-057 Gîte à la noix de bœuf, maigre et gras, cuit en cocotte
+18-058 Gîte à la noix de bœuf salé, maigre, cru
+18-059 Gîte à la noix de bœuf salé, maigre et gras, cru
+18-060 Gîte à la noix de bœuf salé, maigre, bouilli
+18-061 Gîte à la noix de bœuf salé, maigre et gras, bouilli
+18-062 Rôti de faux-filet, maigre, rôti
+18-063 Rôti de faux-filet, maigre et gras, rôti
+18-065 Faux-filet de bœuf, maigre et gras, cru
+18-066 Faux-filet de bœuf, maigre, poêlé à l'huile
+18-067 Faux-filet de bœuf, maigre et gras, poêlé à l'huile
+18-068 Faux-filet de bœuf, maigre, grillé bleu
+18-069 Faux-filet de bœuf, maigre et gras, grillé bleu
+18-070 Faux-filet de bœuf, maigre, grillé saignant
+18-071 Faux-filet de bœuf, maigre et gras, grillé saignant
+18-072 Faux-filet de bœuf, maigre, grillé bien cuit
+18-073 Faux-filet de bœuf, maigre et gras, grillé bien cuit
+18-076 Bœuf à ragoût, maigre, cru
+18-077 Bœuf à ragoût, maigre et gras, cru
+18-078 Bœuf à ragoût, maigre, cuit en autocuiseur
+18-079 Bœuf à ragoût, maigre et gras, cuit en autocuiseur
+18-080 Bœuf à ragoût, maigre, mijoté
+18-081 Bœuf à ragoût, maigre et gras, mijoté
+18-085 Tende de tranche de bœuf, maigre et gras, crue
+18-086 Tende de tranche de bœuf, maigre, cuite au micro-ondes
+18-087 Tende de tranche de bœuf, maigre et gras, cuite au micro-ondes
+18-088 Tende de tranche de bœuf, maigre, rôtie saignante
+18-089 Tende de tranche de bœuf, maigre et gras, rôtie saignante
+18-090 Tende de tranche de bœuf, maigre, rôtie bien cuite
+18-091 Tende de tranche de bœuf, maigre et gras, rôtie bien cuite
+18-094 Veau haché, cru
+18-095 Veau haché, mijoté
+18-098 Gras d'agneau, cru
+18-100 Gras d'agneau, cuit
+18-101 Côtelettes d'agneau premières, maigre et gras, crues
+18-103 Côtelettes d'agneau premières, maigre, au barbecue
+18-105 Côtelettes d'agneau premières, maigre et gras, au barbecue
+18-107 Côtelettes d'agneau premières, maigre, grillées
+18-109 Côtelettes d'agneau premières, maigre et gras, grillées
+18-111 Poitrine d'agneau, maigre, crue
+18-112 Poitrine d'agneau, maigre et gras, crue
+18-113 Poitrine d'agneau, maigre, rôtie
+18-114 Poitrine d'agneau, maigre et gras, rôtie
+18-115 Côtelettes de selle d'agneau, maigre et gras, crues
+18-117 Côtelettes de selle d'agneau, maigre, poêlées
+18-119 Côtelettes de selle d'agneau, maigre et gras, poêlées
+18-121 Quasi d'agneau, maigre et gras, cru
+18-122 Quasi d'agneau, maigre et gras, poêlé
+18-126 Demi-gigot d'agneau, côté selle, maigre, braisé
+18-127 Demi-gigot d'agneau, côté selle, maigre et gras, braisé
+18-128 Demi-gigot d'agneau, côté souris, maigre, cuit en cocotte
+18-129 Demi-gigot d'agneau, côté souris, maigre et gras, cuit en cocotte
+18-131 Rôti de gigot d'agneau, maigre, rôti
+18-132 Rôti de gigot d'agneau, maigre et gras, rôti
+18-133 Tranche de gigot d'agneau, maigre, grillée
+18-134 Tranche de gigot d'agneau, maigre et gras, grillée
+18-137 Gigot d'agneau, maigre, rôti bien cuit
+18-138 Gigot d'agneau, maigre et gras, rôti bien cuit
+18-141 Côtelettes d'agneau filet, maigre, grillées
+18-145 Côtelettes d'agneau filet, maigre, cuites au micro-ondes
+18-147 Côtelettes d'agneau filet, maigre et gras, cuites au micro-ondes
+18-149 Côtelettes d'agneau filet, maigre, rôties
+18-151 Côtelettes d'agneau filet, maigre et gras, rôties
+18-153 Rôti de filet d'agneau, maigre et gras, cru
+18-155 Rôti de filet d'agneau, maigre, rôti
+18-156 Rôti de filet d'agneau, maigre et gras, rôti
+18-159 Agneau haché, mijoté
+18-160 Collier d'agneau en filet, maigre, cru
+18-161 Collier d'agneau en filet, maigre et gras, cru
+18-162 Collier d'agneau en tranches, maigre, grillé
+18-163 Collier d'agneau en tranches, maigre et gras, grillé
+18-164 Lanières de collier d'agneau, maigre, sautées à l'huile
+18-165 Lanières de collier d'agneau, maigre et gras, sautées à l'huile
+18-166 Carré d'agneau, maigre et gras, cru
+18-168 Carré d'agneau, maigre, rôti
+18-169 Carré d'agneau, maigre et gras, rôti
+18-170 Épaule d'agneau, maigre et gras, crue
+18-172 Brochettes d'épaule d'agneau, maigre et gras, grillées
+18-173 Demi-épaule d'agneau, côté palette, maigre, cuite en cocotte
+18-174 Demi-épaule d'agneau, côté palette, maigre et gras, cuite en cocotte
+18-175 Demi-épaule d'agneau, côté jarret, maigre, braisée
+18-176 Demi-épaule d'agneau, côté jarret, maigre et gras, braisée
+18-177 Épaule d'agneau, maigre, rôtie
+18-178 Épaule d'agneau, maigre et gras, rôtie
+18-182 Agneau à ragoût, maigre et gras, cru
+18-184 Agneau à ragoût, maigre, cuit en autocuiseur
+18-185 Agneau à ragoût, maigre et gras, cuit en autocuiseur
+18-186 Agneau à ragoût, maigre, mijoté
+18-187 Agneau à ragoût, maigre et gras, mijoté
+18-216 Couenne de porc croustillante, cuite
+18-297 Poulet entier avec la peau, cru
+18-299 Poulet nourri au maïs, viande brune, crue
+18-300 Poulet nourri au maïs, viande blanche, crue
+18-301 Poulet nourri au maïs, viande sans peau, crue
+18-303 Poulet nourri au maïs, avec la peau, cru
+18-305 Coquelet avec la peau, cru
+18-307 Blanc de poulet sans peau, cuit en cocotte
+18-308 Blanc de poulet avec la peau, cuit en cocotte
+18-310 Pilons de poulet sans peau, cuits en cocotte
+18-311 Pilons de poulet avec la peau, cuits en cocotte
+18-313 Cuisse de poulet sans peau, cuite en cocotte
+18-314 Cuisse de poulet avec la peau, cuite en cocotte
+18-316 Peau de poulet, cuite en cocotte
+18-317 Hauts de cuisse de poulet avec la peau, cuits en cocotte
+18-319 Hauts de cuisse de poulet sans peau en dés, cuits en cocotte
+18-320 Aile et blanc de poulet sans peau, cuits en cocotte
+18-321 Aile et blanc de poulet avec la peau, cuits en cocotte
+18-324 Blanc de poulet grillé avec la peau, viande seule
+18-325 Blanc de poulet avec la peau, grillé
+18-326 Lanières de blanc de poulet, sautées à l'huile
+18-327 Morceaux de poulet non panés, frits, avec la peau
+18-332 Peau de poulet, rôtie ou grillée, croustillante
+18-334 Pilons de poulet sans peau, rôtis
+18-337 Cuisse de poulet avec la peau, rôtie
+18-339 Aile et blanc de poulet avec la peau, rôtis
+18-341 Poulet entier avec la peau, rôti
+18-343 Poulet nourri au maïs, viande brune, rôtie
+18-344 Poulet nourri au maïs, viande blanche, rôtie
+18-345 Poulet nourri au maïs, viande sans peau, rôtie
+18-346 Poulet nourri au maïs, avec la peau, rôti
+18-348 Dinde, viande brune, crue
+18-352 Dinde entière, crue
+18-354 Dinde hachée, mijotée
+18-355 Hauts de cuisse de dinde en dés, cuits en cocotte
+18-356 Escalope de dinde, grillée
+18-357 Lanières de dinde, sautées à l'huile
+18-358 Dinde, viande brune, rôtie
+18-359 Dinde, viande blanche, rôtie
+18-362 Peau de dinde, rôtie, croustillante
+18-371 Canard avec la peau et le gras, cru
+18-374 Canard avec la peau et le gras, rôti
+18-377 Grouse (lagopède), rôtie
+18-379 Lièvre, mijoté
+18-381 Perdrix, rôtie
+18-383 Faisan, rôti
+18-385 Pigeon, rôti
+18-388 Lapin, mijoté
+18-390 Chevreuil ou cerf, viande crue
+18-393 Abattis de poulet, crus
+18-394 Abattis de poulet, bouillis
+18-395 Abattis de dinde, bouillis
+18-399 Cœur de bœuf, mijoté
+18-400 Cœur de porc, cru
+18-401 Cœur de porc, mijoté
+18-404 Rognons de bœuf, crus
+18-405 Rognons de bœuf, mijotés
+18-406 Rognons de porc, crus
+18-407 Rognons de porc, poêlés
+18-408 Rognons de porc, mijotés
+18-410 Foie de veau, poêlé à l'huile
+18-412 Foies de volaille, poêlés à l'huile
+18-415 Foie de bœuf, cru
+18-416 Foie de bœuf, mijoté
+18-417 Foie de porc, cru
+18-418 Foie de porc, mijoté
+18-419 Queue de bœuf, crue
+18-420 Queue de bœuf, mijotée
+18-422 Ris d'agneau, poêlé à l'huile
+18-424 Langue de bœuf saumurée, crue
+18-425 Langue de bœuf saumurée, mijotée
+18-426 Langue de bœuf, mijotée
+18-427 Langue de mouton, mijotée
+18-428 Tripes nettoyées, crues
+18-429 Pieds et queues de porc, bouillis
+18-468 Bœuf maigre, cru, moyenne
+18-470 Bœuf haché, mijoté
+18-471 Rumsteck de bœuf, maigre et gras, cru
+18-472 Rumsteck de bœuf, maigre et gras, poêlé à l'huile
+18-473 Rumsteck de bœuf, maigre, poêlé à l'huile
+18-474 Rumsteck de bœuf, maigre, grillé
+18-475 Agneau maigre, cru, moyenne
+18-476 Côtelettes d'agneau filet, maigre et gras, crues
+18-477 Côtelettes d'agneau filet, maigre et gras, grillées
+18-478 Agneau, maigre et gras, cru, moyenne
+18-479 Gigot d'agneau entier, maigre, rôti
+18-481 Agneau haché, cru
+18-487 Escalope de veau, poêlée à l'huile
+18-490 Canard croustillant à la chinoise, avec la peau
+18-491 Chevreuil ou cerf, rôti
+18-492 Cœur d'agneau, rôti
+18-493 Rognons d'agneau, poêlés à l'huile
+18-494 Foie d'agneau, poêlé à l'huile
+18-500 Morceaux de poulet en pâte à beignet, frits, à emporter
+18-501 Morceaux de poulet panés, à emporter
+18-502 Burger pané de poulet ou dinde (galette), grillé
+18-503 Morceaux panés de poulet ou dinde, au four
+18-504 Escalope de poulet panée, au four
+18-505 Tourte au bœuf, familiale, du commerce
+18-506 Tourte au bœuf, individuelle, du commerce
+18-507 Bœuf haché extra-maigre, mijoté
+18-508 Bœuf haché extra-maigre, cru
+18-510 Médaillons de filet mignon de porc, maigre, crus
+18-512 Rôti de jambon frais de porc, maigre, cru
+18-514 Rôti de jambon frais de porc, maigre et gras, cru
+18-515 Rôti de jambon frais de porc, maigre, rôti
+18-516 Rôti de jambon frais de porc, maigre et gras, rôti
+18-518 Médaillons de longe de porc, maigre, crus
+18-519 Médaillons de longe de porc, maigre et gras, crus
+18-522 Steaks de longe de porc, maigre et gras, crus
+18-524 Steaks de longe de porc, maigre, grillés
+18-526 Steaks de longe de porc, maigre et gras, grillés
+18-527 Dés de porc, maigre, cuits en cocotte
+18-528 Dés de porc, maigre et gras, cuits en cocotte
+18-529 Dés de porc, maigre, crus
+18-530 Dés de porc, maigre et gras, crus
+18-531 Médaillons de filet mignon de porc, maigre, grillés
+18-532 Médaillons de filet mignon de porc, maigre et gras, grillés
+18-533 Lanières de filet mignon de porc, sautées à l'huile de colza
+18-535 Côtes de porc, maigre et gras, grillées
+18-538 Steaks de longe de porc, maigre, poêlés à l'huile de colza
+18-539 Steaks de longe de porc, maigre et gras, poêlés à l'huile de colza
+18-540 Brochettes de porc, maigre, grillées
+18-541 Brochettes de porc, maigre et gras, grillées
+18-542 Côtes échine de porc, maigre, braisées
+18-543 Côtes échine de porc, maigre et gras, braisées
+18-545 Côtes échine de porc, maigre et gras, crues
+18-547 Rôti d'échine de porc, maigre, cuit en cocotte
+18-548 Rôti d'échine de porc, maigre et gras, cuit en cocotte
+18-549 Rôti d'échine de porc, maigre et gras, cru
+18-551 Steaks d'échine de porc, maigre et gras, grillés
+18-554 Steaks d'échine de porc, maigre et gras, crus
+18-555 Poitrine de porc, rôtie
+18-556 Poitrine de porc en tranches, grillée
+18-557 Poitrine de porc en tranches, crue
+18-601 Palette de porc, maigre, crue
+18-602 Palette de porc, maigre et gras, crue
+18-603 Palette de porc, maigre, rôtie
+18-604 Palette de porc, maigre et gras, rôtie
+18-605 Steaks de longe de porc, maigre, mijotés
+18-606 Porc haché, cru
+18-607 Porc haché, mijoté
+18-608 Porc maigre, cru, moyenne
+18-609 Travers de porc, crus
+18-610 Côtes de porc, maigre et gras, rôties
+18-612 Steaks de longe de porc, maigre et gras, mijotés
+18-613 Côtes de porc, maigre, rôties
+19-009 Bacon de dos, allégé en sel, grillé
+19-016 Bacon de poitrine, cru
+19-018 Bacon de poitrine, grillé
+19-020 Jambon salé à cuire (gammon), cru
+19-021 Jambon salé à cuire (gammon), bouilli
+19-058 Tourte au gibier, maison
+19-113 Boudin noir anglais, cru
+19-114 Boudin noir anglais, poêlé sans matière grasse
+19-115 Fromage de tête
+19-131 Faggots (boulettes d'abats) en sauce, réchauffées
+19-132 Haggis (panse de brebis farcie), bouilli
+19-136 Pâté de viande chinois (luncheon meat), cuit à la vapeur
+19-145 Pâté de viande allégé
+19-150 Chiche-kebab, viande seule
+19-208 Chili con carne, du commerce, réchauffé
+19-264 Travers de porc au barbecue, du commerce, réchauffés
+19-296 Poulet tikka masala, du commerce, réchauffé
+19-304 Porc aigre-doux en beignets, à emporter
+19-315 Burger au poulet, à emporter
+19-317 Pâté de foie
+19-319 Saveloy (saucisse anglaise fumée), à emporter
+19-321 Chow mein au poulet, à emporter
+19-322 Curry de poulet, à emporter
+19-323 Brochettes de poulet satay, à emporter
+19-324 Poulet aigre-doux, à emporter
+19-326 Samoussas à la viande, à emporter
+19-327 Nems à la viande, à emporter
+19-449 Poulet balti, du commerce
+19-454 Biryani au poulet, à emporter
+19-460 Bœuf sauté aux poivrons verts, sauce haricot noir, à emporter
+19-464 Fajita au poulet, garniture de viande seule
+19-465 Curry vert thaï au poulet, restaurant ou à emporter
+19-467 Pork pie (petit pâté en croûte de porc)
+19-468 Friand à la saucisse, pâte feuilletée
+19-469 Feuilletés au poulet ou à la dinde
+19-470 Ragoût de bœuf, sauce cuisinée du commerce
+19-471 Bœuf bourguignon, maison
+19-472 Curry de bœuf allégé, maison
+19-475 Sauce bolognaise au bœuf extra-maigre, maison
+19-476 Sauce bolognaise, maison
+19-477 Poulet Coronation (sauce curry et mayonnaise), maison
+19-478 Chili con carne, maison
+19-479 Irish stew (ragoût d'agneau et pommes de terre), maison
+19-480 Keema d'agneau (haché au curry), maison
+19-482 Lasagnes au bœuf extra-maigre, maison
+19-483 Pâtes à la viande et à la sauce tomate, maison
+19-484 Ragoût de saucisses, maison
+19-485 Porc aigre-doux, maison
+19-486 Coq au vin, maison
+19-488 Curry de bœuf, du commerce, réchauffé
+19-489 Saucisses de bœuf, grillées
+19-490 Steak haché 98 à 99 % bœuf, frit à l'huile
+19-491 Steak haché 98 à 99 % bœuf, grillé
+19-492 Steak haché 98 à 99 % bœuf, cru
+19-494 Hachis parmentier, réchauffé
+19-495 Saucisse de Francfort
+19-497 Bacon de dos, cru
+19-498 Bacon de dos, poêlé sans matière grasse
+19-499 Bacon de dos dégraissé, grillé
+19-500 Bacon de dos, grillé
+19-501 Bacon de dos, grillé croustillant
+19-502 Bacon de dos, cuit au micro-ondes
+19-503 Bacon demi-tranche (dos et poitrine), grillé
+19-504 Bacon de poitrine, frit à l'huile
+19-505 Tranches de jambon salé (gammon), grillées
+19-506 Pâte de viande à tartiner
+19-507 Moussaka, du commerce, réchauffée
+19-508 Bâtonnet de salami
+19-509 Saucisses de porc, grillées
+19-510 Saucisses de porc, crues
+19-511 Saucisses de porc allégées, grillées
+19-512 Saucisses de porc, frites à l'huile
+19-513 Saucisses supérieures, grillées
+19-515 Tourte au poulet individuelle, au four
+19-518 Scotch eggs (œufs enrobés de chair à saucisse)
+19-519 Chow mein au bœuf, du commerce, réchauffé
+19-520 Curry de poulet, du commerce, réchauffé
+19-521 Poulet sauté au riz et aux légumes, du commerce, réchauffé
+19-522 Hot pot d'agneau ou bœuf aux pommes de terre, réchauffé
+19-523 Lasagnes, du commerce, réchauffées
+19-524 Spaghettis bolognaise, du commerce, réchauffés
+19-525 Chiche-kebab en pain pita avec crudités
+19-526 Kebab (döner) en pain pita avec crudités
+19-527 Chili con carne avec riz, du commerce, réchauffé
+19-528 Curry de poulet avec riz, du commerce, réchauffé
+19-529 Curry de bœuf avec riz, du commerce, réchauffé
+19-530 Bœuf sauté aux poivrons verts, maison
+19-534 Curry de poulet, sauce cuisinée du commerce
+19-535 Curry d'agneau, sauce cuisinée du commerce
+19-536 Ragoût de porc, sauce cuisinée du commerce
+19-537 Gras de bacon, cuit
+19-538 Blanc de poulet en tranches (charcuterie)
+19-539 Viande de kebab (döner), seule
+19-540 Poulet tandoori, du commerce, réchauffé
+19-541 Ailes de poulet marinées avec la peau, au barbecue
+19-542 Sauce bolognaise à la viande, du commerce, réchauffée
+19-543 Blanc de dinde en tranches (charcuterie)
+19-544 Hamburger, à emporter
+19-545 Cheeseburger, à emporter
+19-546 Steak haché 62 à 85 % bœuf, grillé
+19-547 Curry de bœuf aux épinards, maison
+19-548 Bœuf bourguignon à la viande maigre, maison
+19-549 Curry de bœuf, maison
+19-550 Ragoût de bœuf maigre, maison
+19-551 Bœuf Stroganoff, maison
+19-552 Bœuf Wellington (filet en croûte), maison
+19-553 Steak haché façon burger, frit à l'huile de colza, maison
+19-554 Hamburger maison avec pain, steak frit à l'huile de colza
+19-555 Steak haché façon burger, grillé, maison
+19-556 Hamburger maison avec pain, steak grillé
+19-557 Tourte au bœuf et aux rognons, une pâte, maison
+19-558 Carbonade de bœuf, maison
+19-559 Tourte au poulet et aux champignons, une pâte, maison
+19-560 Poulet chasseur, maison
+19-561 Fricassée de poulet, maison
+19-562 Fricassée de poulet allégée, maison
+19-563 Poulet en sauce blanche, lait demi-écrémé
+19-564 Poulet en sauce blanche, lait entier
+19-565 Poulet korma, maison
+19-566 Risotto au poulet, maison
+19-567 Poulet vindaloo, maison
+19-568 Poulet vindaloo allégé, maison
+19-569 Poulet sauté aux champignons et noix de cajou, maison
+19-570 Poulet sauté aux poivrons, sauce haricot noir, maison
+19-572 Hachis de corned-beef, maison
+19-573 Cornish pasty (chausson au bœuf), maison
+19-574 Poulet Coronation allégé, maison
+19-575 Hachis parmentier de bœuf (cottage pie), maison
+19-576 Rognons à la diable, maison
+19-577 Sauce à l'orange pour canard
+19-578 Canard à l'orange, sans la peau ni le gras, maison
+19-579 Canard à l'orange, avec la peau et le gras, maison
+19-580 Canard à l'ananas, maison
+19-581 Hot-dog (saucisse de Francfort et pain)
+19-582 Hot-dog ketchup, oignons frits et moutarde
+19-583 Goulasch, maison
+19-585 Irish stew à l'agneau maigre, maison
+19-586 Enchiladas au bœuf, maison
+19-587 Keema de bœuf (haché au curry), maison
+19-588 Paupiettes de bœuf, maison
+19-589 Pudding au bœuf en croûte (steak pudding), maison
+19-590 Ragoût de bœuf aux boulettes de pâte, maison
+19-591 Biryani à l'agneau, maison
+19-592 Biryani à l'agneau allégé, maison
+19-593 Keema d'agneau allégé, maison
+19-594 Kofta d'agneau panée, maison
+19-595 Agneau rogan josh, maison
+19-596 Samoussas à l'agneau, au four, maison
+19-597 Samoussas à l'agneau, frits à l'huile de colza, maison
+19-598 Agneau sauté aux légumes, maison
+19-599 Agneau vindaloo, maison
+19-600 Cœurs d'agneau en cocotte, maison
+19-601 Lancashire hotpot (agneau et pommes de terre), maison
+19-602 Poulet au citron, maison
+19-603 Foie et bacon poêlés, maison
+19-604 Foie aux oignons, mijoté, maison
+19-605 Pain de viande, maison
+19-606 Bœuf haché aux légumes, mijoté
+19-608 Agneau haché aux oignons, mijoté
+19-610 Chevreuil ou cerf au vin rouge et porto, maison
+19-611 Pâtes, sauce jambon et champignons, maison
+19-612 Ragoût de porc aux pommes, maison
+19-613 Boulettes de porc et bœuf à la sauce tomate, maison
+19-614 Chow mein au porc et poulet, maison
+19-615 Brochettes de porc et ananas, maison
+19-623 Lapin en cocotte, maison
+19-625 Salmis de faisan, maison
+19-626 Hachis parmentier d'agneau (shepherd's pie), maison
+19-627 Chiches-kebabs aux oignons et poivrons, maison
+19-628 Spaghettis bolognaise, maison
+19-629 Tourte au bœuf et aux rognons, deux pâtes, maison
+19-630 Pudding au bœuf et aux rognons en croûte, maison
+19-631 Feuilles de chou farcies à l'agneau et au riz, maison
+19-632 Poivrons farcis au bœuf, riz et légumes, maison
+19-635 Toad in the hole (saucisses en pâte à Yorkshire pudding), maison
+19-636 Toad in the hole allégé (saucisses en pâte), maison
+19-637 Tripes aux oignons, mijotées, maison
+19-638 Gratin de pâtes à la dinde, maison
+19-639 Tourte à la dinde, une pâte, maison
+19-640 Dinde sautée aux légumes, maison
+19-641 Escalope viennoise (Wiener schnitzel), maison
+19-642 Kofta de bœuf, maison
+19-643 Friands à la saucisse, pâte brisée, maison
+19-644 Steaks de longe au bacon, maigre, grillés
+19-645 Bacon de dos salé à sec, grillé
+19-646 Bacon de dos dégraissé, cru
+19-647 Bacon de dos doux, grillé
+19-648 Bacon demi-tranche (dos et poitrine), frit à l'huile
+19-649 Bacon demi-tranche (dos et poitrine), cru
+19-650 Gras de bacon, cru
+19-651 Steak haché 62 à 85 % bœuf, cru
+19-653 Saucisses de bœuf, frites à l'huile
+19-656 Saucisses de bœuf, crues
+19-657 Saucisses supérieures, crues
+19-658 Saucisses de porc allégées, crues
+19-659 Bacon de dos fumé, grillé
+19-661 Saucisses supérieures, frites à l'huile
+19-662 Saucisses de porc allégées, frites à l'huile
+19-664 Bœuf haché extra-maigre aux oignons, mijoté
+19-665 Côtes de porc à la moutarde et à la crème, maison
+19-667 Porc sauté aux légumes, maison
+19-668 Porc aigre-doux à la viande maigre, maison
+19-669 Porc aigre-doux, sauce cuisinée du commerce
+19-670 Travers de porc au barbecue, maison
+19-672 Travers de porc, sauce haricot noir, maison
+50-1173 Sauce tomate, maison
+50-502 Tripes mijotées au lait
+50-629 Truite fario, cuite à la vapeur
