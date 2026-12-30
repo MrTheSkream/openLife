@@ -1,0 +1,10 @@
+node_modules/
+dist/
+out/
+data/
+.env
+*.apk
+*.jks
+*.pass
+mobile/www/
+test-results/

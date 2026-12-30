@@ -1,0 +1,1 @@
+{"name":"@openlife/mobile","version":"0.1.0","private":true,"type":"module","dependencies":{"@capacitor/android":"^9.2.1","@capacitor/app":"^9.0.3","@capacitor/core":"^9.2.1","@capacitor/haptics":"^9.0.0","@capacitor/local-notifications":"^9.0.1","@capacitor/preferences":"^9.0.3"},"devDependencies":{"@capacitor/cli":"^9.2.1"}}

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Builds the signed Android app. Usage: scripts/apk.sh 0.1.0 1
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export OL_VERSION_NAME=${1:-0.1.0} OL_VERSION_CODE=${2:-1}
+if [ -f web/package.json ]; then npm run build:mobile; fi
+(cd mobile && npx cap sync android >/dev/null)
+mkdir -p "$HOME/.cache/openlife-gradle" out
+docker run --rm -u "$(id -u):$(id -g)" --memory 6g -e HOME=/gradle -e GRADLE_USER_HOME=/gradle \
+  -e OL_VERSION_NAME -e OL_VERSION_CODE -e OL_KEYSTORE=/keys/release.jks -e OL_KEYSTORE_PASS_FILE=/keys/keystore.pass \
+  -e JAVA_TOOL_OPTIONS=-Djava.net.preferIPv4Stack=true \
+  -v "$HOME/.cache/openlife-gradle:/gradle" -v "$HOME/.config/openlife:/keys:ro" -v "$PWD:/w" -w /w/mobile/android \
+  openlife-android ./gradlew --no-daemon -q assembleRelease
+cp mobile/android/app/build/outputs/apk/release/app-release.apk "out/openLife-$OL_VERSION_NAME.apk"
+ls -lh "out/openLife-$OL_VERSION_NAME.apk"
