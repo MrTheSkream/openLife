@@ -1,0 +1,49 @@
+# Assistants
+
+openLife speaks MCP, the protocol assistants use to reach other apps. The address is `https://your-address/mcp`. It has to be reachable from the internet for assistants that run in the cloud.
+
+## Claude
+
+1. On claude.ai, open **Settings, Connectors** and add a custom connector.
+2. Name it openLife and enter your address with `/mcp`.
+3. Choose Connect, sign in to openLife if asked, and choose Allow.
+
+Then ask in your own words: "log two eggs and a slice of bread for lunch", "what is left for tonight?", "how did my bench move this month?".
+
+## What it can do
+
+It acts for your account only. It can read everything in it, and add, change and delete meals, workouts and plans. Remove its access in **Settings, Devices**. What it reads is sent to the company behind the assistant.
+
+| Tool | |
+|---|---|
+| `get_profile` | Goal, body data, targets settings, meal slots, reminders. |
+| `update_profile` | Change goal, pace, targets or habits. Send only the fields to change. |
+| `get_day` | Everything about one day: food, targets and what is left, water, weight, sleep, steps, heart rate, workouts, plan, note. |
+| `get_report` | Averages over a period (7 days by default) plus one line per day. |
+| `search_food` | Look up foods per 100 g: the French Ciqual table, the person's own foods, and Open Food Facts for brands or a barcode. |
+| `log_meal` | Add one or more foods to a meal. Returns the day's new totals. |
+| `update_entry` | Correct a food already logged. |
+| `log_water` | Add a drink of water. |
+| `log_weight` | Add a weigh-in. |
+| `log_measurements` | Add tape measurements in cm, or body fat in %. |
+| `log_health` | Enter sleep, steps or heart rate by hand when the phone did not send them. |
+| `set_day_note` | Note about a day, and how it felt from 1 to 5. |
+| `search_exercises` | Find exercises by name, muscle or equipment. Ids are needed to log workouts or build routines. |
+| `create_exercise` | Add an exercise the catalogue does not have. Search first. |
+| `list_workouts` | Past workouts with every set, newest first. |
+| `log_workout` | Save a finished workout. Mark band or machine help as assisted: those sets never count as unassisted records. |
+| `update_workout` | Replace fields of a saved workout. `exercises`, when given, replaces the whole list. |
+| `get_exercise_history` | All sessions, bests and estimated 1RM of one exercise. |
+| `get_training_plan` | Routines with their next targets and why, the weekly plan, the next 7 days, and hard sets per muscle over the last 7 days. |
+| `save_routine` | Create a routine, or replace one when id is given. Show the person the result first. |
+| `set_plan` | Weekly plan (weekday 0 = Sunday) or rotation, planned deloads, and changes for single dates (an empty list means rest). Fields left out are kept. |
+| `list_recipes` | Saved recipes and meals. |
+| `save_recipe` | Create or replace a recipe or a saved meal. Ingredient nutrients are totals for the amount used. |
+| `save_food` | Create or replace one of the person's own foods, per 100 g. |
+| `get_shopping_list` | The shopping list. |
+| `add_to_shopping_list` | Add items to buy. |
+| `check_shopping_item` | Tick or untick an item. |
+| `list_supplements` | Supplements, schedule and stock. |
+| `save_supplement` | Create or replace a supplement. |
+| `log_supplement` | Mark a supplement as taken. |
+| `delete_record` | Delete one record for good. Ask the person first. |

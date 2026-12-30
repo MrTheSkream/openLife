@@ -1,0 +1,132 @@
+<p align="center"><img src="assets/banner.png" alt="openLife : alimentation, sport, sommeil et cœur dans une seule app. Gratuit, open source, sur ton propre serveur."></p>
+
+<div align="center">
+
+[![Checks](https://github.com/MrTheSkream/openlife/actions/workflows/checks.yml/badge.svg)](https://github.com/MrTheSkream/openlife/actions/workflows/checks.yml)
+[![Licence: AGPL-3.0](https://img.shields.io/badge/licence-AGPL--3.0-1f3fd6)](LICENSE)
+![Android 8 or newer](https://img.shields.io/badge/Android-8%2B-0b7d70)
+![Self-hosted](https://img.shields.io/badge/self--hosted-Docker-6a43d9)
+
+[English](README.md) · **Français**
+
+[Fonctions](#fonctions) · [Installer](#installer) · [App Android](#app-android) · [Connecter Claude](#connecter-un-assistant) · [Documentation](#documentation) · [Nouveautés](CHANGELOG.md)
+
+</div>
+
+Quand on prend soin de soi, on finit souvent avec une app pour les repas, une pour la salle, une pour le sommeil et une pour la balance, et aucune ne parle aux autres. openLife réunit tout au même endroit, sur un serveur qui t’appartient. Sans pub, sans pistage, sans abonnement.
+
+> [!NOTE]
+> openLife est jeune et évolue vite. Garde une sauvegarde et attends-toi à des changements.
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/fr-today-dark.png"><img src="assets/screenshots/fr-today-light.png" width="196" alt="Aujourd’hui : ce qu’il reste à manger, la nuit, les pas, le pouls, le poids et la séance prévue"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/fr-session-dark.png"><img src="assets/screenshots/fr-session-light.png" width="196" alt="Une séance en cours, avec les séries à cocher et le minuteur de repos"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/fr-sleep-dark.png"><img src="assets/screenshots/fr-sleep-light.png" width="196" alt="Sommeil : la dernière nuit avec ses phases, et la semaine"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/fr-weight-dark.png"><img src="assets/screenshots/fr-weight-light.png" width="196" alt="Poids : les pesées en points et la tendance en ligne"></picture>
+</p>
+
+## Pourquoi openLife
+
+- **Toute la journée sur une ligne.** Ta nuit, tes repas et ta séance sont sur les mêmes 24 heures : tu vois comment ils s’enchaînent.
+- **Il mesure ce que tu brûles vraiment.** Les formules devinent. openLife compare ce que tu as mangé à l’évolution de ton poids, et te dit à quel point il est sûr.
+- **Il explique ses chiffres.** Chaque objectif de calories et chaque poids conseillé vient avec sa raison.
+- **Ton assistant peut s’en servir.** Claude, ou tout assistant compatible MCP, peut lire tes données et noter le repas que tu viens de décrire.
+- **Il est à toi.** Un petit conteneur, un fichier de base de données, un export complet à tout moment.
+
+## Fonctions
+
+### Alimentation
+- 3 400 aliments du quotidien en français et en anglais, jusqu’à 30 nutriments, d’après la table officielle Ciqual 2025
+- Produits de marque et scan de code-barres avec Open Food Facts : Nutri-Score, NOVA, alerte allergènes
+- Un repas décrit avec tes mots : « 2 œufs, 150 g de pommes de terre et une courgette »
+- Recettes écrites, collées en liste ou lues depuis un lien, repas enregistrés, gamelle du lendemain
+- Une journée proposée à partir de tes vrais repas, et la liste de courses qui va avec
+- Vitamines et minéraux, avec « données manquantes » plutôt qu’une fausse alerte
+- Eau, compléments et jeûne, si tu en veux
+
+### Sport
+- Séances par jour ou à la suite, supersets, circuits, échauffement, séries dégressives, temps et cardio
+- 206 exercices avec des animations dessinées pour openLife, et autant des tiens que tu veux
+- Poids repris de la dernière fois, minuteur de repos, records, calcul des disques
+- Cinq façons de progresser, de la linéaire à la double progression, et des semaines allégées
+- Les séries faites avec un élastique ou une machine d’aide ne comptent jamais comme record sans aide
+- Une carte des muscles : travaillés, en récupération, oubliés
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/fr-train-dark.png"><img src="assets/screenshots/fr-train-light.png" width="196" alt="Sport : la semaine, la séance du jour et les séances types"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/fr-exercise-dark.png"><img src="assets/screenshots/fr-exercise-light.png" width="196" alt="Un exercice avec son animation, ses records et le 1RM estimé"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/fr-muscles-dark.png"><img src="assets/screenshots/fr-muscles-light.png" width="196" alt="La carte des muscles et les séries par muscle"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/fr-report-dark.png"><img src="assets/screenshots/fr-report-light.png" width="196" alt="Le bilan de la semaine"></picture>
+</p>
+
+### Santé
+- Pas, sommeil et ses phases, rythme cardiaque, pouls au repos, HRV, poids et activités depuis Santé Connect : Samsung Health, Fitbit, Garmin, Withings et d’autres
+- Envoi toutes les heures, même app fermée
+- Tendance de poids qui ignore un repas salé, mensurations, photos avant et après
+
+### Au quotidien
+- Marche hors ligne et se synchronise au retour du réseau
+- Français et anglais, clair et sombre, quatre tailles de texte
+- Passkeys, mot de passe ou code à usage unique ; plusieurs personnes par serveur
+- Imports Strong, Hevy, MyFitnessPal, Cronometer et CSV, annulables
+- Un lien en lecture seule pour un coach ou un médecin, que tu peux couper
+
+## Installer
+
+Il te faut Docker et une adresse en HTTPS.
+
+```bash
+git clone https://github.com/MrTheSkream/openlife.git && cd openlife
+cp .env.example .env          # mets ton adresse https dans PUBLIC_URL
+mkdir data
+docker compose up -d --build
+docker compose logs           # affiche le code d’installation du premier compte
+```
+
+Fais pointer ton proxy vers `127.0.0.1:7012`, ouvre ton adresse et crée le premier compte avec ce code. Il devient administrateur et peut inviter d’autres personnes.
+
+Exemples de proxy, mises à jour, sauvegardes et réglages : **[Hébergement](docs/SELF_HOSTING.md)** (en anglais).
+
+Pas de serveur ? L’app marche aussi sans compte. Tout reste alors sur le téléphone, sans produits de marque, ni synchronisation, ni assistant.
+
+## App Android
+
+Télécharge l’APK de la [dernière version](https://github.com/MrTheSkream/openlife/releases/latest) et ouvre-le. Dans l’app, entre l’adresse de ton serveur et un code obtenu dans **Réglages, Appareils, Obtenir un code**. Autorise ensuite Santé Connect dans **Réglages, Montre et téléphone**.
+
+Sur iPhone ou ordinateur, ouvre ton adresse dans le navigateur et ajoute-la à l’écran d’accueil. Seule l’app Android peut lire les pas et le sommeil.
+
+## Connecter un assistant
+
+openLife a son propre serveur MCP, avec une vraie connexion sécurisée. Dans Claude, ouvre **Réglages, Connecteurs**, ajoute un connecteur personnalisé et entre :
+
+```
+https://ton-adresse/mcp
+```
+
+Ensuite, parle normalement : « note 200 g de skyr et une banane », « j’ai bien dormi cette semaine ? », « fais-moi une séance de tirage ».
+
+## Vie privée
+
+Tes données restent dans la base de ton serveur. Le serveur contacte Open Food Facts quand tu cherches un produit, et rien d’autre de lui-même ; tu peux couper cette recherche. Détails dans **[Vie privée](PRIVACY.md)** (en anglais).
+
+## Documentation
+
+| | |
+|---|---|
+| [Hébergement](docs/SELF_HOSTING.md) | Installation, proxy, réglages, mises à jour, sauvegardes |
+| [App Android](docs/ANDROID.md) | Installation, Santé Connect, compilation |
+| [Assistants](docs/ASSISTANTS.md) | Connecter Claude, et ce qu’il peut faire |
+| [Architecture](docs/ARCHITECTURE.md) | Comment le code est rangé |
+| [Ce qu’il reste à faire](docs/PARITE.md) | La liste complète |
+| [Contribuer](CONTRIBUTING.md) · [Sécurité](SECURITY.md) · [Nouveautés](CHANGELOG.md) | |
+
+## Crédits
+
+- Aliments : **Ciqual 2025**, Anses, CC BY 4.0 ([doi 10.5281/zenodo.17550133](https://doi.org/10.5281/zenodo.17550133)), et [Open Food Facts](https://openfoodfacts.org), ODbL
+- Polices : Bricolage Grotesque et Figtree, OFL. Icônes : Lucide, ISC. Codes-barres : zxing-wasm, MIT
+
+## Licence
+
+[GNU AGPL v3.0 ou ultérieure](LICENSE). Utilise-le, modifie-le, partage-le. Si tu proposes une version modifiée à d’autres, partage aussi son code.
+
+openLife donne des repères généraux, pas un avis médical.

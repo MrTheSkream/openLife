@@ -1,0 +1,22 @@
+name: Something does not work
+description: A bug in the app, the server or the Android app
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: "What you did, what you expected, and what you saw. Screenshots help, but hide personal data." }
+    validations: { required: true }
+  - type: dropdown
+    id: where
+    attributes: { label: Where, options: [Android app, Browser on a phone, Browser on a computer, Server or installation, Assistant (MCP)] }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Version, description: "At the bottom of Settings", placeholder: "0.1.2" }
+    validations: { required: true }
+  - type: input
+    id: device
+    attributes: { label: Device and watch, placeholder: "Galaxy S25, Android 16, Galaxy Watch 7" }
+  - type: textarea
+    id: logs
+    attributes: { label: Server log, description: "From docker compose logs. Remove setup codes, names and addresses.", render: text }
