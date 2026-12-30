@@ -2,7 +2,7 @@
 
 What changed for the people using openLife, newest first.
 
-## Next
+## 0.4.0 (2026-12-30)
 
 - A new, detailed character in every animation and on the muscle map, front and back: the muscles an exercise works are lit, the ones that help are lighter. Each exercise page shows the map with their names.
 - More than 5,600 exercises instead of 1,458, each with its animation and instructions in French and English: strongman, weightlifting, clubs and maces, suspension, BOSU, jumps and sport drills, stretching, yoga, Pilates and Reformer, rehabilitation, chair and pregnancy exercises.
