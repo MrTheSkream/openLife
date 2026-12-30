@@ -10,6 +10,7 @@ import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
 import com.google.android.gms.wearable.WearableListenerService
 import org.json.JSONArray
+import org.json.JSONObject
 import app.openlife.live.LiveEvent
 import app.openlife.live.LiveState
 import app.openlife.live.Paths
@@ -22,6 +23,8 @@ interface Link { fun send(e: LiveEvent) }
  * phone says it has it: a phone left in the changing room, a restart or a flat battery lose nothing.
  */
 object WatchStore {
+    /** Seconds to get into place before a hold counts. */
+    const val READY = 5
     var link: ((Context) -> Link) = { c -> PhoneLink(c.applicationContext) }
     private val watching = java.util.concurrent.CopyOnWriteArraySet<() -> Unit>()
     fun watch(f: () -> Unit) { watching.add(f) }
@@ -29,8 +32,21 @@ object WatchStore {
     private fun prefs(c: Context) = c.getSharedPreferences("openlife-watch", Context.MODE_PRIVATE)
     fun state(c: Context): LiveState? = LiveState.parse(prefs(c).getString("state", null))
     fun outbox(c: Context): List<LiveEvent> = LiveEvent.list(prefs(c).getString("outbox", null))
+    /** A hold being timed here: `from` is when it really starts, after a few seconds to get into place. */
+    data class Hold(val k: String, val from: Long, val sec: Int) { val end get() = from + sec * 1000L }
+    fun hold(c: Context): Hold? = try { prefs(c).getString("hold", null)?.let { JSONObject(it) }?.let { Hold(it.getString("k"), it.getLong("from"), it.getInt("sec")) } } catch (_: Exception) { null }
+    @Synchronized fun startHold(c: Context, now: Long) { val step = state(c)?.current ?: return; if (step.hold <= 0) return; prefs(c).edit().putString("hold", JSONObject().put("k", step.k).put("from", now + READY * 1000).put("sec", step.hold).toString()).commit(); watching.forEach { it() } }
+    /** Ends the hold: the seconds held are filed with the set. Let go before it started, nothing is. */
+    @Synchronized fun endHold(c: Context, now: Long): Boolean {
+        val h = hold(c) ?: return false; prefs(c).edit().remove("hold").commit()
+        val sec = ((minOf(now, h.end) - h.from + 500) / 1000).toInt()
+        if (sec < 1) { watching.forEach { it() }; return false }
+        act(c) { s -> s.current?.takeIf { it.k == h.k }?.let { LiveEvent.done(s, it, now, Pulse.take(), sec) } }; return true
+    }
     private fun write(c: Context, s: LiveState?, out: List<LiveEvent>) {
-        prefs(c).edit().apply { if (s == null) remove("state") else putString("state", s.toJson().toString()) }.putString("outbox", JSONArray(out.map { it.toJson() }).toString()).commit()
+        // Ticked or removed on the phone meanwhile: there is nothing left to time.
+        val gone = hold(c)?.let { it.k != s?.current?.k } == true
+        prefs(c).edit().apply { if (gone) remove("hold") }.apply { if (s == null) remove("state") else putString("state", s.toJson().toString()) }.putString("outbox", JSONArray(out.map { it.toJson() }).toString()).commit()
         watching.forEach { it() }
     }
     /** What the phone sent, with what it does not know yet laid over it. */

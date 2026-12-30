@@ -21,6 +21,8 @@ test('we go on from the last set ticked, then come back to what was skipped', ()
 test('ticking from outside: once, with the pulse, even after the list was reordered', () => {
   const x = w([{ sets: S(2) }, { sets: S(2) }]), y = applyDone(x, ev('1:0:x1', { hr: 141.6 }))!
   expect(y.exercises[1]!.sets[0]).toMatchObject({ done: true, hr: 142, at: '2026-12-30T10:30:00.000Z' }); expect(applyDone(y, ev('1:0:x1'))).toBeNull(); expect(applyDone(x, ev('0:7:x0'))).toBeNull(); expect(applyDone(x, ev('0:0:gone'))).toBeNull(); expect(applyDone(x, ev('nonsense'))).toBeNull()
+  // A hold timed on the watch: what was really held is kept.
+  expect(applyDone(w([{ sets: [{ type: 'work', sec: 60, done: false }] }]), ev('0:0:x0', { sec: 42 }))!.exercises[0]!.sets[0]).toMatchObject({ sec: 42, done: true })
   const moved = { ...x, exercises: [x.exercises[1]!, x.exercises[0]!] }; expect(applyDone(moved, ev('1:0:x1'))!.exercises[0]!.sets[0]!.done).toBe(true)
   expect(applyDone(w([{ sets: S(1), exerciseId: 'my-a:b' }]), ev('0:0:my-a:b'))).not.toBeNull()
 })

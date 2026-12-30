@@ -8,4 +8,8 @@
     <string name="all_done">Alles geschafft</string>
     <string name="finish">Auf dem Handy beenden</string>
     <string name="next">Dann %s</string>
+    <string name="rest">Pause</string>
+    <string name="ready">Mach dich bereit</string>
+    <string name="start">Start</string>
+    <string name="stop">Stopp</string>
 </resources>

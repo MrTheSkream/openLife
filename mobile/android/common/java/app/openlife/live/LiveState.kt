@@ -7,6 +7,8 @@ import org.json.JSONObject
 // them can go on alone, and says later what was done. The same file is compiled into both apps.
 
 data class Step(val k: String, val title: String, val sub: String, val n: String, val rest: Int, val set: JSONObject) {
+    /** Seconds to hold, or 0 when it is not a timed set. */
+    val hold get() = if (set.has("distanceM") || set.has("reps")) 0 else set.optInt("sec")
     fun toJson(): JSONObject = JSONObject().put("k", k).put("title", title).put("sub", sub).put("n", n).put("rest", rest).put("set", set)
     companion object { fun of(o: JSONObject) = Step(o.getString("k"), o.optString("title"), o.optString("sub"), o.optString("n"), o.optInt("rest"), o.optJSONObject("set") ?: JSONObject()) }
 }
@@ -44,7 +46,8 @@ data class LiveEvent(val id: String, val workout: String, val type: String, val 
         fun of(o: JSONObject) = LiveEvent(o.getString("id"), o.getString("workout"), o.getString("type"), o.getLong("at"), o.optString("k").ifEmpty { null }, o.optString("title").ifEmpty { null }, o.optJSONObject("set"), o.optInt("sec"), o.optInt("hr"))
         fun parse(s: String?): LiveEvent? = try { if (s.isNullOrEmpty()) null else of(JSONObject(s)) } catch (_: Exception) { null }
         fun list(s: String?): List<LiveEvent> = try { JSONArray(s ?: "[]").let { a -> (0 until a.length()).map { of(a.getJSONObject(it)) } } } catch (_: Exception) { emptyList() }
-        fun done(state: LiveState, step: Step, at: Long, hr: Int = 0) = LiveEvent(java.util.UUID.randomUUID().toString(), state.id, "done", at, step.k, step.title, step.set, hr = hr)
+        /** `sec`: how long a hold really lasted, when it was timed there. */
+        fun done(state: LiveState, step: Step, at: Long, hr: Int = 0, sec: Int = 0) = LiveEvent(java.util.UUID.randomUUID().toString(), state.id, "done", at, step.k, step.title, step.set, sec, hr)
         fun of(state: LiveState, type: String, at: Long, sec: Int = 0) = LiveEvent(java.util.UUID.randomUUID().toString(), state.id, type, at, sec = sec)
     }
 }

@@ -32,8 +32,14 @@ class WorkoutService : Service(), SensorEventListener {
     private var wake: PowerManager.WakeLock? = null
     private var listening = false
     private var armed = 0L
+    private var holding = false
     private val changed: () -> Unit = { main.post { follow() } }
-    private val over = Runnable { val end = armed; armed = 0; if (WatchStore.restOver(this, end)) buzz() }
+    private val over = Runnable {
+        val end = armed; armed = 0; val h = WatchStore.hold(this)
+        if (h == null) { if (WatchStore.restOver(this, end)) buzz() }
+        else if (end >= h.end) { buzz(); WatchStore.endHold(this, System.currentTimeMillis()) }
+        else { getSystemService(VibratorManager::class.java).defaultVibrator.vibrate(VibrationEffect.createOneShot(150, VibrationEffect.DEFAULT_AMPLITUDE)); follow() }
+    }
 
     override fun onBind(i: Intent?): IBinder? = null
     override fun onCreate() { super.onCreate(); WatchStore.watch(changed) }
@@ -52,15 +58,18 @@ class WorkoutService : Service(), SensorEventListener {
             val sm = getSystemService(SensorManager::class.java); val hr = sm.getDefaultSensor(Sensor.TYPE_HEART_RATE)
             listening = hr != null && sm.registerListener(this, hr, SensorManager.SENSOR_DELAY_NORMAL)
         }
-        val now = System.currentTimeMillis(); val end = if (s.resting(now)) s.restEnd else 0
+        val now = System.currentTimeMillis(); val h = WatchStore.hold(this)
+        // A hold has two moments: when it starts to count, and its end. Otherwise it is the end of the rest.
+        val end = if (h != null) (if (now < h.from) h.from else h.end) else if (s.resting(now)) s.restEnd else 0
         if (end == armed) return
         // The phone's clock can be a second ahead: its word that the rest is over must not silence the buzz.
-        if (end == 0L && armed > 0 && armed - now < 3000) buzz()
+        if (end == 0L && armed > 0 && armed - now < 3000 && !holding) buzz()
+        holding = h != null
         main.removeCallbacks(over); armed = end; wake?.let { if (it.isHeld) it.release() }; wake = null
         if (end > 0) {
             // Awake only for the length of one rest, or the buzz would come late.
-            wake = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "openlife:rest").apply { acquire(end - now + 3000) }
-            main.postDelayed(over, end - now)
+            wake = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "openlife:rest").apply { acquire(maxOf(0, end - now) + 3000) }
+            main.postDelayed(over, maxOf(0, end - now))
         }
     }
     private fun buzz() = getSystemService(VibratorManager::class.java).defaultVibrator.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 200, 120, 200, 120, 350), -1))

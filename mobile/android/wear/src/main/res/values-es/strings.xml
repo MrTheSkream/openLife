@@ -8,4 +8,8 @@
     <string name="all_done">Todo hecho</string>
     <string name="finish">Termina en el teléfono</string>
     <string name="next">Luego %s</string>
+    <string name="rest">Descanso</string>
+    <string name="ready">Prepárate</string>
+    <string name="start">Empezar</string>
+    <string name="stop">Parar</string>
 </resources>

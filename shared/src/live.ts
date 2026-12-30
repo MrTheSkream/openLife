@@ -4,7 +4,7 @@ import type { DoneSet, Workout } from './schema.ts'
 export type Step = { k: string, title: string, sub: string, n: string, rest: number, set: Partial<DoneSet> }
 export type Live = { id: string, name: string, start: number, done: number, total: number, steps: Step[], restEnd: number, restTotal: number }
 /** Something done outside the app: a set ticked, a rest skipped or made longer. */
-export type LiveEvent = { id: string, workout: string, type: 'done' | 'skip' | 'add', k?: string, title?: string, set?: Partial<DoneSet>, sec?: number, at: number, hr?: number }
+export type LiveEvent = { id: string, workout: string, type: 'done' | 'skip' | 'add', k?: string, title?: string, set?: Partial<DoneSet>, /** Seconds added to a rest, or really held in a timed set. */ sec?: number, at: number, hr?: number }
 type Ex = Workout['exercises'][number]
 export const keyOf = (e: Ex, ex: number, set: number) => `${ex}:${set}:${e.exerciseId}`
 
@@ -26,15 +26,15 @@ export function stepsOf(w: Workout, say: { title: (e: Ex) => string, sub: (s: Do
 }
 /** Ticks the set a notification or a watch reported. Null when it is already ticked or no longer there. */
 export function applyDone(w: Workout, ev: LiveEvent): Workout | null {
-  const [a, b, ...id] = (ev.k ?? '').split(':'), exerciseId = id.join(':'), set = Number(b), at = new Date(ev.at).toISOString(), hr = ev.hr && ev.hr >= 20 && ev.hr <= 260 ? { hr: Math.round(ev.hr) } : {}; let ex = Number(a)
+  const [a, b, ...id] = (ev.k ?? '').split(':'), exerciseId = id.join(':'), set = Number(b), at = new Date(ev.at).toISOString(), hr = ev.hr && ev.hr >= 20 && ev.hr <= 260 ? { hr: Math.round(ev.hr) } : {}, held = ev.sec && ev.sec > 0 && ev.sec <= 86400 ? { sec: Math.round(ev.sec) } : {}; let ex = Number(a)
   if (!w.active) {
     // The workout was finished before a watch out of reach could say this: sets never ticked were dropped, so this one is added back.
     if (!exerciseId || !ev.set || w.exercises.some(e => e.sets.some(s => s.at === at))) return null
-    const add: DoneSet = { type: 'work', ...ev.set, done: true, at, ...hr }, i = w.exercises.findIndex(e => e.exerciseId === exerciseId)
+    const add: DoneSet = { type: 'work', ...ev.set, ...held, done: true, at, ...hr }, i = w.exercises.findIndex(e => e.exerciseId === exerciseId)
     return { ...w, exercises: i < 0 ? [...w.exercises, { exerciseId, name: (ev.title || exerciseId).slice(0, 120), sets: [add] }] : w.exercises.map((e, k) => k === i ? { ...e, sets: [...e.sets, add] } : e) }
   }
   // The list may have been reordered since: the exercise decides, not its place.
   if (w.exercises[ex]?.exerciseId !== exerciseId) { const l = w.exercises.flatMap((e, i) => e.exerciseId === exerciseId ? [i] : []); if (l.length !== 1) return null; ex = l[0]! }
   const s = w.exercises[ex]?.sets[set]; if (!s || s.done) return null
-  return { ...w, exercises: w.exercises.map((e, i) => i !== ex ? e : { ...e, sets: e.sets.map((x, k) => k !== set ? x : { ...x, done: true, at, ...hr }) }) }
+  return { ...w, exercises: w.exercises.map((e, i) => i !== ex ? e : { ...e, sets: e.sets.map((x, k) => k !== set ? x : { ...x, ...held, done: true, at, ...hr }) }) }
 }

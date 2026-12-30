@@ -61,7 +61,11 @@ class WorkoutActivity : ComponentActivity() {
             // Low on a round screen there is less width: a shorter line.
             addView(next, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = (5 * dp).toInt(); marginStart = (w * if (round) 0.08 else 0.0).toInt(); marginEnd = marginStart }) }
         setContentView(FrameLayout(this).apply { addView(ring, MATCH_PARENT, MATCH_PARENT); addView(col, MATCH_PARENT, MATCH_PARENT) })
-        done.setOnClickListener { press(it) { s -> s.current?.let { step -> LiveEvent.done(s, step, System.currentTimeMillis(), Pulse.take()) } } }
+        done.setOnClickListener {
+            val now = System.currentTimeMillis()
+            if (WatchStore.hold(this) != null) { it.performHapticFeedback(HapticFeedbackConstants.CONFIRM); WatchStore.endHold(this, now); return@setOnClickListener }
+            if ((WatchStore.state(this)?.current?.hold ?: 0) > 0) { it.performHapticFeedback(HapticFeedbackConstants.CONFIRM); WatchStore.startHold(this, now); return@setOnClickListener }
+            press(it) { s -> s.current?.let { step -> LiveEvent.done(s, step, System.currentTimeMillis(), Pulse.take()) } } }
         skip.setOnClickListener { press(it) { s -> LiveEvent.of(s, "skip", System.currentTimeMillis()) } }
         add.setOnClickListener { press(it) { s -> LiveEvent.of(s, "add", System.currentTimeMillis(), 15) } }
         dim()
@@ -79,20 +83,21 @@ class WorkoutActivity : ComponentActivity() {
         try { ContextCompat.startForegroundService(this, Intent(this, WorkoutService::class.java)) } catch (_: Exception) { }
     }
     fun draw() {
-        val s = WatchStore.state(this); val now = System.currentTimeMillis(); val step = s?.current; val resting = s?.resting(now) == true; val hr = Pulse.current(now)
+        val s = WatchStore.state(this); val now = System.currentTimeMillis(); val step = s?.current; val held = WatchStore.hold(this); val resting = held == null && s?.resting(now) == true; val ready = held != null && now < held.from; val hr = Pulse.current(now)
         pulse.text = if (hr > 0) "♥ $hr" else ""; pulse.visibility = if (hr > 0) View.VISIBLE else View.GONE
-        title.text = if (s == null) getString(R.string.none) else step?.title ?: getString(R.string.all_done)
+        title.text = if (s == null) getString(R.string.none) else if (step == null) getString(R.string.all_done) else if (resting) getString(R.string.rest) else if (ready) getString(R.string.ready) else step.title
         val line = listOfNotNull(step?.n, step?.sub).filter { it.isNotEmpty() }.joinToString(" · ")
-        set.text = if (s == null) "" else if (step == null) getString(R.string.finish) else line; set.textSize = if (step == null || resting || line.length > 14) 14f else 18f; set.maxLines = if (step == null) 3 else 1
-        big.visibility = if (resting) View.VISIBLE else View.GONE; if (resting) big.text = countdown(s!!.restEnd - now)
+        set.text = if (s == null) "" else if (step == null) getString(R.string.finish) else if (resting) getString(R.string.next, step.title) else if (held != null) "" else line; set.visibility = if (set.text.isEmpty()) View.GONE else View.VISIBLE; set.textSize = if (step == null || resting || line.length > 14) 14f else 18f; set.maxLines = if (step == null) 3 else 1
+        big.visibility = if (resting || held != null) View.VISIBLE else View.GONE; if (resting) big.text = countdown(s!!.restEnd - now) else if (held != null) big.text = if (ready) "${(held.from - now + 999) / 1000}" else countdown(held.end - now)
+        done.text = getString(if (held != null) R.string.stop else if ((step?.hold ?: 0) > 0) R.string.start else R.string.done)
         rest.visibility = if (resting && !ambient) View.VISIBLE else View.GONE
         // No room for both on a round screen: skip the rest first, then the button is back.
         done.visibility = if (step != null && !resting && !ambient) View.VISIBLE else View.GONE
         // A long name matters more than what comes next: with the pulse on, there is no room for both.
-        val then = if (resting || ambient || step == null || (hr > 0 && step.title.length > 19)) null else s.steps.firstOrNull { it.title != step.title }?.title
+        val then = if (resting || held != null || ambient || step == null || (hr > 0 && step.title.length > 19)) null else s.steps.firstOrNull { it.title != step.title }?.title
         next.text = if (then == null) "" else getString(R.string.next, then); next.visibility = if (then == null) View.GONE else View.VISIBLE
-        title.maxLines = if (resting) 1 else 2
-        ring.rest = resting; ring.part = if (s == null) 0f else if (resting && s.restTotal > 0) ((s.restEnd - now) / (s.restTotal * 1000f)).coerceIn(0f, 1f) else if (s.total > 0) (s.done / s.total.toFloat()).coerceIn(0f, 1f) else 0f; ring.shown = s != null; ring.ambient = ambient; ring.invalidate()
+        title.maxLines = if (resting || held != null) 1 else 2
+        ring.rest = resting || held != null; ring.part = if (s == null) 0f else if (held != null) (if (ready) 1f else ((held.end - now) / (held.sec * 1000f)).coerceIn(0f, 1f)) else if (resting && s.restTotal > 0) ((s.restEnd - now) / (s.restTotal * 1000f)).coerceIn(0f, 1f) else if (s.total > 0) (s.done / s.total.toFloat()).coerceIn(0f, 1f) else 0f; ring.shown = s != null; ring.ambient = ambient; ring.invalidate()
     }
 }
 class Ring(c: android.content.Context) : View(c) {

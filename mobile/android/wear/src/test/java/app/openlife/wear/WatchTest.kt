@@ -34,6 +34,17 @@ class WatchTest {
         // The workout ends on the phone meanwhile: the set still waits its turn.
         WatchStore.receive(c, null); assertNull(WatchStore.state(c)); assertEquals(1, WatchStore.outbox(c).size); sent.clear(); WatchStore.resend(c); assertEquals("b", sent.single().k)
     }
+    @Test fun aHoldIsTimedHere() {
+        val plank = Step("p", "Plank", "60 s", "1/3", 60, JSONObject().put("type", "work").put("sec", 60)); assertEquals(60, plank.hold); assertEquals(0, step("a").hold)
+        WatchStore.receive(c, state(plank, step("b"))); WatchStore.startHold(c, 1000); assertEquals(WatchStore.Hold("p", 6000, 60), WatchStore.hold(c))
+        // Let go while getting ready: nothing is filed, and it can start again.
+        assertFalse(WatchStore.endHold(c, 4000)); assertNull(WatchStore.hold(c)); assertTrue(sent.isEmpty()); WatchStore.startHold(c, 1000)
+        assertTrue(WatchStore.endHold(c, 48000)); assertEquals(42, sent.single().sec); assertEquals("b", WatchStore.state(c)!!.current!!.k); assertFalse(WatchStore.endHold(c, 49000))
+        // Held to the end, even when the watch wakes up late: the time asked for, no more.
+        WatchStore.receive(c, null); WatchStore.receive(c, state(plank, step("b")).copy(id = "w2")); WatchStore.startHold(c, 0); WatchStore.endHold(c, 90000); assertEquals(60, sent.last().sec)
+        // Ticked on the phone meanwhile: the clock stops.
+        WatchStore.receive(c, state(plank, step("b")).copy(id = "w3")); WatchStore.startHold(c, 0); WatchStore.receive(c, state(step("b")).copy(id = "w3")); assertNull(WatchStore.hold(c))
+    }
     @Test fun theRestEndsOnce() { WatchStore.receive(c, state(step("a"), step("b"))); tick(); val end = WatchStore.state(c)!!.restEnd; assertTrue(end > 0); assertFalse(WatchStore.restOver(c, end - 1)); assertTrue(WatchStore.restOver(c, end)); assertFalse(WatchStore.restOver(c, end)); assertFalse(WatchStore.restOver(c, 0)) }
     @Test fun theScreen() {
         val a = Robolectric.buildActivity(WorkoutActivity::class.java).setup().get(); a.draw(); assertEquals("Start a workout on your phone", a.title.text.toString()); assertEquals(View.GONE, a.done.visibility)
@@ -48,6 +59,8 @@ class WatchTest {
             for (x in listOf(a.done, a.skip, a.add)) if (x.isShown) { val r = android.graphics.Rect(); x.getHitRect(r); assertTrue("$name: ${x.text} is large enough", r.height() >= 48 * a.resources.displayMetrics.density - 1); assertTrue("$name: ${x.text} is on the screen", IntArray(2).also { l -> x.getLocationInWindow(l) }[1] + r.height() <= w) } }
         val a = Robolectric.buildActivity(WorkoutActivity::class.java).setup().get(); shot("none", a)
         WatchStore.receive(c, state(step("a").copy(title = "Développé couché aux haltères"), step("b").copy(title = "Élévations latérales"), step("c")).copy(done = 5, total = 16)); shot("set", a); assertEquals("Then Élévations latérales", a.next.text.toString()); Pulse.add(132); shot("pulse", a); a.done.performClick(); shot("rest", a); a.skip.performClick(); a.done.performClick(); a.skip.performClick(); a.done.performClick(); shot("end", a)
+        val plank = Step("p", "Gainage planche", "60 s", "1/3", 60, JSONObject().put("sec", 60)); WatchStore.receive(c, state(plank, step("b")).copy(id = "w9", done = 2, total = 9)); shot("hold-start", a); assertEquals("Start", a.done.text.toString())
+        a.done.performClick(); shot("hold-ready", a); assertEquals("Get ready", a.title.text.toString()); WatchStore.endHold(c, 0); WatchStore.startHold(c, System.currentTimeMillis() - 22000); shot("hold", a); assertTrue(a.big.text.toString().startsWith("0:4"))
     }
     @Test fun theHeartIsShownWhileItIsFresh() { Pulse.add(120, 1000); assertEquals(120, Pulse.current(5000)); assertEquals(0, Pulse.current(60000)) }
 }
