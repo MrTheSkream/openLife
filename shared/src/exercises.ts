@@ -1,17 +1,27 @@
 import { build, type CatalogExercise, type ExerciseType } from './catalog/build.ts'
 import { COMMON } from './catalog/common.ts'
+import bells from './catalog/bells.ts'
+import care from './catalog/care.ts'
 import core from './catalog/core.ts'
+import floor from './catalog/floor.ts'
+import gym from './catalog/gym.ts'
+import iron from './catalog/iron.ts'
+import jumps from './catalog/jumps.ts'
 import legs from './catalog/legs.ts'
 import move from './catalog/move.ts'
+import olympic from './catalog/olympic.ts'
 import power from './catalog/power.ts'
 import pull from './catalog/pull.ts'
+import pulley from './catalog/pulley.ts'
 import push from './catalog/push.ts'
+import sport from './catalog/sport.ts'
+import supple from './catalog/supple.ts'
 import { plain } from './foods.ts'
 import type { EQUIPMENT, Muscle } from './schema.ts'
 
 export { TYPES, type CatalogExercise, type ExerciseType } from './catalog/build.ts'
 export { COMMON }
-const built = build([push, pull, legs, core, power, move].join('\n'))
+const built = build([push, pull, legs, core, power, move, olympic, bells, gym, iron, pulley, floor, jumps, sport, supple, care].join('\n'))
 /** Everyday exercises first, then every variant. */
 export const EXERCISES: CatalogExercise[] = [...built.filter(e => COMMON.has(e.id)), ...built.filter(e => !COMMON.has(e.id))]
 export const exerciseById = new Map(EXERCISES.map(e => [e.id, e]))
