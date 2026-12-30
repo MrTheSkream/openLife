@@ -1,10 +1,12 @@
 :root{color-scheme:light;--bg:#eef1f6;--card:#fff;--sunk:#e4e9f1;--ink:#141a2a;--soft:#566079;--line:#dce2ec;--act:#1f3fd6;--on-act:#fff;--act-soft:#e2e8ff;
 --food:#c9481b;--food-soft:#ffe6da;--move:#0b7d70;--move-soft:#d3f2ec;--sport:#1f3fd6;--sport-soft:#e2e8ff;--sleep:#6a43d9;--sleep-soft:#ebe4ff;--heart:#c42a56;--heart-soft:#ffe0e8;--water:#1674b8;--ok:#0b7d4c;--bad:#c0322b;--bad-soft:#ffe3e0;
---fig:#8791a6;--fig-far:#c6ccd8;--fig-prop:#2b3348;--hot:#e2472b;--warm:#f0a28d;
+--hot:#e2472b;--warm:#f0a28d;
+--fig:#c3cad8;--fig-far:#959fb4;--fig-ink:#58637c;--fig-line:#98a2b8;--fig-far-line:#6d7890;--fig-wear:#4c5874;--fig-wear-far:#3f4a64;--fig-hair:#46516b;--fig-lift:#ffffff5c;--fig-shade:#26304824;--hot-ink:#8f1d08;--warm-ink:#c2452a;--fig-prop:#2b3348;--fig-metal:#7b869e;--fig-pad:#56627e;--fig-shine:#ffffff70;
 --tabs:64px;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--head:'Bricolage Grotesque Variable',system-ui,sans-serif;--shadow:0 1px 2px #1a254514,0 6px 20px #1a25450a}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0d111c;--card:#171d2d;--sunk:#0a0e17;--ink:#edf1fa;--soft:#9ba6bf;--line:#273149;--act:#93a8ff;--on-act:#0d1433;--act-soft:#232d55;
 --food:#ff9b6a;--food-soft:#43261a;--move:#5fd9c4;--move-soft:#123832;--sport:#93a8ff;--sport-soft:#232d55;--sleep:#b7a3ff;--sleep-soft:#2f2554;--heart:#ff86a5;--heart-soft:#461d2b;--water:#74bdf2;--ok:#62d49b;--bad:#ff8f86;--bad-soft:#451f1d;
---fig:#8e99b1;--fig-far:#465069;--fig-prop:#dfe5f3;--hot:#ff6a4a;--warm:#b4604c;--shadow:none}
+--hot:#ff6a4a;--warm:#b4604c;
+--fig:#a7b1c6;--fig-far:#66718a;--fig-ink:#1b2233;--fig-line:#76829d;--fig-far-line:#434d65;--fig-wear:#525e7c;--fig-wear-far:#3d4761;--fig-hair:#4a5571;--fig-lift:#ffffff2e;--fig-shade:#0d111c3d;--hot-ink:#7c1a07;--warm-ink:#ffb29c;--fig-prop:#c2cbde;--fig-metal:#8792ab;--fig-pad:#7a86a3;--fig-shine:#0d111c80;--shadow:none}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{font-size:calc(16px*var(--scale,1));background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.42 'Figtree Variable',system-ui,sans-serif;overscroll-behavior-y:none;-webkit-text-size-adjust:100%}
@@ -68,7 +70,18 @@ svg.ch{display:block;width:100%;height:auto;overflow:visible}svg text{font:560 1
 .sets{display:grid;gap:.35rem}.set{display:grid;grid-template-columns:2.3rem 1fr 1fr 2.9rem;gap:.45rem;align-items:center}.set.x3{grid-template-columns:2.3rem 1fr 1fr 3.6rem 2.9rem}.set .in{text-align:center;min-height:2.75rem;padding:.2rem;font-weight:650;background:var(--bg);border-color:transparent;font-variant-numeric:tabular-nums}.set .in:focus{border-color:var(--act)}.set.done .in{background:var(--move-soft)}
 .set .n{height:2.75rem;border-radius:.8rem;text-align:center;font-weight:700;color:var(--soft);background:var(--bg)}.set .ck{height:2.75rem;border-radius:.8rem;display:grid;place-items:center;background:var(--sunk);color:var(--soft)}.set.done .ck{background:var(--move);color:var(--card)}
 .sethead{font-size:.8rem;color:var(--soft);font-weight:600}.sethead span{text-align:center}
-.figure{background:var(--bg);border-radius:1rem;display:block;width:100%;max-height:17rem}
+.figure{background:var(--bg);border-radius:1rem;display:block;width:100%;max-height:17rem;cursor:pointer}.still{flex:none;background:var(--bg);border-radius:.8rem}
+/* The character and its gear (anim/body.ts, anim/gear.ts). One letter for each thing drawn; .far is the far side. */
+.fg{fill:none;stroke-linecap:round;stroke-linejoin:round;paint-order:stroke}
+.fg .b,.fg .t,.fg .k{stroke:var(--fig-ink);stroke-width:2}.fg .b{fill:var(--fig)}.fg .t{fill:var(--fig-wear)}.fg .k{fill:var(--fig-hair)}.fg .b.far{fill:var(--fig-far)}.fg .t.far{fill:var(--fig-wear-far)}
+.fg .q{fill:var(--fig-lift);stroke:var(--fig-line);stroke-width:.7;paint-order:normal}.fg .q.far{fill:none;stroke:var(--fig-far-line)}
+.fg .h{fill:var(--hot);stroke:var(--hot-ink);stroke-width:1.6}.fg .w{fill:var(--warm);stroke:var(--warm-ink);stroke-width:1.4}.fg .h.far,.fg .w.far{opacity:.62}
+.fg .thru{fill:var(--hot);fill-opacity:.32;stroke:var(--hot-ink);stroke-width:.9;stroke-opacity:.55}.fg .x{stroke:var(--hot-ink);stroke-width:.7;opacity:.6}.fg .s{fill:var(--fig-shade)}.fg .l{stroke:var(--fig-ink);stroke-width:.8;opacity:.7}
+.fg .g{fill:var(--fig-prop)}.fg .see{fill-opacity:.7;stroke:var(--fig-prop);stroke-width:1.6}.fg .gt{stroke:var(--fig-metal)}.fg .gd{stroke:var(--fig-prop);opacity:.5}.fg .gl{stroke:var(--fig-shine)}.fg .gp{fill:var(--fig-pad)}.fg .gc{stroke:var(--fig-prop)}.fg .gb{stroke:var(--act)}.fg .gs{fill:var(--fig-metal);fill-opacity:.35;stroke:var(--fig-metal);stroke-width:2.4}
+/* Muscles of the map: outlines show where they are even at rest. */
+.map .z{stroke:var(--fig-line);stroke-width:.6;stroke-linejoin:round;pointer-events:all}.map .z.on{stroke:var(--fig-ink);stroke-width:.8}.map .z:focus{outline:0}.map .z:focus-visible{stroke:var(--act);stroke-width:2.4}.map .b,.map .t,.map .k{stroke-width:1.5!important}
+.worked{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:.4rem 1rem;align-items:center}.worked dl{margin:0;display:grid;gap:.2rem}.worked dt{font-size:.86rem;color:var(--soft)}.worked dd{margin:0;display:flex;align-items:center;gap:.5rem;font-weight:620}.worked dd+dt{margin-top:.5rem}.worked i{width:.85rem;height:.85rem;border-radius:.25rem;flex:none;background:var(--hot)}.worked .aid i{border:1.5px solid var(--hot);background:repeating-linear-gradient(45deg,var(--hot) 0 1.5px,transparent 1.5px 4px)}
+.fg.small .b,.fg.small .t,.fg.small .k{stroke-width:3}
 .code{font:700 1.9rem/1.2 ui-monospace,monospace;letter-spacing:.14em;text-align:center;padding:1rem;background:var(--bg);border-radius:1rem;user-select:all}
 .video{width:100%;aspect-ratio:3/4;max-height:58dvh;object-fit:cover;border-radius:1rem;background:#000}
 .hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

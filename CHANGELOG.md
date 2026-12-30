@@ -4,6 +4,7 @@ What changed for the people using openLife, newest first.
 
 ## Next
 
+- A new, detailed character in every animation and on the muscle map, front and back: the muscles an exercise works are lit, the ones that help are lighter. Each exercise page shows the map with their names.
 - Samsung Health: bring in the whole history from its data export, with steps, sleep, pulse, activities and weight.
 - Bringing in a year of health data no longer adds empty days.
 
