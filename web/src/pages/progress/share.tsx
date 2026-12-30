@@ -10,7 +10,7 @@ import { native } from '../../lib/native.ts'
 import { giveFile } from '../../lib/files.ts'
 import { useRec } from '../../lib/store.ts'
 import { Ux } from '../../lib/units.ts'
-import { SHAPES } from '../../ui/Figure.tsx'
+import { bodyMap } from '../../anim/map.ts'
 import { Btn, Chip, Empty, Field, Page, Seg, useUi } from '../../ui/kit.tsx'
 import { kgText, minText, recordValue, tonnes, trophyText, useLog, whatValue } from './common.tsx'
 import { periodName } from './recaps.tsx'
@@ -45,12 +45,13 @@ export function paint(c: HTMLCanvasElement, card: Card, k: Look) {
   rest.forEach((f, i) => { const x = M + i % cols * cw, yy = b - (rows - 1 - Math.floor(i / cols)) * 142; g.font = `500 30px ${body}`; g.globalAlpha = 0.85; g.fillText(f.label, x, yy, cw - 16); g.globalAlpha = 1; g.font = `700 54px ${head}`; g.fillText(f.value, x, yy - 44, cw - 16) }); b -= rows * 142 + (rows ? 20 : 0)
   if (first) { g.font = `500 42px ${body}`; g.fillText(first.label, M, b); let px = big; g.font = `700 ${px}px ${head}`; while (g.measureText(first.value).width > w - 2 * M && px > 90) { px -= 10; g.font = `700 ${px}px ${head}` } g.fillStyle = bright; g.fillText(first.value, M - px * 0.03, b - 62); g.fillStyle = '#fff'; b -= 62 + px * 0.78 }
   const room = b - 40 - (y + 30)
-  if (k.map && room > 220) { const s = Math.min(room / 184, (w - 2 * M) / 184, 4.6), x0 = (w - 184 * s) / 2 - 8 * s, y0 = y + 30 + (room - 184 * s) / 2, top = Math.max(1, ...Object.values(card.muscles)); g.save(); g.translate(x0, y0); g.scale(s, s); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = g.fillStyle = 'rgba(255,255,255,.16)'
-    // One silhouette is drawn on its own layer, so that its overlapping strokes do not show.
-    const layer = document.createElement('canvas'); layer.width = w; layer.height = h; const q = layer.getContext('2d')!; q.translate(x0, y0); q.scale(s, s); q.lineCap = q.lineJoin = 'round'; q.strokeStyle = q.fillStyle = '#fff'
-    for (const x of [50, 150]) { q.beginPath(); q.arc(x, 13, 10, 0, 7); q.fill(); const st = (d: string, n: number, fill = false) => { const p = new Path2D(d); q.lineWidth = n; q.stroke(p); if (fill) q.fill(p) }; st(`M${x} 20V34`, 10); st(`M${x - 15} 43H${x + 15}L${x + 10} 72L${x + 11} 92H${x - 11}L${x - 10} 72Z`, 13, true); for (const e of [-1, 1]) { st(`M${x + e * 21} 46L${x + e * 25} 68L${x + e * 26} 94`, 12); st(`M${x + e * 10} 96L${x + e * 11} 132L${x + e * 10} 172`, 16) } }
-    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 0.18; g.drawImage(layer, 0, 0); g.globalAlpha = 1; g.translate(x0, y0); g.scale(s, s)
-    for (const z of SHAPES) { const v = Math.max(0, ...z.m.map(m => card.muscles[m] ?? 0)) / top; if (!v) continue; g.globalAlpha = 0.3 + 0.7 * v; g.fillStyle = bright; g.fill(new Path2D(z.d)) } g.restore(); g.globalAlpha = 1 }
+  if (k.map && room > 220) { const { base, arms, zones } = bodyMap(), s = Math.min(room / 184, (w - 2 * M) / 184, 4.6), x0 = (w - 184 * s) / 2 - 8 * s, y0 = y + 30 + (room - 184 * s) / 2 - 4 * s, top = Math.max(1, ...Object.values(card.muscles)); g.save(); g.translate(x0, y0); g.scale(s, s); g.lineJoin = 'round'
+    // The body is drawn on its own layer, so that the parts that overlap do not show.
+    const layer = document.createElement('canvas'); layer.width = w; layer.height = h; const q = layer.getContext('2d')!; q.translate(x0, y0); q.scale(s, s); q.fillStyle = '#fff'
+    for (const p of [...base, ...arms]) if ('btk'.includes(p.c[0]!)) q.fill(new Path2D(p.d))
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 0.24; g.drawImage(layer, 0, 0); g.translate(x0, y0); g.scale(s, s); g.strokeStyle = '#fff'; g.lineWidth = 0.7; g.globalAlpha = 0.4
+    for (const z of zones) g.stroke(new Path2D(z.d))
+    for (const z of zones) { const v = (card.muscles[z.m] ?? 0) / top; if (!v) continue; g.globalAlpha = 0.35 + 0.65 * v; g.fillStyle = bright; g.fill(new Path2D(z.d)) } g.restore(); g.globalAlpha = 1 }
 }
 const saved = () => { try { return JSON.parse(localStorage.getItem('ol.share') ?? '{}') as Partial<Look> } catch { return {} } }
 function Editor({ card, file }: { card: Card, file: string }) {
