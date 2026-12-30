@@ -79,6 +79,7 @@ class WorkoutService : Service(), SensorEventListener {
 
     companion object {
         val HEART = if (Build.VERSION.SDK_INT >= 36) "android.permission.health.READ_HEART_RATE" else Manifest.permission.BODY_SENSORS
+        fun hasSensor(c: Context) = c.getSystemService(SensorManager::class.java).getDefaultSensor(Sensor.TYPE_HEART_RATE) != null || c.packageManager.hasSystemFeature(PackageManager.FEATURE_SENSOR_HEART_RATE)
         fun mayRead(c: Context) = ContextCompat.checkSelfPermission(c, HEART) == PackageManager.PERMISSION_GRANTED
     }
 }

@@ -25,6 +25,8 @@ import androidx.wear.ambient.AmbientLifecycleObserver
 import app.openlife.live.LiveEvent
 import app.openlife.live.countdown
 
+/** The sign that follows keeps it a letter in our colour, not a red emoji. */
+private const val HEART = "♥\uFE0E"
 /** One screen: the current set and a large button. Round the edge goes the workout so far, or the time left of a rest. */
 class WorkoutActivity : ComponentActivity() {
     private val main = Handler(Looper.getMainLooper())
@@ -33,7 +35,12 @@ class WorkoutActivity : ComponentActivity() {
     lateinit var done: Button; lateinit var skip: Button; lateinit var add: Button; private lateinit var rest: LinearLayout
     private val changed: () -> Unit = { main.post { draw(); begin() } }
     private val tick = object : Runnable { override fun run() { draw(); if (!ambient) main.postDelayed(this, 500) } }
-    private val ask = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { begin() }
+    private val ask = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { got ->
+        // Refused for good, the watch answers by itself without asking anyone: its settings are the only way left.
+        if (got[WorkoutService.HEART] == false && tapped > 0 && android.os.SystemClock.elapsedRealtime() - tapped < 700) try { startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.fromParts("package", packageName, null))) } catch (_: Exception) { }
+        tapped = 0; begin()
+    }
+    private var tapped = 0L
     /** Part of the watch's own system: missing on a phone or in a test, where the screen simply never dims. */
     private fun dim() {
         if (!packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_WATCH)) return
@@ -68,6 +75,7 @@ class WorkoutActivity : ComponentActivity() {
             press(it) { s -> s.current?.let { step -> LiveEvent.done(s, step, System.currentTimeMillis(), Pulse.take()) } } }
         skip.setOnClickListener { press(it) { s -> LiveEvent.of(s, "skip", System.currentTimeMillis()) } }
         add.setOnClickListener { press(it) { s -> LiveEvent.of(s, "add", System.currentTimeMillis(), 15) } }
+        pulse.setOnClickListener { if (!WorkoutService.mayRead(this)) { asked = true; tapped = android.os.SystemClock.elapsedRealtime(); ask.launch(arrayOf(WorkoutService.HEART)) } }
         dim()
     }
     private fun press(v: View, f: (app.openlife.live.LiveState) -> LiveEvent?) { v.performHapticFeedback(HapticFeedbackConstants.CONFIRM); WatchStore.act(this, f) }
@@ -84,7 +92,10 @@ class WorkoutActivity : ComponentActivity() {
     }
     fun draw() {
         val s = WatchStore.state(this); val now = System.currentTimeMillis(); val step = s?.current; val held = WatchStore.hold(this); val resting = held == null && s?.resting(now) == true; val ready = held != null && now < held.from; val hr = Pulse.current(now)
-        pulse.text = if (hr > 0) "♥ $hr" else ""; pulse.visibility = if (hr > 0) View.VISIBLE else View.GONE
+        // Without the permission the line says so and asks again: an empty space would look like a fault.
+        val calm = step != null && !resting && held == null && !ambient; val barred = calm && WorkoutService.hasSensor(this) && !WorkoutService.mayRead(this)
+        pulse.text = if (hr > 0) "$HEART $hr" else if (barred) getString(R.string.allow) else if (calm && WorkoutService.hasSensor(this)) "$HEART –" else ""; pulse.visibility = if (pulse.text.isEmpty()) View.GONE else View.VISIBLE
+        pulse.isClickable = barred; pulse.minHeight = if (barred) (40 * resources.displayMetrics.density).toInt() else 0
         title.text = if (s == null) getString(R.string.none) else if (step == null) getString(R.string.all_done) else if (resting) getString(R.string.rest) else if (ready) getString(R.string.ready) else step.title
         val line = listOfNotNull(step?.n, step?.sub).filter { it.isNotEmpty() }.joinToString(" · ")
         set.text = if (s == null) "" else if (step == null) getString(R.string.finish) else if (resting) getString(R.string.next, step.title) else if (held != null) "" else line; set.visibility = if (set.text.isEmpty()) View.GONE else View.VISIBLE; set.textSize = if (step == null || resting || line.length > 14) 14f else 18f; set.maxLines = if (step == null) 3 else 1
@@ -94,7 +105,7 @@ class WorkoutActivity : ComponentActivity() {
         // No room for both on a round screen: skip the rest first, then the button is back.
         done.visibility = if (step != null && !resting && !ambient) View.VISIBLE else View.GONE
         // A long name matters more than what comes next: with the pulse on, there is no room for both.
-        val then = if (resting || held != null || ambient || step == null || (hr > 0 && step.title.length > 19)) null else s.steps.firstOrNull { it.title != step.title }?.title
+        val then = if (resting || held != null || ambient || step == null || barred || (pulse.visibility == View.VISIBLE && step.title.length > 19)) null else s.steps.firstOrNull { it.title != step.title }?.title
         next.text = if (then == null) "" else getString(R.string.next, then); next.visibility = if (then == null) View.GONE else View.VISIBLE
         title.maxLines = if (resting || held != null) 1 else 2
         ring.rest = resting || held != null; ring.part = if (s == null) 0f else if (held != null) (if (ready) 1f else ((held.end - now) / (held.sec * 1000f)).coerceIn(0f, 1f)) else if (resting && s.restTotal > 0) ((s.restEnd - now) / (s.restTotal * 1000f)).coerceIn(0f, 1f) else if (s.total > 0) (s.done / s.total.toFloat()).coerceIn(0f, 1f) else 0f; ring.shown = s != null; ring.ambient = ambient; ring.invalidate()

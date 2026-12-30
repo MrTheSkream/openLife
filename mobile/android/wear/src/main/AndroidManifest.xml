@@ -28,6 +28,13 @@
                 <data android:scheme="openlife" android:host="live" />
             </intent-filter>
         </activity>
+        <!-- Why openLife reads the heart rate. Android asks every app that reads health data for this page. -->
+        <activity android:name=".RationaleActivity" android:exported="true" android:permission="android.permission.START_VIEW_PERMISSION_USAGE">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity>
         <service android:name=".WorkoutService" android:exported="false" android:foregroundServiceType="health" />
         <service android:name=".PhoneListener" android:exported="true">
             <intent-filter>

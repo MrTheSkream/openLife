@@ -12,4 +12,6 @@
     <string name="ready">Prepárate</string>
     <string name="start">Empezar</string>
     <string name="stop">Parar</string>
+    <string name="allow">Permitir ♥\uFE0E</string>
+    <string name="why">Durante un entreno, openLife lee tu ritmo cardíaco para mostrarlo aquí y guardarlo con tus series.\n\nSolo va al servidor que has elegido. Nunca se vende, se comparte ni se usa para publicidad.</string>
 </resources>

@@ -2,6 +2,10 @@
 
 What changed for the people using openLife, newest first.
 
+## Unreleased
+
+- Watch: when openLife may not read your heart rate, the workout screen says so. Tap the line to allow it; if you had refused for good, it opens the watch settings. Until the first value comes, it shows a dash.
+
 ## 0.4.2 (2026-12-30)
 
 - Android: the app has a new technical name, `app.openlife`. Android sees it as another app: install it, sign in, then remove the old one, on the phone and on the watch. Everything on your server stays.

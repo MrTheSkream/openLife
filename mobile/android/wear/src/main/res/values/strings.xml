@@ -12,4 +12,6 @@
     <string name="ready">Get ready</string>
     <string name="start">Start</string>
     <string name="stop">Stop</string>
+    <string name="allow">Allow ♥\uFE0E</string>
+    <string name="why">During a workout, openLife reads your heart rate to show it here and keep it with your sets.\n\nIt goes only to the server you chose. It is never sold, shared or used for advertising.</string>
 </resources>

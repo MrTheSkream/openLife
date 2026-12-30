@@ -12,4 +12,6 @@
     <string name="ready">Mach dich bereit</string>
     <string name="start">Start</string>
     <string name="stop">Stopp</string>
+    <string name="allow">♥\uFE0E erlauben</string>
+    <string name="why">Während eines Trainings liest openLife deinen Puls, um ihn hier zu zeigen und bei deinen Sätzen zu speichern.\n\nEr geht nur an den Server, den du gewählt hast. Er wird nie verkauft, geteilt oder für Werbung genutzt.</string>
 </resources>

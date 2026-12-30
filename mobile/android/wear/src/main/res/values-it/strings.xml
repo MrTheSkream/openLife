@@ -12,4 +12,6 @@
     <string name="ready">Preparati</string>
     <string name="start">Inizia</string>
     <string name="stop">Ferma</string>
+    <string name="allow">Consenti ♥\uFE0E</string>
+    <string name="why">Durante un allenamento, openLife legge il battito per mostrarlo qui e salvarlo con le tue serie.\n\nVa solo al server che hai scelto. Non viene mai venduto, condiviso o usato per la pubblicità.</string>
 </resources>

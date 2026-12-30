@@ -22,8 +22,12 @@ class WatchOnDeviceTest {
     @Before @After fun clean() { c.getSharedPreferences("openlife-watch", Context.MODE_PRIVATE).edit().clear().commit() }
 
     @Test fun aSetARestAndTheOutbox() {
-        WatchStore.receive(c, LiveState("w", "Push", 0, 0, 2, listOf(step("0:0:a", 4), step("0:1:a", 0)), 0, 0))
         ActivityScenario.launch(WorkoutActivity::class.java).use { s ->
+            // On opening, the watch asks the phone what is going on. Here there is none, and that answer clears the workout: let it come first.
+            val live = LiveState("w", "Push", 0, 0, 2, listOf(step("0:0:a", 4), step("0:1:a", 0)), 0, 0); Thread.sleep(3000)
+            // -e look 60 leaves the workout on the screen that long, to try it by hand.
+            repeat(InstrumentationRegistry.getArguments().getString("look")?.toInt() ?: 0) { if (WatchStore.state(c) == null) WatchStore.receive(c, live); Thread.sleep(1000) }
+            WatchStore.receive(c, live)
             s.onActivity { a -> a.draw(); assertEquals("Bench press", a.title.text.toString()); val r = android.graphics.Rect(); assertTrue(a.done.getGlobalVisibleRect(r)); assertTrue("large enough to hit", r.height() >= 48 * a.resources.displayMetrics.density - 1); a.done.performClick(); a.draw(); assertEquals(View.VISIBLE, a.big.visibility) }
             wait("the rest ends", 10000) { WatchStore.state(c)?.restEnd == 0L }
         }

@@ -12,4 +12,6 @@
     <string name="ready">Prépare-toi</string>
     <string name="start">Démarrer</string>
     <string name="stop">Arrêter</string>
+    <string name="allow">Autoriser le ♥\uFE0E</string>
+    <string name="why">Pendant une séance, openLife lit ton rythme cardiaque pour l\'afficher ici et le garder avec tes séries.\n\nIl va uniquement sur le serveur que tu as choisi. Il n\'est jamais vendu, partagé ni utilisé pour de la publicité.</string>
 </resources>
