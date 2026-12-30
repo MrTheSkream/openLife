@@ -62,6 +62,9 @@ test('every exercise has an animation, and no figure leaves the frame or bends i
   expect(moveOf('nope')).toBeNull(); expect(moveOf('constructor')).toBeNull(); expect(moveOf('curl')).toBeTruthy()
 })
 const top = (q: string, n = 60) => findExercises(EXERCISES, q).slice(0, n).map(e => e.id)
+test('asking for a variant of a usual exercise finds that one before a rarer exercise', () => {
+  for (const [q, id] of [['developpe haltere un bras', 'db-bench-press-one'], ['single arm dumbbell bench press', 'db-bench-press-one'], ['squat pause', 'squat-pause'], ['developpe couche prise serree', 'bench-press-close'], ['tractions lestees', 'pull-up-weighted'], ['épaulé', 'power-clean'], ['épaule', 'db-shoulder-press'], ['snatch', 'snatch']] as const) expect(top(q, 3), q).toContain(id)
+})
 test('one arm is found however it is said', () => {
   for (const q of ['rowing un bras', 'rowing à un bras', 'rowing unilatéral', 'one-arm row', 'single arm row', 'unilateral row']) expect(top(q), q).toContain('db-row')
   const all = ['un bras', 'à un bras', 'one-arm', 'single-arm'].map(q => top(q, 2000).sort()); for (const l of all) expect(l).toEqual(all[0])

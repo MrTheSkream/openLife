@@ -103,7 +103,7 @@ face-pull|rear delt pull
 ab-wheel|roulette, ab roller, rollout
 bicycle-crunch|bicyclette
 leg-raise-lying|leg raise, leg raises, relevé de jambes
-snatch|squat snatch, arraché
+snatch|snatch, arraché, squat snatch
 rowing-machine|rower, rameur, erg
 farmer-walk|farmer carry, farmers walk, farmers carry
 box-jump|box jumps, saut boite
@@ -143,8 +143,9 @@ good-morning|flexion buste barre
 band-side-walk|crab walk élastique, lateral band walk, monster walk latéral
 planche-elbow-lever|mayurasana, paon, peacock pose
 dead-bug|insecte mort
+power-clean|clean, épaulé
 ohp|strict press, military press`.split('\n').map(l => l.split('|') as [string, string]))
-type Searchable = { id?: string, name: string, en?: string, primary?: readonly Muscle[], secondary?: readonly Muscle[], equipment?: readonly Equip[], ownEquipment?: readonly string[], perSide?: boolean, mods?: readonly string[], how?: string }
+type Searchable = { id?: string, name: string, en?: string, primary?: readonly Muscle[], secondary?: readonly Muscle[], equipment?: readonly Equip[], ownEquipment?: readonly string[], perSide?: boolean, mods?: readonly string[], how?: string, stem?: string }
 type Index = { fr: string, en: string, tf: string, te: string, all: string, /** other names, each between commas */ also: string }
 const index = new WeakMap<object, Index>()
 function indexOf(e: Searchable): Index {
@@ -164,10 +165,10 @@ export function findExercises<T extends Searchable>(list: readonly T[], query: s
   const said = plain(query), q = tokens(query)
   if (!q.length || !said) return [...list]
   // "dos" or "legs" alone is a part of the body before it is a word in a name.
-  const out: { e: T, s: number }[] = [], body = q.length === 1 && BODY.has(q[0]!)
+  const out: { e: T, s: number }[] = [], has = (i: Index) => q.every(w => i.all.includes(` ${w}`) || w.length > 3 && i.all.includes(w)), body = q.length === 1 && BODY.has(q[0]!) && !/épaulé/i.test(query)
   for (const e of list) {
     const i = indexOf(e)
-    if (!q.every(w => i.all.includes(` ${w}`) || w.length > 3 && i.all.includes(w))) continue
+    if (!has(i)) continue
     let s = 0
     for (const [name, words] of [[i.fr, i.tf], [i.en, i.te]] as const) {
       if (!name) continue
@@ -178,7 +179,9 @@ export function findExercises<T extends Searchable>(list: readonly T[], query: s
     if (i.also && i.also.includes(`,${said}`)) s = Math.max(s, i.also.includes(`,${said},`) ? 90 : 55)
     if (body) s = e.primary?.some(m => tokens(MUSCLE_WORDS[m] ?? '').includes(q[0]!)) ? 25 : 0
     // The usual exercise before the others, a plain one before its variants, and each more special word a little further down.
-    out.push({ e, s: s + (e.id && MAIN.has(e.id) ? 40 : e.id && COMMON.has(e.id) ? 30 : e.mods ? -4 * e.mods.length : 0) })
+    // A variant of a usual exercise shares its place when the query asks for it ("un bras", "pause").
+    const base = q.length > 1 && e.mods && e.stem && COMMON.has(e.stem) ? exerciseById.get(e.stem) : undefined, asked = !!base && !has(indexOf(base))
+    out.push({ e, s: s + (e.id && MAIN.has(e.id) ? 40 : e.id && COMMON.has(e.id) ? 30 : e.mods ? (asked ? MAIN.has(e.stem!) ? 36 : 26 : 0) - 4 * e.mods.length : 0) })
   }
   return out.sort((a, b) => b.s - a.s).map(x => x.e)
 }
