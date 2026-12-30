@@ -13,4 +13,8 @@ docker run --rm -u "$(id -u):$(id -g)" --memory 6g -e HOME=/gradle -e GRADLE_USE
   openlife-android ./gradlew --no-daemon -q assembleRelease
 cp mobile/android/app/build/outputs/apk/release/app-release.apk "out/openLife-$OL_VERSION_NAME.apk"
 cp mobile/android/wear/build/outputs/apk/release/wear-release.apk "out/openLife-wear-$OL_VERSION_NAME.apk"
+# Each app finds the other by a word in its resources, which the release build once dropped.
+for x in "openLife-$OL_VERSION_NAME:openlife_phone" "openLife-wear-$OL_VERSION_NAME:openlife_watch"; do
+  docker run --rm -v "$PWD/out:/o:ro" openlife-android sh -c '"$(ls -d /opt/android/build-tools/* | tail -1)/aapt2" dump resources "/o/$1.apk"' sh "${x%%:*}" | grep -q "${x##*:}" || { echo "${x%%:*}.apk has lost ${x##*:}: phone and watch would not find each other"; exit 1; }
+done
 ls -lh "out/openLife-$OL_VERSION_NAME.apk" "out/openLife-wear-$OL_VERSION_NAME.apk"
