@@ -4,7 +4,7 @@ Android 8 or newer. Health Connect is part of Android 14 and newer, and an app f
 
 ## Install and connect
 
-1. Download the APK from the [latest release](https://github.com/MrTheSkream/openlife/releases/latest), open it and allow the installation.
+1. Download the APK from the [latest release](https://github.com/MrTheSkream/openLife/releases/latest), open it and allow the installation.
 2. On a browser already signed in to your server: **Settings, Devices, Get a code**.
 3. In the app, enter the address and the code. It works once, for 10 minutes.
 

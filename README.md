@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![Checks](https://github.com/MrTheSkream/openlife/actions/workflows/checks.yml/badge.svg)](https://github.com/MrTheSkream/openlife/actions/workflows/checks.yml)
+[![Checks](https://github.com/MrTheSkream/openLife/actions/workflows/checks.yml/badge.svg)](https://github.com/MrTheSkream/openLife/actions/workflows/checks.yml)
 [![Licence: AGPL-3.0](https://img.shields.io/badge/licence-AGPL--3.0-1f3fd6)](LICENSE)
 ![Android 8 or newer](https://img.shields.io/badge/Android-8%2B-0b7d70)
 ![Self-hosted](https://img.shields.io/badge/self--hosted-Docker-6a43d9)
@@ -76,7 +76,7 @@ Most people who look after themselves end up with one app for meals, one for the
 You need Docker and an address with HTTPS.
 
 ```bash
-git clone https://github.com/MrTheSkream/openlife.git && cd openlife
+git clone https://github.com/MrTheSkream/openLife.git && cd openLife
 cp .env.example .env          # set PUBLIC_URL to your https address
 mkdir data
 docker compose up -d --build
@@ -91,7 +91,7 @@ No server? You can also use the app without an account. Everything then stays on
 
 ## Android app
 
-Download the APK from the [latest release](https://github.com/MrTheSkream/openlife/releases/latest) and open it. In the app, enter your server's address and a code from **Settings, Devices, Get a code**. Then allow Health Connect in **Settings, Watch and phone**.
+Download the APK from the [latest release](https://github.com/MrTheSkream/openLife/releases/latest) and open it. In the app, enter your server's address and a code from **Settings, Devices, Get a code**. Then allow Health Connect in **Settings, Watch and phone**.
 
 On an iPhone or a computer, open your address in the browser and add it to the home screen. Reading steps and sleep needs the Android app. More in **[Android app](docs/ANDROID.md)**.
 

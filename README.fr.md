@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![Checks](https://github.com/MrTheSkream/openlife/actions/workflows/checks.yml/badge.svg)](https://github.com/MrTheSkream/openlife/actions/workflows/checks.yml)
+[![Checks](https://github.com/MrTheSkream/openLife/actions/workflows/checks.yml/badge.svg)](https://github.com/MrTheSkream/openLife/actions/workflows/checks.yml)
 [![Licence: AGPL-3.0](https://img.shields.io/badge/licence-AGPL--3.0-1f3fd6)](LICENSE)
 ![Android 8 or newer](https://img.shields.io/badge/Android-8%2B-0b7d70)
 ![Self-hosted](https://img.shields.io/badge/self--hosted-Docker-6a43d9)
@@ -76,7 +76,7 @@ Quand on prend soin de soi, on finit souvent avec une app pour les repas, une po
 Il te faut Docker et une adresse en HTTPS.
 
 ```bash
-git clone https://github.com/MrTheSkream/openlife.git && cd openlife
+git clone https://github.com/MrTheSkream/openLife.git && cd openLife
 cp .env.example .env          # mets ton adresse https dans PUBLIC_URL
 mkdir data
 docker compose up -d --build
@@ -91,7 +91,7 @@ Pas de serveur ? L’app marche aussi sans compte. Tout reste alors sur le tél�
 
 ## App Android
 
-Télécharge l’APK de la [dernière version](https://github.com/MrTheSkream/openlife/releases/latest) et ouvre-le. Dans l’app, entre l’adresse de ton serveur et un code obtenu dans **Réglages, Appareils, Obtenir un code**. Autorise ensuite Santé Connect dans **Réglages, Montre et téléphone**.
+Télécharge l’APK de la [dernière version](https://github.com/MrTheSkream/openLife/releases/latest) et ouvre-le. Dans l’app, entre l’adresse de ton serveur et un code obtenu dans **Réglages, Appareils, Obtenir un code**. Autorise ensuite Santé Connect dans **Réglages, Montre et téléphone**.
 
 Sur iPhone ou ordinateur, ouvre ton adresse dans le navigateur et ajoute-la à l’écran d’accueil. Seule l’app Android peut lire les pas et le sommeil.
 
