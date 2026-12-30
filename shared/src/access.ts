@@ -24,7 +24,7 @@ export const mergeGrants = (l: Grants[]): Grants => { const out: Grants = {}; fo
 /** What a coach can be allowed to change; the rest is only ever read. */
 export const COACH_MAY_CHANGE: Category[] = ['food', 'train', 'profile']
 /** The targets a coach sets. The person's name, age or units stay theirs. */
-export const COACH_FIELDS = ['goal', 'goalKg', 'paceKgWeek', 'pacePctWeek', 'kcalOverride', 'proteinPerKg', 'proteinG', 'proteinMinG', 'fatPerKg', 'fatG', 'carbsG', 'trainingDayKcal', 'weekdayAdjust', 'waterGoalMl', 'stepsGoal', 'sleepGoalMin'] as const
+export const COACH_FIELDS = ['goal', 'goalKg', 'paceKgWeek', 'pacePctWeek', 'kcalOverride', 'proteinPerKg', 'proteinG', 'proteinMinG', 'fatPerKg', 'fatG', 'carbsG', 'trainingDayKcal', 'weekdayAdjust', 'waterGoalMl', 'waterAuto', 'stepsGoal', 'sleepGoalMin'] as const
 /** What each assistant tool needs. A tool missing here is not offered to a limited token. */
 export const TOOL_NEEDS: Record<string, [Category, Right] | null> = {
   get_profile: ['profile', 'read'], update_profile: ['profile', 'write'], get_day: null, get_report: null,

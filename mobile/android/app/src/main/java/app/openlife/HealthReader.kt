@@ -92,30 +92,36 @@ class HealthReader(private val context: Context) {
             if ("steps" in types) add(StepsRecord.COUNT_TOTAL)
             if ("distance" in types) add(DistanceRecord.DISTANCE_TOTAL)
             if ("activeCalories" in types) add(ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL)
-            if ("totalCalories" in types) add(TotalCaloriesBurnedRecord.ENERGY_TOTAL)
             if ("heartRate" in types) {
                 add(HeartRateRecord.BPM_MIN); add(HeartRateRecord.BPM_AVG); add(HeartRateRecord.BPM_MAX)
             }
             if ("restingHeartRate" in types) add(RestingHeartRateRecord.BPM_AVG)
         }
-        if (metrics.isNotEmpty()) {
+        val counted = metrics.intersect(setOf(StepsRecord.COUNT_TOTAL, DistanceRecord.DISTANCE_TOTAL, ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL))
+        if (metrics.isNotEmpty() || "totalCalories" in types) {
             var d = from
             while (!d.isAfter(to)) {
                 val start = d.atStartOfDay(zone).toInstant()
-                val end = minOf(d.plusDays(1).atStartOfDay(zone).toInstant(), now)
-                if (end.isAfter(start)) {
-                    // aggregate() removes double counting between a watch and a phone.
-                    val r = client.aggregate(AggregateRequest(metrics, TimeRangeFilter.between(start, end)))
-                    r[StepsRecord.COUNT_TOTAL]?.let { day(d).put("steps", it) }
-                    r[DistanceRecord.DISTANCE_TOTAL]?.let { day(d).put("distanceM", Math.round(it.inMeters)) }
-                    r[ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL]?.let { day(d).put("activeKcal", Math.round(it.inKilocalories)) }
-                    r[TotalCaloriesBurnedRecord.ENERGY_TOTAL]?.let { day(d).put("totalKcal", Math.round(it.inKilocalories)) }
+                // Until midnight, even today: some apps keep one record for the whole day, and stopping now would only take a share of it.
+                val end = d.plusDays(1).atStartOfDay(zone).toInstant()
+                if (now.isAfter(start) && metrics.isNotEmpty()) {
+                    val range = TimeRangeFilter.between(start, end)
+                    val r = client.aggregate(AggregateRequest(metrics, range))
+                    // The phone counts steps by itself as soon as an app may read them, beside the watch's app. Their
+                    // records do not line up, so together they count the same walk twice: keep the source that saw the most.
+                    val each = if (r.dataOrigins.size > 1 && counted.isNotEmpty()) r.dataOrigins.map { client.aggregate(AggregateRequest(counted, range, setOf(it))) } else emptyList()
+                    (each.mapNotNull { it[StepsRecord.COUNT_TOTAL] }.maxOrNull() ?: r[StepsRecord.COUNT_TOTAL])?.let { day(d).put("steps", it) }
+                    (each.mapNotNull { it[DistanceRecord.DISTANCE_TOTAL]?.inMeters }.maxOrNull() ?: r[DistanceRecord.DISTANCE_TOTAL]?.inMeters)?.let { day(d).put("distanceM", Math.round(it)) }
+                    (each.mapNotNull { it[ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL]?.inKilocalories }.maxOrNull() ?: r[ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL]?.inKilocalories)?.let { day(d).put("activeKcal", Math.round(it)) }
                     r[HeartRateRecord.BPM_AVG]?.let { avg ->
                         day(d).put("heart", JSONObject().put("avg", avg)
                             .put("min", r[HeartRateRecord.BPM_MIN]).put("max", r[HeartRateRecord.BPM_MAX]))
                     }
                     r[RestingHeartRateRecord.BPM_AVG]?.let { day(d).put("restingHr", it) }
                 }
+                // The total holds an estimate of what the body burns at rest: this one stops now.
+                if (now.isAfter(start) && "totalCalories" in types)
+                    client.aggregate(AggregateRequest(setOf(TotalCaloriesBurnedRecord.ENERGY_TOTAL), TimeRangeFilter.between(start, minOf(end, now))))[TotalCaloriesBurnedRecord.ENERGY_TOTAL]?.let { day(d).put("totalKcal", Math.round(it.inKilocalories)) }
                 d = d.plusDays(1)
             }
             // Totals only count apps on Health Connect's priority list. When a day has records but no

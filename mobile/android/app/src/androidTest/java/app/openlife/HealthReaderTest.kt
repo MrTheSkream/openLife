@@ -52,6 +52,30 @@ class HealthReaderTest {
         assertEquals(3, r.heart(at(day, 12, 0), at(day, 12, 30)).length())
     }
 
+    /** Samsung Health keeps one record of steps from midnight to midnight: today's must be read whole, whatever the time. */
+    @Test fun todayIsNotCutShort() = runBlocking {
+        val c = HealthConnectClient.getOrCreate(context); val today = LocalDate.now(); val s = at(today, 0, 0); val e = at(today, 23, 59)
+        c.insertRecords(listOf(StepsRecord(startTime = s, startZoneOffset = off(s), endTime = e, endZoneOffset = off(e), count = 7428, metadata = Metadata.manualEntry(clientRecordId = "t-today"))))
+        val r = HealthReader(context); val d = r.collect(today, today).getJSONObject(0)
+        assertEquals(7428, d.getInt("steps"))
+    }
+
+    /**
+     * A watch's app with one record for the day, and a phone with one per walk: the day is the larger of the two, not their sum.
+     * The other source needs another app: build this one under another id, and run only this test in it with `-e other 1` first.
+     */
+    @Test fun twoSourcesAreNotAddedUp() = runBlocking {
+        val c = HealthConnectClient.getOrCreate(context); val d = LocalDate.now().minusDays(3)
+        fun steps(a: Instant, b: Instant, n: Long, k: String) = StepsRecord(startTime = a, startZoneOffset = off(a), endTime = b, endZoneOffset = off(b), count = n, metadata = Metadata.manualEntry(clientRecordId = k))
+        if (InstrumentationRegistry.getArguments().getString("other") != null) { c.insertRecords(listOf(steps(at(d, 0, 0), at(d, 23, 59), 7428, "t-watch"))); return@runBlocking }
+        c.insertRecords((0..3).map { steps(at(d, 9 + 3 * it, 0), at(d, 9 + 3 * it, 20), 1175, "t-walk$it") })
+        val f = androidx.health.connect.client.time.TimeRangeFilter.between(at(d, 0, 0), at(d.plusDays(1), 0, 0))
+        val from = c.readRecords(androidx.health.connect.client.request.ReadRecordsRequest(StepsRecord::class, f)).records.map { it.metadata.dataOrigin.packageName }.toSet()
+        val all = c.aggregate(androidx.health.connect.client.request.AggregateRequest(setOf(StepsRecord.COUNT_TOTAL), f))
+        android.util.Log.i("openlife-test", "sources $from, together ${all[StepsRecord.COUNT_TOTAL]} from ${all.dataOrigins.map { it.packageName }}")
+        assertEquals(if (from.size > 1) 7428 else 4700, HealthReader(context).collect(d, d).getJSONObject(0).getInt("steps"))
+    }
+
     @Test fun writesOnceAndNeverReadsItselfBack() = runBlocking {
         val r = HealthReader(context); val t = at(day, 9, 0)
         val w = JSONArray().put(JSONObject().put("id", "a").put("version", 1).put("start", t.toString()).put("end", t.plusSeconds(3600).toString()).put("title", "Pull").put("notes", "x"))

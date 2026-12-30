@@ -15,12 +15,14 @@ import { bodyOf, dayTotals, nightOf, proteinMeals, report, targetsOn, type Sourc
 import { bestOf, isDeloadWeek, loadNear, muscleSets, nextTarget, plannedFor, records, sessionsOf, volumeOf } from '@openlife/shared/training.ts'
 import { existing } from '@openlife/shared/loads.ts'
 import { unitsOf } from '@openlife/shared/units.ts'
+import { sportMinutes, waterGoal } from '@openlife/shared/water.ts'
+import { allActivities } from '@openlife/shared/activities.ts'
 import { byBarcode, catalogFood, isCatalogId, searchLocal, searchOff, type Hit } from './foods.ts'
 import type { FoodTables } from './foodtables.ts'
 import { progressTools } from './mcp-progress.ts'
 import { Invalid, type Store } from './store.ts'
 
-export const VERSION = '0.4.0'
+export const VERSION = '0.4.1'
 const date = S.isoDate.describe('YYYY-MM-DD, the person\'s local day. Defaults to today.').optional()
 const macros = z.object({ energy: z.number().min(0).describe('kcal'), protein: z.number().min(0), carbs: z.number().min(0), fat: z.number().min(0), fiber: z.number().min(0).optional(), sugar: z.number().min(0).optional(), satFat: z.number().min(0).optional(), salt: z.number().min(0).optional(), alcohol: z.number().min(0).optional() }).partial()
 
@@ -54,6 +56,7 @@ export function buildMcp(store: Store, user: string, grants?: Grants, tables?: F
       left: t && { kcal: Math.round(t.kcal - (tot.eaten.energy ?? 0)), protein: Math.round(t.protein - (tot.eaten.protein ?? 0)) },
       proteinMeals: b.kg ? proteinMeals(list.map(x => x.data), b.kg) : null,
       entries: list.map(x => ({ id: x.id, ...x.data })), waterMl: store.list(user, 'water', { from: d, to: d }).reduce((n, w) => n + w.data.ml, 0),
+      waterGoalMl: waterGoal(s.profile, b.kg, sportMinutes({ workouts: s.workouts.filter(w => w.data.date === d).map(w => w.data), activities: allActivities(store.list(user, 'activity', { from: d, to: d }), store.list(user, 'health', { from: d, to: d }), s.workouts.map(w => w.data)), planned: d >= s.today ? pl.ids.length : 0 })).ml,
       weight: b.points.find(p => p.date === d)?.kg ?? null, weightTrend: b.trend.filter(p => p.date <= d).at(-1)?.kg ?? null, burn: b.burn, health: h ?? null, night: nightOf(h),
       plannedWorkout: pl.ids.map(id => ({ id, name: store.get(user, 'routine', id)?.name })), workouts: s.workouts.filter(w => w.data.date === d).map(w => ({ id: w.id, name: w.data.name, volumeKg: volumeOf(w.data), exercises: w.data.exercises.length, active: w.data.active })),
       note: store.get(user, 'dayNote', d) ?? null, supplementsTaken: store.list(user, 'intake', { from: d, to: d }).map(x => store.get(user, 'supplement', x.data.supplementId)?.name),

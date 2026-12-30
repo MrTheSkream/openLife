@@ -295,7 +295,7 @@ export const profile = z.object({
   tiles: z.array(text(40)).max(20).optional(), compact: z.boolean().optional(),
   quiet: z.object({ on: z.boolean(), from: z.string().regex(/^\d{2}:\d{2}$/), to: z.string().regex(/^\d{2}:\d{2}$/) }).optional(),
   /** Country for branded products (Open Food Facts name, such as "france"), or "world". */
-  foodCountry: text(40).optional(), waterFromDrinks: z.boolean().optional(),
+  foodCountry: text(40).optional(), waterFromDrinks: z.boolean().optional(), /** The day's water worked out from the weight and the sport, instead of waterGoalMl. */ waterAuto: z.boolean().optional(),
   /** Tours and tips already seen. */
   seen: z.array(text(40)).max(60).optional(),
   /** Which parts the coach may read, and whether it looks at the week on its own. */

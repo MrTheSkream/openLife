@@ -2,6 +2,12 @@
 
 What changed for the people using openLife, newest first.
 
+## 0.4.1 (2026-12-30)
+
+- Steps, distance and active calories of the day in progress are right again: the phone's own count is no longer added to the watch's, and a day written as one block is read whole. The last three days correct themselves.
+- Water: the day screen says how much to drink, from your weight and the sport of the day, and what is left. It sits just under the tiles. You can still set your own goal.
+- The day screen shows the body with the muscles worked that day. Before the workout it shows what is planned, and on a rest day what is still recovering.
+
 ## 0.4.0 (2026-12-30)
 
 - A new, detailed character in every animation and on the muscle map, front and back: the muscles an exercise works are lit, the ones that help are lighter. Each exercise page shows the map with their names.
