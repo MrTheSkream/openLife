@@ -8,7 +8,7 @@ RUN npm ci --no-audit --no-fund
 COPY tsconfig.json ./
 COPY shared shared
 COPY web web
-ARG VERSION=0.1.0
+ARG VERSION=0.1.3
 ENV OL_VERSION_NAME=$VERSION
 RUN npm run build
 

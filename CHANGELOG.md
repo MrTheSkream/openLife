@@ -2,6 +2,13 @@
 
 What changed for the people using openLife, newest first.
 
+## 0.1.3 (2026-12-30)
+
+- An entry made just before closing the app is never lost.
+- The web app works offline from the very first visit.
+- After a network cut, changes are sent within seconds instead of up to a minute.
+- The food table is now part of the source, so a server built from GitHub starts properly.
+
 ## 0.1.2 (2026-12-30)
 
 The first version.
