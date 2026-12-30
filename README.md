@@ -51,7 +51,7 @@ Most people who look after themselves end up with one app for meals, one for the
 
 ### Training
 - Routines by weekday or in rotation, supersets, circuits, warm-ups, drop sets, timed work and cardio
-- 1,458 exercises, each with an animation drawn for openLife and instructions in French and English; favourites, your own photo or video, your own exercises, skill ladders
+- More than 5,600 exercises (gym, home, sport, stretching, yoga, Pilates, rehabilitation), variants grouped under the exercise they come from, each with an animation drawn for openLife and instructions in French and English; favourites, your own photo or video, your own exercises, skill ladders
 - Weights filled in from last time, rest timer, records, plate calculator
 - Five ways to progress, from simple linear to double progression, and planned lighter weeks
 - Sets done with a band or a machine's help never count as unassisted records

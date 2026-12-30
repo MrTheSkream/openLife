@@ -4,6 +4,10 @@ What changed for the people using openLife, newest first.
 
 ## Next
 
+- More than 5,600 exercises instead of 1,458, each with its animation and instructions in French and English: strongman, weightlifting, clubs and maces, suspension, BOSU, jumps and sport drills, stretching, yoga, Pilates and Reformer, rehabilitation, chair and pregnancy exercises.
+- Variants are grouped under the exercise they come from, in the list and in search.
+- Search understands gym slang, any word order, and puts the usual exercises first. Imports recognise more names.
+- The app opens faster: rare exercises load after it has opened, and still work offline.
 - Samsung Health: bring in the whole history from its data export, with steps, sleep, pulse, activities and weight.
 - Bringing in a year of health data no longer adds empty days.
 
