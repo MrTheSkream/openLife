@@ -1,15 +1,16 @@
 import { CalendarCheck, CalendarClock, CalendarDays, ChevronLeft, ChevronRight, Copy, Dumbbell, Ellipsis, Plus, ScanBarcode, Search, ShoppingBasket, Sofa, Star, Timer, Trash2, Zap } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
 import { addDays } from '@openlife/shared/dates.ts'
-import { parseMeal } from '@openlife/shared/foods.ts'
+import { gramsOf, parseMeal } from '@openlife/shared/mealtext.ts'
 import { mealTargets, scale, sum } from '@openlife/shared/nutrition.ts'
 import { newId, type DiaryEntry, type Nutrients, type Recipe } from '@openlife/shared/schema.ts'
 import { dayTotals, isTraining, proteinMeals, targetsOn } from '@openlife/shared/summary.ts'
 import { toBuy } from '@openlife/shared/weekplan.ts'
 import { moduleOn, setProfile, slotsOf, useBody, useProfile, useSource, useToday } from '../lib/derive.ts'
-import { loadCatalog, searchLocal, useFoodSearch, type Hit } from '../lib/foods.ts'
+import type { Table } from '@openlife/shared/foodtable.ts'
+import { copyOf, loadCatalog, searchLocal, searchOwn, useFoodSearch, type Hit } from '../lib/foods.ts'
 import { api } from '../lib/api.ts'
-import { L, cap, dayName, fmt } from '../lib/i18n.ts'
+import { L, cap, dayName, fmt, getLang } from '../lib/i18n.ts'
 import { U } from '../lib/units.ts'
 import { go, leave } from '../lib/router.ts'
 import { add, get, put, remove, save, useList } from '../lib/store.ts'
@@ -19,6 +20,9 @@ import { BalanceCard } from './food/balance.tsx'
 import { MacroInputs, guessSlot, logEdits, perServing, recipeEntries, useEnergy, type Target } from './food/common.tsx'
 import { MealSheet } from './food/meal.tsx'
 import { FoodEditor, Scan } from './food/product.tsx'
+import { SortBy, SortTag, sortHits, useFoodSort } from './food/sort.tsx'
+import { TableFile, TableImport, useOwnTable } from './food/table.tsx'
+import { Dictate } from './food/voice.tsx'
 import { PlanCard } from './food/week.tsx'
 
 export { useEnergy }
@@ -83,12 +87,23 @@ function EntrySheet({ id, onClose }: { id: string, onClose: () => void }) {
 }
 
 export function Recipes() {
-  const list = useList('recipe'), foods = useList('food'), [edit, setEdit] = useState<Hit | null>(null)
+  const list = useList('recipe'), [edit, setEdit] = useState<Hit | null>(null)
   return <Page title={L('Recettes et repas', 'Recipes and meals')} parent="/food" right={<Icon label={L('Nouvelle recette', 'New recipe')} onClick={() => go('/recipe/new')}><Plus /></Icon>}>
     {list.length ? <div className="list">{list.map(r => <Item key={r.id} href={`/recipe/${r.id}`} title={r.data.name} sub={`${U.kcal.s(perServing(r.data).energy ?? 0)} · ${fmt(perServing(r.data).protein ?? 0)} g ${L('prot. par part', 'prot. per serving')}`} />)}</div> : <Empty action={<Btn k="p" onClick={() => go('/recipe/new')}>{L('Créer une recette', 'Create a recipe')}</Btn>}>{L('Enregistre un plat que tu refais souvent : une gamelle s’ajoute ensuite en un geste.', 'Save a dish you cook often: a lunch box is then one tap away.')}</Empty>}
-    {foods.length > 0 && <><h2 className="sec">{L('Mes aliments', 'My foods')}</h2><div className="list">{foods.map(f => <Item key={f.id} title={f.data.name} sub={[f.data.brand, `${U.kcal.s(f.data.per100.energy ?? 0)} / 100 g`].filter(Boolean).join(' · ')} onClick={() => setEdit({ id: f.id, ...f.data })} chevron />)}</div></>}
+    <OwnFoods onEdit={setEdit} />
     {edit && <FoodEditor id={edit.id} food={edit} onClose={() => setEdit(null)} />}
   </Page>
+}
+/** Everything the person made, corrected, scanned or imported. It can be thousands: only a part is drawn. */
+function OwnFoods({ onEdit }: { onEdit: (f: Hit) => void }) {
+  const foods = useList('food'), [q, setQ] = useState(''), [show, setShow] = useState(30), [by, setBy] = useFoodSort(), [table, setTable] = useState<{ table: Table, name: string } | null>(null), keep = useOwnTable(), all = useMemo(() => { const c = new Intl.Collator(getLang()); return foods.map(f => ({ id: f.id, ...f.data })).sort((a, b) => c.compare(a.name, b.name)) }, [foods]), l = useMemo(() => sortHits(q.trim() ? searchOwn(q, 200) : all, by), [all, q, by])
+  return <><h2 className="sec">{L('Mes aliments', 'My foods')}{foods.length > 0 && <span className="small soft tn">{fmt(foods.length)}</span>}</h2>
+    {foods.length > 8 && <Input type="search" value={q} placeholder={L('Chercher dans mes aliments', 'Search my foods')} aria-label={L('Chercher dans mes aliments', 'Search my foods')} onChange={e => { setQ(e.target.value); setShow(30) }} />}
+    {foods.length > 1 && <SortBy by={by} onBy={setBy} first={q.trim() ? L('Les plus proches', 'Best match') : L('De A à Z', 'From A to Z')} />}
+    {l.length > 0 ? <div className="list">{l.slice(0, show).map(f => <Item key={f.id} title={f.name} sub={[f.brand, `${U.kcal.s(f.per100.energy ?? 0)} / 100 g`, f.from].filter(Boolean).join(' · ')} right={<SortTag n={f.per100} by={by} />} onClick={() => onEdit(f)} chevron />)}</div> : foods.length > 0 && <p className="soft">{L('Aucun de tes aliments ne porte ce nom.', 'None of your foods has this name.')}</p>}
+    {l.length > show && <Btn sm onClick={() => setShow(show + 100)}>{L(`Voir plus (${fmt(l.length - show)})`, `See more (${fmt(l.length - show)})`)}</Btn>}
+    <TableFile label={L('Importer une table d’aliments', 'Import a table of foods')} onTable={(t, name) => setTable({ table: t, name })} /><p className="small soft">{L('Un tableau CSV avec un nom et des valeurs pour 100 g. Il est lu sur ton appareil.', 'A CSV spreadsheet with a name and values per 100 g. It is read on your device.')}</p>
+    {table && <TableImport {...table} onSave={keep} onClose={() => setTable(null)} />}</>
 }
 export function RecipePage({ id }: { id: string }) {
   const [r, setR] = useState<Recipe>(() => get('recipe', id) ?? { name: '', servings: 2, ingredients: [], type: 'recipe' }), [q, setQ] = useState(''), s = useFoodSearch(q), { toast, ask } = useUi(), today = useToday(), p = useProfile(), n = perServing(r), isNew = id === 'new', [n2, setN2] = useState(1), [paste, setPaste] = useState<string | null>(null), [scan, setScan] = useState<'scan' | 'new' | null>(null), [code, setCode] = useState<string>()
@@ -99,11 +114,11 @@ export function RecipePage({ id }: { id: string }) {
     <section className="card stack"><Field label={L('Nom', 'Name')}><Input value={r.name} onChange={e => set({ name: e.target.value })} /></Field><Seg label={L('Type', 'Type')} value={r.type} onValue={type => set({ type })} options={[['recipe', L('Plat à partager', 'Dish in servings')], ['meal', L('Repas tout prêt', 'Ready-made meal')]]} /><Field label={L('Nombre de parts', 'Servings')}><Stepper label={L('Nombre de parts', 'Servings')} value={r.servings} min={1} onValue={v => set({ servings: v })} /></Field><Field label={L('Poids total cuit (g)', 'Total cooked weight (g)')} hint={L('Facultatif, pour peser ta part.', 'Optional, to weigh your share.')}><Num value={r.cookedG} onValue={v => { const { cookedG: _, ...x } = r; setR(v ? { ...x, cookedG: v } : x) }} /></Field></section>
     <h2 className="sec">{L('Ingrédients', 'Ingredients')}<Btn sm k="g" onClick={() => setPaste('')}>{L('Coller une liste ou un lien', 'Paste a list or a link')}</Btn></h2>
     {r.ingredients.length > 0 && <div className="list">{r.ingredients.map((x, i) => <div className="item" key={i}><span className="t">{x.name}<small className="tn">{U.kcal.s(x.nutrients.energy ?? 0)}</small></span><div style={{ width: '5.4rem' }}><Num aria-label={`${L('Grammes', 'Grams')} ${x.name}`} value={x.grams} onValue={g => g && grams(i, g)} style={{ textAlign: 'right' }} /></div>g<Icon label={`${L('Retirer', 'Remove')} ${x.name}`} onClick={() => set({ ingredients: r.ingredients.filter((_, k) => k !== i) })}><Trash2 size={18} /></Icon></div>)}</div>}
-    <div className="row"><Input type="search" className="grow" placeholder={L('Ajouter un ingrédient', 'Add an ingredient')} aria-label={L('Ajouter un ingrédient', 'Add an ingredient')} value={q} onChange={e => setQ(e.target.value)} /><Icon label={L('Scanner un ingrédient', 'Scan an ingredient')} onClick={() => setScan('scan')}><ScanBarcode /></Icon></div>{scan === 'scan' && <Scan onFood={f => { if (f.source === 'off' && !get('food', f.id)) { const { id, ...d } = f; put('food', id, d) } addF(f); setScan(null); toast(L(`${f.name} ajouté`, `${f.name} added`)) }} onNew={c => { setCode(c); setScan('new') }} onClose={() => setScan(null)} />}{scan === 'new' && <FoodEditor code={code} onClose={f => { setScan(null); if (f) addF(f) }} />}{q.trim().length > 1 && <div className="list">{[...s.own, ...s.local].slice(0, 12).map(f => <Item key={f.id} title={f.name} sub={`${U.kcal.s(f.per100.energy ?? 0)} / 100 g`} onClick={() => addF(f)} />)}</div>}
+    <div className="row"><Input type="search" className="grow" placeholder={L('Ajouter un ingrédient', 'Add an ingredient')} aria-label={L('Ajouter un ingrédient', 'Add an ingredient')} value={q} onChange={e => setQ(e.target.value)} /><Icon label={L('Scanner un ingrédient', 'Scan an ingredient')} onClick={() => setScan('scan')}><ScanBarcode /></Icon></div>{scan === 'scan' && <Scan onFood={f => { save(copyOf(f)); addF(f); setScan(null); toast(L(`${f.name} ajouté`, `${f.name} added`)) }} onNew={c => { setCode(c); setScan('new') }} onClose={() => setScan(null)} />}{scan === 'new' && <FoodEditor code={code} onClose={f => { setScan(null); if (f) addF(f) }} />}{q.trim().length > 1 && <div className="list">{[...s.own, ...s.local.slice(0, 8), ...s.shared.slice(0, 6)].map(f => <Item key={f.id} title={f.name} sub={[f.brand, f.from, `${U.kcal.s(f.per100.energy ?? 0)} / 100 g`].filter(Boolean).join(' · ')} onClick={() => { save(copyOf(f)); addF(f) }} />)}</div>}
     <Field label={L('Préparation', 'Method')}><textarea className="in" value={r.steps ?? ''} onChange={e => set({ steps: e.target.value })} /></Field>
     <p className="soft tn">{L('Par part', 'Per serving')} : {U.kcal.s(n.energy ?? 0)}, {fmt(n.protein ?? 0)} g {L('prot.', 'prot.')}, {fmt(n.carbs ?? 0)} g {L('gluc.', 'carbs')}, {fmt(n.fat ?? 0)} g {L('lip.', 'fat')}</p>
     <Btn k="p" wide disabled={!r.name.trim() || !r.ingredients.length} onClick={() => { put('recipe', isNew ? newId() : id, { ...r, name: r.name.trim() }); toast(L('Recette enregistrée', 'Recipe saved')); leave('/recipes') }}>{L('Enregistrer', 'Save')}</Btn>
-    {paste != null && <Sheet title={L('Liste ou lien', 'List or link')} onClose={() => setPaste(null)}><textarea className="in" autoFocus value={paste} onChange={e => setPaste(e.target.value)} placeholder={'500 g de poulet\n3 courgettes\n1 oignon\n\nou https://…'} /><Btn k="p" wide onClick={async () => { await loadCatalog(); let text = paste, more: Partial<Recipe> = {}; const link = paste.trim().match(/^https:\/\/\S+$/)?.[0]; if (link) { try { const { recipe: x } = await api<{ recipe: { name: string, servings: number, ingredients: string[], steps: string } }>('/api/recipe-import', { url: link }); text = x.ingredients.map(i => i.replace(/,/g, '.')).join('\n'); more = { name: x.name, servings: x.servings, steps: x.steps, url: link } } catch { toast(L('Pas de recette lisible à cette adresse', 'No readable recipe at this address')); return } } const found = parseMeal(text).flatMap(x => { const f = searchLocal(x.query, 1)[0]; const g = Math.round(x.grams ?? (f?.portions[0]?.g ?? 100) * (x.count ?? 1)); return f ? [{ foodId: f.id, name: f.name, grams: g, nutrients: scale(f.per100, g / 100) }] : [] }); set({ ...more, ingredients: [...r.ingredients, ...found] }); setPaste(null); toast(L(`${found.length} ingrédients trouvés, vérifie-les`, `${found.length} ingredients found, check them`)) }}>{L('Ajouter', 'Add')}</Btn></Sheet>}
+    {paste != null && <Sheet title={L('Liste ou lien', 'List or link')} onClose={() => setPaste(null)}><textarea className="in" autoFocus value={paste} onChange={e => setPaste(e.target.value)} placeholder={'500 g de poulet\n3 courgettes\n1 oignon\n\nou https://…'} /><Dictate table text={paste} onText={setPaste} /><Btn k="p" wide onClick={async () => { await loadCatalog(); let said = parseMeal(paste, getLang()), more: Partial<Recipe> = {}; const link = paste.trim().match(/^https:\/\/\S+$/)?.[0]; if (link) { try { const { recipe: x } = await api<{ recipe: { name: string, servings: number, ingredients: string[], steps: string } }>('/api/recipe-import', { url: link }); said = x.ingredients.flatMap(i => parseMeal(i, getLang()).slice(0, 1)); more = { name: x.name, servings: x.servings, steps: x.steps, url: link } } catch { toast(L('Pas de recette lisible à cette adresse', 'No readable recipe at this address')); return } } const found = said.flatMap(x => { const f = searchLocal(x.query, 1)[0], g = f ? gramsOf(x, f) : 0; return f ? [{ foodId: f.id, name: f.name, grams: g, nutrients: scale(f.per100, g / 100) }] : [] }); set({ ...more, ingredients: [...r.ingredients, ...found] }); setPaste(null); toast(L(`${found.length} ingrédients trouvés, vérifie-les`, `${found.length} ingredients found, check them`)) }}>{L('Ajouter', 'Add')}</Btn></Sheet>}
   </Page>
 }
 

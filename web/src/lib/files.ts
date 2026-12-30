@@ -10,3 +10,9 @@ export async function giveFile(b: Blob, name: string) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000)
 }
 export const giveText = (name: string, text: string, type: string) => giveFile(new Blob([text], { type }), name)
+/** Text of a file as spreadsheets really write it: UTF-8, the UTF-16 of "Unicode text", or the older Windows letters. */
+export async function fileText(f: Blob): Promise<string> {
+  const b = new Uint8Array(await f.arrayBuffer())
+  if (b[0] === 0xff && b[1] === 0xfe) return new TextDecoder('utf-16le').decode(b)
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(b) } catch { return new TextDecoder('windows-1252').decode(b) }
+}

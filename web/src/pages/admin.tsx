@@ -1,8 +1,11 @@
-import { Plus } from 'lucide-react'
+import { Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
-import { api } from '../lib/api.ts'
-import { L, shortDay, timeOf } from '../lib/i18n.ts'
-import { Btn, Chip, Empty, Field, Input, Item, Page, Seg, Sheet, Switch, useUi } from '../ui/kit.tsx'
+import type { Table, TableFood } from '@openlife/shared/foodtable.ts'
+import { ApiError, api } from '../lib/api.ts'
+import { forgetTables } from '../lib/foods.ts'
+import { L, fmt, shortDay, timeOf } from '../lib/i18n.ts'
+import { TableFile, TableImport } from './food/table.tsx'
+import { Btn, Chip, Empty, Field, Icon, Input, Item, Page, Seg, Sheet, Switch, useUi } from '../ui/kit.tsx'
 import { useApi, why } from './services.tsx'
 
 type User = { id: string, name: string, admin: number, created: number, used: number | null, records: number }
@@ -12,14 +15,14 @@ const day = (t: number) => shortDay(new Date(t).toISOString().slice(0, 10))
 const actionName = (a: string) => ({
   'account.created': L('Compte créé', 'Account created'), 'account.deleted': L('Compte supprimé', 'Account deleted'), signin: L('Connexion', 'Signed in'), 'signin.failed': L('Connexion refusée', 'Sign-in refused'), 'signin.slowed': L('Trop d’essais, ralenti', 'Too many tries, slowed down'), signout: L('Déconnexion', 'Signed out'),
   'password.changed': L('Mot de passe changé', 'Password changed'), 'device.code': L('Code pour un appareil', 'Code for a device'), 'device.removed': L('Appareil déconnecté', 'Device signed out'), 'passkey.added': L('Passkey ajoutée', 'Passkey added'), 'passkey.removed': L('Passkey retirée', 'Passkey removed'),
-  'invite.created': L('Invitation créée', 'Invite created'), 'role.changed': L('Rôle changé', 'Role changed'), 'club.changed': L('Salle modifiée', 'Gym changed'), 'club.deleted': L('Salle supprimée', 'Gym deleted'),
+  'invite.created': L('Invitation créée', 'Invite created'), 'role.changed': L('Rôle changé', 'Role changed'), 'club.changed': L('Salle modifiée', 'Gym changed'), 'club.deleted': L('Salle supprimée', 'Gym deleted'), 'foodtable.added': L('Table d’aliments ajoutée', 'Food table added'), 'foodtable.removed': L('Table d’aliments supprimée', 'Food table deleted'),
   'token.created': L('Jeton créé', 'Token created'), 'token.removed': L('Jeton supprimé', 'Token deleted'), 'share.created': L('Lien de lecture créé', 'Reading link created'), 'share.removed': L('Lien de lecture coupé', 'Reading link turned off'), export: L('Export des données', 'Data exported'),
   'webhook.added': L('Webhook ajouté', 'Webhook added'), 'webhook.removed': L('Webhook supprimé', 'Webhook deleted'), 'backup.connected': L('Sauvegarde connectée', 'Backup connected'), 'backup.removed': L('Sauvegarde arrêtée', 'Backup stopped'), 'backup.restored': L('Sauvegarde restaurée', 'Backup restored'), 'strava.connected': L('Strava connecté', 'Strava connected'), 'strava.removed': L('Strava déconnecté', 'Strava disconnected'), 'calendar.created': L('Adresse de calendrier créée', 'Calendar address created'), 'calendar.removed': L('Adresse de calendrier coupée', 'Calendar address turned off'),
   'coach.joined': L('Partage avec un coach', 'Shares with a coach'), 'coach.sharing': L('Partage modifié', 'Sharing changed'), 'coach.left': L('Partage arrêté', 'Sharing stopped'), 'coach.changed': L('Coach : action chez un membre', 'Coach: action for a member'),
 } as Record<string, string>)[a] ?? a
 export function AdminPage() {
-  const [tab, setTab] = useState<'people' | 'clubs' | 'log'>('people')
-  return <Page title={L('Administration', 'Administration')} parent="/settings"><Seg label={L('Partie', 'Section')} value={tab} onValue={setTab} options={[['people', L('Comptes', 'Accounts')], ['clubs', L('Salles', 'Gyms')], ['log', L('Journal', 'Log')]]} />{tab === 'people' ? <People /> : tab === 'clubs' ? <ClubList /> : <Log />}</Page>
+  const [tab, setTab] = useState<'people' | 'clubs' | 'foods' | 'log'>('people')
+  return <Page title={L('Administration', 'Administration')} parent="/settings"><Seg label={L('Partie', 'Section')} value={tab} onValue={setTab} options={[['people', L('Comptes', 'Accounts')], ['clubs', L('Salles', 'Gyms')], ['foods', L('Aliments', 'Foods')], ['log', L('Journal', 'Log')]]} />{tab === 'people' ? <People /> : tab === 'clubs' ? <ClubList /> : tab === 'foods' ? <FoodTables /> : <Log />}</Page>
 }
 function People() {
   const [d] = useApi<{ users: User[] }>('/api/admin'), [r, load] = useApi<Clubs>('/api/admin/clubs'), [code, setCode] = useState(''), { toast, ask } = useUi()
@@ -32,6 +35,20 @@ function ClubList() {
   const [d] = useApi<{ users: User[] }>('/api/admin'), [r, load] = useApi<Clubs>('/api/admin/clubs'), [e, setE] = useState<{ id?: string, name: string, staff: string[] } | null>(null), { toast, ask } = useUi(), coaches = d?.users.filter(u => r?.coaches.includes(u.id)) ?? [], nameOf = (id: string) => d?.users.find(u => u.id === id)?.name ?? '?'
   return <>{r?.clubs.length ? <div className="list">{r.clubs.map(c => <Item key={c.id} title={c.name} sub={`${c.members} ${L('membres', 'members')} · ${c.staff.map(nameOf).join(', ') || L('aucun coach', 'no coach')}`} onClick={() => setE(c)} chevron />)}</div> : <Empty>{L('Une salle réunit plusieurs coachs : ses membres partagent avec tous à la fois.', 'A gym brings several coaches together: its members share with all of them at once.')}</Empty>}<Btn k="t" onClick={() => setE({ name: '', staff: [] })}><Plus size={18} />{L('Ajouter une salle', 'Add a gym')}</Btn>
     {e && <Sheet title={e.id ? e.name : L('Nouvelle salle', 'New gym')} onClose={() => setE(null)}><Field label={L('Nom', 'Name')}><Input value={e.name} onChange={x => setE({ ...e, name: x.target.value })} /></Field><p className="b">{L('Ses coachs', 'Its coaches')}</p>{coaches.length ? <div className="chips">{coaches.map(u => <Chip key={u.id} on={e.staff.includes(u.id)} onClick={() => setE({ ...e, staff: e.staff.includes(u.id) ? e.staff.filter(x => x !== u.id) : [...e.staff, u.id] })}>{u.name}</Chip>)}</div> : <p className="soft">{L('Donne d’abord le rôle de coach à quelqu’un, dans Comptes.', 'First give someone the coach role, in Accounts.')}</p>}<Btn k="p" wide disabled={e.name.trim().length < 2} onClick={() => void api(e.id ? `/api/admin/clubs/${e.id}` : '/api/admin/clubs', { name: e.name, staff: e.staff }, { method: e.id ? 'PUT' : 'POST' }).then(() => { setE(null); load() }, x => toast(why(x)))}>{L('Enregistrer', 'Save')}</Btn>{e.id && <Btn k="d" onClick={async () => { const x = e; setE(null); if (await ask({ title: L('Supprimer cette salle ?', 'Delete this gym?'), text: L('Ses membres ne partageront plus rien avec elle.', 'Its members will stop sharing with it.'), ok: L('Supprimer', 'Delete'), danger: true })) void api(`/api/admin/clubs/${x.id}`, undefined, { method: 'DELETE' }).then(load) }}>{L('Supprimer', 'Delete')}</Btn>}</Sheet>}</>
+}
+type Shared = { id: string, name: string, source: string, count: number, created: number, by: string }
+/** Tables of foods everybody on this server can search. */
+function FoodTables() {
+  const [d, load] = useApi<{ tables: Shared[], max: number }>('/api/admin/tables'), [table, setTable] = useState<{ table: Table, name: string } | null>(null), { toast, ask } = useUi(), used = d?.tables.reduce((a, t) => a + t.count, 0) ?? 0
+  const send = async (foods: TableFood[], name: string, source: string) => {
+    if (d?.tables.some(t => t.name.toLowerCase() === name.toLowerCase()) && !await ask({ title: L(`Remplacer « ${name} » ?`, `Replace “${name}”?`), text: L('Une table porte déjà ce nom. La nouvelle prend sa place ; ce que les gens ont déjà noté ne change pas.', 'A table already has this name. The new one takes its place; what people already logged does not change.'), ok: L('Remplacer', 'Replace') })) return false
+    try { const t = await api<Shared>('/api/admin/tables', { name, source, foods }); toast(L(`${t.name} : ${fmt(t.count)} aliments partagés`, `${t.name}: ${fmt(t.count)} foods shared`)); forgetTables(); load(); return true } catch (e) { toast(e instanceof ApiError && e.code === 'full' ? L(`Plus de place : ${fmt(d?.max ?? 0)} aliments au maximum, dans 20 tables.`, `No room left: ${fmt(d?.max ?? 0)} foods at most, in 20 tables.`) : e instanceof ApiError && e.status === 413 ? L('Cette table est trop lourde. Coupe-la en deux.', 'This table is too heavy. Split it in two.') : why(e)); return false }
+  }
+  const drop = async (t: Shared) => { if (await ask({ title: L(`Supprimer « ${t.name} » ?`, `Delete “${t.name}”?`), text: L('Plus personne ne la trouvera dans la recherche. Les repas déjà notés restent.', 'Nobody will find it in the search any more. Meals already logged stay.'), ok: L('Supprimer', 'Delete'), danger: true })) void api(`/api/admin/tables/${t.id}`, undefined, { method: 'DELETE' }).then(() => { forgetTables(); load(); toast(L('Table supprimée', 'Table deleted')) }, e => toast(why(e))) }
+  return <><p className="soft">{L('Ajoute une table d’aliments pour tout le monde : une cantine, un magasin, la table d’un autre pays. Elle sort dans la recherche avec son nom, et l’assistant la voit aussi.', 'Add a table of foods for everybody: a canteen, a shop, the table of another country. It shows in the search with its name, and the assistant sees it too.')}</p>
+    {d?.tables.length ? <><div className="list">{d.tables.map(t => <Item key={t.id} title={t.name} sub={<>{fmt(t.count)} {L('aliments', 'foods')} · {day(t.created)} · {t.by}{t.source && <><br />{t.source}</>}</>} right={<Icon label={`${L('Supprimer', 'Delete')} ${t.name}`} onClick={() => void drop(t)}><Trash2 size={18} className="soft" /></Icon>} />)}</div><p className="small soft tn">{fmt(used)} / {fmt(d.max)} {L('aliments', 'foods')}</p></> : d && <Empty>{L('Aucune table partagée pour l’instant.', 'No shared table yet.')}</Empty>}
+    <TableFile label={L('Ajouter une table', 'Add a table')} onTable={(t, name) => setTable({ table: t, name })} /><p className="small soft">{L('Vérifie que tu as le droit de la partager : beaucoup de tables ont une licence.', 'Check that you may share it: many tables have a licence.')}</p>
+    {table && <TableImport {...table} shared onSave={send} onClose={() => setTable(null)} />}</>
 }
 function Log() {
   const [first] = useApi<{ log: Line[] }>('/api/admin/log'), [more, setMore] = useState<Line[]>([]), [end, setEnd] = useState(false), l = [...first?.log ?? [], ...more]

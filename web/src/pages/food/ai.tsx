@@ -12,6 +12,7 @@ import { go } from '../../lib/router.ts'
 import { Btn, Field, Input, Num, Sheet, useUi } from '../../ui/kit.tsx'
 import { UNum } from '../../ui/units.tsx'
 import type { Entry } from './common.tsx'
+import { Dictate } from './voice.tsx'
 
 type Wire = { kcal: number | null, protein: number | null, carbs: number | null, fat: number | null, fiber: number | null, sugar: number | null, satFat: number | null, salt: number | null, caffeineMg?: number | null, alcohol?: number | null }
 const nutrientsOf = ({ kcal, ...r }: Wire): Nutrients => Object.fromEntries(Object.entries({ energy: kcal, protein: r.protein, carbs: r.carbs, fat: r.fat, fiber: r.fiber, sugar: r.sugar, satFat: r.satFat, salt: r.salt, caffeineMg: r.caffeineMg, alcohol: r.alcohol }).filter(([, v]) => v != null)) as Nutrients
@@ -39,7 +40,7 @@ export function PhotoMeal({ onItems, onPaste, onClose }: { onItems: (e: Entry[])
     setBusy(false)
   }
   if (r) return <ReviewItems items={r.items} note={r.unsure ?? undefined} onAdd={onItems} onClose={onClose} />
-  return <Sheet title={L('Photo du repas', 'Meal photo')} onClose={onClose}>{!s ? <p className="soft">…</p> : !s.on ? <NoAi s={s} onPaste={onPaste} /> : <><Picker shot={shot} onShot={setShot} /><Field label={L('Une précision ? (facultatif)', 'Anything to add? (optional)')}><textarea className="in" value={note} maxLength={1500} placeholder={L('Cuit à l’huile d’olive, 200 g de riz…', 'Cooked in olive oil, 200 g of rice…')} onChange={e => setNote(e.target.value)} /></Field><WhereItGoes s={s} />{err && <p className="err" role="alert">{err}</p>}<Btn k="p" wide disabled={busy || (!shot && !note.trim())} onClick={() => void ask()}>{busy ? L('Lecture en cours…', 'Reading…') : L('Estimer', 'Estimate')}</Btn></>}</Sheet>
+  return <Sheet title={L('Photo du repas', 'Meal photo')} onClose={onClose}>{!s ? <p className="soft">…</p> : !s.on ? <NoAi s={s} onPaste={onPaste} /> : <><Picker shot={shot} onShot={setShot} /><Field label={L('Une précision ? (facultatif)', 'Anything to add? (optional)')}><textarea className="in" value={note} maxLength={1500} placeholder={L('Cuit à l’huile d’olive, 200 g de riz…', 'Cooked in olive oil, 200 g of rice…')} onChange={e => setNote(e.target.value)} /></Field><Dictate sm text={note} onText={x => setNote(x.slice(0, 1500))} /><WhereItGoes s={s} />{err && <p className="err" role="alert">{err}</p>}<Btn k="p" wide disabled={busy || (!shot && !note.trim())} onClick={() => void ask()}>{busy ? L('Lecture en cours…', 'Reading…') : L('Estimer', 'Estimate')}</Btn></>}</Sheet>
 }
 export type Label = { name: string | null, brand: string | null, liquid: boolean, per: '100' | 'serving', servingG: number | null, values: Nutrients }
 export function LabelPhoto({ onLabel, onClose }: { onLabel: (l: Label) => void, onClose: () => void }) {

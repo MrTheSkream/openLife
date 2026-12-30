@@ -22,5 +22,5 @@ export class View extends Store {
   override list<K extends Kind>(user: string, kind: K, o: { from?: string | undefined, to?: string | undefined } = {}): Rec<K>[] { return canRead(this.grants, kind) ? super.list(user, kind, o) : [] }
 }
 /** The few doors open to a limited token. Anything else needs a real sign-in. */
-const DOORS = [/^GET \/api\/me$/, /^POST \/api\/sync$/, /^GET \/api\/export$/, /^POST \/api\/health\/ingest$/, /^GET \/api\/foods\/(search|barcode\/\d+)$/, /^(GET|POST) \/api\/records\/[A-Za-z]+$/, /^(GET|PUT|DELETE) \/api\/records\/[A-Za-z]+\/[^/]+$/]
+const DOORS = [/^GET \/api\/me$/, /^POST \/api\/sync$/, /^GET \/api\/export$/, /^POST \/api\/health\/ingest$/, /^GET \/api\/foods\/(search|shared|tables|barcode\/\d+)$/, /^(GET|POST) \/api\/records\/[A-Za-z]+$/, /^(GET|PUT|DELETE) \/api\/records\/[A-Za-z]+\/[^/]+$/]
 export const doorOpen = (method: string, path: string, g: Grants) => DOORS.some(r => r.test(`${method} ${path}`)) && (!path.startsWith('/api/foods/') || !!g.food)

@@ -5,8 +5,8 @@ import { energyFromMacros, scale } from '@openlife/shared/nutrition.ts'
 import { newId, type Food, type Nutrient, type Nutrients } from '@openlife/shared/schema.ts'
 import { api, isLocal } from '../../lib/api.ts'
 import { useProfile, useToday } from '../../lib/derive.ts'
-import { entryFrom, loadCatalog, searchLocal, type Hit } from '../../lib/foods.ts'
-import { L, fmt } from '../../lib/i18n.ts'
+import { copyOf, entryFrom, loadCatalog, searchLocal, type Hit } from '../../lib/foods.ts'
+import { L, fmt, getLang } from '../../lib/i18n.ts'
 import { glasses } from '@openlife/shared/units.ts'
 import { U, units } from '../../lib/units.ts'
 import { buzz } from '../../lib/native.ts'
@@ -24,7 +24,7 @@ export function Portion({ f, grams, t, left, onClose, onPick }: { f: Hit, grams?
   const log = () => {
     const { date: _, slot: __, ...e } = entryFrom(f, g, t)
     // A scanned product is kept, so it is found next time without a network.
-    if (f.source === 'off' && !mine) { const { id, ...d } = f; save([{ kind: 'food', id, data: d }]) }
+    save(copyOf(f))
     if (onPick) onPick(e); else { buzz(); toast(t.plan != null ? L('Ajouté au plan', 'Added to the plan') : L('Ajouté', 'Added'), save(logEdits(t, today, [e]))) }
     onClose(true)
   }
@@ -36,7 +36,7 @@ export function Portion({ f, grams, t, left, onClose, onPick }: { f: Hit, grams?
     <div className="chips">{f.portions.map(x => <Chip key={x.name + x.g} on={g === x.g} onClick={() => setG(x.g)}>{x.name} ({U.amount(x.g, f.liquid)})</Chip>)}{(f.liquid && U.imperial('ml') ? glasses(units()) : [50, 100, 150, 200]).filter(x => !f.portions.some(y => y.g === x)).map(x => <Chip key={x} on={g === x} onClick={() => setG(x)}>{U.amount(x, f.liquid)}</Chip>)}</div>
     <div className="tiles" style={{ gridTemplateColumns: 'repeat(4,1fr)', gap: '.4rem', textAlign: 'center' }}>{([['energy', U.kcal.u()], ['protein', L('prot.', 'prot.')], ['carbs', L('gluc.', 'carbs')], ['fat', L('lip.', 'fat')]] as const).map(([k, l]) => <div key={k}><div className="num" style={{ fontSize: '1.35rem' }}>{n[k] == null ? '?' : APPROX(f, k) + (k === 'energy' ? U.kcal.n(n[k]) : fmt(n[k]!, 1))}</div><small className="soft">{l}</small></div>)}</div>
     {left != null && <p className="tn" role="status">{left - (n.energy ?? 0) >= 0 ? L(`Après ça, il te restera ${U.kcal.s(left - (n.energy ?? 0))}.`, `After this you will have ${U.kcal.s(left - (n.energy ?? 0))} left.`) : L(`Après ça, tu seras ${U.kcal.s((n.energy ?? 0) - left)} au-dessus.`, `After this you will be ${U.kcal.s((n.energy ?? 0) - left)} over.`)}</p>}
-    <p className="small soft">{f.source === 'ciqual' ? 'Ciqual 2025, Anses' : f.source === 'off' ? 'Open Food Facts' : L('Ton aliment', 'Your food')}{f.nova ? ` · NOVA ${f.nova}` : ''}{f.nutriScore ? ` · Nutri-Score ${f.nutriScore.toUpperCase()}` : ''}{f.filled?.length ? ` · ≈ ${L('valeurs complétées', 'completed values')}` : ''}</p>
+    <p className="small soft">{f.source === 'ciqual' ? 'Ciqual 2025, Anses' : f.source === 'off' ? 'Open Food Facts' : f.from ? `${L('Table', 'Table')} : ${f.from}` : L('Ton aliment', 'Your food')}{f.nova ? ` · NOVA ${f.nova}` : ''}{f.nutriScore ? ` · Nutri-Score ${f.nutriScore.toUpperCase()}` : ''}{f.filled?.length ? ` · ≈ ${L('valeurs complétées', 'completed values')}` : ''}</p>
     {gaps.length > 0 && <div className="row between"><span className="small soft grow">{L('Non indiqué', 'Not stated')} : {gaps.map(k => nutrientLabel(k).replace(/ \(.*/, '').toLowerCase()).join(', ')}</span><Btn sm onClick={() => setEdit('copy')}>{L('Compléter une copie', 'Complete a copy')}</Btn></div>}
     <Btn k="p" wide onClick={log}>{onPick || t.plan != null || t.date <= today ? L('Ajouter', 'Add') : L('Prévoir', 'Plan')}</Btn>
   </Sheet>
@@ -73,7 +73,7 @@ export function Scan({ onFood, onNew, onClose }: { onFood: (f: Hit) => void, onN
     if (own) return onFood({ id: own.id, ...own.data })
     if (isLocal()) { setMsg(L('La recherche de produits demande un serveur openLife.', 'Product lookup needs an openLife server.')); lock.current = false; return }
     setBusy(true)
-    try { onFood((await api<{ food: Hit }>(`/api/foods/barcode/${c}`)).food) } catch (e) { setMsg((e as { status?: number }).status === 404 ? L('Produit inconnu. Tu peux le créer avec son étiquette.', 'Unknown product. You can create it from its label.') : L('Recherche impossible, vérifie le réseau.', 'Lookup failed, check the network.')); setTimeout(() => { lock.current = false }, 2500) }
+    try { onFood((await api<{ food: Hit }>(`/api/foods/barcode/${c}?lang=${getLang()}`)).food) } catch (e) { setMsg((e as { status?: number }).status === 404 ? L('Produit inconnu. Tu peux le créer avec son étiquette.', 'Unknown product. You can create it from its label.') : L('Recherche impossible, vérifie le réseau.', 'Lookup failed, check the network.')); setTimeout(() => { lock.current = false }, 2500) }
     setBusy(false)
   }
   const cb = useRef(find); cb.current = find

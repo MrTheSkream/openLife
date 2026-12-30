@@ -60,17 +60,21 @@ class HealthPlugin : Plugin() {
             o.put("background", HealthReader.BACKGROUND in g)
             o.put("history", HealthReader.HISTORY in g)
             o.put("write", HealthReader.WRITE_PERMISSIONS.any { it in g })
+            o.put("food", JSObject().put("meals", HealthReader.WRITE_MEALS in g).put("water", HealthReader.WRITE_WATER in g))
         }
         return o
     }
 
     @PluginMethod fun status(call: PluginCall) = run(call) { call.resolve(statusOf()) }
 
-    @PluginMethod fun request(call: PluginCall) {
+    @PluginMethod fun request(call: PluginCall) = ask(call, HealthReader.READ_PERMISSIONS + HealthReader.WRITE_PERMISSIONS + HealthReader.BACKGROUND + HealthReader.HISTORY)
+    /** Asked by themselves, and only when the person turns the switch on. */
+    @PluginMethod fun askFood(call: PluginCall) = ask(call, setOf(HealthReader.WRITE_MEALS, HealthReader.WRITE_WATER))
+    private fun ask(call: PluginCall, permissions: Set<String>) {
         if (HealthConnectClient.getSdkStatus(context) != HealthConnectClient.SDK_AVAILABLE) return call.reject("unavailable", "unavailable")
         if (waiting != null) return call.reject("busy", "busy")
         waiting = call
-        activity.runOnUiThread { launcher.launch(HealthReader.READ_PERMISSIONS + HealthReader.WRITE_PERMISSIONS + HealthReader.BACKGROUND + HealthReader.HISTORY) }
+        activity.runOnUiThread { launcher.launch(permissions) }
     }
 
     @PluginMethod fun read(call: PluginCall) = run(call) {
@@ -89,6 +93,12 @@ class HealthPlugin : Plugin() {
 
     @PluginMethod fun write(call: PluginCall) = run(call) {
         val n = HealthReader(context).write(call.getArray("workouts") ?: JSArray(), call.getArray("weights") ?: JSArray())
+        call.resolve(JSObject().put("written", n))
+    }
+
+    @PluginMethod fun writeFood(call: PluginCall) = run(call) {
+        fun ids(k: String) = (call.getArray(k) ?: JSArray()).let { a -> (0 until a.length()).map { a.getString(it) } }
+        val n = HealthReader(context).writeFood(call.getArray("meals") ?: JSArray(), call.getArray("waters") ?: JSArray(), ids("goneMeals"), ids("goneWaters"))
         call.resolve(JSObject().put("written", n))
     }
 

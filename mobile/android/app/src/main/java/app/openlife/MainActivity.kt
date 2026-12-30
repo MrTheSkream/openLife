@@ -18,6 +18,7 @@ class MainActivity : BridgeActivity() {
         registerPlugin(HealthPlugin::class.java)
         registerPlugin(SharePlugin::class.java)
         registerPlugin(PhonePlugin::class.java)
+        registerPlugin(VoicePlugin::class.java)
         AppLock.guard(this)
         PhonePlugin.route = PhonePlugin.clean(intent?.getStringExtra("route"))
         super.onCreate(savedInstanceState)

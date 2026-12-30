@@ -62,6 +62,14 @@ export function searchCatalog(rows: CatalogRow[], query: string, limit = 25, lan
   return [...new Set([...usual, ...found.sort((a, b) => b.s - a.s).map(f => f.row)])].slice(0, limit)
 }
 
+/** Any list of foods, ranked like the table; the brand counts as words of the name. Prepared once per list, so thousands stay quick. */
+const prepared = new WeakMap<object, { rows: CatalogRow[], of: Map<string, unknown> }>()
+export function searchFoods<T extends { id: string, name: string, brand?: string | undefined }>(list: readonly T[], query: string, limit = 10): T[] {
+  let p = prepared.get(list)
+  if (!p) prepared.set(list, p = { rows: list.map(f => [f.id, f.brand ? `${f.name}, ${f.brand}` : f.name, '', '', {}]), of: new Map(list.map(f => [f.id, f])) })
+  return searchCatalog(p.rows, query, limit).map(r => p.of.get(r[0]) as T)
+}
+
 /** Usual weights, matched on the start of the French name. */
 const PORTIONS: [RegExp, { name: string, g: number }[]][] = [
   [/^oeuf\b.*blanc/, [{ name: '1 blanc', g: 33 }]], [/^oeuf\b.*jaune/, [{ name: '1 jaune', g: 18 }]], [/^oeuf\b/, [{ name: '1 œuf', g: 55 }]],
@@ -79,20 +87,6 @@ const DRINKS = /^06/
 export function toFood(r: CatalogRow, lang: 'fr' | 'en' = 'fr'): Food {
   const n = plain(r[1])
   return { name: lang === 'en' && r[2] ? r[2] : r[1], per100: r[4], portions: PORTIONS.find(([re]) => re.test(n))?.[1] ?? [], source: 'ciqual', sourceId: r[0], ...(DRINKS.test(r[3]) ? { liquid: true } : {}) }
-}
-
-const UNITS: Record<string, number> = { g: 1, gr: 1, gramme: 1, ml: 1, kg: 1000, l: 1000, cl: 10 }
-const NUMBERS: Record<string, number> = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, demi: 0.5, demie: 0.5, half: 0.5, a: 1, one: 1, two: 2, three: 3, four: 4 }
-export type Phrase = { text: string, query: string, grams?: number, count?: number }
-/** "2 oeufs, 200g de skyr et une banane" becomes three things to look up. No AI involved. */
-export function parseMeal(text: string): Phrase[] {
-  return text.replace(/(\d),(\d)/g, '$1.$2').split(/[,;\n+]|\bet\b|\bavec\b|\band\b|\bwith\b/i).map(s => s.trim()).filter(Boolean).map(t => {
-    let m = t.match(/(\d+(?:\.\d+)?)\s*(kg|g|gr|grammes?|ml|cl|l)\b/i)
-    if (m) return { text: t, query: t.replace(m[0], ' ').replace(/^\s*(de |d['’]|of )/i, '').trim(), grams: +m[1]! * (UNITS[m[2]!.toLowerCase().replace(/s$/, '')] ?? 1) }
-    m = t.match(/^(\d+(?:\.\d+)?|un|une|deux|trois|quatre|cinq|six|demie?|half|a|one|two|three|four)\s+(.*)$/i)
-    if (m) return { text: t, count: NUMBERS[m[1]!.toLowerCase()] ?? +m[1]!, query: m[2]!.replace(/^(tranches?|parts?|portions?|verres?|bols?|slices?|cups?|glass(es)?)\s+(de |d['’]|of )?/i, '') }
-    return { text: t, query: t }
-  }).filter(p => p.query)
 }
 
 /** Open Food Facts product to our own food. Keeps what the label states, invents nothing. */

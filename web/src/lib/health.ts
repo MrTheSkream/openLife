@@ -1,8 +1,9 @@
 import { addDays, isoOf } from '@openlife/shared/dates.ts'
+import { FIRST_DAYS, foodOut, type Sent } from '@openlife/shared/health-out.ts'
 import { hollowDay, newId, type HealthDay } from '@openlife/shared/schema.ts'
 import { api, getSession, isLocal } from './api.ts'
 import { Health, native, type HealthStatus } from './native.ts'
-import { get, list, put, save, syncNow, type Edit } from './store.ts'
+import { dbName, get, list, put, save, settled, syncNow, type Edit } from './store.ts'
 
 /** Without a server the phone files its own days, with the same rules as the server. */
 function keepLocal(days: any[]) {
@@ -48,6 +49,27 @@ export async function exchange(): Promise<void> {
     if (n) { put('workout', w.id, { ...d, exercises }); const now = list('workout').find(x => x.id === w.id); if (now && sent[w.id]) { sent[w.id] = now.updatedAt; localStorage.setItem('ol.hc', JSON.stringify(sent)) } }
   }
 }
+/** Meals and water to Health Connect: this phone's choice, off until the person turns it on. */
+type FoodSend = { on: boolean, since: string, sent: Sent }
+const foodKey = () => `ol.hcf.${dbName()}`
+export const foodSend = (): FoodSend => { try { return { on: false, since: '', sent: {}, ...JSON.parse(localStorage.getItem(foodKey()) ?? '{}') } } catch { return { on: false, since: '', sent: {} } } }
+const keepFood = (f: FoodSend) => localStorage.setItem(foodKey(), JSON.stringify(f))
+let sending: Promise<void> | null = null
+export const sendFood = (): Promise<void> => sending ??= (async () => {
+  if (!native || !foodSend().on) return
+  const { food } = await Health.status(), f = foodSend(); if (!food?.meals && !food?.water) return
+  const o = foodOut({ diary: list('diary'), water: list('water'), sent: f.sent, since: f.since, settled: settled(), meals: food.meals, drinks: food.water })
+  if (o.meals.length + o.waters.length + o.gone.meals.length + o.gone.waters.length) await Health.writeFood({ meals: o.meals, waters: o.waters, goneMeals: o.gone.meals, goneWaters: o.gone.waters })
+  keepFood({ ...foodSend(), sent: o.sent })
+})().finally(() => { sending = null })
+/** Android is asked for the two permissions only now. False when the person refused both. */
+export async function turnFoodOn(): Promise<boolean> {
+  const { food } = await Health.askFood(); if (!food?.meals && !food?.water) return false
+  const f = foodSend(); keepFood({ ...f, on: true, since: addDays(isoOf(new Date()), 1 - FIRST_DAYS) }); await sendFood(); return true
+}
+export const turnFoodOff = () => keepFood({ ...foodSend(), on: false })
+/** Takes back from Health Connect everything this phone sent about food. */
+export async function takeFoodBack(): Promise<void> { const f = foodSend(), of = (p: string) => Object.keys(f.sent).filter(k => k.startsWith(p)).map(k => k.slice(2)); await Health.writeFood({ meals: [], waters: [], goneMeals: of('m/'), goneWaters: of('w/') }); keepFood({ ...f, on: false, sent: {} }) }
 /** Hands the address and the device's token to the hourly job. Repeating it is harmless. */
 export async function keepConnected(): Promise<void> { const s = getSession(); if (native && s && 'token' in s && s.token) await Health.connect({ server: s.server, token: s.token }) }
 export async function connectHealth(): Promise<HealthStatus> {

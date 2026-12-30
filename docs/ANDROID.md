@@ -20,6 +20,14 @@ Android 8 or newer. Health Connect is part of Android 14 and newer, and an app f
 
 **Weigh-ins twice?** The same weight within ten minutes is kept once, even when two apps pass it on.
 
+## Meals and water to Health Connect
+
+Off until you switch it on, in **Settings, Health Connect**. Android then asks for two more permissions, to write nutrition and hydration. The last 7 days go first, then each meal and drink when the app opens or closes. What you correct or delete in openLife follows, for 90 days. Planned meals are not sent. Energy, macros, vitamins and minerals are written when known; Health Connect has no place for alcohol and omega-3. The choice belongs to this phone and this account.
+
+## Saying a meal
+
+The microphone next to the food search uses Android's own speech recogniser, on the phone when your language is installed there. See [Privacy](../PRIVACY.md#your-voice).
+
 ## Around the app
 
 All of it is in **Settings, Phone and watch**.

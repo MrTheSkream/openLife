@@ -6,6 +6,12 @@ What changed for the people using openLife, newest first.
 
 - Samsung Health: bring in the whole history from its data export, with steps, sleep, pulse, activities and weight.
 - Bringing in a year of health data no longer adds empty days.
+- Say a meal aloud: "two eggs, a cup and a half of rice and half a courgette". You check it before it counts. On Android, the voice stays on the phone when it can.
+- Numbers in words, spoons, cups, slices, "half a", "a dozen" are understood in French and English, with or without commas.
+- Sort foods by protein per 100 kcal, protein, calories or fibre. The choice is remembered, and unknown values come last.
+- Vitamins and minerals: where to find each one, for a usual portion, first in what you already eat, without your allergens or what you do not want. One tap to add it or put it on the shopping list. Omega-3 joins the table.
+- Send meals and water to Health Connect, if you switch it on. Changes and deletions follow.
+- Import your own table of foods, thousands of lines included. The administrator can share a table with everybody on the server.
 
 ## 0.2.0 (2026-12-30)
 

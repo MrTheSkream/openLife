@@ -38,10 +38,11 @@ Most people who look after themselves end up with one app for meals, one for the
 ### Food
 - 3,400 everyday foods in French and English with up to 30 nutrients, from the official French table (Ciqual 2025)
 - Branded products and barcode scanner through Open Food Facts, with Nutri-Score, NOVA and allergen warnings
-- Type a meal in plain words: "2 eggs, 150 g potatoes and a courgette"
+- Type or say a meal in plain words: "two eggs, 150 g of potatoes and half a courgette"
+- Your own tables of foods, or one shared with everybody on the server
 - Recipes typed, pasted as a list or read from a link, saved meals, lunch boxes for tomorrow
 - A day planned from meals you really eat, and the shopping list that goes with it
-- Vitamins and minerals, with "data missing" instead of a false alarm
+- Vitamins and minerals, with "data missing" instead of a false alarm, and where to find each one in a usual portion
 - A photo of the plate or of a label read by the AI you choose (Anthropic, any OpenAI-compatible service, or Ollama at home), or the answer of any AI chat pasted in. Always checked by you before it counts
 - A weekly meal plan you tick off, what still fits today from foods you really eat, what usually goes with it
 - Macros in grams per kilo or in percent, keto, a goal per meal, targets that change on a date

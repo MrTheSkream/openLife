@@ -28,6 +28,10 @@ CREATE TABLE audit(id INTEGER PRIMARY KEY, at INTEGER NOT NULL, user_id TEXT, na
 CREATE TABLE clubs(id TEXT PRIMARY KEY, name TEXT NOT NULL, created INTEGER NOT NULL) STRICT;
 CREATE TABLE club_staff(club_id TEXT NOT NULL REFERENCES clubs(id) ON DELETE CASCADE, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, PRIMARY KEY(club_id, user_id)) STRICT;
 CREATE TABLE links(id TEXT PRIMARY KEY, member_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, coach_id TEXT REFERENCES users(id) ON DELETE CASCADE, club_id TEXT REFERENCES clubs(id) ON DELETE CASCADE, grants TEXT NOT NULL, created INTEGER NOT NULL, CHECK((coach_id IS NULL) <> (club_id IS NULL)), UNIQUE(member_id, coach_id), UNIQUE(member_id, club_id)) STRICT;
+`, `
+CREATE TABLE food_tables(id TEXT PRIMARY KEY, name TEXT NOT NULL UNIQUE COLLATE NOCASE, source TEXT NOT NULL, count INTEGER NOT NULL, created INTEGER NOT NULL, by_name TEXT NOT NULL) STRICT;
+CREATE TABLE table_foods(table_id TEXT NOT NULL REFERENCES food_tables(id) ON DELETE CASCADE, key TEXT NOT NULL, barcode TEXT, data TEXT NOT NULL, PRIMARY KEY(table_id, key)) STRICT, WITHOUT ROWID;
+CREATE INDEX table_foods_barcode ON table_foods(barcode) WHERE barcode IS NOT NULL;
 `]
 export type Db = DatabaseSync
 export function openDb(dir: string): Db {

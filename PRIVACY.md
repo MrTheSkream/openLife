@@ -10,7 +10,7 @@ What you enter and what your phone sends: meals, workouts, weight, measurements,
 
 ## Health Connect
 
-The Android app reads steps, distance, calories, sleep, heart rate, resting heart rate, heart rate variability, weight and activities, and only what you allow. It sends them to your server to show them next to your meals and workouts. It can write your finished workouts and typed weigh-ins back. This data is never sold, never used for advertising, and never sent anywhere else. You can withdraw access at any time in Health Connect.
+The Android app reads steps, distance, calories, sleep, heart rate, resting heart rate, heart rate variability, weight and activities, and only what you allow. It sends them to your server to show them next to your meals and workouts. It can write your finished workouts and typed weigh-ins back. If you switch it on, and only then, it also writes your meals (name, time, energy and nutrients) and your water; other apps you allow in Health Connect can then read them. openLife never reads food from Health Connect. Switched off again, a button takes back what was sent. This data is never sold, never used for advertising, and never sent anywhere else. You can withdraw access at any time in Health Connect.
 
 ## What leaves the server
 
@@ -30,10 +30,17 @@ The Android app reads steps, distance, calories, sleep, heart rate, resting hear
 
 The person running the server can turn product lookups off with `FOOD_LOOKUP=off`.
 
-Files you import, Apple Health included, are read on your own device. openLife does not keep the photos it sends to be read.
+Files you import, Apple Health and tables of foods included, are read on your own device. A table the administrator shares is stored on the server, for everybody on it to search; it holds foods, nothing about people. openLife does not keep the photos it sends to be read.
 ## Coaches
 
 Nobody sees your data until you enter a coach's code and choose, category by category. Your name and picture go with it. You can change your mind or stop at any time, and it counts at once.
+
+## Your voice
+
+Saying a meal aloud turns speech into text on your device or in the speech service it uses, never on the openLife server, which only gets the words once you log them. No sound is kept.
+
+- **Android app**: the phone's own recogniser, on the phone itself when it can. When your language is not on the phone, openLife asks you first, because the voice then goes to the phone's speech service, usually Google's. The microphone is only asked for the first time you use it.
+- **In a browser**: the browser decides. Chrome, Edge and Safari may send the voice to their maker. openLife says so before the first time. In a browser that cannot listen, the button does not show.
 
 ## Your location
 

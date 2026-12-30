@@ -14,6 +14,8 @@ const subscribe = (f: () => void) => { subs.add(f); return () => { subs.delete(f
 export type SyncState = { state: 'local' | 'ok' | 'busy' | 'offline' | 'signedOut', at?: number, pending: number }
 let sync: SyncState = { state: 'local', pending: 0 }
 const setSync = (s: Partial<SyncState>) => { sync = { ...sync, ...s }; subs.forEach(f => f()) }
+/** Everything this account holds is on this device. */
+export const settled = () => sync.state === 'ok' || sync.state === 'local'
 export const useSync = () => useSyncExternalStore(subscribe, () => sync)
 
 export const dbName = () => { const s = getSession(); return `openlife-${s && 'user' in s ? s.user.id : 'local'}` }

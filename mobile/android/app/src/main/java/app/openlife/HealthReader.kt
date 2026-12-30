@@ -8,6 +8,8 @@ import androidx.health.connect.client.records.DistanceRecord
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.HeartRateRecord
 import androidx.health.connect.client.records.HeartRateVariabilityRmssdRecord
+import androidx.health.connect.client.records.HydrationRecord
+import androidx.health.connect.client.records.NutritionRecord
 import androidx.health.connect.client.records.Record
 import androidx.health.connect.client.records.RestingHeartRateRecord
 import androidx.health.connect.client.records.SleepSessionRecord
@@ -51,6 +53,8 @@ class HealthReader(private val context: Context) {
         const val BACKGROUND = "android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND"
         const val HISTORY = "android.permission.health.READ_HEALTH_DATA_HISTORY"
         val WRITE_PERMISSIONS = setOf(HealthPermission.getWritePermission(ExerciseSessionRecord::class), HealthPermission.getWritePermission(WeightRecord::class))
+        val WRITE_MEALS = HealthPermission.getWritePermission(NutritionRecord::class)
+        val WRITE_WATER = HealthPermission.getWritePermission(HydrationRecord::class)
         val READ_PERMISSIONS: Set<String> = TYPES.values.map { HealthPermission.getReadPermission(it) }.toSet()
     }
 
@@ -208,6 +212,18 @@ class HealthReader(private val context: Context) {
                 metadata = Metadata.manualEntry(clientRecordId = "ol-k-" + w.getString("id"), clientRecordVersion = w.getLong("version")))
         }
         records.chunked(200).forEach { client.insertRecords(it) }
+        return records.size
+    }
+
+    /** Meals and drinks, and those deleted since. They are only ever written: openLife never reads food from Health Connect. */
+    suspend fun writeFood(meals: JSONArray, waters: JSONArray, goneMeals: List<String>, goneWaters: List<String>): Int {
+        val g = granted()
+        val records = mutableListOf<Record>()
+        if (WRITE_MEALS in g) for (i in 0 until meals.length()) records += FoodRecords.meal(meals.getJSONObject(i), zone)
+        if (WRITE_WATER in g) for (i in 0 until waters.length()) records += FoodRecords.water(waters.getJSONObject(i), zone)
+        records.chunked(200).forEach { client.insertRecords(it) }
+        if (WRITE_MEALS in g) goneMeals.chunked(200).forEach { l -> client.deleteRecords(NutritionRecord::class, emptyList(), l.map(FoodRecords::mealId)) }
+        if (WRITE_WATER in g) goneWaters.chunked(200).forEach { l -> client.deleteRecords(HydrationRecord::class, emptyList(), l.map(FoodRecords::waterId)) }
         return records.size
     }
 

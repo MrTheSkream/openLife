@@ -28,6 +28,7 @@ export const food = z.object({
   allergens: z.array(text(40)).max(40).optional(), favorite: z.boolean().optional(),
   /** Values the label did not state and someone completed: shown as approximate. */
   filled: z.array(z.enum(NUTRIENTS)).max(40).optional(),
+  /** Name of the table it was imported from. */ from: text(80).optional(),
 })
 export type Food = z.infer<typeof food>
 
@@ -268,7 +269,7 @@ export const profile = z.object({
   weekdayAdjust: z.partialRecord(z.enum(['0', '1', '2', '3', '4', '5', '6']), num(-2000, 2000)).default({}), trainingDayKcal: num(0, 1000).default(0),
   meals: z.array(z.object({ id: text(40), name: text(60), share: num(0, 100).optional(), proteinG: num(0, 300).optional() })).max(10).optional(),
   waterGoalMl: num(0, 10000).default(2000), stepsGoal: num(0, 100000).default(8000), sleepGoalMin: num(0, 1000).default(450),
-  nutrientTargets: nutrients.default({}), allergens: z.array(text(40)).default([]), effort: z.enum(['off', 'rir', 'rpe']).default('off'),
+  nutrientTargets: nutrients.default({}), allergens: z.array(text(40)).default([]), /** Families of food never suggested: meat, fish, eggs, dairy. */ avoid: z.array(text(40)).max(20).optional(), effort: z.enum(['off', 'rir', 'rpe']).default('off'),
   oneRm: z.enum(['epley', 'brzycki', 'lombardi']).default('epley'), modules: z.record(z.string(), z.boolean()).default({}), cards: z.array(text(40)).optional(),
   reminders: z.record(z.string(), z.object({ on: z.boolean(), time: text(5).optional(), days: z.array(num(0, 6)).optional(), everyDays: num(1, 365).optional() })).default({}),
   onboarded: z.boolean().optional(),

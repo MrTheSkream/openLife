@@ -136,9 +136,9 @@ export function navyBodyFat(sex: Profile['sex'], heightCm: number, v: { waist?: 
   return pct > 2 && pct < 70 ? Math.round(pct * 10) / 10 : null
 }
 
-/** Adult reference intakes (EFSA PRI/AI, 2010-2019). A person can replace any of them. */
+/** Adult reference intakes (EFSA PRI/AI, 2010-2019). A person can replace any of them. Omega-3: 0.5% of the energy as ALA, plus 250 mg of EPA and DHA. */
 export function references(sex: Profile['sex']): Nutrients {
   const m = sex !== 'female'
   return { fiber: 25, calciumMg: 950, ironMg: m ? 11 : 16, magnesiumMg: m ? 350 : 300, potassiumMg: 3500, phosphorusMg: 550, zincMg: m ? 11 : 8.5, copperMg: m ? 1.6 : 1.3, manganeseMg: 3, iodineUg: 150, seleniumUg: 70,
-    vitAUg: m ? 750 : 650, vitCMg: m ? 110 : 95, vitDUg: 15, vitEMg: m ? 13 : 11, vitKUg: 70, vitB1Mg: 1, vitB2Mg: 1.6, vitB3Mg: 16, vitB5Mg: 5, vitB6Mg: m ? 1.7 : 1.6, vitB9Ug: 330, vitB12Ug: 4 }
+    vitAUg: m ? 750 : 650, vitCMg: m ? 110 : 95, vitDUg: 15, vitEMg: m ? 13 : 11, vitKUg: 70, vitB1Mg: 1, vitB2Mg: 1.6, vitB3Mg: 16, vitB5Mg: 5, vitB6Mg: m ? 1.7 : 1.6, vitB9Ug: 330, vitB12Ug: 4, omega3: m ? 1.6 : 1.3 }
 }

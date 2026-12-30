@@ -17,6 +17,7 @@ import { config } from './config.ts'
 import { type Db } from './db.ts'
 import { View } from './access.ts'
 import { byBarcode, catalogFile, searchOff } from './foods.ts'
+import { FoodTables, tableRoutes } from './foodtables.ts'
 import { readRecipe, safeGet } from './fetch.ts'
 import { ingest } from './health.ts'
 import { cleanMp4 } from './mp4.ts'
@@ -36,7 +37,7 @@ const APP_ORIGIN = 'https://localhost'
 
 export function buildApp(db: Db, o: { setupCode?: string | undefined, vapid?: { publicKey: string } | undefined, ai?: Ai } = {}) {
   const app = new Hono<Env>(), auth = new Auth(db), store = new Store(db), need = auth.required, ai = o.ai ?? new Ai(db)
-  const more = platform(auth, store), mine = more.mine
+  const more = platform(auth, store), mine = more.mine, tables = new FoodTables(db)
   const logins = new Limiter(10, 15 * 60000), perName = new Limiter(20, 3600000), lookups = new Limiter(120, 60000)
   const read = async <T extends z.ZodType>(c: any, s: T): Promise<z.infer<T>> => { const p = s.safeParse(await c.req.json().catch(() => null)); if (!p.success) throw new HTTPException(400, { message: 'invalid' }); return p.data as z.infer<T> }
 
@@ -213,6 +214,8 @@ export function buildApp(db: Db, o: { setupCode?: string | undefined, vapid?: { 
   app.get('/api/foods/barcode/:code', need, async c => {
     const code = c.req.param('code')
     if (!/^\d{6,14}$/.test(code)) return c.json({ error: 'code' }, 400)
+    // A product of the server's own tables comes first, and asks nobody.
+    const own = tables.byBarcode(code, c.req.query('lang') === 'en' ? 'en' : 'fr'); if (own) return c.json({ food: own })
     if (!lookups.ok(c.var.user.id)) return c.json({ error: 'slow_down' }, 429)
     try { const food = await byBarcode(code); return food ? c.json({ food }) : c.json({ error: 'missing' }, 404) } catch { return c.json({ error: 'unreachable' }, 502) }
   })
@@ -243,7 +246,7 @@ export function buildApp(db: Db, o: { setupCode?: string | undefined, vapid?: { 
   app.get('/api/app', c => c.json({ app: apk() }))
   app.get('/openLife.apk', c => { const a = apk(); if (!a) return c.text('Not found', 404); return new Response(Readable.toWeb(createReadStream(join(config.dataDir, 'app', 'openLife.apk'))) as any, { headers: { 'content-type': 'application/vnd.android.package-archive', 'content-length': String(a.size), 'content-disposition': `attachment; filename="openLife-${a.version}.apk"`, 'cache-control': 'no-store' } }) })
 
-  app.route('/', aiRoutes(ai, need)); app.route('/', aiFood(ai, need)); app.route('/', hevy(need)); coachRoutes(app, need, store, ai)
+  app.route('/', aiRoutes(ai, need)); app.route('/', aiFood(ai, need)); app.route('/', hevy(need)); app.route('/', tableRoutes(tables, need)); coachRoutes(app, need, store, ai)
 
   // Assistants
   app.route('/', oauth(auth))
@@ -254,9 +257,9 @@ export function buildApp(db: Db, o: { setupCode?: string | undefined, vapid?: { 
     if (origin && origin !== config.publicUrl && !/^https:\/\/([\w-]+\.)*(claude\.ai|claude\.com|chatgpt\.com|openai\.com)$/.test(origin)) return c.json({ error: 'origin' }, 403)
     const h = c.req.header('authorization'), s = h?.startsWith('Bearer ') ? auth.find(h.slice(7), ['mcp']) : null
     const t = !s && h?.startsWith('Bearer ') ? auth.findToken(h.slice(7)) : null
-    if (t) return handleMcp(new View(store, t.grants), t.user.id, c.req.raw, t.grants)
+    if (t) return handleMcp(new View(store, t.grants), t.user.id, c.req.raw, t.grants, tables)
     if (!s) return c.json({ error: 'unauthorized' }, 401, { 'WWW-Authenticate': `Bearer resource_metadata="${config.publicUrl}/.well-known/oauth-protected-resource/mcp"` })
-    return handleMcp(store, s.user.id, c.req.raw)
+    return handleMcp(store, s.user.id, c.req.raw, undefined, tables)
   })
 
   app.all('/api/*', c => c.json({ error: 'missing' }, 404))

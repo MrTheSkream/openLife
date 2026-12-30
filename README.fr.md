@@ -38,10 +38,11 @@ Quand on prend soin de soi, on finit souvent avec une app pour les repas, une po
 ### Alimentation
 - 3 400 aliments du quotidien en français et en anglais, jusqu’à 30 nutriments, d’après la table officielle Ciqual 2025
 - Produits de marque et scan de code-barres avec Open Food Facts : Nutri-Score, NOVA, alerte allergènes
-- Un repas décrit avec tes mots : « 2 œufs, 150 g de pommes de terre et une courgette »
+- Un repas écrit ou dit avec tes mots : « deux œufs, 150 g de pommes de terre et une demi courgette »
+- Tes propres tables d’aliments, ou une table partagée avec tout le serveur
 - Recettes écrites, collées en liste ou lues depuis un lien, repas enregistrés, gamelle du lendemain
 - Une journée proposée à partir de tes vrais repas, et la liste de courses qui va avec
-- Vitamines et minéraux, avec « données manquantes » plutôt qu’une fausse alerte
+- Vitamines et minéraux, avec « données manquantes » plutôt qu’une fausse alerte, et où trouver chacun dans une portion habituelle
 - Une photo de l’assiette ou d’une étiquette lue par l’IA que tu choisis (Anthropic, un service compatible OpenAI, ou Ollama chez toi), ou la réponse de n’importe quelle IA collée. Toujours vérifiée par toi avant de compter
 - Un plan de repas par jour de semaine à cocher, ce qui rentre encore d’après ce que tu manges vraiment, ce qui va d’habitude avec
 - Macros en grammes par kilo ou en %, cétogène, un objectif par repas, des objectifs qui changent à une date
