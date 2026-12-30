@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export OL_VERSION_NAME=${1:-0.1.0} OL_VERSION_CODE=${2:-1}
 if [ -f web/package.json ]; then npm run build:mobile; fi
-(cd mobile && npx cap sync android >/dev/null)
+(cd mobile && { [ -d node_modules/@capacitor/cli ] || npm ci --no-audit --no-fund >/dev/null; } && npx cap sync android >/dev/null)
 mkdir -p "$HOME/.cache/openlife-gradle" out
 docker run --rm -u "$(id -u):$(id -g)" --memory 6g -e HOME=/gradle -e GRADLE_USER_HOME=/gradle \
   -e OL_VERSION_NAME -e OL_VERSION_CODE -e OL_KEYSTORE=/keys/release.jks -e OL_KEYSTORE_PASS_FILE=/keys/keystore.pass \
