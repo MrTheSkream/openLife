@@ -2,7 +2,7 @@
 
 What changed for the people using openLife, newest first.
 
-## Next
+## 0.3.0 (2026-12-30)
 
 - Watch: found by the phone again, a larger button, your progress round the edge and the next exercise. Holds such as a plank have their own countdown, on the phone too, and a rest says that it is one.
 - Food: 13,700 foods instead of 3,400, from the official tables of France, Switzerland, Canada, the United Kingdom and the United States, with household portions. The everyday French foods still come first, and everything can be searched without a network. The app opens as fast as before: the rest of the foods is read at the first search.

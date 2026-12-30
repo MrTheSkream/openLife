@@ -73,14 +73,15 @@ class HealthReaderTest {
         fun water(v: Long, ml: Int) = JSONArray().put(JSONObject().put("id", "water-t").put("version", v).put("start", t.toString()).put("end", t.plusSeconds(60).toString()).put("ml", ml))
         val none = emptyList<String>(); val v = System.currentTimeMillis(); val before = r.collect(day, day).toString()
         assertEquals(2, r.writeFood(meal(v, 230.0), water(v, 250), none, none)); r.writeFood(meal(v, 230.0), water(v, 250), none, none); r.writeFood(meal(v + 1, 300.0), water(v + 1, 330), none, none)
-        // Reading back what an app wrote itself needs no permission to read.
+        // Reading back what an app wrote itself needs no permission to read, as long as it asks for nothing else.
+        val own = setOf(androidx.health.connect.client.records.metadata.DataOrigin(context.packageName))
         fun mine(l: List<Record>, id: String) = l.filter { it.metadata.clientRecordId == id }
-        val meals = mine(c.readRecords(androidx.health.connect.client.request.ReadRecordsRequest(NutritionRecord::class, f)).records, "ol-m-meal-t"); val drinks = mine(c.readRecords(androidx.health.connect.client.request.ReadRecordsRequest(HydrationRecord::class, f)).records, "ol-h-water-t")
+        val meals = mine(c.readRecords(androidx.health.connect.client.request.ReadRecordsRequest(NutritionRecord::class, f, own)).records, "ol-m-meal-t"); val drinks = mine(c.readRecords(androidx.health.connect.client.request.ReadRecordsRequest(HydrationRecord::class, f, own)).records, "ol-h-water-t")
         assertEquals(1, meals.size); assertEquals(1, drinks.size)
         val m = meals[0] as NutritionRecord; assertEquals(300.0, m.energy!!.inKilocalories, 0.01); assertEquals(0.4, m.sodium!!.inGrams, 0.001); assertEquals(4.9, m.iron!!.inMilligrams, 0.001); assertEquals(MealType.MEAL_TYPE_LUNCH, m.mealType); assertEquals("Lentils", m.name); assertNull(m.calcium)
         assertEquals(330.0, (drinks[0] as HydrationRecord).volume.inMilliliters, 0.01)
         assertEquals("nothing of ours comes back", before, r.collect(day, day).toString())
         r.writeFood(JSONArray(), JSONArray(), listOf("meal-t", "never-sent"), listOf("water-t"))
-        assertTrue(mine(c.readRecords(androidx.health.connect.client.request.ReadRecordsRequest(NutritionRecord::class, f)).records, "ol-m-meal-t").isEmpty()); assertTrue(mine(c.readRecords(androidx.health.connect.client.request.ReadRecordsRequest(HydrationRecord::class, f)).records, "ol-h-water-t").isEmpty())
+        assertTrue(mine(c.readRecords(androidx.health.connect.client.request.ReadRecordsRequest(NutritionRecord::class, f, own)).records, "ol-m-meal-t").isEmpty()); assertTrue(mine(c.readRecords(androidx.health.connect.client.request.ReadRecordsRequest(HydrationRecord::class, f, own)).records, "ol-h-water-t").isEmpty())
     }
 }
