@@ -3,6 +3,10 @@ import type { CatalogExercise } from '../catalog/build.ts'
 import core from './core.ts'
 import legs from './legs.ts'
 import move from './move.ts'
+import more from './more.ts'
+import shared from './notes-shared.ts'
+import moreNotes from './notes-more.ts'
+import moreNotes2 from './notes-more2.ts'
 import lower from './notes-lower.ts'
 import rest from './notes-rest.ts'
 import upper from './notes-upper.ts'
@@ -13,10 +17,10 @@ import special from './special.ts'
 
 export type HowTo = { setup: string, steps: string[], mistakes: string[], /** what is special about this variant */ variant: string[] }
 type Family = Omit<HowTo, 'variant'>
-const FAMILIES = new Map<string, { fr: Family, en: Family }>(), NOTES = new Map<string, [string, string]>()
+const FAMILIES = new Map<string, { fr: Family, en: Family }>(), NOTES = new Map<string, [string, string][]>()
 const read = (line: string): Family => { const [doing = '', wrong = ''] = line.split(' || '), [setup = '', ...steps] = doing.split(' | '); return { setup, steps, mistakes: wrong.split(' | ') } }
-for (const text of [push, pull, legs, core, power, move, special]) for (const block of text.trim().split('\n#')) { const [key, fr, en] = block.replace(/^#/, '').split('\n'); FAMILIES.set(key!, { fr: read(fr!), en: read(en!) }) }
-for (const text of [upper, lower, rest]) for (const line of text.trim().split('\n')) { const [id, fr, en] = line.split('|'); NOTES.set(id!, [fr!, en!]) }
+for (const text of [push, pull, legs, core, power, move, special, more]) for (const block of text.trim().split('\n#')) { const [key, fr, en] = block.replace(/^#/, '').split('\n'); FAMILIES.set(key!, { fr: read(fr!), en: read(en!) }) }
+for (const text of [upper, lower, rest, moreNotes, moreNotes2, shared]) for (const line of text.trim().split('\n')) { if (!line) continue; const [ids, fr, en] = line.split('|'); for (const id of ids!.split(',')) NOTES.set(id, [...NOTES.get(id) ?? [], [fr!, en!]]) }
 /** Families where the hard point is the top of the movement, so that is where a pause belongs. */
 const TOP = new Set('pullup invertedRow barbellRow dbRow seatedRow hipThrust gluteBridge calf legExtension legCurl birdDog'.split(' '))
 export const families = () => [...FAMILIES.keys()], noteIds = () => [...NOTES.keys()]
@@ -24,7 +28,7 @@ export const families = () => [...FAMILIES.keys()], noteIds = () => [...NOTES.ke
 export function howTo(e: Pick<CatalogExercise, 'how' | 'stem' | 'mods'>, lang: 'fr' | 'en'): HowTo | null {
   const f = e.how ? FAMILIES.get(e.how)?.[lang] : undefined
   if (!f) return null
-  let setup = f.setup; const variant: string[] = [], add = (id: string) => { const n = NOTES.get(id)?.[lang === 'fr' ? 0 : 1]; if (!n) return; if (n.startsWith('=')) setup = n.slice(1); else variant.push(n) }
+  let setup = f.setup; const variant: string[] = [], add = (id: string) => { for (const x of NOTES.get(id) ?? []) { const n = x[lang === 'fr' ? 0 : 1]; if (n.startsWith('=')) setup = n.slice(1); else variant.push(n) } }
   if (e.stem) add(e.stem)
   for (const m of e.mods ?? []) add(m === 'pause' && TOP.has(e.how!) ? '~pauseTop' : `~${m}`)
   return { ...f, setup, variant }
