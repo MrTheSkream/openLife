@@ -21,6 +21,8 @@ const open = (name: string) => openDB(name, 1, { upgrade(d) { d.createObjectStor
 export async function start() {
   db?.close(); for (const m of mem.values()) m.clear()
   db = await open(dbName())
+  const left = readJournal()
+  if (left.length) { const t = db.transaction('records', 'readwrite'); for (const r of left) { const cur = await t.store.get(r.key) as Row | undefined; if (!cur || cur.updatedAt <= r.updatedAt) void t.store.put(r) } await t.done; writeJournal([]) }
   for (const r of await db.getAll('records') as Row[]) if (!r.deleted) mem.get(r.kind)?.set(r.id, { kind: r.kind, id: r.id, updatedAt: r.updatedAt, data: r.data } as Rec)
   bump(kindNames); setSync({ state: isLocal() ? 'local' : 'busy', pending: await db.countFromIndex('records', 'dirty') })
   navigator.storage?.persist?.().catch(() => {})
@@ -48,7 +50,12 @@ export function save(edits: Edit[]): Edit[] {
   void write(rows).then(() => { if (!isLocal()) soon() })
   return before
 }
-async function write(rows: Row[]) { if (!db) return; const t = db.transaction('records', 'readwrite'); for (const r of rows) void t.store.put(r); await t.done; setSync({ pending: await db.countFromIndex('records', 'dirty') }) }
+// The database saves a moment after the tap. Until it has, the edit also sits in localStorage, which is
+// written at once: closing the app right after a tap loses nothing.
+const journal = () => `ol.journal.${dbName()}`
+const readJournal = (): Row[] => { try { return JSON.parse(localStorage.getItem(journal()) ?? '[]') } catch { return [] } }
+const writeJournal = (l: Row[]) => { try { if (l.length) localStorage.setItem(journal(), JSON.stringify(l)); else localStorage.removeItem(journal()) } catch { /* full: the database still has it */ } }
+async function write(rows: Row[]) { if (!db) return; if (rows.length <= 200) writeJournal([...readJournal(), ...rows]); const t = db.transaction('records', 'readwrite'); for (const r of rows) void t.store.put(r); await t.done; const done = new Set(rows.map(r => `${r.key}@${r.updatedAt}`)); writeJournal(readJournal().filter(r => !done.has(`${r.key}@${r.updatedAt}`))); setSync({ pending: await db.countFromIndex('records', 'dirty') }) }
 export const put = <K extends Kind>(kind: K, id: string, data: DataOf<K>) => save([{ kind, id, data }])
 export const add = <K extends Kind>(kind: K, data: DataOf<K>) => { const id = newId(); save([{ kind, id, data }]); return id }
 export const remove = (kind: Kind, id: string) => save([{ kind, id }])
