@@ -191,9 +191,10 @@ export type Group<T> = { head: T, more: T[] }
 export function grouped<T extends { id: string, group?: string }>(l: readonly T[], alone: (e: T) => boolean = () => false): Group<T>[] {
   const by = new Map<string, Group<T>>(), out: Group<T>[] = []
   for (const e of l) {
-    const g = e.group && !alone(e) ? by.get(e.group) : undefined
+    const own = alone(e), g = e.group && !own ? by.get(e.group) : undefined
     if (g) { g.more.push(e); continue }
-    const row = { head: e, more: [] }; out.push(row); if (e.group && !alone(e)) by.set(e.group, row)
+    // An exercise of `alone` still leads its variants; one of its variants there leads nothing.
+    const row = { head: e, more: [] }; out.push(row); if (e.group && !by.has(e.group) && (!own || e.id === e.group)) by.set(e.group, row)
   }
   return out
 }

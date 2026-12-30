@@ -269,7 +269,8 @@ grapevine|Côté, derrière, côté, joint.|Side, behind, side, together.
 v-step,box-step|Avant large, avant large, arrière serré, arrière serré ; ou dessine un carré.|Out, out, in, in; or draw a square with your feet.
 cha-cha-step|Un pas, puis trois petits pas rapides de côté.|One step, then three quick small steps to the side.
 heel-dig,hamstring-curl-step|Talon posé devant ou ramené vers la fesse, une jambe après l’autre.|Heel tapped in front or pulled to your backside, one leg after the other.
-squat-knee-drive,squat-front-kick,squat-side-kick,squat-reach|Un squat, puis le geste en te relevant, et change de jambe.|One squat, then the move as you stand, and switch legs.
+squat-reach|Un squat, puis tends les bras vers le ciel en te relevant.|One squat, then reach for the sky as you stand.
+squat-knee-drive,squat-front-kick,squat-side-kick|Un squat, puis le geste en te relevant, et change de jambe.|One squat, then the move as you stand, and switch legs.
 squat-side-step,squat-pulse-hop|Reste en demi-squat, buste droit.|Stay in a half squat, torso upright.
 lunge-knee-hop|Fente arrière, puis remonte sur un petit saut, genou haut.|Reverse lunge, then come up into a small hop with a high knee.
 windmill-standing|=Debout, pieds très écartés, bras en croix. Tourne et descends une main vers le pied opposé, dos long.|=Stand with your feet very wide, arms out. Turn and take one hand to the opposite foot, back long.

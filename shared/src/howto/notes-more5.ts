@@ -218,4 +218,10 @@ rehab-calf-ecc-floor|=Debout, mains contre un mur. Monte sur deux pieds, puis re
 stretch-back-ball|=Ventre ou dos sur le ballon, pieds bien larges au sol, bras relâchés.|=Belly or back on the ball, feet wide on the floor, arms relaxed.
 band-press-kneel|=À genoux sur un tapis, dos à l’attache, une extrémité de l’élastique dans chaque main près de la poitrine.|=Kneel on a mat, back to the anchor, one end of the band in each hand by your chest.
 band-press-half-kneel|=Un genou au sol, l’autre pied devant, dos à l’attache, élastique tenu près de la poitrine.|=One knee down, the other foot forward, back to the anchor, band held by your chest.
+crunch-ball-twist,crunch-side-ball,crunch-ball-plate-over|=Bas du dos ou flanc sur le ballon, pieds bien larges au sol, mains près des tempes ou autour de la charge.|=Lower back or side on the ball, feet wide on the floor, hands near your temples or around the weight.
+crunch-ball-pass|=Allongé sur le dos, jambes tendues, ballon tenu au-dessus de la tête. Passe-le des mains aux pieds, puis des pieds aux mains.|=Lie on your back, legs straight, ball held overhead. Pass it from your hands to your feet, then back.
+crunch-bosu|=Bas du dos sur le BOSU, pieds au sol, mains près des tempes.|=Lower back on the BOSU, feet on the floor, hands near your temples.
+db-squat-one|=Un haltère dans une main, bras le long du corps, pieds à largeur d’épaule.|=A dumbbell in one hand, arm at your side, feet shoulder-width apart.
+chair-reach-forward|=Debout près d’un mur ou d’un plan de travail, pieds à largeur de bassin, un bras levé devant toi.|=Stand near a wall or counter, feet hip-width apart, one arm raised in front of you.
+drill-band-sprint|=Élastique autour de la taille, tenu par un partenaire ou fixé derrière toi, déjà tendu.|=Band around your waist, held by a partner or anchored behind you, already tight.
 `

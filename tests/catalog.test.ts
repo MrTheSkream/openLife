@@ -127,7 +127,7 @@ test('combinations that make no sense do not exist', () => {
 test('variants are listed under the exercise they come from, everyday ones have their own row', () => {
   for (const e of EXERCISES) { const g = exerciseById.get(e.group!); expect(g, `${e.id} -> ${e.group}`).toBeTruthy(); expect(g!.group, e.id).toBe(g!.id); if (COMMON.has(e.id)) expect(e.group).toBe(e.id) }
   const rows = grouped(EXERCISES), press = rows.find(r => r.head.id === 'bench-press')!; expect(rows.length).toBeLessThan(EXERCISES.length / 2.5); expect(rows.flatMap(r => [r.head, ...r.more])).toHaveLength(EXERCISES.length); expect(press.more.map(e => e.id)).toContain('bench-press-pause'); expect(press.more.map(e => e.id)).not.toContain('bench-press-incline')
-  expect(grouped(findExercises(EXERCISES, 'pompes archer'))[0]!.head.id).toBe('push-up-archer'); expect(grouped(EXERCISES, e => e.id === 'bench-press-pause').some(r => r.head.id === 'bench-press-pause' && !r.more.length)).toBe(true)
+  expect(grouped(findExercises(EXERCISES, 'pompes archer'))[0]!.head.id).toBe('push-up-archer'); expect(grouped(EXERCISES, e => e.id === 'bench-press-pause').some(r => r.head.id === 'bench-press-pause' && !r.more.length)).toBe(true); expect(grouped(EXERCISES, e => e.id === 'bench-press').find(r => r.head.id === 'bench-press')!.more).toHaveLength(press.more.length)
 })
 test('the app opens with the everyday ones, in lines that lose nothing', () => {
   expect(FIRST.length).toBe(EXERCISES.length); for (const e of EXERCISES) { const r = fromRow(toRow(e)); expect({ ...r, group: r.group }, e.id).toEqual({ ...e, perSide: e.perSide, ...(e.perSide ? {} : { perSide: undefined }) }) }

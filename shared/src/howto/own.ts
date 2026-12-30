@@ -147,7 +147,7 @@ Hold a strap handle in each hand at chest height, knees bent. | Extend your legs
 #arm-bike,bike-tandem-hand,bike-arm-reverse
 Règle la hauteur : l’axe des manivelles arrive à hauteur d’épaule ou un peu plus bas, bras presque tendus au plus loin. | Garde le dos droit et les épaules basses. | Tourne rond, en poussant puis en tirant. | Ajuste la résistance pour tenir la durée prévue. || Se balancer avec le buste. | Serrer les poignées trop fort.
 Set the height: the crank level with your shoulders or slightly lower, arms almost straight at the far point. | Keep your back straight and shoulders down. | Turn smoothly, pushing then pulling. | Set the resistance so you can last the planned time. || Rocking your torso. | Gripping the handles too hard.
-#db-front-overhead
+#db-front-overhead,plate-front-overhead,bb-front-overhead,cable-front-overhead
 Debout, charge devant les cuisses, coudes à peine pliés, abdos serrés. | Monte la charge devant toi, puis continue jusqu’au-dessus de la tête. | Garde les côtes basses en haut. | Redescends lentement par le même chemin. || Cambrer pour finir la montée. | Prendre de l’élan.
 Stand with the weight in front of your thighs, elbows barely bent, abs tight. | Raise the weight in front of you and keep going until it is overhead. | Keep your ribs down at the top. | Lower slowly along the same path. || Arching to finish. | Using momentum.
 #band-face-pull-over
@@ -165,4 +165,31 @@ Stand with the kettlebell in one hand, braced, torso upright. | Lunge forwards o
 #twist-lunge-hold
 En fente, genou avant à 90 degrés, buste droit, mains jointes devant toi. | Serre le ventre et le fessier arrière. | Tourne les épaules vers la jambe avant, puis reviens. | Garde le bassin et les genoux immobiles. || Laisser le genou avant rentrer. | Se pencher en tournant.
 In a lunge, front knee at 90 degrees, torso upright, hands together in front of you. | Brace and squeeze your back glute. | Turn your shoulders towards your front leg, then come back. | Keep your hips and knees still. || Letting the front knee cave in. | Leaning as you turn.
+#dip-ring,dip-ring-muscle-turn,dip-archer-ring,dip-bulgarian
+Une main sur chaque anneau, bras tendus, épaules basses. Tiens l’appui sans trembler avant de descendre. | Descends en pliant les coudes, anneaux près du corps. | Arrête-toi quand les bras sont à peu près parallèles au sol. | Pousse jusqu’aux bras tendus et stabilise les anneaux. || Laisser les anneaux s’écarter. | Descendre plus bas que ce que tes épaules supportent.
+One hand on each ring, arms straight, shoulders down. Hold the support steady before you lower. | Bend your elbows and lower, rings close to your body. | Stop when your upper arms are about parallel to the floor. | Press until your arms are straight and steady the rings. || Letting the rings drift apart. | Going lower than your shoulders can handle.
+#plank-hip-dip
+Sur les avant-bras, corps droit, pieds un peu écartés, ventre et fessiers serrés. | Tourne le bassin vers un côté, jusqu’à frôler le sol. | Repasse par le centre, puis tourne de l’autre côté. | Garde les épaules au-dessus des coudes. || Laisser le bas du dos se creuser au centre. | Aller trop vite.
+On your forearms, body straight, feet slightly apart, stomach and glutes tight. | Turn your hips to one side until they almost touch the floor. | Come back through the middle, then turn to the other side. | Keep your shoulders over your elbows. || Letting your lower back sag in the middle. | Going too fast.
+#plank-saw,plank-trx-saw,plank-body-rock
+Sur les avant-bras, corps droit, pieds au sol, sur des patins ou dans les sangles, ventre serré. | Recule tout le corps de quelques centimètres en poussant avec les avant-bras. | Reviens en avant, épaules un peu devant les coudes. | Garde le bassin à la même hauteur. || Laisser le dos se creuser en reculant. | Plier les genoux ou les hanches.
+On your forearms, body straight, feet on the floor, on sliders or in the straps, braced. | Push your whole body back a few centimetres with your forearms. | Come forwards again, shoulders just past your elbows. | Keep your hips at the same height. || Letting your back sag as you go back. | Bending at the knees or hips.
+#stir-the-pot,plank-ball-roll
+Avant-bras sur une swiss ball, corps droit, pieds écartés pour l’équilibre. | Fais rouler le ballon avec les avant-bras, en petits cercles ou d’avant en arrière. | Garde le bassin immobile et les épaules loin des oreilles. | Change de sens à mi-série. || Laisser le bas du dos se creuser. | Faire de trop grands gestes.
+Forearms on a stability ball, body straight, feet apart for balance. | Roll the ball with your forearms, in small circles or back and forth. | Keep your hips still and your shoulders away from your ears. | Change direction halfway through the set. || Letting your lower back sag. | Making the moves too big.
+#plank-to-down-dog,plank-to-pike-feet
+Position de pompe, mains sous les épaules, corps droit, ventre serré. | Pousse le sol et monte le bassin vers le plafond. | Marque un temps, dos long, épaules ouvertes. | Reviens en planche sans laisser tomber le bassin. || Arrondir le haut du dos. | Laisser le dos se creuser au retour.
+Push-up position, hands under your shoulders, body straight, braced. | Push the floor away and lift your hips to the ceiling. | Pause, back long, shoulders open. | Return to the plank without dropping your hips. || Rounding your upper back. | Letting your back sag on the way back.
+#reformer-long-stretch
+En planche, mains sur la barre de pieds, pieds contre les appuis d’épaules, corps droit. | Pousse le chariot vers l’arrière avec les bras et les épaules. | Reviens en amenant les épaules au-dessus des mains. | Garde le bassin à la même hauteur. || Laisser le bas du dos se creuser. | Laisser le chariot claquer.
+In a plank, hands on the footbar, feet against the shoulder rests, body straight. | Push the carriage back with your arms and shoulders. | Return until your shoulders are over your hands. | Keep your hips at the same height. || Letting your lower back sag. | Letting the carriage bang.
+#reformer-down-stretch
+À genoux sur le chariot, mains sur la barre, pieds contre les appuis, hanches tendues, poitrine ouverte. | Pousse le chariot vers l’arrière en gardant la même courbe du dos. | Reviens en tirant la barre vers les cuisses. | Garde les fessiers serrés et la nuque longue. || Casser le bas du dos. | Plier les hanches au retour.
+Kneel on the carriage, hands on the bar, feet against the rests, hips open, chest lifted. | Push the carriage back, keeping the same curve in your back. | Return as if pulling the bar towards your thighs. | Keep your glutes tight and your neck long. || Dumping into your lower back. | Bending your hips on the way back.
+#reformer-elephant
+Debout sur le chariot, mains sur la barre, bassin haut, talons au sol, dos rond ou plat. | Pousse le chariot vers l’arrière avec les jambes. | Ramène-le en creusant le ventre. | Garde les épaules immobiles. || Pousser avec les bras. | Porter le poids sur les mains.
+Stand on the carriage, hands on the bar, hips high, heels down, back round or flat. | Push the carriage back with your legs. | Bring it in by drawing your stomach up. | Keep your shoulders still. || Pushing with your arms. | Leaning your weight on your hands.
+#reformer-snake
+Une main sur la barre, l’autre sur l’appui d’épaule, pieds croisés sur la plateforme, bassin haut. Réservé aux habitués. | Pousse le chariot et allonge le corps en planche tournée. | Ouvre la poitrine sans forcer. | Remonte le bassin pour revenir. || Tenter le geste sans surveillance la première fois. | Laisser l’épaule d’appui s’affaisser.
+One hand on the bar, the other on the shoulder rest, feet crossed on the platform, hips high. For regulars only. | Push the carriage and lengthen into a turned plank. | Open your chest without forcing. | Lift your hips to return. || Trying it unsupervised the first time. | Letting the supporting shoulder sink.
 `
