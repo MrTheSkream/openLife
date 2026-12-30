@@ -2,6 +2,10 @@
 
 What changed for the people using openLife, newest first.
 
+## Next
+
+- Bringing in a year of health data no longer adds empty days.
+
 ## 0.2.0 (2026-12-30)
 
 **In short**: far more exercises, food, statistics and settings, an AI coach, coaches and gyms, six languages, and an Android app you can use from the lock screen. The app also opens faster.

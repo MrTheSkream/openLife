@@ -324,3 +324,5 @@ export type Rec<K extends Kind = Kind> = { kind: K, id: string, updatedAt: numbe
 let lastId = 0
 /** Ids sort in the order they were made, even within one millisecond. */
 export const newId = () => (lastId = Math.max(Date.now(), lastId + 1)).toString(36) + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => (b % 36).toString(36)).join('')
+/** Health Connect answers a resting burn even for days without a single record: such a day says nothing. */
+export const hollowDay = (d: object) => Object.keys(d).every(k => k === 'totalKcal' || k === 'date')

@@ -156,7 +156,8 @@ class HealthReader(private val context: Context) {
                         .put("source", e.metadata.dataOrigin.packageName))
             }
         }
-        return JSONArray(days.values.toList())
+        // Total calories come with a resting estimate even on days nobody recorded: those say nothing.
+        return JSONArray(days.values.filter { d -> d.keys().asSequence().any { it != "date" && it != "totalKcal" } })
     }
 
     private suspend fun <T : Record> fill(from: LocalDate, to: LocalDate, now: Instant, days: MutableMap<LocalDate, JSONObject>, key: String, type: KClass<T>, time: (T) -> Instant, value: (T) -> Double) {

@@ -1,5 +1,5 @@
 import { addDays, isoOf } from '@openlife/shared/dates.ts'
-import { newId, type HealthDay } from '@openlife/shared/schema.ts'
+import { hollowDay, newId, type HealthDay } from '@openlife/shared/schema.ts'
 import { api, getSession, isLocal } from './api.ts'
 import { Health, native, type HealthStatus } from './native.ts'
 import { get, list, put, save, syncNow, type Edit } from './store.ts'
@@ -8,7 +8,7 @@ import { get, list, put, save, syncNow, type Edit } from './store.ts'
 function keepLocal(days: any[]) {
   const edits: Edit[] = []
   for (const { date, weights = [], ...day } of days) {
-    if (Object.keys(day).length) edits.push({ kind: 'health', id: date, data: { ...get('health', date), ...day } as HealthDay })
+    if (!hollowDay(day)) edits.push({ kind: 'health', id: date, data: { ...get('health', date), ...day } as HealthDay })
     const known = list('weight').filter(w => w.data.date === date)
     for (const w of weights) { const id = `hc-${w.id}`.slice(0, 80); if (known.some(k => k.id === id || Math.abs(k.data.kg - w.kg) < 0.051)) continue; edits.push({ kind: 'weight', id, data: { date, kg: w.kg, time: w.time, source: w.source } }) }
   }

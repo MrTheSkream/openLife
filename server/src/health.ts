@@ -1,4 +1,4 @@
-import { healthIngest, type HealthDay } from '@openlife/shared/schema.ts'
+import { healthIngest, hollowDay, type HealthDay } from '@openlife/shared/schema.ts'
 import type { z } from 'zod'
 import { Invalid, type Store } from './store.ts'
 
@@ -13,7 +13,7 @@ export function ingest(store: Store, user: string, body: unknown): { days: numbe
   if (timeZone) { const me = store.get(user, 'profile', 'me'); if (me && me.timeZone !== timeZone) store.put(user, 'profile', 'me', { ...me, timeZone }) }
   let n = 0, weights = 0
   for (const { date, weights: list, ...day } of days) {
-    if (Object.keys(day).length) {
+    if (!hollowDay(day)) {
       const old: HealthDay = store.get(user, 'health', date) ?? {}
       store.put(user, 'health', date, { ...old, ...day })
       n++

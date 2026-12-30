@@ -64,6 +64,8 @@ test('health days can be sent again without doubling, and never erase', async ()
   await send({ date: '2026-12-30', steps: 9000 })
   const u = (await call('/api/me', { token: a })).j.user.id
   expect(s.store.get(u, 'health', '2026-12-30')).toMatchObject({ steps: 9000, sleep: [{ asleepMin: 469 }] })
+  // A year of resting estimates from days without a record leaves no trace.
+  expect((await send({ date: '2026-03-01', totalKcal: 1565 })).j.days).toBe(0); expect(s.store.get(u, 'health', '2026-03-01')).toBeFalsy()
   s.store.remove(u, 'weight', 'hc-w1'); expect((await send(day)).j.weights).toBe(0)
   expect((await call('/api/health/ingest', { token: a, body: { days: [{ date: 'x' }] } })).status).toBe(400)
 })
