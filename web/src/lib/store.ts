@@ -60,7 +60,7 @@ export const put = <K extends Kind>(kind: K, id: string, data: DataOf<K>) => sav
 export const add = <K extends Kind>(kind: K, data: DataOf<K>) => { const id = newId(); save([{ kind, id, data }]); return id }
 export const remove = (kind: Kind, id: string) => save([{ kind, id }])
 
-let timer = 0, running: Promise<void> | null = null, again = false
+let tries = 0, timer = 0, running: Promise<void> | null = null, again = false
 const soon = () => { clearTimeout(timer); timer = window.setTimeout(() => void syncNow(), 700) }
 export function syncNow(): Promise<void> {
   if (isLocal() || !db) return Promise.resolve()
@@ -90,10 +90,15 @@ async function run() {
       if (touched.size) bump(touched)
       if (!r.more && dirty.length < 1000) break
     }
-    setSync({ state: 'ok', at: Date.now(), pending: await d.countFromIndex('records', 'dirty') })
-  } catch (e) { setSync({ state: e instanceof ApiError && e.status === 401 ? 'signedOut' : 'offline' }) }
+    tries = 0; setSync({ state: 'ok', at: Date.now(), pending: await d.countFromIndex('records', 'dirty') })
+  } catch (e) {
+    const out = e instanceof ApiError && e.status === 401
+    setSync({ state: out ? 'signedOut' : 'offline' })
+    // The first request often fails just as the network comes back: try again soon, then less often.
+    if (!out && navigator.onLine && tries < 6) { clearTimeout(timer); timer = window.setTimeout(() => void syncNow(), 2000 * 2 ** tries++) }
+  }
 }
-addEventListener('online', () => void syncNow())
+addEventListener('online', () => { tries = 0; void syncNow() })
 document.addEventListener('visibilitychange', () => { if (!document.hidden) void syncNow() })
 setInterval(() => { if (!document.hidden) void syncNow() }, 60000)
 
