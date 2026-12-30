@@ -4,6 +4,7 @@ What changed for the people using openLife, newest first.
 
 ## Next
 
+- Samsung Health: bring in the whole history from its data export, with steps, sleep, pulse, activities and weight.
 - Bringing in a year of health data no longer adds empty days.
 
 ## 0.2.0 (2026-12-30)

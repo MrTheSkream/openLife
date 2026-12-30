@@ -78,7 +78,7 @@ Most people who look after themselves end up with one app for meals, one for the
 - English, French, German, Spanish, Italian and Portuguese; kilos or pounds, kcal or kJ
 - Light and dark, eight colours, four text sizes, and only the parts you want: just training, training and body, or everything
 - Passkeys, passwords or a one-time code; several people on one server
-- Imports from Apple Health, Strong, Hevy, FitNotes, MyFitnessPal, Cronometer, Lose It, FatSecret, Lifesum and any CSV, with a preview and undo
+- Imports from Samsung Health, Apple Health, Strong, Hevy, FitNotes, MyFitnessPal, Cronometer, Lose It, FatSecret, Lifesum and any CSV, with a preview and undo
 - A day screen in your order, quiet hours, a one-minute tour and short tutorials
 - A read-only link for a coach or a doctor, which you can turn off
 

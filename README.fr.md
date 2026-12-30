@@ -78,7 +78,7 @@ Quand on prend soin de soi, on finit souvent avec une app pour les repas, une po
 - Français, anglais, allemand, espagnol, italien et portugais ; kilos ou livres, kcal ou kJ
 - Clair et sombre, huit couleurs, quatre tailles de texte, et seulement ce que tu veux voir : juste le sport, sport et corps, ou tout
 - Passkeys, mot de passe ou code à usage unique ; plusieurs personnes par serveur
-- Imports Apple Santé, Strong, Hevy, FitNotes, MyFitnessPal, Cronometer, Lose It, FatSecret, Lifesum et tout tableau CSV, avec aperçu et retour arrière
+- Imports Samsung Health, Apple Santé, Strong, Hevy, FitNotes, MyFitnessPal, Cronometer, Lose It, FatSecret, Lifesum et tout tableau CSV, avec aperçu et retour arrière
 - Un écran du jour dans ton ordre, des heures de silence, une visite d’une minute et des tutoriels
 - Un lien en lecture seule pour un coach ou un médecin, que tu peux couper
 
