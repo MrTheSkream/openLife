@@ -2,6 +2,13 @@
 
 What changed for the people using openLife, newest first.
 
+## Next
+
+- More than 5,600 exercises instead of 1,458, each with its animation and instructions in French and English: strongman, weightlifting, clubs and maces, suspension, BOSU, jumps and sport drills, stretching, yoga, Pilates and Reformer, rehabilitation, chair and pregnancy exercises.
+- Variants are grouped under the exercise they come from, in the list and in search.
+- Search understands gym slang, any word order, and puts the usual exercises first. Imports recognise more names.
+- The app opens faster: rare exercises load after it has opened, and still work offline.
+
 ## 0.3.0 (2026-12-30)
 
 - Watch: found by the phone again, a larger button, your progress round the edge and the next exercise. Holds such as a plank have their own countdown, on the phone too, and a rest says that it is one.

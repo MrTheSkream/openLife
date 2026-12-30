@@ -1,7 +1,8 @@
+import { apart, usual } from './exercises.ts'
 import type { Exercise, Muscle, RoutineItem } from './schema.ts'
 
 // A session made to measure: the muscles picked on the map, the minutes there are, the gear of the place.
-export type Pick = { id: string } & Exercise
+export type Pick = { id: string, how?: string, mods?: string[], group?: string, type?: string } & Exercise
 export type Ask = { muscles: Muscle[], minutes: 20 | 40 | 60, equipment?: string[], used?: Map<string, number>, recent?: Set<string>, skip?: Set<string>, seed?: number }
 const SKIP = /stretch|cat-cow|child-pose|posture|étirement/i
 const LIGHT = new Set<string>(['forearms', 'biceps', 'triceps', 'calves', 'sideDelts', 'rearDelts', 'abs', 'obliques', 'adductors', 'abductors', 'neck'])
@@ -22,10 +23,12 @@ function score(e: Pick, want: Muscle[], a: Ask): number {
   if (!main) return -1
   // A stable shuffle, so that "other ideas" really gives others.
   let h = a.seed ?? 0; for (const c of e.id) h = (h * 31 + c.charCodeAt(0)) >>> 0
-  return main * 3 + help + (compound(e) ? 2.5 : 0) + Math.min(3, (a.used?.get(e.id) ?? 0) * 0.6) - (a.recent?.has(e.id) ? 1.5 : 0) + (h % 100) / (a.seed ? 30 : 200) - (e.measure === 'time' ? 1 : 0) - (/negative|assist|knee/i.test(e.id) && !a.used?.get(e.id) ? 2 : 0)
+  // What everybody knows first, then the plain ones; a variant or a special kind of work only when the person already does it.
+  const known = e.id.startsWith('my-') || a.used?.get(e.id) ? 4 : apart(e) ? -20 : [-8, 0, 4][usual(e)]!
+  return known + main * 3 + help + (compound(e) ? 2.5 : 0) + Math.min(3, (a.used?.get(e.id) ?? 0) * 0.6) - (a.recent?.has(e.id) ? 1.5 : 0) + (h % 100) / (a.seed ? 30 : 200) - (e.measure === 'time' ? 1 : 0) - (/negative|assist|knee/i.test(e.id) && !a.used?.get(e.id) ? 2 : 0)
 }
 export function buildSession(all: Pick[], a: Ask): RoutineItem[] {
-  const pool = all.filter(e => e.measure !== 'distanceTime' && !e.primary.includes('cardio') && !SKIP.test(e.id + e.name) && canDo(e, a.equipment) && !a.skip?.has(e.id)), budget = a.minutes * 60, out: { e: Pick, i: RoutineItem }[] = [], hits = new Map<Muscle, number>()
+  const pool = all.filter(e => e.measure !== 'distanceTime' && e.type !== 'mobility' && !e.primary.includes('cardio') && !SKIP.test(e.id + e.name) && canDo(e, a.equipment) && !a.skip?.has(e.id)), budget = a.minutes * 60, out: { e: Pick, i: RoutineItem }[] = [], hits = new Map<Muscle, number>()
   const total = () => out.reduce((s, x) => s + itemSeconds(x.e, x.i), 0) - (out.at(-1)?.i.restSec ?? 0), base = a.minutes <= 20 ? 2 : 3
   for (let guard = 0; guard < 24; guard++) {
     // The muscle with the least work so far leads the next choice.
@@ -48,5 +51,5 @@ export function buildSession(all: Pick[], a: Ask): RoutineItem[] {
 /** Another exercise for the same muscle, for the swap button. */
 export function swapFor(all: Pick[], items: RoutineItem[], at: number, a: Ask): Pick | undefined {
   const was = all.find(e => e.id === items[at]?.exerciseId), taken = new Set([...items.map(i => i.exerciseId), ...(a.skip ?? [])])
-  return was && all.filter(e => !taken.has(e.id) && e.measure !== 'distanceTime' && !SKIP.test(e.id + e.name) && canDo(e, a.equipment) && e.primary[0] === was.primary[0]).sort((x, y) => score(y, a.muscles.length ? a.muscles : was.primary, a) - score(x, a.muscles.length ? a.muscles : was.primary, a))[0]
+  return was && all.filter(e => !taken.has(e.id) && e.measure !== 'distanceTime' && e.type !== 'mobility' && !SKIP.test(e.id + e.name) && canDo(e, a.equipment) && e.primary[0] === was.primary[0]).sort((x, y) => score(y, a.muscles.length ? a.muscles : was.primary, a) - score(x, a.muscles.length ? a.muscles : was.primary, a))[0]
 }

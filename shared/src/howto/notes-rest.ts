@@ -228,4 +228,24 @@ roll-lat|Sur le côté, rouleau sous l’aisselle, bras tendu devant toi.|On you
 ball-foot|Debout ou assis, balle sous la plante du pied.|Standing or sitting, ball under the arch of your foot.
 ball-chest|Face au mur, balle sous la clavicule, jamais sur l’os.|Face a wall, ball below your collarbone, never on the bone.
 ball-upper-back|Dos au mur, balle entre l’omoplate et la colonne, jamais sur la colonne.|Back to a wall, ball between shoulder blade and spine, never on the spine.
+~tempo|Freine 3 à 5 secondes pendant que la charge ou le corps redescend, puis repars à vitesse normale. Prends 10 à 20 % de moins.|Take 3 to 5 seconds while the weight or your body comes down, then go at normal speed. Use 10 to 20% less.
+~half1|Une répétition compte ainsi : le mouvement complet, la moitié du chemin, puis de nouveau jusqu’au bout.|One rep goes like this: the full movement, half of the way back, then all the way again.
+~top|Travaille seulement dans la moitié haute du mouvement, sans élan.|Work only in the upper half of the movement, without momentum.
+~bot|Travaille seulement dans la moitié basse du mouvement, là où le muscle est étiré.|Work only in the lower half of the movement, where the muscle is stretched.
+~pulse|Reste près de la position la plus dure et fais de petits allers-retours de quelques centimètres.|Stay near the hardest position and move back and forth a few centimetres.
+~speed|Prends 50 à 60 % de ton maximum et pousse le plus vite possible, 2 ou 3 répétitions par série.|Use 50 to 60% of your max and move as fast as you can, 2 or 3 reps per set.
+~split|Un pied devant, l’autre derrière, genoux souples : la position est plus stable. Change de pied à la série suivante.|One foot forward, one back, knees soft: a more stable stance. Switch feet on the next set.
+~tall|À genoux sur un tapis, fessiers serrés, cuisses à la verticale : le dos ne peut plus tricher.|Kneel on a mat, glutes tight, thighs vertical: your back cannot cheat any more.
+~swiss|La barre suisse tient les paumes face à face, ce qui ménage les épaules et les poignets.|The Swiss bar keeps your palms facing each other, which is kinder to shoulders and wrists.
+~ssb|La barre de sécurité a des poignées devant et un coussin : elle tire vers l’avant, reste gainé.|The safety bar has handles in front and a pad: it pulls you forward, so stay braced.
+~camb|La barre cambrée porte la charge plus bas et la fait balancer : commence léger.|The cambered bar hangs the load lower and makes it swing: start light.
+~axle|La barre épaisse ne tourne pas et fatigue vite la poigne : prends moins lourd.|The thick bar does not spin and tires your grip fast: go lighter.
+~sl|Debout sur une jambe, genou souple. Prends nettement moins lourd et change de jambe à la moitié.|Stand on one leg, knee soft. Go clearly lighter and switch legs halfway.
+~pron|Paumes vers l’avant ou vers le bas : le dos travaille plus que les biceps.|Palms facing forward or down: your back works more than your biceps.
+~mixed|Une paume vers toi, l’autre vers l’avant : la barre ne roule plus. Inverse les mains d’une série à l’autre.|One palm towards you, the other away: the bar cannot roll. Swap hands from set to set.
+~ankle|Fixe bien les lests au-dessus des chevilles et commence avec 0,5 à 1 kg.|Strap the weights firmly above your ankles and start with 0.5 to 1 kg.
+~mb|Tiens le ballon à deux mains, paumes de chaque côté.|Hold the ball in both hands, a palm on each side.
+~fat|Une poignée plus large fait travailler la main et l’avant-bras : la charge baisse.|A thicker handle works your hand and forearm: the load goes down.
+~bst|Un pied décalé d’une demi-longueur en arrière, sur la pointe : la jambe avant fait presque tout.|One foot half a length back, on its toes: the front leg does almost everything.
+~bosu|Monte sur le BOSU avec un appui, trouve ton équilibre, puis commence sans charge.|Step onto the BOSU with a support, find your balance, then start without weight.
 `

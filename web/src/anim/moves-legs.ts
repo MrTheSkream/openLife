@@ -30,7 +30,7 @@ export const LEGS: Record<string, Move> = {
   landmineSquat: { p: [{ k: 'lever', x: 194, y: 178 }, { k: 'bar', r: 9 }], k: hold(UPR, 'chest') },
   sumoSquat: { v: 'front', p: [kb], k: [wide(98, [103, 104], { b: [97, 104] }), wide(134, [103, 140], { b: [97, 140] })] },
   suitcaseSquat: { p: [{ k: 'db' }], k: hold([SQ[0]!, { h: [70, 138], t: 28, a: [0, 0], ...legs }], 'side') }, rackSquat: { p: [{ k: 'db' }], k: hold(UPR, 'front') },
-  bearSquat: { p: [{ k: 'plate', r: 17 }], k: hold(UPR, 'chest') }, plateSquat: { p: [{ k: 'plate', r: 12 }], k: hold(UPR, 'out') },
+  bearSquat: { p: [{ k: 'bag' }], k: hold(UPR, 'chest') }, plateSquat: { p: [{ k: 'plate', r: 12 }], k: hold(UPR, 'out') },
   beltSquat: { p: [{ k: 'band', x: 98, y: 178, to: 'hips' }, { k: 'line', pts: [[140, 86], [140, 180]] }], k: [stand({ ...legs, a: [138, 88] }), { h: [72, 136], t: 16, a: [138, 96], ...legs }] },
   jumpSquatDb: { p: [{ k: 'db' }], s: 0.55, k: hold([{ h: [74, 126], t: 28, a: [0, 0], ...legs }, { h: [96, 76], t: 0, a: [0, 0], f: [96, 158], fa: 40 }], 'side') },
   prisonerSquat: { k: hold(SQ, 'head') }, wallBallSquat: { p: [{ k: 'wall', x: 34 }, { k: 'ball', at: 'back', r: 17 }], k: [stand({ h: [88, 94], f: [112, F], g: [108, F] }), { h: [88, 134], t: 0, a: [92, 136], f: [112, F], g: [108, F] } as Pose].map(p => ({ ...p, a: [p.h[0] + 8, p.h[1] - 2] as P })) },

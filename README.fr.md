@@ -53,7 +53,7 @@ Quand on prend soin de soi, on finit souvent avec une app pour les repas, une po
 ### Sport
 - Séances par jour ou à la suite, supersets, circuits, échauffement, séries dégressives, pyramides, temps et cardio
 - Une séance tapée ou collée en texte simple, lue sans aucune IA
-- 1 458 exercices, chacun avec une animation dessinée pour openLife et des explications en français et en anglais ; favoris, ta photo ou ta vidéo, tes propres exercices, échelles de progression
+- Plus de 5 600 exercices (salle, maison, sport, étirements, yoga, Pilates, rééducation), variantes rangées sous l’exercice d’origine, chacun avec une animation dessinée pour openLife et des explications en français et en anglais ; favoris, ta photo ou ta vidéo, tes propres exercices, échelles de progression
 - Poids repris de la dernière fois, minuteur de repos, records, calcul des disques
 - Cinq façons de progresser, de la linéaire à la double progression, et des semaines allégées
 - Les séries faites avec un élastique ou une machine d’aide ne comptent jamais comme record sans aide

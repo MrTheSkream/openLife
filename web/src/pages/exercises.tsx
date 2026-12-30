@@ -1,11 +1,12 @@
-import { Check, Copy, Film, ImagePlus, Merge, Pencil, Plus, SlidersHorizontal, Star, Trash2, TrendingUp, X } from 'lucide-react'
-import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { TYPES, doable, exerciseById, findExercises, matches, type CatalogExercise, type ExerciseType, type Filter } from '@openlife/shared/exercises.ts'
+import { Check, ChevronDown, Copy, Film, ImagePlus, Merge, Pencil, Plus, SlidersHorizontal, Star, Trash2, TrendingUp, X } from 'lucide-react'
+import { Fragment, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { TYPES, doable, exerciseById, findExercises, grouped, matches, type Group as Family, type CatalogExercise, type ExerciseType, type Filter } from '@openlife/shared/exercises.ts'
 import type { HowTo } from '@openlife/shared/howto/index.ts'
 import { LADDERS, ladderIds, ladderOf, ladderState, type LadderId } from '@openlife/shared/ladders.ts'
 import { EQUIPMENT, MUSCLES, newId, type Exercise, type ExercisePref, type Gym, type Muscle } from '@openlife/shared/schema.ts'
 import { bestOf, sessionsOf } from '@openlife/shared/training.ts'
 import { api, isLocal, raw } from '../lib/api.ts'
+import { isWhole, wantCatalog } from '../lib/catalog.ts'
 import { useBody, useExercises, useProfile, useSource, useToday, useWorkouts } from '../lib/derive.ts'
 import { L, clock, fmt, getLang, shortDay } from '../lib/i18n.ts'
 import { U, Ux, units } from '../lib/units.ts'
@@ -100,10 +101,11 @@ export function ExerciseInfo({ id }: { id: string }) {
 }
 
 // ---- Search and filters, shared by the page and the picker
-type Search = { q: string, setQ: (q: string) => void, f: Required<Filter>, setF: (f: Required<Filter>) => void, fav: boolean, setFav: (v: boolean) => void, only: boolean, setOnly: (v: boolean) => void, found: CatalogExercise[], gear: string[], limited: boolean }
+type Search = { q: string, setQ: (q: string) => void, f: Required<Filter>, setF: (f: Required<Filter>) => void, fav: boolean, setFav: (v: boolean) => void, only: boolean, setOnly: (v: boolean) => void, found: CatalogExercise[], rows: Family<CatalogExercise>[], gear: string[], limited: boolean }
 const NONE: Required<Filter> = { muscles: [], equipment: [], types: [] }
 function useSearch(): Search {
   const { all } = useExercises(), prefs = usePrefs(), gyms = useList('gym'), here = gyms.find(g => g.data.current)?.data, workouts = useWorkouts(), [q, setQ] = useState(''), [f, setF] = useState(NONE), [fav, setFav] = useState(false), [only, setOnly] = useState(true), slow = useDeferredValue(q)
+  useEffect(() => { void wantCatalog() }, [])
   const gear = useMemo(() => [...new Set([...gyms.flatMap(g => g.data.ownEquipment ?? []), ...all.flatMap(e => e.ownEquipment ?? [])])].sort((a, b) => a.localeCompare(b)), [gyms, all])
   const used = useMemo(() => { const c = new Map<string, number>(); for (const w of workouts.slice(-40)) for (const e of w.exercises) c.set(e.exerciseId, (c.get(e.exerciseId) ?? 0) + 1); return c }, [workouts]), limited = !!(here?.equipment || here?.ownEquipment?.length)
   const found = useMemo(() => {
@@ -112,7 +114,9 @@ function useSearch(): Search {
     const weight = (e: CatalogExercise) => (prefs.get(e.id)?.favorite ? 1e6 : 0) + (slow.trim() ? 0 : used.get(e.id) ?? 0)
     return l.map((e, i) => ({ e, i, w: weight(e) })).sort((a, b) => b.w - a.w || a.i - b.i).map(x => x.e)
   }, [all, slow, f, fav, prefs, used, limited, only, here])
-  return { q, setQ, f, setF, fav, setFav, only, setOnly, found, gear, limited }
+  // One row for an exercise and its variants; a favourite, or what the person really does, keeps its own.
+  const rows = useMemo(() => grouped(found, e => !!prefs.get(e.id)?.favorite || !slow.trim() && used.has(e.id)), [found, prefs, used, slow])
+  return { q, setQ, f, setF, fav, setFav, only, setOnly, found, rows, gear, limited }
 }
 function SearchBar({ s, label }: { s: Search, label: string }) {
   const [open, setOpen] = useState(false), { f, setF } = s, n = f.muscles.length + f.equipment.length + f.types.length, x = <X size={14} />
@@ -126,12 +130,17 @@ const count = (n: number) => `${fmt(n)} ${n > 1 ? L('exercices', 'exercises') : 
 const gearName = (x: string) => (EQUIPMENT as readonly string[]).includes(x) ? equipName(x as typeof EQUIPMENT[number]) : x
 const Group = ({ title, children }: { title: string, children: ReactNode }) => <div role="group" aria-label={title}><p className="b small" style={{ marginBottom: '.35rem' }}>{title}</p><div className="chips">{children}</div></div>
 /** Draws the rows as they come into view, so that a thousand moving figures never weigh on the phone. */
-function Rows({ list, row }: { list: CatalogExercise[], row: (e: CatalogExercise) => ReactNode }) {
-  const [n, setN] = useState(24), end = useRef<HTMLDivElement>(null)
+function Rows({ list, row }: { list: Family<CatalogExercise>[], row: (e: CatalogExercise) => ReactNode }) {
+  const [n, setN] = useState(24), [open, setOpen] = useState<ReadonlySet<string>>(new Set()), end = useRef<HTMLDivElement>(null)
   useEffect(() => setN(24), [list])
   useEffect(() => { const el = end.current; if (!el) return; const o = new IntersectionObserver(x => { if (x.some(y => y.isIntersecting)) setN(k => k + 24) }, { rootMargin: '600px' }); o.observe(el); return () => o.disconnect() }, [n, list])
+  if (!list.length && !isWhole()) return <Empty>{L('Un instant, le catalogue arrive.', 'One moment, the catalogue is on its way.')}</Empty>
   if (!list.length) return <Empty>{L('Rien trouvé. Enlève un filtre ou essaie un autre mot.', 'Nothing found. Remove a filter or try another word.')}</Empty>
-  return <><div className="list">{list.slice(0, n).map(row)}</div>{list.length > n && <div ref={end} style={{ height: 1 }} />}</>
+  return <><div className="list">{list.slice(0, n).map(g => <Fragment key={g.head.id}>{row(g.head)}{g.more.length > 0 && <Variants g={g} open={open.has(g.head.id)} onToggle={() => setOpen(s => { const x = new Set(s); if (!x.delete(g.head.id)) x.add(g.head.id); return x })} row={row} />}</Fragment>)}</div>{list.length > n && <div ref={end} style={{ height: 1 }} />}</>
+}
+/** "12 variantes", under the exercise they belong to. */
+function Variants({ g, open, onToggle, row }: { g: Family<CatalogExercise>, open: boolean, onToggle: () => void, row: (e: CatalogExercise) => ReactNode }) {
+  return <><button type="button" className="more" aria-expanded={open} onClick={onToggle}><ChevronDown size={17} style={{ transform: open ? 'rotate(180deg)' : undefined }} />{L(`${g.more.length} variante${g.more.length > 1 ? 's' : ''}`, `${g.more.length} variant${g.more.length > 1 ? 's' : ''}`)}</button>{open && <div className="sub">{g.more.map(row)}</div>}</>
 }
 const Badge = ({ id }: { id: string }) => usePrefs().get(id)?.favorite ? <Star size={16} color="var(--act)" fill="var(--act)" aria-label={L('Favori', 'Favourite')} /> : null
 const about = (e: CatalogExercise) => `${e.primary.map(muscleName).join(', ')} · ${[...e.equipment.map(equipName), ...(e.ownEquipment ?? [])].join(', ')}`
@@ -139,14 +148,14 @@ const about = (e: CatalogExercise) => `${e.primary.map(muscleName).join(', ')} �
 export function PickExercise({ onPick, onClose, title }: { onPick: (e: CatalogExercise) => void, onClose: () => void, title?: string }) {
   const s = useSearch(), { nameOf } = useExercises(), [create, setCreate] = useState(false)
   if (create) return <ExerciseEditor name={s.q} onClose={e => { if (e) onPick(e); else setCreate(false) }} />
-  return <Sheet title={title ?? L('Choisir un exercice', 'Pick an exercise')} onClose={onClose}><SearchBar s={s} label={L('Chercher un exercice', 'Search an exercise')} /><Btn onClick={() => setCreate(true)}><Plus size={18} />{L('Créer un exercice', 'Create an exercise')}</Btn><Rows list={s.found} row={e => <Item key={e.id} icon={<Figure ex={e} still size={52} />} title={nameOf(e.id)} sub={about(e)} right={<Badge id={e.id} />} onClick={() => onPick(e)} />} /></Sheet>
+  return <Sheet title={title ?? L('Choisir un exercice', 'Pick an exercise')} onClose={onClose}><SearchBar s={s} label={L('Chercher un exercice', 'Search an exercise')} /><Btn onClick={() => setCreate(true)}><Plus size={18} />{L('Créer un exercice', 'Create an exercise')}</Btn><Rows list={s.rows} row={e => <Item key={e.id} icon={<Figure ex={e} still size={52} />} title={nameOf(e.id)} sub={about(e)} right={<Badge id={e.id} />} onClick={() => onPick(e)} />} /></Sheet>
 }
 export function ExercisesPage() {
   const s = useSearch(), { nameOf } = useExercises(), [e, setE] = useState(false), picked = Object.fromEntries(s.f.muscles.map(m => [m, 1])) as Partial<Record<Muscle, number>>
   return <Page title={L('Exercices', 'Exercises')} parent="/train" right={<Icon label={L('Créer un exercice', 'Create an exercise')} onClick={() => setE(true)}><Plus /></Icon>}><SearchBar s={s} label={L('Chercher', 'Search')} />
     {!s.q && !s.fav && !s.f.equipment.length && !s.f.types.length && <section className="card"><BodyMap values={picked} color="var(--act)" onPick={m => s.setF({ ...s.f, muscles: toggle(s.f.muscles, m) })} label={L('Choisir des muscles', 'Pick muscles')} /><p className="small soft" style={{ textAlign: 'center' }}>{L('Touche un ou plusieurs muscles pour filtrer', 'Tap one or more muscles to filter')}</p></section>}
     {!s.q && !s.fav && !s.f.muscles.length && !s.f.equipment.length && !s.f.types.length && <div className="list"><Item href="/ladders" icon={<TrendingUp size={20} />} title={L('Échelles de progression', 'Skill ladders')} sub={L('Pompes, tractions, dips, équilibre… un palier après l’autre', 'Push-ups, pull-ups, dips, handstand… one rung at a time')} /></div>}
-    <p className="small soft">{count(s.found.length)}</p><Rows list={s.found} row={x => <Item key={x.id} href={`/exercise/${x.id}`} icon={<Figure ex={x} still size={54} />} title={nameOf(x.id)} sub={about(x)} right={<Badge id={x.id} />} />} />{e && <ExerciseEditor name={s.q} onClose={() => setE(false)} />}</Page>
+    <p className="small soft">{count(s.found.length)}</p><Rows list={s.rows} row={x => <Item key={x.id} href={`/exercise/${x.id}`} icon={<Figure ex={x} still size={54} />} title={nameOf(x.id)} sub={about(x)} right={<Badge id={x.id} />} />} />{e && <ExerciseEditor name={s.q} onClose={() => setE(false)} />}</Page>
 }
 
 // ---- One's own exercises

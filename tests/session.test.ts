@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'vitest'
-import { EXERCISES, exerciseById } from '@openlife/shared/exercises.ts'
+import { EXERCISES, apart, exerciseById, usual } from '@openlife/shared/exercises.ts'
 import { buildSession, canDo, itemSeconds, swapFor } from '@openlife/shared/builder.ts'
 import { endPlayer, idle, jump, lengthOf, pause, playAt, playedSets, segments, startPlayer, unpause } from '@openlife/shared/player.ts'
-import { doneSet, gym, plan, routine, timed, workout, type Workout } from '@openlife/shared/schema.ts'
+import { MUSCLES, doneSet, gym, plan, routine, timed, workout, type Workout } from '@openlife/shared/schema.ts'
 import { autoEnd, changePlan, dayState, keepChanges, lastActivity, nearRecord, repRecords, resume, routineChanges, routineFrom, sessionFrom, sessionsAt, setRecords, suggestLight } from '@openlife/shared/session.ts'
 import { addDays } from '@openlife/shared/dates.ts'
 import { nextTarget } from '@openlife/shared/training.ts'
@@ -144,6 +144,13 @@ describe('session built from the map', () => {
   test('prefers what is known, and can offer others', () => {
     expect(ask({ used: new Map([['machine-chest-press', 9]]) }).map(i => i.exerciseId)).toContain('machine-chest-press'); const l = ask({}), other = swapFor(EXERCISES, l, 0, { muscles: ['chest', 'triceps'], minutes: 40 }); expect(other && !l.some(i => i.exerciseId === other.id)).toBe(true)
     expect(ask({ muscles: [] })).toEqual([])
+  })
+  test('proposes what everybody knows, never an odd variant, whatever the muscle and the gear', () => {
+    const gears = [undefined, ['dumbbell'], ['band'], [], ['machine', 'cable'], ['barbell', 'bench', 'dumbbell', 'machine', 'cable', 'kettlebell', 'reformer', 'club', 'bosu']]
+    for (const m of MUSCLES.filter(m => m !== 'cardio' && m !== 'neck')) for (const equipment of gears) for (const seed of [0, 3]) {
+      const l = ask({ muscles: [m], equipment, seed }).map(i => exerciseById.get(i.exerciseId)!); for (const [i, e] of l.entries()) { if (!i || apart(e)) if (EXERCISES.some(x => usual(x) > 0 && x.primary.includes(m) && !['mobility', 'cardio'].includes(x.type!) && canDo(x, equipment) && !l.includes(x))) expect(usual(e), `${m} ${equipment} ${e.id}`).toBeGreaterThan(0) }
+      if (l.length) { const items = ask({ muscles: [m], equipment, seed }), other = swapFor(EXERCISES, items, 0, { muscles: [m], minutes: 40, ...(equipment ? { equipment } : {}) }); if (other) { if (!equipment) expect(usual(other), `swap ${m} ${other.id}`).toBeGreaterThan(0) } }
+    }
   })
   test('a set of a new session has a target and a reason', () => expect(nextTarget(ask({})[0]!, []).reason.code).toBe('first'))
 })

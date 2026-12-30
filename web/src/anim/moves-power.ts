@@ -2,7 +2,7 @@ import { F, MOVES, floor, front, hinge, legs, push, splitDown, stand } from './m
 import type { Move, P, Pose, Prop } from './types.ts'
 
 const M = MOVES as Record<string, Move>
-const bar: Prop = { k: 'bar', r: 18 }, db: Prop = { k: 'db' }, bag: Prop = { k: 'plate', r: 15 }, ball: Prop = { k: 'plate', r: 11 }
+const bar: Prop = { k: 'bar', r: 18 }, db: Prop = { k: 'db' }, bag: Prop = { k: 'bag' }, ball: Prop = { k: 'plate', r: 11 }
 const START: Pose = { h: [70, 126], t: 50, a: [110, 154], ...legs }, KNEE: Pose = { h: [72, 104], t: 48, a: [108, 126], ...legs }, EXT: Pose = stand({ h: [98, 84], a: [106, 78], ...legs, f: [92, 168], g: [100, 168], fa: 34, fa2: 34 }), HIGH: Pose = { ...EXT, a: [112, 50], e: -1 }
 const RACK: Pose = stand({ ...legs, a: [103, 38], el: [121, 48] }), CATCH: Pose = stand({ h: [90, 106], t: 6, a: [102, 53], el: [120, 63], ...legs }), DEEP: Pose = { h: [74, 140], t: 16, a: [95, 89], el: [113, 99], ...legs }
 const OVER: Pose = stand({ ...legs, a: [98, -15], e: 1 }), OVERQ: Pose = stand({ ...legs, h: [90, 104], t: 8, a: [98, -1], e: 1 }), OVERD: Pose = { h: [72, 140], t: 20, a: [92, 36], e: 1, ...legs }, DIP: Pose = stand({ ...legs, h: [92, 102], t: 4, a: [108, 52], e: 1 }), OVERS: Pose = { ...splitDown, h: [92, 116], t: 0, a: [94, 9], e: 1, f: [130, F], g: [52, 170] }

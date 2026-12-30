@@ -92,7 +92,7 @@ export type Pause = z.infer<typeof pause>
 export const challenge = z.object({ month: z.string().regex(/^\d{4}-\d{2}$/), what: text(20), target: num(0, 1e8) })
 export type Challenge = z.infer<typeof challenge>
 
-export const EQUIPMENT = ['barbell', 'dumbbell', 'kettlebell', 'machine', 'cable', 'smith', 'bodyweight', 'band', 'bench', 'pullupBar', 'dipBars', 'ezBar', 'trapBar', 'ball', 'plate', 'rings', 'cardio', 'other', 'landmine', 'straps', 'sandbag', 'sled', 'roller'] as const
+export const EQUIPMENT = ['barbell', 'dumbbell', 'kettlebell', 'machine', 'cable', 'smith', 'bodyweight', 'band', 'bench', 'pullupBar', 'dipBars', 'ezBar', 'trapBar', 'ball', 'plate', 'rings', 'cardio', 'other', 'landmine', 'straps', 'sandbag', 'sled', 'roller', 'reformer', 'bosu', 'club', 'bag'] as const
 export const MUSCLES = ['chest', 'frontDelts', 'sideDelts', 'rearDelts', 'triceps', 'biceps', 'forearms', 'lats', 'upperBack', 'traps', 'lowerBack', 'abs', 'obliques', 'glutes', 'quads', 'hamstrings', 'adductors', 'abductors', 'calves', 'hipFlexors', 'neck', 'cardio'] as const
 export type Muscle = typeof MUSCLES[number]
 export const MEASURE_BY = ['weightReps', 'reps', 'time', 'distanceTime'] as const

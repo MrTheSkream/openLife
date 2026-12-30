@@ -1,6 +1,10 @@
 import { L } from './i18n.ts'
 /** What changed, newest first. Add an entry with the next number when something is worth telling; it shows once after the update. */
 export const NEWS: { n: number, title: () => string, items: () => [string, string, string?][] }[] = [
+  { n: 3, title: () => L('Plus de 5 600 exercices', 'More than 5,600 exercises'), items: () => [
+    [L('Salle, maison, sport, souplesse', 'Gym, home, sport, mobility'), L('Haltérophilie, massues, sangles, sauts, yoga, Pilates, rééducation, chaise et grossesse, tous animés et expliqués.', 'Weightlifting, clubs, straps, jumps, yoga, Pilates, rehabilitation, chair and pregnancy, all animated and explained.'), '/exercises'],
+    [L('Variantes rangées', 'Variants in their place'), L('Une ligne par exercice : ouvre-la pour voir ses variantes.', 'One line per exercise: open it to see its variants.'), '/exercises'],
+  ] },
   { n: 2, title: () => L('Plus simple à noter', 'Easier to log'), items: () => [
     [L('Dicter un repas', 'Say a meal'), L('« Deux œufs et cent cinquante grammes de riz. » Tu vérifies avant que ça compte.', '“Two eggs and a cup of rice.” You check it before it counts.'), '/add'],
     [L('Quatre fois plus d’aliments', 'Four times more foods'), L('13 700 aliments de cinq pays, à trier par protéines, calories ou fibres.', '13,700 foods from five countries, sorted by protein, calories or fibre.'), '/add'],

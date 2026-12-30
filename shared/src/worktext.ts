@@ -102,6 +102,9 @@ const distance = (a: string, b: string, most: number): number => {
 }
 const vocab = new WeakMap<object, Set<string>>()
 const wordsOf = (all: readonly CatalogExercise[]) => { let v = vocab.get(all); if (!v) { v = new Set([...all.flatMap(e => [...plain(e.name).split(' '), ...plain(e.en).split(' ')]), ...Object.keys(ALIAS).flatMap(k => k.split(' '))].filter(w => w.length > 2)); vocab.set(all, v) } return v }
+/** The same for the everyday exercises only. */
+const everyday = new WeakMap<object, readonly CatalogExercise[]>()
+const usualOf = (all: readonly CatalogExercise[]) => { let l = everyday.get(all); if (!l) everyday.set(all, l = all.filter(e => COMMON.has(e.id))); return l }
 /** The word people meant: "developé", "tration", "bensh". */
 function spell(w: string, v: ReadonlySet<string>): string | null {
   if (w.length < 5 || v.has(w) || v.has(w.replace(/s$/, '')) || v.has(`${w}s`)) return w
@@ -115,7 +118,10 @@ export function matchText(name: string, all: readonly CatalogExercise[], used?: 
   const said = plain(name); if (!said) return { id: null, sure: false, others: [] }
   const find = (q: string) => { const a = ALIAS[q] ?? ALIAS[q.replace(/s$/, '')], l = findExercises(all, q), x = a && all.find(e => e.id === a); return x ? [x, ...l.filter(e => e !== x)] : l }
   const own = ALIAS[said] ? undefined : all.find(e => plain(e.name) === said || plain(e.en) === said); if (own) return { id: own.id, sure: true, others: find(said).filter(e => e !== own).slice(0, 5).map(e => e.id) }
-  const v = wordsOf(all), words = said.split(' '), typo = words.map(w => w.length < 4 || SYNONYMS.has(w) || [...v].some(x => x.startsWith(w.replace(/s$/, ''))) ? w : spell(w, v)), better = typo.every(Boolean) ? typo.join(' ') : said, right = words.filter((w, i) => typo[i] === w)
+  const v = wordsOf(all), words = said.split(' '), near = wordsOf(usualOf(all)), starts = (l: ReadonlySet<string>, w: string) => [...l].some(x => x.startsWith(w.replace(/s$/, '')))
+  // "squatt" begins the rare "squatting", but one letter away there is an everyday word: that is the one.
+  const typo = words.map(w => { if (w.length < 4 || SYNONYMS.has(w) || starts(near, w)) return w; if (!v.has(w) && starts(v, w)) { const u = spell(w, near); return u && distance(w, u, 1) < 2 ? u : w } return starts(v, w) ? w : spell(w, v) })
+  const better = typo.every(Boolean) ? typo.join(' ') : said, right = words.filter((w, i) => typo[i] === w)
   let l = better === said ? find(said) : find(better), clean = better === said || right.length * 2 >= words.length || words.length === 1; if (!l.length) l = find(said)
   // Words nobody knows are left out one by one, and it is said.
   if (!l.length) { clean = false; const kept = right.filter(w => w.length > 2); for (let n = kept.length; n > 0 && !l.length; n--) for (const q of n === kept.length ? [kept] : [kept.slice(0, n), kept.slice(-n)]) { l = find(q.join(' ')); if (l.length) break } }

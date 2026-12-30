@@ -4,6 +4,7 @@ import { EXERCISES, exerciseById, type CatalogExercise } from '@openlife/shared/
 import { plan as planSchema, profile as profileSchema, type Profile, type Workout } from '@openlife/shared/schema.ts'
 import { changePlan } from '@openlife/shared/session.ts'
 import { bodyOf, type Source } from '@openlife/shared/summary.ts'
+import { isWhole, useCatalog } from './catalog.ts'
 import { L, getLang } from './i18n.ts'
 import { get, put, useList, useRec } from './store.ts'
 
@@ -21,11 +22,11 @@ export function useSource(): Source {
 }
 export function useBody(s: Source) { return useMemo(() => bodyOf(s), [s]) }
 export function useExercises(): { all: CatalogExercise[], of: (id: string) => CatalogExercise | undefined, nameOf: (id: string, saved?: string) => string } {
-  const mine = useList('exercise')
+  const mine = useList('exercise'), version = useCatalog()
   return useMemo(() => {
     const own = new Map(mine.map(r => [r.id, { id: r.id, en: r.data.name, ...r.data } as CatalogExercise])), of = (id: string) => own.get(id) ?? exerciseById.get(id)
-    return { all: [...own.values(), ...EXERCISES], of, nameOf: (id, saved) => { const e = of(id); return e ? (getLang() === 'fr' ? e.name : e.en) : saved ?? L('Exercice supprimé', 'Deleted exercise') } }
-  }, [mine])
+    return { all: [...own.values(), ...EXERCISES], of, nameOf: (id, saved) => { const e = of(id); return e ? (getLang() === 'fr' ? e.name : e.en) : saved ?? (isWhole() ? L('Exercice supprimé', 'Deleted exercise') : '…') } }
+  }, [mine, version])
 }
 export const useWorkouts = (): Workout[] => { const l = useList('workout'); return useMemo(() => l.map(r => r.data).filter(w => !w.active), [l]) }
 export const MODULES: [string, () => string][] = [['food', () => L('Nutrition', 'Nutrition')], ['train', () => L('Sport', 'Training')], ['coach', () => L('Coach IA', 'AI coach')], ['body', () => L('Poids et mesures', 'Weight and measurements')], ['health', () => L('Sommeil, pas et cœur', 'Sleep, steps and heart')], ['water', () => L('Eau', 'Water')], ['supplements', () => L('Compléments', 'Supplements')], ['fasting', () => L('Jeûne', 'Fasting')], ['feel', () => L('Ressenti du jour', 'How I feel')], ['photos', () => L('Photos de progression', 'Progress photos')],

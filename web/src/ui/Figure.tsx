@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import type { Exercise, Muscle } from '@openlife/shared/schema.ts'
 import { moveOf } from '../anim/resolve.ts'
 import { draw, poseAt, type Seg } from '../anim/rig.ts'
+import { useCatalog } from '../lib/catalog.ts'
 import { L } from '../lib/i18n.ts'
 
 const C: Record<Seg['c'], string> = { body: 'var(--fig)', far: 'var(--fig-far)', hot: 'var(--hot)', warm: 'var(--warm)', prop: 'var(--fig-prop)', propFill: 'var(--fig-prop)' }
 /** The moving figure. `still` shows one frame, for lists. */
 export function Figure({ ex, still, size, fill }: { ex: Pick<Exercise, 'anim' | 'primary' | 'secondary' | 'name'>, still?: boolean, size?: number, /** as high as its box */ fill?: boolean }) {
+  useCatalog() // a rare move arrives after the app has opened
   const m = moveOf(ex.anim), g = useRef<SVGGElement>(null), [run, setRun] = useState(!still && !matchMedia('(prefers-reduced-motion:reduce)').matches)
   const paint = (phase: number) => m ? draw(m, poseAt(m, phase), ex.primary, ex.secondary) : []
   useEffect(() => {
