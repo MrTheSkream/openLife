@@ -3,12 +3,14 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { CatalogExercise } from '@openlife/shared/exercises.ts'
 import type { DoneSet, RoutineItem, Workout } from '@openlife/shared/schema.ts'
 import { nearRecord, ownNumbers, sessionExercise, sessionsAt, setRecords, tidy } from '@openlife/shared/session.ts'
-import { counts, emptyBar, grain, loadStep, nextTarget, plates, stepOf, volumeOf } from '@openlife/shared/training.ts'
+import { counts, emptyBar, grain, inUnitOf, loadNear, loadStep, nextTarget, plates, stepOf, volumeOf } from '@openlife/shared/training.ts'
 import { gymDefaults } from '@openlife/shared/units.ts'
+import { barOf } from '@openlife/shared/loads.ts'
 import { cue, wakeSound } from '../../lib/cues.ts'
 import { useExercises, useProfile, useWorkouts } from '../../lib/derive.ts'
 import { L, clock } from '../../lib/i18n.ts'
-import { U, units } from '../../lib/units.ts'
+import { U, Ux, units } from '../../lib/units.ts'
+import { gearOf } from '../../lib/loads.ts'
 import { go } from '../../lib/router.ts'
 import { get, list, put, remove, useList } from '../../lib/store.ts'
 import { addRest, startRest, stopRest, useRest } from '../../lib/timer.ts'
@@ -16,7 +18,7 @@ import { Figure } from '../../ui/Figure.tsx'
 import { Btn, Chip, Empty, Field, Icon, Input, Item, Page, Sheet, Stepper, Switch, useUi } from '../../ui/kit.tsx'
 import { UStepper } from '../../ui/units.tsx'
 import { PickExercise } from '../train.tsx'
-import { ExerciseInfo } from '../exercises.tsx'
+import { ExerciseInfo, UnitChoice } from '../exercises.tsx'
 import { RepRecords } from './after.tsx'
 import { SessionOptions } from './options.tsx'
 import { PlayerPage } from './player.tsx'
@@ -48,9 +50,9 @@ export function Party({ title, lines, onClose }: { title: string, lines: string[
   return <div className="party" role="status">{Array.from({ length: 26 }, (_, i) => { const a = i / 26 * Math.PI * 2, d = 130 + (i * 47) % 120; return <i key={i} style={{ '--c': `var(${c[i % c.length]})`, '--x': `${Math.round(Math.cos(a) * d)}px`, '--y': `${Math.round(Math.sin(a) * d * 1.3)}px`, '--r': `${(i * 97) % 540}deg` } as CSSProperties} /> })}<div onClick={onClose}><span className="cup"><Trophy size={34} /></span><h2>{L('Nouveau record', 'New record')}</h2><p className="b">{title}</p>{lines.map(l => <p key={l}>{l}</p>)}</div></div>
 }
 export const stock = () => gymDefaults(units()).plates
-function Plates({ kg, onClose }: { kg: number, onClose: () => void }) {
-  const g = useList('gym').find(x => x.data.current)?.data, own = gymDefaults(units()), [t, setT] = useState(kg), bars: [string, number][] = [[L('Barre', 'Bar'), g?.barKg ?? own.barKg], ['EZ', g?.ezBarKg ?? own.ezBarKg], ['Trap', g?.trapBarKg ?? own.trapBarKg], ['Smith', g?.smithKg ?? own.smithKg]], [b, setB] = useState(0), r = plates(t, bars[b]![1], g?.plates.length ? g.plates : own.plates)
-  return <Sheet title={L('Quels disques ?', 'Which plates?')} onClose={onClose}><UStepper q="kg" label={L('Poids total', 'Total weight')} value={t} step={[2.5, 5]} onValue={setT} /><div className="chips">{bars.map(([n, w], i) => <Chip key={n} on={b === i} onClick={() => setB(i)}>{n} {U.kg.s(w, 1)}</Chip>)}</div><div className="row" style={{ justifyContent: 'center', gap: 3, minHeight: '7rem' }}><div style={{ width: '3rem', height: 9, background: 'var(--fig-prop)', borderRadius: 4 }} />{r.side.map((x, i) => <div key={i} className="num" style={{ width: '2.3rem', height: `${3.2 + Math.min(25, x) / 25 * 3.8}rem`, background: 'var(--act)', color: 'var(--on-act)', borderRadius: 7, display: 'grid', placeItems: 'center', fontSize: '.85rem' }}>{U.kg.n(x, 2)}</div>)}<div style={{ width: '1.4rem', height: 9, background: 'var(--fig-prop)', borderRadius: 4 }} /></div><p style={{ textAlign: 'center' }}>{r.side.length ? `${L('De chaque côté', 'Each side')} : ${r.side.map(x => U.kg.n(x, 2)).join(' + ')} ${U.kg.u()}` : L('Barre seule', 'Empty bar')}{Math.abs(r.reached - t) > 0.02 && <span className="bad"> ({L('au plus près', 'closest')} : {U.kg.s(r.reached, 2)})</span>}</p></Sheet>
+function Plates({ kg, id, onClose }: { kg: number, id: string, onClose: () => void }) {
+  const u = Ux(id), gear = gearOf(id), here = gear.unit === gear.mine ? gear.gym : undefined, own = gymDefaults(u.units()), stock = barOf(gear)?.plates ?? own.plates, [t, setT] = useState(kg), bars: [string, number][] = [[L('Barre', 'Bar'), here?.barKg ?? own.barKg], ['EZ', here?.ezBarKg ?? own.ezBarKg], ['Trap', here?.trapBarKg ?? own.trapBarKg], ['Smith', here?.smithKg ?? own.smithKg]], [b, setB] = useState(0), r = plates(t, bars[b]![1], stock)
+  return <Sheet title={L('Quels disques ?', 'Which plates?')} onClose={onClose}><UStepper q="kg" u={u} label={L('Poids total', 'Total weight')} value={t} step={[2.5, 5]} onValue={setT} /><div className="chips">{bars.map(([n, w], i) => <Chip key={n} on={b === i} onClick={() => setB(i)}>{n} {u.kg.s(w, 1)}</Chip>)}</div><div className="row" style={{ justifyContent: 'center', gap: 3, minHeight: '7rem' }}><div style={{ width: '3rem', height: 9, background: 'var(--fig-prop)', borderRadius: 4 }} />{r.side.map((x, i) => <div key={i} className="num" style={{ width: '2.3rem', height: `${3.2 + Math.min(25, x) / 25 * 3.8}rem`, background: 'var(--act)', color: 'var(--on-act)', borderRadius: 7, display: 'grid', placeItems: 'center', fontSize: '.85rem' }}>{u.kg.n(x, 2)}</div>)}<div style={{ width: '1.4rem', height: 9, background: 'var(--fig-prop)', borderRadius: 4 }} /></div><p style={{ textAlign: 'center' }}>{r.side.length ? `${L('De chaque côté', 'Each side')} : ${r.side.map(x => u.kg.n(x, 2)).join(' + ')} ${u.kg.u()}` : L('Barre seule', 'Empty bar')}{Math.abs(r.reached - t) > 0.02 && <span className="bad"> ({L('au plus près', 'closest')} : {u.kg.s(r.reached, 2)})</span>}</p></Sheet>
 }
 const past = () => list('workout').map(w => w.data).filter(w => !w.active)
 /** Sets for an exercise that is not in the routine: last time's, or blank ones. */
@@ -68,10 +70,10 @@ export function Session() {
 }
 function Live({ id, w }: { id: string, w: Workout }) {
   const { of, nameOf } = useExercises(), done = useWorkouts(), gyms = useList('gym'), p = useProfile(), { ask, toast } = useUi(), sec = useElapsed(w.start), paged = p.training?.view === 'page', count = w.exercises.length
-  const [pick, setPick] = useState<'add' | number | null>(null), [menu, setMenu] = useState<number | null>(null), [info, setInfo] = useState<string | null>(null), [bar, setBar] = useState<number | null>(null), [opts, setOpts] = useState(false), [party, setParty] = useState<{ title: string, lines: string[] } | null>(null), [at, setAt] = useState(() => +(localStorage.getItem('ol.page') ?? 0) || 0)
+  const [pick, setPick] = useState<'add' | number | null>(null), [menu, setMenu] = useState<number | null>(null), [info, setInfo] = useState<string | null>(null), [bar, setBar] = useState<{ id: string, kg: number } | null>(null), [opts, setOpts] = useState(false), [party, setParty] = useState<{ title: string, lines: string[] } | null>(null), [at, setAt] = useState(() => +(localStorage.getItem('ol.page') ?? 0) || 0)
   const page = Math.max(0, Math.min(count - 1, at)), turn = (n: number) => { const x = Math.max(0, Math.min(count - 1, n)); setAt(x); localStorage.setItem('ol.page', String(x)); if (paged) scrollTo(0, 0) }
   const gym = gyms.find(g => g.id === w.gymId), routine = w.routineId ? get('routine', w.routineId) : undefined
-  useAwake()
+  useAwake(); useList('exercisePref') // the unit of an exercise can change while it is shown
   const now = () => get('workout', id) ?? w, set = (c: Partial<Workout>) => put('workout', id, { ...now(), ...c }), exs = (f: (l: Ex[]) => Ex[]) => { if (get('workout', id)) set({ exercises: f([...now().exercises]) }) }
   const one = (k: number, c: Partial<Ex>) => exs(l => { l[k] = tidy({ ...l[k]!, ...c }); return l }), setsOf = (k: number, exerciseId: string): OnSets => f => exs(l => { const n = l[k]?.exerciseId === exerciseId ? k : l.findIndex(e => e.exerciseId === exerciseId); if (n >= 0) l[n] = { ...l[n]!, sets: f(l[n]!.sets) }; return l })
   const hist = (e: Ex) => sessionsAt(e.exerciseId, done, gyms, w.gymId, of(e.exerciseId)), item = (e: Ex) => routine?.items.find(i => i.exerciseId === e.exerciseId)
@@ -80,16 +82,16 @@ function Live({ id, w }: { id: string, w: Workout }) {
   const cheer = (e: Ex, idx: number[]) => {
     const h = hist(e), found = idx.flatMap(i => setRecords(e.sets[i]!, e.sets.filter((s, k) => s.done && k !== i && !(idx.includes(k) && k > i)), h, p.oneRm)), best = new Map(found.map(r => [r.what, r]))
     if (!best.size) return
-    const lines = [...best.values()].slice(0, 2).map(recordLine), title = nameOf(e.exerciseId, e.name); setParty({ title, lines }); cue('record', title)
+    const u = Ux(e.exerciseId), lines = [...best.values()].slice(0, 2).map(r => recordLine(r, u)), title = nameOf(e.exerciseId, e.name); setParty({ title, lines }); cue('record', title)
   }
-  const spoken = (e: Ex, s?: DoneSet) => { const n = nameOf(e.exerciseId, e.name); return !s ? n : [n, s.sec != null && s.reps == null ? L(`${s.sec} secondes`, `${s.sec} seconds`) : s.reps ? L(`${s.reps} répétitions`, `${s.reps} reps`) : '', s.kg ? U.imperial('kg') ? L(`à ${U.kg.n(s.kg)} livres`, `at ${U.kg.n(s.kg)} pounds`) : L(`à ${U.kg.n(s.kg)} kilos`, `at ${U.kg.n(s.kg)} kilos`) : '', s.failure ? L('jusqu’à l’échec', 'to failure') : ''].filter(Boolean).join(', ') }
-  const shown = (e: Ex, s?: DoneSet) => `${nameOf(e.exerciseId, e.name)}${s ? `, ${setText(s, of(e.exerciseId)?.measure)}` : ''}`
+  const spoken = (e: Ex, s?: DoneSet) => { const n = nameOf(e.exerciseId, e.name), u = Ux(e.exerciseId); return !s ? n : [n, s.sec != null && s.reps == null ? L(`${s.sec} secondes`, `${s.sec} seconds`) : s.reps ? L(`${s.reps} répétitions`, `${s.reps} reps`) : '', s.kg ? u.imperial('kg') ? L(`à ${u.kg.n(s.kg)} livres`, `at ${u.kg.n(s.kg)} pounds`) : L(`à ${u.kg.n(s.kg)} kilos`, `at ${u.kg.n(s.kg)} kilos`) : '', s.failure ? L('jusqu’à l’échec', 'to failure') : ''].filter(Boolean).join(', ') }
+  const shown = (e: Ex, s?: DoneSet) => `${nameOf(e.exerciseId, e.name)}${s ? `, ${setText(s, of(e.exerciseId)?.measure, Ux(e.exerciseId))}` : ''}`
   const show = (k: number) => { if (paged) turn(k); else document.getElementById(`ex-${k}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
   /** After a set: straight on to a drop set or the partner of a superset, or rest. */
   const after = (k: number, i: number) => {
     const l = now().exercises, e = l[k]!, s = e.sets[i]!; claim(id); wakeSound(); cheer(e, [i])
     const rest = (sec: number, up: { e: Ex, s?: DoneSet }) => startRest(sec, shown(up.e, up.s), spoken(up.e, up.s)), next = e.sets[i + 1]
-    if (next?.type === 'drop' && !next.done) { stopRest(); toast(L(`Sans repos : ${setText(next, of(e.exerciseId)?.measure)}`, `No rest: ${setText(next, of(e.exerciseId)?.measure)}`)); return }
+    if (next?.type === 'drop' && !next.done) { stopRest(); const t = setText(next, of(e.exerciseId)?.measure, Ux(e.exerciseId)); toast(L(`Sans repos : ${t}`, `No rest: ${t}`)); return }
     const mates = e.group ? l.map((x, n) => ({ x, n })).filter(({ x }) => x.group === e.group) : [], mate = mates.find(({ x, n }) => n > k && x.sets[i] && !x.sets[i]!.done)
     if (mate) { show(mate.n); return e.groupRestSec ? rest(e.groupRestSec, { e: mate.x, s: mate.x.sets[i]! }) : stopRest() }
     const pause = s.restSec ?? e.restSec ?? 90, first = mates.find(({ x }) => x.sets.some(y => !y.done))
@@ -111,16 +113,16 @@ function Live({ id, w }: { id: string, w: Workout }) {
   const moveTo = (gymId: string) => exs(l => { set({ gymId }); return l.map(e => { const i = item(e); return !i || e.sets.some(s => s.done) ? e : { ...sessionExercise(i, e.name, nextTarget(i, sessionsAt(e.exerciseId, done, gyms, gymId, of(e.exerciseId)), w.light)) } }) })
 
   const card = (e: Ex, k: number) => {
-    const ex = of(e.exerciseId), h = hist(e), last = h.at(-1), i = item(e), next = e.sets.find(s => !s.done && s.type !== 'warmup'), near = next && nearRecord(next, e.sets.filter(s => s.done), h, p.oneRm), pin = gym?.data.exercises?.[e.exerciseId]?.note, left = e.sets.filter(s => !s.done).length
+    const u = Ux(e.exerciseId), ex = of(e.exerciseId), h = hist(e), last = h.at(-1), i = item(e), next = e.sets.find(s => !s.done && s.type !== 'warmup'), near = next && nearRecord(next, e.sets.filter(s => s.done), h, p.oneRm), pin = gym?.data.exercises?.[e.exerciseId]?.note, left = e.sets.filter(s => !s.done).length
     return <section className="card stack" key={k} id={`ex-${k}`} style={{ scrollMarginTop: '.5rem', gap: '.7rem' }}>
       {paged && ex && <button type="button" onClick={() => setInfo(e.exerciseId)} aria-label={L('Voir le mouvement', 'See the movement')}><Figure ex={ex} /></button>}
-      <div className="row">{!paged && <button type="button" onClick={() => setInfo(e.exerciseId)} aria-label={L('Voir le mouvement', 'See the movement')}>{ex ? <Figure ex={ex} still size={56} /> : <Dumbbell />}</button>}<div className="grow"><h2 style={{ fontSize: paged ? '1.3rem' : '1.08rem' }}>{e.group && <span className="tag" style={{ marginRight: '.35rem' }}>{e.group}</span>}{nameOf(e.exerciseId, e.name)}</h2><p className="small soft">{last ? `${L('Dernière fois', 'Last time')} : ${summary(last.sets.filter(s => !last.cycle || s.type === 'work'), ex?.measure)}` : L('Première fois', 'First time')}</p></div><Icon label={L('Options', 'Options')} onClick={() => setMenu(k)}><MoreHorizontal /></Icon></div>
-      {i && <p className="small" style={{ color: 'var(--act)' }}>{reasonText(nextTarget(i, h, w.light).reason)}</p>}
+      <div className="row">{!paged && <button type="button" onClick={() => setInfo(e.exerciseId)} aria-label={L('Voir le mouvement', 'See the movement')}>{ex ? <Figure ex={ex} still size={56} /> : <Dumbbell />}</button>}<div className="grow"><h2 style={{ fontSize: paged ? '1.3rem' : '1.08rem' }}>{e.group && <span className="tag" style={{ marginRight: '.35rem' }}>{e.group}</span>}{nameOf(e.exerciseId, e.name)}</h2><p className="small soft">{last ? `${L('Dernière fois', 'Last time')} : ${summary(last.sets.filter(s => !last.cycle || s.type === 'work'), ex?.measure, u)}` : L('Première fois', 'First time')}</p></div><Icon label={L('Options', 'Options')} onClick={() => setMenu(k)}><MoreHorizontal /></Icon></div>
+      {i && <p className="small" style={{ color: 'var(--act)' }}>{reasonText(nextTarget(i, h, w.light).reason, u)}</p>}
       {(e.tempo || e.repHoldSec) && <p className="row wrap small" style={{ gap: '.4rem' }}>{e.tempo && <span className="tag">Tempo {e.tempo}</span>}{!!e.repHoldSec && <span className="tag">{L(`Tiens ${e.repHoldSec} s à chaque répétition`, `Hold ${e.repHoldSec} s on every rep`)}</span>}</p>}
       {pin && <p className="small row" style={{ gap: '.35rem' }}><Pin size={15} className="soft" />{pin}</p>}{e.note && <p className="small soft">{e.note}</p>}
-      <SetGrid live e={e} ex={ex} step={i ? loadStep(i) : ex?.equipment.includes('barbell') ? stepOf() : grain()} onSets={setsOf(k, e.exerciseId)} onDone={n => after(k, n)} onMini={(n, x) => { wakeSound(); startRest(now().exercises[k]!.sets[n]!.miniRestSec ?? 15, L(`Encore ${x} mini-série${x > 1 ? 's' : ''}`, `${x} more mini-set${x > 1 ? 's' : ''}`)) }} />
-      {near && <p className="small row" style={{ gap: '.35rem', color: near.more <= 0 ? 'var(--ok)' : 'var(--soft)' }}><Trophy size={15} style={{ flex: 'none' }} />{nearText(near)}</p>}
-      <div className="row wrap" style={{ gap: '.2rem .6rem' }}>{left > 1 && <Btn sm k="g" onClick={() => all(k)}><CheckCheck size={17} />{L('Tout cocher', 'Tick all')}</Btn>}{ex?.equipment.some(x => x === 'barbell' || x === 'ezBar' || x === 'trapBar' || x === 'smith') && <Btn sm k="g" onClick={() => setBar(Math.max(0, ...e.sets.filter(s => !s.done).map(s => s.kg ?? 0)) || emptyBar())}>{L('Quels disques ?', 'Which plates?')}</Btn>}</div>
+      <SetGrid live e={e} ex={ex} step={i ? loadStep(i) : inUnitOf(e.exerciseId, () => ex?.equipment.includes('barbell') ? stepOf() : grain())} onSets={setsOf(k, e.exerciseId)} onDone={n => after(k, n)} onMini={(n, x) => { wakeSound(); startRest(now().exercises[k]!.sets[n]!.miniRestSec ?? 15, L(`Encore ${x} mini-série${x > 1 ? 's' : ''}`, `${x} more mini-set${x > 1 ? 's' : ''}`)) }} />
+      {near && <p className="small row" style={{ gap: '.35rem', color: near.more <= 0 ? 'var(--ok)' : 'var(--soft)' }}><Trophy size={15} style={{ flex: 'none' }} />{nearText(near, u)}</p>}
+      <div className="row wrap" style={{ gap: '.2rem .6rem' }}>{left > 1 && <Btn sm k="g" onClick={() => all(k)}><CheckCheck size={17} />{L('Tout cocher', 'Tick all')}</Btn>}{ex?.equipment.some(x => x === 'barbell' || x === 'ezBar' || x === 'trapBar' || x === 'smith') && <Btn sm k="g" onClick={() => setBar({ id: e.exerciseId, kg: Math.max(0, ...e.sets.filter(s => !s.done).map(s => s.kg ?? 0)) || inUnitOf(e.exerciseId, emptyBar) })}>{L('Quels disques ?', 'Which plates?')}</Btn>}</div>
     </section>
   }
   return <Page bare title={<>{w.name}<small className="soft tn" style={{ display: 'block', fontSize: '.9rem', fontWeight: 560 }}>{clock(sec)} · {nDone}/{nAll} {L('séries', 'sets')} · {U.kg.s(volumeOf(w), 0).replace(' ', '\u00a0')}</small></>} parent="/train" right={<><Icon label={L('Réglages de la séance', 'Workout settings')} onClick={() => setOpts(true)}><SlidersHorizontal size={21} /></Icon><Btn k="p" sm onClick={() => void finish()}>{L('Terminer', 'Finish')}</Btn></>}>
@@ -136,7 +138,7 @@ function Live({ id, w }: { id: string, w: Workout }) {
     {pick != null && <PickExercise onClose={() => setPick(null)} onPick={e => { if (pick === 'add') { exs(l => [...l, { ...freshFor(e, w.gymId), name: nameOf(e.id, e.name) }]); turn(count) } else swap(pick, e); setPick(null) }} />}
     {menu != null && w.exercises[menu] && <ExerciseMenu e={w.exercises[menu]!} k={menu} l={w.exercises} title={nameOf(w.exercises[menu]!.exerciseId, w.exercises[menu]!.name)} backup={(b => b && of(b) ? { name: nameOf(b), go: () => swap(menu, of(b)!) } : undefined)(item(w.exercises[menu]!)?.backupId)} gymId={w.gymId} change={c => one(menu, c)} exs={exs} onAll={() => all(menu)} onReplace={() => setPick(menu)} onMoved={turn} onClose={() => setMenu(null)} />}
     {info && of(info) && <Sheet title={nameOf(info)} onClose={() => setInfo(null)}><ExerciseInfo id={info} /><RepRecords id={info} sheet /><Btn onClick={() => { setInfo(null); go(`/exercise/${info}`) }}>{L('Historique et records', 'History and records')}</Btn></Sheet>}
-    {bar != null && <Plates kg={bar} onClose={() => setBar(null)} />}
+    {bar && <Plates {...bar} onClose={() => setBar(null)} />}
   </Page>
 }
 function ExerciseMenu({ e, k, l, title, backup, gymId, change, exs, onAll, onReplace, onMoved, onClose }: { e: Ex, k: number, l: Ex[], title: string, backup?: { name: string, go: () => void }, gymId?: string, change: (c: Partial<Ex>) => void, exs: (f: (l: Ex[]) => Ex[]) => void, onAll: () => void, onReplace: () => void, onMoved: (k: number) => void, onClose: () => void }) {
@@ -146,6 +148,7 @@ function ExerciseMenu({ e, k, l, title, backup, gymId, change, exs, onAll, onRep
     {k > 0 && <Item icon={<Link2 size={20} />} title={e.group ? L('Séparer du superset', 'Take out of the superset') : L('Enchaîner avec le précédent', 'Superset with the one above')} onClick={then(() => exs(a => { const x = a[k]!; if (x.group) { const { group: _, ...y } = x; a[k] = y } else { const g = a[k - 1]!.group ?? [...LETTERS].find(c => !a.some(z => z.group === c)) ?? 'A'; a[k - 1] = { ...a[k - 1]!, group: g }; a[k] = { ...x, group: g } } return a }))} />}
     <Item icon={<Trash2 size={20} color="var(--bad)" />} title={L('Retirer', 'Remove')} onClick={then(() => exs(a => a.filter((_, x) => x !== k)))} /></div>
     <Group label={L('Repos', 'Rest')}><Stepper label={L('Repos', 'Rest')} value={e.restSec ?? 90} step={15} max={900} unit="s" onValue={v => change({ restSec: v })} /></Group>
+    {(!ex || ex.measure === 'weightReps' || ex.measure === 'reps') && <UnitChoice id={e.exerciseId} onChange={() => change({ sets: e.sets.map(s => s.done || !s.kg ? s : { ...s, kg: loadNear(s.kg, { exerciseId: e.exerciseId }) }) })} />}
     {e.group && <Group label={L('Repos court avant l’exercice suivant du superset', 'Short rest before the next one in the superset')}><Stepper label={L('Repos court', 'Short rest')} value={e.groupRestSec ?? 0} step={5} max={300} unit="s" onValue={v => change({ groupRestSec: v || undefined })} /></Group>}
     <Field label={L('Note', 'Note')}><Input value={e.note ?? ''} onChange={x => change({ note: x.target.value || undefined })} /></Field>
     <div className="row" style={{ alignItems: 'start' }}><div className="grow"><Field label="Tempo"><Input value={e.tempo ?? ''} placeholder="3-1-1-0" maxLength={20} onChange={x => change({ tempo: x.target.value || undefined })} /></Field></div><div className="grow"><Field label={L('Tenue par rep (s)', 'Hold per rep (s)')}><Input inputMode="numeric" value={e.repHoldSec ?? ''} onChange={x => change({ repHoldSec: Math.min(120, +x.target.value.replace(/\D/g, '')) || undefined })} /></Field></div></div>

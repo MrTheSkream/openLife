@@ -52,7 +52,7 @@ describe('where people count in pounds', () => {
 })
 test('without a word from the app, targets stay in the kilos of the routine', () => { expect(stepOf()).toBe(2.5); expect(stepOf(kg(5))).toBe(kg(5)); expect(warmups(100).map(s => s.kg)).toEqual([40, 60, 80]); expect(reasonText({ code: 'addLoad', kg: 2.5 }, 'fr')).toBe('Réussi la dernière fois : +2,5 kg') })
 test('what the AI coach proposes can be put on a bar in pounds', () => {
-  const p = (units: 'metric' | 'imperial') => checkProposals([{ type: 'routine', why: '', routineId: null, name: 'A', notes: null, items: [{ exerciseId: 'squat', sets: 3, reps: 5, repsMax: null, seconds: null, kg: 61, restSec: 90, group: null, rule: 'linear', stepKg: 2.5, note: null }] }], { exercise: () => true, routines: [], profile: profile.parse({ units }), kg: 80, year: 2026 }).good[0] as { items: { kg: number, stepKg: number }[] }
+  const p = (units: 'metric' | 'imperial') => checkProposals([{ type: 'routine', why: '', routineId: null, name: 'A', notes: null, items: [{ exerciseId: 'squat', sets: 3, reps: 5, repsMax: null, seconds: null, kg: 61, restSec: 90, group: null, rule: 'linear', stepKg: 2.5, note: null, pyramid: null }] }], { exercise: () => true, routines: [], profile: profile.parse({ units }), kg: 80, year: 2026 }).good[0] as { items: { kg: number, stepKg: number }[] }
   expect(p('metric').items[0]).toMatchObject({ kg: 61, stepKg: 2.5 }); expect(lb(p('imperial').items[0]!.kg)).toBe(135); expect(lb(p('imperial').items[0]!.stepKg)).toBe(5)
 })
 test('the day copied as text follows the units and the language', () => {

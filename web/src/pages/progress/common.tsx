@@ -4,13 +4,13 @@ import type { Log, TrophyId, What } from '@openlife/shared/motivation.ts'
 import type { BigLift, RecordHit } from '@openlife/shared/progress.ts'
 import { useBody, useExercises, useSource, useWorkouts } from '../../lib/derive.ts'
 import { L, clock, fmt, getLang, hm } from '../../lib/i18n.ts'
-import { U } from '../../lib/units.ts'
+import { U, Ux, type Show } from '../../lib/units.ts'
 import { useList } from '../../lib/store.ts'
 
 /** One place writes loads and distances, so another unit only has to be added here. */
-export const kgText = (kg: number, d = 1) => `${U.kg.s(kg, d)}`
+export const kgText = (kg: number, d = 1, u: Show = U) => `${u.kg.s(kg, d)}`
 export const kmText = (m: number) => `${U.km.s(m, m < 10000 ? 2 : 1)}`
-export const tonnes = (kg: number) => kg >= 10000 ? U.heavy(kg) : U.kg.s(kg, 0)
+export const tonnes = (kg: number, u: Show = U) => kg >= 10000 ? u.heavy(kg) : u.kg.s(kg, 0)
 export const paceText = (secPerKm: number) => `${clock(U.pace(secPerKm))} /${U.km.u()}`
 export const minText = (min: number) => min < 60 ? `${Math.round(min)} min` : hm(min)
 
@@ -26,7 +26,8 @@ export const activityName = (type: string) => { const a = ACTIVITIES[type] ?? AC
 export const effortName = (e: Done['effort']) => ({ easy: L('Tranquille', 'Easy'), medium: L('Moyen', 'Medium'), hard: L('Intense', 'Hard') })[e]
 export const liftName = (k: BigLift) => ({ squat: L('Squat', 'Squat'), bench: L('Développé couché', 'Bench press'), deadlift: L('Soulevé de terre', 'Deadlift') })[k]
 export const levelName = (n: number) => [L('Premiers pas', 'First steps'), L('Débutant', 'Beginner'), L('Intermédiaire', 'Intermediate'), L('Confirmé', 'Skilled'), L('Avancé', 'Advanced'), L('Élite', 'Elite')][n]!
-export const recordValue = (r: Pick<RecordHit, 'what' | 'value'>) => ({ kg: kgText(r.value, 2), reps: `${r.value} reps`, sec: clock(r.value), distanceM: kmText(r.value), e1rm: `${kgText(r.value)} ${L('de 1RM estimé', 'estimated 1RM')}` })[r.what]
+/** In the unit of the exercise it was set on. */
+export const recordValue = (r: Pick<RecordHit, 'what' | 'value' | 'exerciseId'>) => ({ kg: kgText(r.value, 2, Ux(r.exerciseId)), reps: `${r.value} reps`, sec: clock(r.value), distanceM: kmText(r.value), e1rm: `${kgText(r.value, 1, Ux(r.exerciseId))} ${L('de 1RM estimé', 'estimated 1RM')}` })[r.what]
 export const whatName = (w: What) => ({ workouts: L('Séances', 'Workouts'), volume: L('Poids soulevé', 'Weight lifted'), sportMin: L('Temps de sport hors salle', 'Sport outside the gym'), steps: L('Pas', 'Steps'), nights: L('Nuits à l’objectif', 'Nights at goal'), foodDays: L('Jours de repas notés', 'Days of food logged') })[w]
 export const whatValue = (w: What, v: number) => w === 'volume' ? tonnes(v) : w === 'sportMin' ? minText(v) : fmt(v)
 export function trophyText(id: TrophyId, n: number): string {

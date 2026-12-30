@@ -11,9 +11,9 @@ import { Phone, onPhone, type Glance } from './phone.ts'
 import { go } from './router.ts'
 import { get, list, put, useList, useRec } from './store.ts'
 import { addRest, startRest, stopRest, useRest } from './timer.ts'
-import { U } from './units.ts'
+import { U, Ux } from './units.ts'
 
-const setText = (s: DoneSet) => [s.distanceM ? U.km.s(s.distanceM, 2) : '', s.sec != null ? (s.sec >= 120 ? clock(s.sec) : `${s.sec} s`) : '', s.reps != null ? (s.kg ? `${s.reps} × ${U.kg.s(s.kg, 2)}` : `${s.reps} ${L('reps', 'reps')}`) : s.kg ? U.kg.s(s.kg, 2) : ''].filter(Boolean).join(' · ')
+const setText = (s: DoneSet, e: { exerciseId: string }) => { const u = Ux(e.exerciseId); return [s.distanceM ? U.km.s(s.distanceM, 2) : '', s.sec != null ? (s.sec >= 120 ? clock(s.sec) : `${s.sec} s`) : '', s.reps != null ? (s.kg ? `${s.reps} × ${u.kg.s(s.kg, 2)}` : `${s.reps} ${L('reps', 'reps')}`) : s.kg ? u.kg.s(s.kg, 2) : ''].filter(Boolean).join(' · ') }
 /** Ticks what was done on the lock screen or on the watch, in the order it happened. Each event is applied once, then forgotten by the phone. */
 async function drain(nameOf: (id: string, saved?: string) => string) {
   const r = await onPhone(() => Phone.events()); if (!r?.events.length) return
@@ -31,7 +31,7 @@ async function drain(nameOf: (id: string, saved?: string) => string) {
 }
 /** Watches the running workout and the rest timer, and keeps the notification and the watch in step with them. */
 function LiveBridge() {
-  const rec = useList('workout').find(w => w.data.active), rest = useRest(), { nameOf } = useExercises(), name = useRef(nameOf); name.current = nameOf
+  const rec = useList('workout').find(w => w.data.active), rest = useRest(), prefs = useList('exercisePref'), { nameOf } = useExercises(), name = useRef(nameOf); name.current = nameOf
   useEffect(() => {
     let off: (() => void)[] = []; const run = () => void drain(name.current), route = () => void onPhone(() => Phone.takeRoute()).then(r => { if (r?.route) go(r.route) })
     run(); route(); void Phone.addListener('live', run).then(h => off.push(() => void h.remove())); void Phone.addListener('route', route).then(h => off.push(() => void h.remove()))
@@ -47,7 +47,7 @@ function LiveBridge() {
       const r = await onPhone(() => Phone.live({ state: JSON.stringify(state) })); if (r?.shown) localStorage.setItem('ol.live', '1'); else localStorage.removeItem('ol.live')
     })(), 150)
     return () => clearTimeout(t)
-  }, [rec, rest])
+  }, [rec, rest, prefs])
   return null
 }
 /** The home screen widget shows the same numbers as the day page. */

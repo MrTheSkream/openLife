@@ -9,6 +9,7 @@ import { moduleOn, useProfile, useToday } from './lib/derive.ts'
 import { keepConnected, pullHealth } from './lib/health.ts'
 import { L, clock } from './lib/i18n.ts'
 import { PhoneBridge } from './lib/live.tsx'
+import { ownUnit, realLoad } from './lib/loads.ts'
 import { applyLook } from './lib/look.ts'
 import { native } from './lib/native.ts'
 import { planReminders } from './lib/reminders.ts'
@@ -51,7 +52,7 @@ function Screen() {
 const GROUP: Record<string, string> = { ...PROGRESS_GROUP, '': '/', day: '/', food: '/food', add: '/food', recipes: '/food', recipe: '/food', 'plan-food': '/food', shopping: '/food', 'food-month': '/food', 'meal-plan': '/food', nutrients: '/food', supplements: '/food', fasting: '/food', train: '/train', coach: '/train', routine: '/train', plan: '/train', starters: '/train', calendar: '/train', build: '/train', workout: '/train', history: '/train', exercises: '/train', exercise: '/train', ladders: '/train', gyms: '/train', health: '/health', sleep: '/health', steps: '/health', heart: '/health', weight: '/health', report: '/health' }
 function Shell() {
   // Every target then falls on plates that exist: 2.5 kg, or 5 lb.
-  countIn(units().kg)
+  countIn(units().kg, { unitOf: ownUnit, loadOf: realLoad })
   const r = useRoute(), a = r.parts[0] ?? '', p = useProfile(), run = useList('workout').some(w => w.data.active), rest = useRest(), { ask } = useUi(), cur = GROUP[a], [, t] = useState(0)
   useEffect(() => { if (!rest) return; const i = setInterval(() => t(x => x + 1), 500); return () => clearInterval(i) }, [rest])
   useEffect(() => {

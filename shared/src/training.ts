@@ -58,8 +58,15 @@ export type Next = { sets: TargetSet[], reason: Reason, cycle?: Cycle }
  * Which loads exist where the person trains. The app says so once (kg or lb) and every target then falls on real
  * plates; the server never does, so what it answers stays in the kilos of the routine.
  */
-let bar: 'kg' | 'lb' | null = null
-export const countIn = (unit: 'kg' | 'lb' | null) => { bar = unit }
+let bar: 'kg' | 'lb' | null = null, ownUnit: (exerciseId: string) => 'kg' | 'lb' | undefined = () => undefined, real: (exerciseId: string, kg: number) => number | undefined = () => undefined
+/** `unitOf` gives the unit of an exercise that has its own, `loadOf` the nearest load that exists for it, when that is known. */
+export const countIn = (unit: 'kg' | 'lb' | null, o: { unitOf?: typeof ownUnit, loadOf?: typeof real } = {}) => { bar = unit; ownUnit = o.unitOf ?? (() => undefined); real = o.loadOf ?? (() => undefined) }
+/** Works something out in the unit of one exercise. */
+export function inUnitOf<T>(exerciseId: string | undefined, f: () => T): T {
+  const was = bar
+  if (bar && exerciseId) bar = ownUnit(exerciseId) ?? bar
+  try { return f() } finally { bar = was }
+}
 /** The jump of a progression, on plates that exist. */
 export const stepOf = (kg = 2.5) => bar ? jumpIn(bar, kg) : kg
 /** Smallest change worth making to a load: 0.5 kg, or 1 lb. */
@@ -70,13 +77,18 @@ const fine = (n: number) => { const f = bar === 'lb' ? 1e4 : 100; return Math.ro
 /** Adds a jump to a load. One already on small plates keeps them: 187.5 lb and 5 lb make 192.5, not 190. */
 const addTo = (kg: number, by: number, step: number) => { const n = bar === 'lb' ? kg / LB * 2 : kg * 4; return Math.abs(n - Math.round(n)) < 0.01 ? fine(kg + by) : roundTo(kg + by, step) }
 const roundTo = (v: number, step: number) => step > 0 ? fine(Math.round(v / step) * step) : v
-/** Sets the progression judges. Warm-ups, back-off and drop sets follow them. */
-const judged = (s: { type?: string }) => s.type === 'work' || s.type === 'cluster'
-export const loadStep = (item?: Pick<RoutineItem, 'progression'>) => { const s = item?.progression?.stepKg; return Math.min(s ? stepOf(s) : grain(), stepOf()) }
-/** Fills the loads given in %: a back-off set from the heaviest work set, a drop set from the set just before. */
-export function linkLoads<T extends TargetSet | DoneSet>(sets: T[], step = 0.5): T[] {
+/** A load written in the other unit goes to a whole number of this one: 60 kg is 132 lb, not 132.28. */
+const settle = (kg: number) => { if (!bar) return kg; const n = bar === 'lb' ? kg / LB * 4 : kg * 100; return Math.abs(n - Math.round(n)) < 0.01 ? kg : roundTo(kg, grain()) }
+/** Sets the progression judges. Warm-ups, back-off sets, drop sets and the steps of a pyramid follow them. */
+export const judged = (s: { type?: string, ramp?: boolean | undefined }) => (s.type === 'work' || s.type === 'cluster') && !s.ramp
+export const loadStep = (item?: Partial<Pick<RoutineItem, 'progression' | 'exerciseId'>>) => inUnitOf(item?.exerciseId, () => { const s = item?.progression?.stepKg; return Math.min(s ? stepOf(s) : grain(), stepOf()) })
+/** The nearest load that exists for this exercise; a multiple of the step when nothing is known about it. */
+export const loadNear = (kg: number, item: Partial<Pick<RoutineItem, 'progression' | 'exerciseId'>>, step = loadStep(item)) => inUnitOf(item.exerciseId, () => (item.exerciseId ? real(item.exerciseId, kg) : undefined) ?? roundTo(kg, step))
+/** Fills the loads given in %: a back-off set from the heaviest work set, a drop set from the set just before, the steps of a pyramid from its top. */
+export function linkLoads<T extends TargetSet | DoneSet>(sets: T[], step = 0.5, near: (kg: number) => number = kg => roundTo(kg, step)): T[] {
   const top = Math.max(0, ...sets.filter(judged).map(s => s.kg ?? 0)), out: T[] = []
   for (const s of sets) {
+    if (s.ramp) { const kg = !top || ('done' in s && s.done) ? 0 : s.pct ? top * s.pct / 100 : s.underKg != null ? top - s.underKg : 0; out.push(kg > 0 ? { ...s, kg: fine(Math.min(top, near(kg))) } : s); continue }
     const from = s.type === 'backoff' ? top : s.type === 'drop' ? out.at(-1)?.kg ?? 0 : 0
     out.push(s.pct && from > 0 && !('done' in s && s.done) ? { ...s, kg: roundTo(from * s.pct / 100, step) } : s)
   }
@@ -111,13 +123,13 @@ export function cycleWeeks(item: RoutineItem): Step[] {
  * 5/3/1 and accumulation then intensification. The week and the training max are read from the last session that had
  * one, so deleting or adding a session moves the cycle with it.
  */
-function cycleTarget(item: RoutineItem, history: Session[], light: boolean): Next {
+function cycleTarget(item: RoutineItem, history: Session[], light: boolean, near: (kg: number) => number): Next {
   const p = item.progression!, rule = p.rule as Cycle['rule'], weeks = cycleWeeks(item), step = stepOf(p.stepKg), unit = loadStep(item), cut = p.deloadPct ?? 10
   const round = (kg: number) => roundTo(kg, unit), alone = (h: Session) => h.sets.filter(counts).filter(judged).filter(s => !s.assisted)
   const build = (tm: number, week: number, reason: Reason): Next => {
     const w = light ? cycleWeeks({ ...item, progression: { ...p, lightWeek: true } }).at(-1)! : weeks[week - 1]!, main: TargetSet[] = w.sets.map(s => ({ type: 'work', reps: s.reps, kg: round(tm * s.pct / 100), ...(s.limit ? { failure: true } : {}) }))
     const i = item.sets.findIndex(judged), before = item.sets.slice(0, Math.max(0, i)), after = item.sets.slice(Math.max(0, i)).filter(s => !judged(s)), rest = item.sets[i]?.restSec
-    const sets = linkLoads([...before, ...main.map(s => rest != null ? { ...s, restSec: rest } : s), ...after], unit)
+    const sets = linkLoads([...before, ...main.map(s => rest != null ? { ...s, restSec: rest } : s), ...after], unit, near)
     return { sets, reason: light ? { code: 'plannedDeload' } : { ...reason, week, of: weeks.length, phase: w.phase }, ...(light ? {} : { cycle: { rule, week, tmKg: tm, ...(p.tmKg ? { fromKg: p.tmKg } : {}) } }) }
   }
   const at = history.findLast(h => h.cycle?.rule === rule && h.cycle.week <= weeks.length), c = at?.cycle
@@ -140,15 +152,23 @@ function cycleTarget(item: RoutineItem, history: Session[], light: boolean): Nex
  * The next target and why. Missed reps never add load, and only sets of the kind the routine asks for
  * are compared: assisted sets are never mixed with unassisted ones. Lighter sessions are read past.
  */
-export function nextTarget(item: RoutineItem, past: Session[], deload = false): Next {
+export function nextTarget(item: RoutineItem, past: Session[], deload = false, near?: (kg: number) => number): Next { return inUnitOf(item.exerciseId, () => targetNow(item, past, deload, near ?? (kg => loadNear(kg, item)))) }
+function targetNow(item: RoutineItem, past: Session[], deload: boolean, near: (kg: number) => number): Next {
   const rule = item.progression?.rule ?? 'none', all = past.filter(h => !h.light)
-  if (rule === '531' || rule === 'block') return cycleTarget(item, all, deload)
-  const n = plainTarget(item, all, deload)
-  return { ...n, sets: limits(item, linkLoads(n.sets, loadStep(item))).map(s => s.parts && s.reps != null && s.parts.reduce((a, b) => a + b, 0) !== s.reps ? { ...s, parts: spread(s.parts, s.reps) } : s) }
+  if (rule === '531' || rule === 'block') return cycleTarget(item, all, deload, near)
+  const n = plainTarget(item, all, deload), grown = Math.max(0, ...n.sets.filter(judged).map(s => s.reps ?? 0)) - Math.max(0, ...item.sets.filter(judged).map(s => s.reps ?? 0))
+  // Without a load, a pyramid grows by its reps: the steps gain as many as the top.
+  const sets = n.sets.map(s => judged(s) && s.kg ? { ...s, kg: settle(s.kg) } : s.ramp && s.reps && grown > 0 && !n.sets.some(x => x.kg) ? { ...s, reps: s.reps + grown } : s)
+  return { ...n, sets: limits(item, linkLoads(sets, loadStep(item), near)).map(s => s.parts && s.reps != null && s.parts.reduce((a, b) => a + b, 0) !== s.reps ? { ...s, parts: spread(s.parts, s.reps) } : s) }
 }
 function plainTarget(item: RoutineItem, all: Session[], deload: boolean): Next {
   const pr = item.progression, rule = pr?.rule ?? 'none', planned = item.sets.filter(judged), kinds = new Set(planned.map(s => !!s.assisted))
-  const work = (h: Session) => h.sets.filter(counts).filter(judged).filter(s => kinds.has(!!s.assisted))
+  const work = (h: Session) => {
+    const l = h.sets.filter(counts).filter(judged).filter(s => kinds.has(!!s.assisted))
+    // A session from before the pyramid, or logged without its steps: its heaviest sets are the ones to compare.
+    if (l.length <= planned.length || !item.sets.some(s => s.ramp) || h.sets.some(s => s.ramp)) return l
+    const best = new Set([...l].sort((a, b) => loadOf(b) - loadOf(a)).slice(0, planned.length)); return l.filter(s => best.has(s))
+  }
   const history = planned.length ? all.filter(h => work(h).length) : all, last = history.at(-1)
   /** The set done for each planned one: same place among sets of the same kind. */
   const pair = (h: Session): (DoneSet | undefined)[] => { const n = { a: 0, u: 0 }; return planned.map(s => work(h).filter(d => !!d.assisted === !!s.assisted)[s.assisted ? n.a++ : n.u++]) }
@@ -156,7 +176,7 @@ function plainTarget(item: RoutineItem, all: Session[], deload: boolean): Next {
   if (!last) return { sets: item.sets.map(s => ({ ...s })), reason: { code: all.length ? helped ? 'firstHelp' : 'firstAlone' : 'first' } }
   const done = pair(last), now = work(last), base: TargetSet[] = item.sets.map(s => {
     const k = planned.indexOf(s), of = now.filter(d => !!d.assisted === !!s.assisted)
-    const prev = k >= 0 ? done[k] ?? of.at(-1) : s.pct ? undefined : last.sets.filter(d => d.type === s.type && !!d.assisted === !!s.assisted)[item.sets.filter(x => x.type === s.type).indexOf(s)]
+    const prev = k >= 0 ? done[k] ?? of.at(-1) : s.pct || s.underKg != null ? undefined : last.sets.filter(d => d.type === s.type && !!d.assisted === !!s.assisted)[item.sets.filter(x => x.type === s.type).indexOf(s)]
     return { ...s, ...(prev?.kg != null ? { kg: prev.kg } : {}), ...(prev?.band && s.band ? { band: prev.band } : {}) }
   })
   const each = (l: TargetSet[], f: (s: TargetSet) => TargetSet) => l.map(s => judged(s) ? f(s) : s), kgTo = (l: TargetSet[], f: (kg: number, help: boolean) => number) => each(l, s => s.kg != null ? { ...s, kg: Math.max(0, roundTo(f(s.kg, !!s.assisted), unit)) } : s), kgBy = (l: TargetSet[], f: (help: boolean) => number) => each(l, s => s.kg != null ? { ...s, kg: Math.max(0, addTo(s.kg, f(!!s.assisted), unit)) } : s)
@@ -199,9 +219,9 @@ function plainTarget(item: RoutineItem, all: Session[], deload: boolean): Next {
     const goal = Math.min(hi, Math.max(lo, least + 1)), sets = each(base, s => s.reps != null ? { ...s, reps: goal } : s)
     return { sets, reason: least < lo ? { code: 'repeat' } : done.every(d => d?.reps === least) ? { code: 'steadyUp', n: least, reps: goal } : { code: 'steadyHold', n: least, reps: goal } }
   }
-  const goal = rule === 'linear' ? 'reps' : 'repsMax', extra = rule === 'triple' ? Math.max(0, now.length - planned.length) : 0, wide = extra ? [...base, ...Array.from({ length: extra }, () => ({ ...base.findLast(judged)! }))] : base
+  const goal = rule === 'linear' ? 'reps' : 'repsMax', extra = rule === 'triple' ? Math.max(0, now.length - planned.length) : 0, more = (l: TargetSet[], n: number) => { const k = l.findLastIndex(judged); return [...l.slice(0, k + 1), ...Array.from({ length: n }, () => ({ ...l[k]! })), ...l.slice(k + 1)] }, wide = extra ? more(base, extra) : base
   if (met(last, goal) && (!extra || now.slice(planned.length).every(d => (d.reps ?? 0) >= (planned.at(-1)!.repsMax ?? planned.at(-1)!.reps ?? 0)))) {
-    if (rule === 'triple' && now.length < (pr?.maxSets ?? planned.length + 2)) return { sets: [...wide, { ...base.findLast(judged)! }], reason: { code: 'addSet', n: now.length + 1 } }
+    if (rule === 'triple' && now.length < (pr?.maxSets ?? planned.length + 2)) return { sets: more(wide, 1), reason: { code: 'addSet', n: now.length + 1 } }
     return harder(base, step)
   }
   if (stalled(h => work(h).reduce((a, s) => a + (s.reps ?? 0), 0), goal)) return down()

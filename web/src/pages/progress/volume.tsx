@@ -3,6 +3,7 @@ import { weeklyLoad, type WeekLoad } from '@openlife/shared/progress.ts'
 import { MUSCLES, type Muscle } from '@openlife/shared/schema.ts'
 import { useExercises, useProfile, useToday, useWorkouts } from '../../lib/derive.ts'
 import { L, dayName, fmt, shortDay } from '../../lib/i18n.ts'
+import { Ux } from '../../lib/units.ts'
 import { Empty, Item, Page, Seg } from '../../ui/kit.tsx'
 import { muscleName } from '../train.tsx'
 import { Columns } from './charts.tsx'
@@ -13,7 +14,7 @@ export function VolumePage() {
   const done = useWorkouts(), today = useToday(), p = useProfile(), { of, nameOf } = useExercises(), [span, setSpan] = useState<'12' | '26' | '52'>('12'), [show, setShow] = useState<'sets' | 'volume' | 'rir' | 'min'>('sets'), [only, setOnly] = useState('')
   const used = useMemo(() => { const c = new Map<string, number>(); for (const w of done) for (const e of w.exercises) c.set(e.exerciseId, (c.get(e.exerciseId) ?? 0) + 1); return [...c].sort((a, b) => b[1] - a[1]).slice(0, 40).map(([id]) => id) }, [done])
   const l = useMemo(() => weeklyLoad(done, today, +span, p.weekStart, !only ? undefined : only.startsWith('m:') ? id => { const e = of(id), m = only.slice(2) as Muscle; return e?.primary.includes(m) ? 1 : e?.secondary.includes(m) ? 0.5 : 0 } : id => id === only ? 1 : 0), [done, today, span, only, of, p.weekStart])
-  const value = (x: WeekLoad) => show === 'rir' ? x.rir : x[show], text = (v: number) => show === 'volume' ? tonnes(v) : show === 'min' ? minText(v) : show === 'rir' ? `${fmt(v, 1)} RIR` : `${fmt(v, 1)} ${L('séries', 'sets')}`, rirSets = l.reduce((a, x) => a + x.rirSets, 0), sets = l.reduce((a, x) => a + x.sets, 0)
+  const value = (x: WeekLoad) => show === 'rir' ? x.rir : x[show], text = (v: number) => show === 'volume' ? tonnes(v, Ux(only.startsWith('m:') ? undefined : only)) : show === 'min' ? minText(v) : show === 'rir' ? `${fmt(v, 1)} RIR` : `${fmt(v, 1)} ${L('séries', 'sets')}`, rirSets = l.reduce((a, x) => a + x.rirSets, 0), sets = l.reduce((a, x) => a + x.sets, 0)
   // The running week is not finished: it never enters a comparison.
   const past = l.slice(0, -1), now = avg(past.slice(-4).map(x => value(x) ?? 0)), was = avg(past.slice(-8, -4).map(x => value(x) ?? 0))
   return <Page title={L('Volume et effort', 'Volume and effort')} parent="/stats"><select className="in" value={only} aria-label={L('Muscle ou exercice', 'Muscle or exercise')} onChange={e => setOnly(e.target.value)}><option value="">{L('Tout l’entraînement', 'All training')}</option><optgroup label={L('Muscles', 'Muscles')}>{MUSCLES.filter(m => m !== 'cardio').map(m => <option key={m} value={`m:${m}`}>{muscleName(m)}</option>)}</optgroup><optgroup label={L('Exercices', 'Exercises')}>{used.map(id => <option key={id} value={id}>{nameOf(id)}</option>)}</optgroup></select>

@@ -104,7 +104,10 @@ export const exercise = z.object({
 export type Exercise = z.infer<typeof exercise>
 
 /** What a person adds to any exercise, built in or their own; the id is the exercise's. */
-export const exercisePref = z.object({ favorite: z.boolean().optional(), mediaId: id.optional(), mediaType: text(40).optional(), note: text(3000).optional() })
+export const exercisePref = z.object({ favorite: z.boolean().optional(), mediaId: id.optional(), mediaType: text(40).optional(), note: text(3000).optional(),
+  /** This exercise counts in kilos or in pounds, whatever the person's own unit: a machine marked in pounds in a gym in kilos. */ unit: z.enum(['kg', 'lb']).optional(),
+  /** Gap between two loads of this machine, when its stack is known. */ stackKg: num(0.05, 100).optional(),
+  /** Exercises merged into this one. A phone that was offline can still send workouts under the old id. */ merged: z.array(id).max(100).optional() })
 export type ExercisePref = z.infer<typeof exercisePref>
 
 export const SET_TYPES = ['work', 'warmup', 'drop', 'restpause', 'backoff', 'cluster'] as const
@@ -115,7 +118,9 @@ export const band = z.object({ name: text(60).min(1), color: z.enum(TAGS), kg: n
 export type Band = z.infer<typeof band>
 const setExtras = {
   color: z.enum(TAGS).optional().describe('Colour tag'), failure: z.boolean().optional().describe('Taken to the limit'),
-  pct: num(1, 150).optional().describe('Load in %: of the heaviest work set for a backoff set, of the set before for a drop set'),
+  pct: num(1, 150).optional().describe('Load in %: of the heaviest work set for a backoff set or a pyramid step, of the set before for a drop set'),
+  ramp: z.boolean().optional().describe('A lighter step of a pyramid, on a work set. Its load follows the heaviest work set through pct or underKg, and progression only judges the heaviest'),
+  underKg: num(0, 1000).optional().describe('Pyramid step: kg below the heaviest work set'),
   restSec: num(0, 3600).optional().describe('Rest after this very set'),
   parts: z.array(num(0, 100)).max(30).optional().describe('Cluster: reps of each mini-set, reps is their sum'), miniRestSec: num(0, 300).optional().describe('Cluster: pause between mini-sets'),
   /** A copy of the band, so that history stays true when the band is changed or deleted. */
@@ -296,7 +301,7 @@ export const profile = z.object({
   coach: z.object({ share: z.partialRecord(z.enum(['training', 'food', 'body', 'health', 'notes']), z.boolean()).optional(), weekly: z.boolean().optional(), about: text(1500).optional() }).optional(),
   training: z.object({
     view: z.enum(['list', 'page']).optional(), sound: z.boolean().optional(), voice: z.enum(['off', 'calm', 'coach', 'short']).optional(), prepSec: num(0, 60).optional(),
-    mute: z.array(text(20)).max(20).optional(), stillMin: num(0, 600).optional(), autoEndMin: num(0, 1440).optional(),
+    mute: z.array(text(20)).max(20).optional(), stillMin: num(0, 600).optional(), autoEndMin: num(0, 1440).optional(), flash: z.boolean().optional(),
   }).optional(),
 })
 export type Profile = z.infer<typeof profile>

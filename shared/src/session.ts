@@ -1,6 +1,6 @@
 import { addDays, startOfWeek } from './dates.ts'
 import type { DoneSet, Exercise, Gym, Plan, Routine, RoutineItem, TargetSet, Workout } from './schema.ts'
-import { bestOf, byDate, counts, isDeloadWeek, loadOf, nextTarget, oneRm, plannedFor, sessionsOf, type Best, type Formula, type Next, type Session } from './training.ts'
+import { bestOf, byDate, counts, isDeloadWeek, judged, linkLoads, loadNear, loadOf, loadStep, nextTarget, oneRm, plannedFor, sessionsOf, type Best, type Formula, type Next, type Session } from './training.ts'
 
 /** Drops empty keys, so records stay small and comparable. */
 export const tidy = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T
@@ -90,7 +90,7 @@ export function routineChanges(r: Routine, w: Workout): Change[] {
     if (!cycled && done.length !== plan.length && !(rule === 'triple' && done.length > plan.length)) out.push({ kind: 'sets', exerciseId: was, was: plan.length, now: done.length })
     if (e.restSec != null && e.restSec !== i.restSec) out.push({ kind: 'rest', exerciseId: was, was: i.restSec, now: e.restSec })
     if (rule === 'none' && was === e.exerciseId) {
-      const a = plan.find(s => s.type === 'work'), b = done.find(s => s.type === 'work')
+      const a = plan.find(s => s.type === 'work' && !s.ramp), b = done.find(s => s.type === 'work' && !s.ramp)
       if (a?.reps != null && b?.reps != null && (b.reps < a.reps || b.reps > (a.repsMax ?? a.reps))) out.push({ kind: 'reps', exerciseId: was, was: a.reps, now: b.reps })
       if (a?.kg != null && b?.kg != null && a.kg !== b.kg) out.push({ kind: 'load', exerciseId: was, was: a.kg, now: b.kg })
     }
@@ -105,13 +105,13 @@ export function keepChanges(r: Routine, w: Workout, keep: Change[]): Routine {
   for (const c of keep) {
     if (c.kind === 'sets') {
       const i = of(c.exerciseId); if (!i) continue
-      const extra = c.now - c.was, last = i.sets.findLast(s => s.type !== 'warmup') ?? i.sets.at(-1)!
+      const extra = c.now - c.was, last = i.sets.findLast(judged) ?? i.sets.findLast(s => s.type !== 'warmup') ?? i.sets.at(-1)!
       if (extra > 0) i.sets = [...i.sets, ...Array.from({ length: extra }, () => ({ ...last }))]
       else { let drop = -extra; i.sets = [...i.sets].reverse().filter(s => s.type === 'warmup' || drop-- <= 0).reverse(); if (!i.sets.length) i.sets = [last] }
     }
     if (c.kind === 'rest') { const i = of(c.exerciseId); if (i) i.restSec = c.now }
-    if (c.kind === 'reps') { const i = of(c.exerciseId); if (i) i.sets = i.sets.map(s => s.type === 'work' ? { ...s, reps: c.now, ...(s.repsMax ? { repsMax: Math.max(s.repsMax, c.now) } : {}) } : s) }
-    if (c.kind === 'load') { const i = of(c.exerciseId); if (i) i.sets = i.sets.map(s => s.type === 'work' ? { ...s, kg: c.now } : s) }
+    if (c.kind === 'reps') { const i = of(c.exerciseId); if (i) i.sets = i.sets.map(s => s.type === 'work' && !s.ramp ? { ...s, reps: c.now, ...(s.repsMax ? { repsMax: Math.max(s.repsMax, c.now) } : {}) } : s) }
+    if (c.kind === 'load') { const i = of(c.exerciseId); if (i) i.sets = linkLoads(i.sets.map(s => s.type === 'work' && !s.ramp ? { ...s, kg: c.now } : s), loadStep(i), kg => loadNear(kg, i)) }
   }
   if (keep.some(c => c.kind === 'order')) {
     const at = (id: string) => { const n = w.exercises.findIndex(e => (e.planned ?? e.exerciseId) === id || e.exerciseId === id); return n < 0 ? 1e6 : n }

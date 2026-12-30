@@ -1,18 +1,18 @@
 import { useEffect, useState, type ComponentProps } from 'react'
 import { feetInches, fromFeet, type Quantity } from '@openlife/shared/units.ts'
 import { L } from '../lib/i18n.ts'
-import { U, units } from '../lib/units.ts'
+import { U, units, type Show } from '../lib/units.ts'
 import { Num, Stepper } from './kit.tsx'
 
-const of = (q: Exclude<Quantity, 'm'> | 'm') => q === 'm' ? U.km : U[q]
+const of = (q: Exclude<Quantity, 'm'> | 'm', u: Show) => q === 'm' ? u.km : u[q]
 const clean = (n: number) => Math.round(n * 1000) / 1000
-/** Number box in the person's unit. `value` and `onValue` stay in kg, cm, metres, ml or kcal. */
-export function UNum({ q, value, onValue, ...p }: { q: Quantity } & ComponentProps<typeof Num>) {
-  return <Num {...p} value={value == null ? undefined : clean(of(q).shown(value))} onValue={n => onValue(n == null ? undefined : of(q).stored(n))} />
+/** Number box in the person's unit, or in the one of an exercise with `u={Ux(id)}`. `value` and `onValue` stay in kg, cm, metres, ml or kcal. */
+export function UNum({ q, u = U, value, onValue, ...p }: { q: Quantity, u?: Show } & ComponentProps<typeof Num>) {
+  return <Num {...p} value={value == null ? undefined : clean(of(q, u).shown(value))} onValue={n => onValue(n == null ? undefined : of(q, u).stored(n))} />
 }
 /** Plus and minus in the person's unit. `step` is [metric, imperial], in the shown unit; limits are stored values. */
-export function UStepper({ q, value, onValue, step, min, max, ...p }: { q: Quantity, step: [number, number] } & Omit<ComponentProps<typeof Stepper>, 'step' | 'unit'>) {
-  const x = of(q), metric = q === 'kcal' ? units().kcal === 'kcal' : q === 'perKg' ? !U.imperial('kg') : q === 'g' || !U.imperial(q)
+export function UStepper({ q, u = U, value, onValue, step, min, max, ...p }: { q: Quantity, u?: Show, step: [number, number] } & Omit<ComponentProps<typeof Stepper>, 'step' | 'unit'>) {
+  const x = of(q, u), metric = q === 'kcal' ? units().kcal === 'kcal' : q === 'perKg' ? !u.imperial('kg') : q === 'g' || !u.imperial(q)
   return <Stepper {...p} value={clean(x.shown(value))} onValue={n => onValue(x.stored(n))} step={step[metric ? 0 : 1]} unit={x.u()} {...(min == null ? {} : { min: clean(x.v(min)) })} {...(max == null ? {} : { max: clean(x.v(max)) })} />
 }
 /** How much was eaten or drunk: grams, or the volume of a drink. */

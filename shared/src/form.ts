@@ -85,7 +85,7 @@ export function todayForm(date: string, notes: Rec<'dayNote'>[], health: Rec<'he
 export function lighten(w: Workout): Workout {
   const step = (kg: number) => stepOf(kg >= 20 ? 2.5 : 1)
   return { ...w, exercises: w.exercises.map(e => {
-    const work = e.sets.filter(s => s.type === 'work'), drop = work.length >= 3 ? e.sets.findLastIndex(s => s.type === 'work' && !s.done) : -1
+    const work = e.sets.filter(s => s.type === 'work'), drop = work.length >= 3 && !work.some(s => s.ramp) ? e.sets.findLastIndex(s => s.type === 'work' && !s.done) : -1
     return { ...e, sets: e.sets.filter((_, i) => i !== drop).map(s => s.done || s.type === 'warmup' || !s.kg ? s : { ...s, kg: Math.max(0, Math.round(Math.floor(s.kg * 0.9 / step(s.kg) + 1e-9) * step(s.kg) * 1e4) / 1e4) }) }
   }) }
 }
