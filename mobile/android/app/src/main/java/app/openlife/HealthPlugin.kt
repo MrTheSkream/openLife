@@ -16,6 +16,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import java.time.Instant
 import java.time.LocalDate
 
 @CapacitorPlugin(name = "OpenLifeHealth")
@@ -58,6 +59,7 @@ class HealthPlugin : Plugin() {
             o.put("allTypes", JSArray(HealthReader.TYPES.keys.toList()))
             o.put("background", HealthReader.BACKGROUND in g)
             o.put("history", HealthReader.HISTORY in g)
+            o.put("write", HealthReader.WRITE_PERMISSIONS.any { it in g })
         }
         return o
     }
@@ -68,7 +70,7 @@ class HealthPlugin : Plugin() {
         if (HealthConnectClient.getSdkStatus(context) != HealthConnectClient.SDK_AVAILABLE) return call.reject("unavailable", "unavailable")
         if (waiting != null) return call.reject("busy", "busy")
         waiting = call
-        activity.runOnUiThread { launcher.launch(HealthReader.READ_PERMISSIONS + HealthReader.BACKGROUND + HealthReader.HISTORY) }
+        activity.runOnUiThread { launcher.launch(HealthReader.READ_PERMISSIONS + HealthReader.WRITE_PERMISSIONS + HealthReader.BACKGROUND + HealthReader.HISTORY) }
     }
 
     @PluginMethod fun read(call: PluginCall) = run(call) {
@@ -76,6 +78,18 @@ class HealthPlugin : Plugin() {
         val from = call.getString("from")?.let(LocalDate::parse) ?: to.minusDays(3)
         val days = HealthReader(context).collect(from, to)
         call.resolve(JSObject().put("days", days))
+    }
+
+    @PluginMethod fun heart(call: PluginCall) = run(call) {
+        val r = HealthReader(context)
+        val from = Instant.parse(call.getString("from")!!)
+        val to = Instant.parse(call.getString("to")!!)
+        call.resolve(JSObject().put("samples", if ("heartRate" in r.grantedTypes()) r.heart(from, to) else org.json.JSONArray()))
+    }
+
+    @PluginMethod fun write(call: PluginCall) = run(call) {
+        val n = HealthReader(context).write(call.getArray("workouts") ?: JSArray(), call.getArray("weights") ?: JSArray())
+        call.resolve(JSObject().put("written", n))
     }
 
     /** Keeps the address and the device token so the hourly background job can send new days. */

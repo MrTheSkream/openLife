@@ -32,9 +32,11 @@ export function oauth(auth: Auth) {
   const page = (c: Context, body: unknown, status: 200 | 400 = 200, formTo = '') => {
     // Browsers apply form-action to the redirect that follows the form, so the client's origin is listed.
     c.header('Content-Security-Policy', `default-src 'none'; style-src 'unsafe-inline'; form-action 'self' ${formTo}; frame-ancestors 'none'; base-uri 'none'`)
-    c.header('Cache-Control', 'no-store'); c.header('Referrer-Policy', 'no-referrer')
+    c.header('Cache-Control', 'no-store')
+    // With "no-referrer" the browser would send Origin: null and our own form would be refused.
+    c.header('Referrer-Policy', 'same-origin')
     return c.html(html`<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>openLife</title>
-<style>:root{color-scheme:light dark}body{font:17px/1.5 system-ui;margin:0;min-height:100dvh;display:grid;place-items:center;background:light-dark(#f4f5f0,#11140f);color:light-dark(#1b1f16,#eef1e8)}main{width:min(23rem,calc(100% - 3rem));padding:2rem 0}h1{font-size:1.5rem;line-height:1.2;margin:0 0 1rem}ul{padding-left:1.2rem}button,a.b{font:inherit;font-weight:650;display:block;width:100%;box-sizing:border-box;padding:.85rem;border:0;border-radius:.9rem;margin-top:.7rem;text-align:center;text-decoration:none;cursor:pointer}.go{background:light-dark(#2f6b3a,#9fdc7c);color:light-dark(#fff,#12200c)}.no{background:transparent;color:inherit;border:1px solid light-dark(#0003,#fff3)}small{opacity:.75}</style><main>${body}</main></html>`, status)
+<style>:root{color-scheme:light dark}body{font:17px/1.5 system-ui;margin:0;min-height:100dvh;display:grid;place-items:center;background:light-dark(#eef1f6,#0d111c);color:light-dark(#141a2a,#edf1fa)}main{width:min(23rem,calc(100% - 3rem));padding:2rem 0}h1{font-size:1.5rem;line-height:1.2;margin:0 0 1rem}ul{padding-left:1.2rem}button,a.b{font:inherit;font-weight:650;display:block;width:100%;box-sizing:border-box;padding:.85rem;border:0;border-radius:.9rem;margin-top:.7rem;text-align:center;text-decoration:none;cursor:pointer}.go{background:light-dark(#1f3fd6,#93a8ff);color:light-dark(#fff,#0d1433)}.no{background:transparent;color:inherit;border:1px solid light-dark(#0003,#fff3)}small{opacity:.75}</style><main>${body}</main></html>`, status)
   }
   const check = (q: Record<string, string>) => {
     const cl = client(q.client_id)

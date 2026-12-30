@@ -6,7 +6,7 @@ import { Component, StrictMode, useEffect, useState, type ReactNode } from 'reac
 import { createRoot } from 'react-dom/client'
 import { getSession } from './lib/api.ts'
 import { moduleOn, useProfile, useToday } from './lib/derive.ts'
-import { pullHealth } from './lib/health.ts'
+import { keepConnected, pullHealth } from './lib/health.ts'
 import { L, clock } from './lib/i18n.ts'
 import { native } from './lib/native.ts'
 import { planReminders } from './lib/reminders.ts'
@@ -44,7 +44,7 @@ function Shell() {
   const r = useRoute(), a = r.parts[0] ?? '', p = useProfile(), run = useList('workout').some(w => w.data.active), rest = useRest(), { ask } = useUi(), cur = GROUP[a], [, t] = useState(0)
   useEffect(() => { if (!rest) return; const i = setInterval(() => t(x => x + 1), 500); return () => clearInterval(i) }, [rest])
   useEffect(() => {
-    void syncNow(); void pullHealth(3).catch(() => {}); void planReminders(get('profile', 'me') ?? p).catch(() => {})
+    void syncNow(); void keepConnected().catch(() => {}); void pullHealth(3).catch(() => {}); void planReminders(get('profile', 'me') ?? p).catch(() => {})
     const vis = () => { if (!document.hidden) void pullHealth(2).catch(() => {}) }; document.addEventListener('visibilitychange', vis)
     let off: (() => void) | undefined
     if (native) void import('@capacitor/app').then(({ App }) => App.addListener('backButton', () => { const s = document.querySelector<HTMLButtonElement>('.sheet header .ib:last-child'); if (s) s.click(); else if (location.hash.length > 2) back('/'); else void App.minimizeApp() })).then(h => { off = () => void h.remove() })

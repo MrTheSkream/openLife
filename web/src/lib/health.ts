@@ -24,11 +24,35 @@ export async function pullHealth(days = 3): Promise<number> {
     if (isLocal()) keepLocal(r.days); else await api('/api/health/ingest', { days: r.days, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone })
   }
   if (!isLocal()) await syncNow()
+  await exchange().catch(() => {})
   return n
 }
+/** Finished workouts and typed weigh-ins go to Health Connect; the pulse of each set comes back. */
+export async function exchange(): Promise<void> {
+  if (!native) return
+  const st = await Health.status(); if (!st.available) return
+  const from = addDays(isoOf(new Date()), -14), sent = JSON.parse(localStorage.getItem('ol.hc') ?? '{}') as Record<string, number>
+  if (st.write) {
+    const ws = list('workout').filter(w => !w.data.active && w.data.date >= from && w.data.start && w.data.end && sent[w.id] !== w.updatedAt), ks = list('weight').filter(w => w.data.date >= from && w.data.time && !w.data.source && sent[w.id] !== w.updatedAt)
+    if (ws.length + ks.length) {
+      await Health.write({ workouts: ws.map(w => ({ id: w.id, version: w.updatedAt, start: w.data.start, end: w.data.end, title: w.data.name, notes: w.data.exercises.map(e => `${e.name}: ${e.sets.map(s => [s.reps, s.kg && `${s.kg} kg`, s.sec && `${s.sec} s`].filter(Boolean).join(' x ')).join(', ')}`).join('\n').slice(0, 1500), cardio: w.data.exercises.every(e => e.sets.every(s => s.distanceM)) })), weights: ks.map(w => ({ id: w.id, version: w.updatedAt, time: w.data.time, kg: w.data.kg })) })
+      for (const x of [...ws, ...ks]) sent[x.id] = x.updatedAt
+      localStorage.setItem('ol.hc', JSON.stringify(Object.fromEntries(Object.entries(sent).slice(-300))))
+    }
+  }
+  if (st.types?.includes('heartRate')) for (const w of list('workout')) {
+    const d = w.data; if (d.active || d.date < addDays(isoOf(new Date()), -3) || !d.start || !d.end || !d.exercises.some(e => e.sets.some(s => s.at && !s.hr))) continue
+    const { samples } = await Health.heart({ from: d.start, to: d.end }); if (samples.length < 10) continue
+    let n = 0
+    const exercises = d.exercises.map(e => ({ ...e, sets: e.sets.map(s => { if (!s.at || s.hr) return s; const t = Date.parse(s.at), near = samples.filter(([x]) => x > t - 45000 && x < t + 15000).map(([, v]) => v); if (!near.length) return s; n++; return { ...s, hr: Math.max(...near) } }) }))
+    if (n) { put('workout', w.id, { ...d, exercises }); const now = list('workout').find(x => x.id === w.id); if (now && sent[w.id]) { sent[w.id] = now.updatedAt; localStorage.setItem('ol.hc', JSON.stringify(sent)) } }
+  }
+}
+/** Hands the address and the device's token to the hourly job. Repeating it is harmless. */
+export async function keepConnected(): Promise<void> { const s = getSession(); if (native && s && 'token' in s && s.token) await Health.connect({ server: s.server, token: s.token }) }
 export async function connectHealth(): Promise<HealthStatus> {
-  const st = await Health.request(), s = getSession()
-  if (s && 'token' in s && s.token) await Health.connect({ server: s.server, token: s.token })
+  const st = await Health.request()
+  await keepConnected()
   return st
 }
 export { newId, put }

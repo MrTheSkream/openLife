@@ -8,13 +8,15 @@ import { bodyLimit } from 'hono/body-limit'
 import { HTTPException } from 'hono/http-exception'
 import { z } from 'zod'
 import { change, kindNames, newId, type Change } from '@openlife/shared/schema.ts'
-import { Auth, Limiter, cleanCode, checkPassword, clientIp, hashPassword, sameOrigin, shortCode, type Env } from './auth.ts'
+import { Auth, Limiter, cleanCode, checkPassword, clientIp, hashPassword, sameOrigin, secret, sha, shortCode, type Env } from './auth.ts'
 import { config } from './config.ts'
 import { type Db } from './db.ts'
 import { byBarcode, catalogFile, searchOff } from './foods.ts'
+import { readRecipe, safeGet } from './fetch.ts'
 import { ingest } from './health.ts'
 import { VERSION, handleMcp } from './mcp.ts'
 import { oauth } from './oauth.ts'
+import { sharePage } from './share.ts'
 import { Invalid, Store } from './store.ts'
 
 const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.wasm': 'application/wasm' }
@@ -203,6 +205,27 @@ export function buildApp(db: Db, o: { setupCode?: string | undefined, vapid?: { 
     db.prepare('INSERT INTO push(endpoint,user_id,keys,created) VALUES(?,?,?,?) ON CONFLICT(endpoint) DO UPDATE SET user_id=excluded.user_id,keys=excluded.keys').run(b.endpoint, c.var.user.id, JSON.stringify(b.keys), Date.now())
     return c.json({ ok: true })
   })
+
+  app.post('/api/recipe-import', need, async c => {
+    const b = await read(c, z.object({ url: z.string().max(1000) }))
+    if (!lookups.ok(c.var.user.id)) return c.json({ error: 'slow_down' }, 429)
+    try { const r = readRecipe((await safeGet(b.url)).text); return r ? c.json({ recipe: r }) : c.json({ error: 'missing' }, 404) } catch { return c.json({ error: 'unreachable' }, 502) }
+  })
+  // Read-only link for a coach. The secret is in the address, so only its hash is kept.
+  app.get('/api/shares', need, c => c.json({ shares: (db.prepare('SELECT hash,label,created,seen FROM shares WHERE user_id=? ORDER BY created').all(c.var.user.id) as any[]).map(x => ({ id: x.hash.slice(0, 16), label: x.label, created: x.created, seen: x.seen })) }))
+  app.post('/api/shares', need, async c => { const b = await read(c, z.object({ label: z.string().trim().min(1).max(60) })), t = secret(24); db.prepare('INSERT INTO shares(hash,user_id,label,created) VALUES(?,?,?,?)').run(sha(`share:${t}`), c.var.user.id, b.label, Date.now()); return c.json({ url: `${config.publicUrl}/share/${t}` }) })
+  app.delete('/api/shares/:id', need, c => { db.prepare('DELETE FROM shares WHERE user_id=? AND substr(hash,1,16)=?').run(c.var.user.id, c.req.param('id')); return c.json({ ok: true }) })
+  app.get('/share/:token', c => {
+    const r = db.prepare('SELECT s.hash,s.user_id,u.name FROM shares s JOIN users u ON u.id=s.user_id WHERE s.hash=?').get(sha(`share:${c.req.param('token')}`)) as any
+    c.header('Cache-Control', 'no-store'); c.header('Referrer-Policy', 'no-referrer'); c.header('X-Robots-Tag', 'noindex'); c.header('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'")
+    if (!r) return c.text('Lien expiré / Link expired', 404)
+    db.prepare('UPDATE shares SET seen=? WHERE hash=?').run(Date.now(), r.hash)
+    return c.html(sharePage(store, r.user_id, r.name))
+  })
+  // The Android app, when the person running the server put it in <data>/app.
+  const apk = () => { try { const j = JSON.parse(readFileSync(join(config.dataDir, 'app', 'version.json'), 'utf8')); return { version: String(j.version), code: Number(j.code), size: statSync(join(config.dataDir, 'app', 'openLife.apk')).size } } catch { return null } }
+  app.get('/api/app', c => c.json({ app: apk() }))
+  app.get('/openLife.apk', c => { const a = apk(); if (!a) return c.text('Not found', 404); return new Response(Readable.toWeb(createReadStream(join(config.dataDir, 'app', 'openLife.apk'))) as any, { headers: { 'content-type': 'application/vnd.android.package-archive', 'content-length': String(a.size), 'content-disposition': `attachment; filename="openLife-${a.version}.apk"`, 'cache-control': 'no-store' } }) })
 
   // Assistants
   app.route('/', oauth(auth))

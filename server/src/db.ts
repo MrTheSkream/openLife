@@ -13,6 +13,8 @@ CREATE INDEX records_rev ON records(user_id, rev);
 CREATE TABLE media(id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, type TEXT NOT NULL, size INTEGER NOT NULL, created INTEGER NOT NULL) STRICT;
 CREATE TABLE push(endpoint TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, keys TEXT NOT NULL, created INTEGER NOT NULL) STRICT;
 CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT NOT NULL) STRICT;
+`, `
+CREATE TABLE shares(hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, label TEXT NOT NULL, created INTEGER NOT NULL, seen INTEGER) STRICT;
 `]
 export type Db = DatabaseSync
 export function openDb(dir: string): Db {

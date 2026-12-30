@@ -14,9 +14,11 @@ import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.StepsRecord
 import androidx.health.connect.client.records.TotalCaloriesBurnedRecord
 import androidx.health.connect.client.records.WeightRecord
+import androidx.health.connect.client.records.metadata.Metadata
 import androidx.health.connect.client.request.AggregateRequest
 import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
+import androidx.health.connect.client.units.Mass
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.Duration
@@ -29,7 +31,7 @@ import kotlin.reflect.KClass
  * Turns Health Connect records into one JSON object per local day.
  * A value that was not measured, or not allowed, is left out: it is never sent as zero.
  */
-class HealthReader(context: Context) {
+class HealthReader(private val context: Context) {
     private val client = HealthConnectClient.getOrCreate(context)
     private val zone: ZoneId = ZoneId.systemDefault()
 
@@ -48,6 +50,7 @@ class HealthReader(context: Context) {
         )
         const val BACKGROUND = "android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND"
         const val HISTORY = "android.permission.health.READ_HEALTH_DATA_HISTORY"
+        val WRITE_PERMISSIONS = setOf(HealthPermission.getWritePermission(ExerciseSessionRecord::class), HealthPermission.getWritePermission(WeightRecord::class))
         val READ_PERMISSIONS: Set<String> = TYPES.values.map { HealthPermission.getReadPermission(it) }.toSet()
     }
 
@@ -111,6 +114,11 @@ class HealthReader(context: Context) {
                 }
                 d = d.plusDays(1)
             }
+            // Totals only count apps on Health Connect's priority list. When a day has records but no
+            // total, use the single source that measured the most, so two devices are never added up.
+            if ("steps" in types) fill(from, to, now, days, "steps", StepsRecord::class, { it.startTime }) { it.count.toDouble() }
+            if ("distance" in types) fill(from, to, now, days, "distanceM", DistanceRecord::class, { it.startTime }) { it.distance.inMeters }
+            if ("activeCalories" in types) fill(from, to, now, days, "activeKcal", ActiveCaloriesBurnedRecord::class, { it.startTime }) { it.energy.inKilocalories }
         }
 
         val start = from.atStartOfDay(zone).toInstant()
@@ -131,6 +139,8 @@ class HealthReader(context: Context) {
         }
         if ("weight" in types) {
             for (w in readAll(WeightRecord::class, start, end)) {
+                // Our own weigh-ins must not come back as new ones.
+                if (w.metadata.dataOrigin.packageName == context.packageName) continue
                 list(w.time.atZone(zone).toLocalDate(), "weights").put(
                     JSONObject().put("id", w.metadata.id).put("time", w.time.toString())
                         .put("kg", Math.round(w.weight.inKilograms * 100) / 100.0)
@@ -139,6 +149,7 @@ class HealthReader(context: Context) {
         }
         if ("exercise" in types) {
             for (e in readAll(ExerciseSessionRecord::class, start, end)) {
+                if (e.metadata.dataOrigin.packageName == context.packageName) continue
                 list(e.startTime.atZone(zone).toLocalDate(), "activities").put(
                     JSONObject().put("id", e.metadata.id).put("start", e.startTime.toString()).put("end", e.endTime.toString())
                         .put("type", e.exerciseType).put("title", e.title ?: "")
@@ -146,6 +157,57 @@ class HealthReader(context: Context) {
             }
         }
         return JSONArray(days.values.toList())
+    }
+
+    private suspend fun <T : Record> fill(from: LocalDate, to: LocalDate, now: Instant, days: MutableMap<LocalDate, JSONObject>, key: String, type: KClass<T>, time: (T) -> Instant, value: (T) -> Double) {
+        var d = from
+        while (!d.isAfter(to)) {
+            val start = d.atStartOfDay(zone).toInstant()
+            val end = minOf(d.plusDays(1).atStartOfDay(zone).toInstant(), now)
+            if (end.isAfter(start) && days[d]?.has(key) != true) {
+                val best = readAll(type, start, end).filter { !time(it).isBefore(start) }.groupBy { it.metadata.dataOrigin.packageName }.values.maxOfOrNull { l -> l.sumOf(value) }
+                val date = d.toString()
+                if (best != null && best > 0) days.getOrPut(d) { JSONObject().put("date", date) }.put(key, Math.round(best))
+            }
+            d = d.plusDays(1)
+        }
+    }
+
+    /** Heart rate samples of a workout, at most one every five seconds: [[epoch ms, bpm], …]. */
+    suspend fun heart(from: Instant, to: Instant): JSONArray {
+        val out = JSONArray()
+        var last = 0L
+        readAll(HeartRateRecord::class, from, to).flatMap { it.samples }.filter { it.time in from..to }.sortedBy { it.time }.forEach {
+            val t = it.time.toEpochMilli()
+            if (t - last >= 5000) { out.put(JSONArray().put(t).put(it.beatsPerMinute)); last = t }
+        }
+        return out
+    }
+
+    /** Writes finished workouts and typed weigh-ins. The same id written again replaces, so nothing doubles. */
+    suspend fun write(workouts: JSONArray, weights: JSONArray): Int {
+        val g = granted()
+        val records = mutableListOf<Record>()
+        fun offset(t: Instant) = zone.rules.getOffset(t)
+        if (HealthPermission.getWritePermission(ExerciseSessionRecord::class) in g) for (i in 0 until workouts.length()) {
+            val w = workouts.getJSONObject(i)
+            val s = Instant.parse(w.getString("start"))
+            val e = Instant.parse(w.getString("end"))
+            if (!e.isAfter(s)) continue
+            records += ExerciseSessionRecord(
+                startTime = s, startZoneOffset = offset(s), endTime = e, endZoneOffset = offset(e),
+                metadata = Metadata.manualEntry(clientRecordId = "ol-w-" + w.getString("id"), clientRecordVersion = w.getLong("version")),
+                exerciseType = if (w.optBoolean("cardio")) ExerciseSessionRecord.EXERCISE_TYPE_OTHER_WORKOUT else ExerciseSessionRecord.EXERCISE_TYPE_STRENGTH_TRAINING,
+                title = w.getString("title"), notes = w.optString("notes"))
+        }
+        if (HealthPermission.getWritePermission(WeightRecord::class) in g) for (i in 0 until weights.length()) {
+            val w = weights.getJSONObject(i)
+            val t = Instant.parse(w.getString("time"))
+            records += WeightRecord(time = t, zoneOffset = offset(t), weight = Mass.kilograms(w.getDouble("kg")),
+                metadata = Metadata.manualEntry(clientRecordId = "ol-k-" + w.getString("id"), clientRecordVersion = w.getLong("version")))
+        }
+        records.chunked(200).forEach { client.insertRecords(it) }
+        return records.size
     }
 
     private fun sleepJson(s: SleepSessionRecord): JSONObject {
