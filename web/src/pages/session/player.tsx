@@ -4,8 +4,9 @@ import { jump, pause, playAt, playedSets, segments, unpause } from '@openlife/sh
 import type { Player, Workout } from '@openlife/shared/schema.ts'
 import { cue, wakeSound } from '../../lib/cues.ts'
 import { useExercises } from '../../lib/derive.ts'
+import { flash } from '../../lib/flash.ts'
 import { L, clock, fmt } from '../../lib/i18n.ts'
-import { U } from '../../lib/units.ts'
+import { Ux } from '../../lib/units.ts'
 import { back, go } from '../../lib/router.ts'
 import { native } from '../../lib/native.ts'
 import { get, put, remove } from '../../lib/store.ts'
@@ -33,9 +34,9 @@ export function PlayerPage({ id, w }: { id: string, w: Workout }) {
     const h = heard.current, sec = left != null ? Math.ceil(left) : -1; heard.current = { i: at.i, sec, over: at.over }
     if (p.paused) return
     if (!h) { if (!at.over && s.kind === 'prep' && at.elapsed < 2) cue('ready', say(at.i + 1)); return }
-    if (at.over) { if (!h.over) cue('end'); return }
+    if (at.over) { if (!h.over) { cue('end'); flash() } return }
     if (at.i !== h.i) {
-      const from = segs[h.i]?.kind
+      const from = segs[h.i]?.kind; flash()
       if (!work) { cue('stop'); const i = at.i, t = setTimeout(() => { if (heard.current?.i === i) cue('next', say(i)) }, 1300); void t }
       else if (from === 'prep' || from === 'rest' || from === 'round') cue('go')
       else cue('next', say(at.i))
@@ -61,7 +62,7 @@ export function PlayerPage({ id, w }: { id: string, w: Workout }) {
       {p.mode === 'amrap' && work && st?.reps != null && at.i < segs.length && <div className="stack" style={{ gap: '.3rem', justifyItems: 'center' }}><p className="soft small">{L('Répétitions faites sur le dernier exercice', 'Reps done on the last exercise')} : {nameAt(at.i)}</p><Reps n={got?.reps ?? 0} onSet={setReps} /></div>}</div>
       : <div className="mid" aria-live="off"><p className="b" style={{ color: 'var(--pc)', fontSize: '1.15rem' }}>{label}</p>
         {ex && <Figure key={`${ex.id}-${work}`} ex={ex} {...(work ? {} : { still: true })} />}
-        <h2 style={{ fontSize: '1.6rem' }}>{nameAt(at.i)}</h2>{st && (counted || !!st.kg) && <p style={{ fontSize: '1.1rem' }}>{[counted ? `${reps} reps` : '', st.kg ? `${U.kg.s(st.kg, 2)}` : ''].filter(Boolean).join(' × ')}</p>}
+        <h2 style={{ fontSize: '1.6rem' }}>{nameAt(at.i)}</h2>{st && (counted || !!st.kg) && <p style={{ fontSize: '1.1rem' }}>{[counted ? `${reps} reps` : '', st.kg ? `${Ux(st.exerciseId).kg.s(st.kg, 2)}` : ''].filter(Boolean).join(' × ')}</p>}
         <p className="num time" role="timer" aria-label={label}>{clock(p.mode === 'amrap' && work ? at.capLeft ?? 0 : left != null ? Math.ceil(left) : at.elapsed)}</p>
         <p className="soft">{p.mode === 'amrap' ? L(`${amrapRounds} tours faits`, `${amrapRounds} rounds done`) : p.mode === 'emom' ? L(`Minute ${s.round} sur ${p.rounds}`, `Interval ${s.round} of ${p.rounds}`) : L(`Tour ${s.round} sur ${p.rounds}`, `Round ${s.round} of ${p.rounds}`)}{work && upNext >= 0 && ` · ${L('ensuite', 'next')} ${nameAt(upNext)}`}</p>{work && counted && <Reps n={reps ?? 0} onSet={setReps} />}</div>}
     <div className="act">{at.over ? <><Btn k="p" wide onClick={() => finishNow(id)}>{L('Enregistrer la séance', 'Save the workout')}</Btn><Btn wide k="d" onClick={async () => { if (await ask({ title: L('Abandonner la séance ?', 'Discard the workout?'), ok: L('Abandonner', 'Discard'), danger: true })) { toast(L('Séance abandonnée', 'Workout discarded'), remove('workout', id)); go('/train', true) } }}>{L('Abandonner', 'Discard')}</Btn></> : <>

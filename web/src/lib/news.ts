@@ -1,6 +1,15 @@
 import { L } from './i18n.ts'
 /** What changed, newest first. Add an entry with the next number when something is worth telling; it shows once after the update. */
 export const NEWS: { n: number, title: () => string, items: () => [string, string, string?][] }[] = [
+  { n: 2, title: () => L('Plus simple à noter', 'Easier to log'), items: () => [
+    [L('Dicter un repas', 'Say a meal'), L('« Deux œufs et cent cinquante grammes de riz. » Tu vérifies avant que ça compte.', '“Two eggs and a cup of rice.” You check it before it counts.'), '/add'],
+    [L('Quatre fois plus d’aliments', 'Four times more foods'), L('13 700 aliments de cinq pays, à trier par protéines, calories ou fibres.', '13,700 foods from five countries, sorted by protein, calories or fibre.'), '/add'],
+    [L('Où trouver ce nutriment ?', 'Where to find a nutrient?'), L('Les meilleures sources, d’abord dans ce que tu manges déjà.', 'The best sources, first in what you already eat.'), '/nutrients'],
+    [L('Une séance en texte', 'A workout as text'), L('Écris ou colle « Développé couché 3x8 80 kg », openLife en fait une séance.', 'Type or paste “Bench press 3x8 80 kg” and openLife makes a workout of it.'), '/write'],
+    [L('Pyramides, kilos ou livres', 'Pyramids, kilos or pounds'), L('Des séries en pyramide sur tes disques, et l’unité au choix pour chaque exercice.', 'Pyramid sets on the plates you have, and a unit of its own for each exercise.'), '/train'],
+    [L('L’année d’un coup d’œil', 'The year at a glance'), L('Tous tes jours de séance, et tout ce que tu as soulevé depuis le début.', 'Every training day, and everything you lifted since the first one.'), '/stats'],
+    [L('Sur la montre', 'On the watch'), L('Un bouton plus grand, ta progression, et un compte à rebours pour le gainage.', 'A larger button, your progress, and a countdown for holds.'), '/phone'],
+  ] },
   { n: 1, title: () => L('Bien plus qu’avant', 'Much more than before'), items: () => [
     [L('Exercices', 'Exercises'), L('Un catalogue bien plus large, avec des animations et des explications.', 'A much larger catalogue, with animations and explanations.'), '/exercises'],
     [L('Séances', 'Workouts'), L('Circuits et intervalles au chrono, cycles de force, élastiques, records fêtés sur le moment.', 'Circuits and intervals on the clock, strength cycles, bands, records cheered on the spot.'), '/train'],

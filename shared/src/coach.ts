@@ -1,6 +1,7 @@
 // What the coach may propose, and how a proposal becomes records. Nothing here is applied until the person accepts it.
 import { z } from 'zod'
 import { restingBurn } from './nutrition.ts'
+import { STEPS_MAX, pyramidSets, usualReps } from './pyramid.ts'
 import * as S from './schema.ts'
 import { LB, jumpIn, unitsOf } from './units.ts'
 
@@ -8,6 +9,7 @@ import { LB, jumpIn, unitsOf } from './units.ts'
 const item = z.object({
   exerciseId: z.string(), sets: z.number(), reps: z.number().nullable(), repsMax: z.number().nullable(), seconds: z.number().nullable(), kg: z.number().nullable(),
   restSec: z.number(), group: z.string().nullable(), rule: z.enum(['none', 'linear', 'double', 'steady', 'time']), stepKg: z.number().nullable(), note: z.string().nullable(),
+  /** kg is then the heaviest set; an answer kept from before has no such field. */ pyramid: z.enum(['up', 'down', 'full']).nullable().catch(null),
 })
 export const proposal = z.discriminatedUnion('type', [
   z.object({ type: z.literal('routine'), why: z.string(), routineId: z.string().nullable(), name: z.string(), notes: z.string().nullable(), items: z.array(item) }),
@@ -34,7 +36,7 @@ export function checkProposals(list: Proposal[], w: World): { good: Proposal[], 
         ...i, sets: clamp(Math.round(i.sets), 1, 10), restSec: clamp(Math.round(i.restSec), 0, 600), group: i.group?.trim().slice(0, 1).toUpperCase() || null, note: i.note?.slice(0, 300) || null,
         reps: i.reps && i.reps > 0 ? clamp(Math.round(i.reps), 1, 100) : null, repsMax: i.repsMax && i.reps && i.repsMax > i.reps ? clamp(Math.round(i.repsMax), 1, 100) : null, seconds: i.seconds && i.seconds > 0 ? clamp(Math.round(i.seconds), 5, 7200) : null,
         kg: i.kg && i.kg > 0 ? clamp(load(i.kg), 0.25, 500) : null, stepKg: i.stepKg && i.stepKg > 0 ? clamp(lb ? jumpIn('lb', i.stepKg) : i.stepKg, 0.25, 20) : null,
-      })).filter(i => i.reps || i.seconds)
+      })).filter(i => i.reps || i.seconds).map(i => ({ ...i, pyramid: i.pyramid && i.reps && i.sets > 1 ? i.pyramid : null }))
       dropped += p.items.length - items.length
       const id = p.routineId && w.routines.some(r => r.id === p.routineId) ? p.routineId : null
       if (items.length && p.name.trim()) good.push({ ...p, routineId: id, name: p.name.trim().slice(0, 120), notes: p.notes?.slice(0, 1000) || null, items }); else dropped++
@@ -55,9 +57,9 @@ export const routineOf = (p: Extract<Proposal, { type: 'routine' }>, old?: S.Rou
   ...old, name: p.name, ...(p.notes ? { notes: p.notes } : {}),
   items: p.items.map(i => {
     // An exercise that stays keeps the settings the coach knows nothing about.
-    const was = old?.items.find(x => x.exerciseId === i.exerciseId)
+    const was = old?.items.find(x => x.exerciseId === i.exerciseId), steps = Math.max(2, Math.min(STEPS_MAX, i.pyramid === 'full' ? Math.ceil((i.sets + 1) / 2) : i.sets))
     return { ...was, exerciseId: i.exerciseId, restSec: i.restSec, ...(i.note ? { note: i.note } : {}), ...(i.group ? { group: i.group } : {}),
-      sets: Array.from({ length: i.sets }, () => ({ type: 'work' as const, ...(i.seconds && !i.reps ? { sec: i.seconds } : { reps: i.reps! }), ...(i.repsMax ? { repsMax: i.repsMax } : {}), ...(i.kg ? { kg: i.kg } : {}) })),
+      sets: i.pyramid ? pyramidSets({ shape: i.pyramid, steps, by: { pct: 10 }, reps: usualReps(i.reps!, steps), ...(i.kg ? { topKg: i.kg } : {}) }, undefined, i.repsMax ?? undefined) : Array.from({ length: i.sets }, () => ({ type: 'work' as const, ...(i.seconds && !i.reps ? { sec: i.seconds } : { reps: i.reps! }), ...(i.repsMax ? { repsMax: i.repsMax } : {}), ...(i.kg ? { kg: i.kg } : {}) })),
       progression: was?.progression && was.progression.rule === i.rule ? was.progression : { rule: i.rule, ...(i.stepKg ? { stepKg: i.stepKg } : {}) } }
   }),
 })

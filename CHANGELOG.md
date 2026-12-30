@@ -4,7 +4,7 @@ What changed for the people using openLife, newest first.
 
 ## Next
 
-- Watch: found by the phone again, a larger button, your progress round the edge and the next exercise. Holds such as a plank have their own countdown, and a rest says that it is one.
+- Watch: found by the phone again, a larger button, your progress round the edge and the next exercise. Holds such as a plank have their own countdown, on the phone too, and a rest says that it is one.
 - Food: 13,700 foods instead of 3,400, from the official tables of France, Switzerland, Canada, the United Kingdom and the United States, with household portions. The everyday French foods still come first, and everything can be searched without a network. The app opens as fast as before: the rest of the foods is read at the first search.
 - Samsung Health: bring in the whole history from its data export, with steps, sleep, pulse, activities and weight.
 - Bringing in a year of health data no longer adds empty days.
@@ -14,6 +14,12 @@ What changed for the people using openLife, newest first.
 - Vitamins and minerals: where to find each one, for a usual portion, first in what you already eat, without your allergens or what you do not want. One tap to add it or put it on the shopping list. Omega-3 joins the table.
 - Send meals and water to Health Connect, if you switch it on. Changes and deletions follow.
 - Import your own table of foods, thousands of lines included. The administrator can share a table with everybody on the server.
+- Write a whole workout as text, in French or English ("Bench press 3x8 80 kg / Pull-ups 10 8 6 / run 20 min 3.5 km"), check what was understood, and save it as a workout or a routine.
+- Pyramid sets: ascending, descending or both, in percent or by a load step, on plates and dumbbells you have. The heaviest set drives the progression and the others follow.
+- Kilos or pounds per exercise, for the machine marked in pounds in a gym that counts in kilos. The dumbbells of a gym and the gap between two loads of a machine can be given too.
+- Merge a duplicate into another exercise: history, records, routines, notes and favourites follow, and you can undo.
+- The year at a glance, with every training day to open, and everything lifted since the first day.
+- An optional screen flash at the end of a rest and when a timed exercise changes, three slow flashes at most.
 
 ## 0.2.0 (2026-12-30)
 

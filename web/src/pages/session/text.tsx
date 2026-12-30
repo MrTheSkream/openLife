@@ -3,17 +3,18 @@ import type { DoneSet, Exercise, Tag, TargetSet, Timed } from '@openlife/shared/
 import type { Near, SetRecord } from '@openlife/shared/session.ts'
 import type { Reason } from '@openlife/shared/training.ts'
 import { L, clock, fmt, getLang } from '../../lib/i18n.ts'
-import { U, units } from '../../lib/units.ts'
+import { U, type Show } from '../../lib/units.ts'
 
-export const reasonText = (r: Reason) => inWords(r, getLang(), units())
+// The last argument of these is how to write loads: `Ux(id)` for one exercise, the person's own unit otherwise.
+export const reasonText = (r: Reason, u: Show = U) => inWords(r, getLang(), u.units())
 export const secs = (s: number) => s >= 120 ? (s % 60 ? clock(s) : `${s / 60} min`) : `${s} s`
-export const setText = (s: TargetSet | DoneSet, m?: Exercise['measure']) => {
+export const setText = (s: TargetSet | DoneSet, m?: Exercise['measure'], u: Show = U) => {
   const max = 'repsMax' in s && s.repsMax && s.reps != null && s.repsMax > s.reps ? `–${s.repsMax}` : '', done = 'done' in s && s.done
   const r = s.reps != null ? `${s.parts && s.parts.length > 1 ? `${s.parts.join('+')}` : s.reps}${max}${s.failure && !done ? '+' : ''}${'repsRight' in s && s.repsRight != null ? `/${s.repsRight}` : ''}` : s.failure ? L('max', 'max') : ''
-  const t = [s.distanceM ? `${U.km.s(s.distanceM, 2)}` : '', s.sec != null ? (m === 'distanceTime' || s.sec >= 120 ? clock(s.sec) : `${s.sec} s`) : '', r && (s.kg ? `${r} × ${U.kg.s(s.kg, 2)}` : `${r} reps`)].filter(Boolean).join(' · ')
+  const t = [s.distanceM ? `${U.km.s(s.distanceM, 2)}` : '', s.sec != null ? (m === 'distanceTime' || s.sec >= 120 ? clock(s.sec) : `${s.sec} s`) : '', r && (s.kg ? `${r} × ${u.kg.s(s.kg, 2)}` : `${r} reps`)].filter(Boolean).join(' · ')
   return t + (s.band ? ` + ${s.band.name}` : '') + (s.assisted ? ` (${L('aide', 'assisted')})` : '')
 }
-export const summary = (sets: (TargetSet | DoneSet)[], m?: Exercise['measure']) => { const t = sets.filter(s => s.type !== 'warmup').map(s => setText(s, m)); return t.length > 1 && t.every(x => x === t[0]) ? `${t.length} × ${t[0]}` : t.join(', ') }
+export const summary = (sets: (TargetSet | DoneSet)[], m?: Exercise['measure'], u: Show = U) => { const t = sets.filter(s => s.type !== 'warmup').map(s => setText(s, m, u)); return t.length > 1 && t.every(x => x === t[0]) ? `${t.length} × ${t[0]}` : t.join(', ') }
 export const typeName = (t: DoneSet['type']) => ({ work: L('Normale', 'Normal'), warmup: L('Échauffement', 'Warm-up'), drop: L('Dégressive', 'Drop set'), restpause: 'Rest-pause', backoff: L('Allègement', 'Back-off'), cluster: 'Cluster' })[t]
 export const typeMark = (t: DoneSet['type'], n: number) => ({ work: String(n), warmup: L('É', 'W'), drop: 'D', restpause: 'RP', backoff: L('A', 'B'), cluster: 'C' })[t]
 export const tagName = (t: Tag) => ({ red: L('Rouge', 'Red'), orange: 'Orange', yellow: L('Jaune', 'Yellow'), green: L('Vert', 'Green'), blue: L('Bleu', 'Blue'), purple: L('Violet', 'Purple'), pink: L('Rose', 'Pink'), black: L('Noir', 'Black'), grey: L('Gris', 'Grey') })[t]
@@ -30,11 +31,11 @@ export const ruleHelp = (r: string) => ({
   block: L('D’abord des semaines de volume, puis des semaines lourdes, en % d’un max d’entraînement.', 'Weeks of volume first, then heavy weeks, in % of a training max.'),
   time: L('Quelques secondes de plus à chaque réussite.', 'A few more seconds each time you make it.'),
 } as Record<string, string>)[r] ?? ''
-export const recordText = (r: { what: string, value: number, reps?: number }) => ({ kg: `${U.kg.s(r.value, 2)}`, reps: `${r.value} reps`, sec: secs(r.value), distanceM: `${U.km.s(r.value, 2)}`, e1rm: `1RM ${L('estimé', 'est.')} ${U.kg.s(r.value, 1)}`, volume: `volume ${U.kg.s(r.value, 0)}`, repMax: L(`${U.kg.s(r.value, 2)} sur ${r.reps} reps`, `${U.kg.s(r.value, 2)} for ${r.reps} reps`) } as Record<string, string>)[r.what] ?? ''
-export const recordLine = (r: SetRecord) => `${recordText(r)} (${L('avant', 'was')} ${r.what === 'e1rm' || r.what === 'repMax' ? `${U.kg.s(r.was, 2)}` : recordText({ ...r, value: r.was })})`
-export function nearText(n: Near): string {
-  const goal = n.what === 'sec' ? secs(n.need) : L(`${n.need} rep${n.need > 1 ? 's' : ''}`, `${n.need} rep${n.need > 1 ? 's' : ''}`), at = n.kg ? ` ${L('à', 'at')} ${U.kg.s(n.kg, 2)}` : ''
-  const was = n.what === 'e1rm' ? L(`1RM estimé ${U.kg.s(n.was, 1)}`, `est. 1RM ${U.kg.s(n.was, 1)}`) : n.was ? (n.what === 'sec' ? secs(n.was) : `${n.was} reps`) : L('jamais fait', 'never done')
+export const recordText = (r: { what: string, value: number, reps?: number }, u: Show = U) => ({ kg: `${u.kg.s(r.value, 2)}`, reps: `${r.value} reps`, sec: secs(r.value), distanceM: `${U.km.s(r.value, 2)}`, e1rm: `1RM ${L('estimé', 'est.')} ${u.kg.s(r.value, 1)}`, volume: `volume ${u.kg.s(r.value, 0)}`, repMax: L(`${u.kg.s(r.value, 2)} sur ${r.reps} reps`, `${u.kg.s(r.value, 2)} for ${r.reps} reps`) } as Record<string, string>)[r.what] ?? ''
+export const recordLine = (r: SetRecord, u: Show = U) => `${recordText(r, u)} (${L('avant', 'was')} ${r.what === 'e1rm' || r.what === 'repMax' ? `${u.kg.s(r.was, 2)}` : recordText({ ...r, value: r.was }, u)})`
+export function nearText(n: Near, u: Show = U): string {
+  const goal = n.what === 'sec' ? secs(n.need) : L(`${n.need} rep${n.need > 1 ? 's' : ''}`, `${n.need} rep${n.need > 1 ? 's' : ''}`), at = n.kg ? ` ${L('à', 'at')} ${u.kg.s(n.kg, 2)}` : ''
+  const was = n.what === 'e1rm' ? L(`1RM estimé ${u.kg.s(n.was, 1)}`, `est. 1RM ${u.kg.s(n.was, 1)}`) : n.was ? (n.what === 'sec' ? secs(n.was) : `${n.was} reps`) : L('jamais fait', 'never done')
   return n.more <= 0 ? L(`Record si tu fais ton objectif (${goal}${at}, avant : ${was})`, `A record if you hit your target (${goal}${at}, before: ${was})`) : L(`Record à ${goal}${at} (avant : ${was})`, `Record at ${goal}${at} (before: ${was})`)
 }
 export const timedName = (m: Timed['mode']) => ({ circuit: 'Circuit', amrap: 'AMRAP', emom: 'EMOM', intervals: L('Intervalles', 'Intervals'), runwalk: L('Course et marche', 'Run and walk') })[m]

@@ -5,7 +5,7 @@ import { changeKey, keepChanges, repRecords, resume, routineChanges, type Change
 import { counts, sessionsOf } from '@openlife/shared/training.ts'
 import { useExercises, useWorkouts } from '../../lib/derive.ts'
 import { L, shortDay, timeOf } from '../../lib/i18n.ts'
-import { U } from '../../lib/units.ts'
+import { Ux } from '../../lib/units.ts'
 import { go } from '../../lib/router.ts'
 import { get, list, put, useRec } from '../../lib/store.ts'
 import { Btn, Switch, useUi } from '../../ui/kit.tsx'
@@ -17,8 +17,8 @@ export function RoutineChanges({ w }: { w: Workout }) {
   const r = useRec('routine', w.routineId), { nameOf } = useExercises(), { toast } = useUi(), [keep, setKeep] = useState<string[]>([]), l = useMemo(() => r ? routineChanges(r, w) : [], [r, w])
   if (!r || !l.length) return null
   const say = (c: Change): [string, string] => {
-    const n = 'exerciseId' in c ? nameOf(c.exerciseId) : ''
-    return c.kind === 'added' ? [n, L('ajouté pendant la séance', 'added during the workout')] : c.kind === 'removed' ? [n, L('pas fait : le retirer de la séance type', 'not done: take it out of the routine')] : c.kind === 'replaced' ? [n, L(`remplacé par ${nameOf(c.by)}`, `replaced by ${nameOf(c.by)}`)] : c.kind === 'sets' ? [n, L(`${c.now} série${c.now > 1 ? 's' : ''} au lieu de ${c.was}`, `${c.now} set${c.now > 1 ? 's' : ''} instead of ${c.was}`)] : c.kind === 'rest' ? [n, L(`repos de ${secs(c.now)} au lieu de ${secs(c.was)}`, `${secs(c.now)} rest instead of ${secs(c.was)}`)] : c.kind === 'reps' ? [n, L(`${c.now} répétitions au lieu de ${c.was}`, `${c.now} reps instead of ${c.was}`)] : c.kind === 'load' ? [n, L(`${U.kg.s(c.now, 2)} au lieu de ${U.kg.n(c.was, 2)}`, `${U.kg.s(c.now, 2)} instead of ${U.kg.n(c.was, 2)}`)] : [L('Ordre des exercices', 'Order of the exercises'), L('changé', 'changed')]
+    const n = 'exerciseId' in c ? nameOf(c.exerciseId) : '', u = Ux('exerciseId' in c ? c.exerciseId : undefined)
+    return c.kind === 'added' ? [n, L('ajouté pendant la séance', 'added during the workout')] : c.kind === 'removed' ? [n, L('pas fait : le retirer de la séance type', 'not done: take it out of the routine')] : c.kind === 'replaced' ? [n, L(`remplacé par ${nameOf(c.by)}`, `replaced by ${nameOf(c.by)}`)] : c.kind === 'sets' ? [n, L(`${c.now} série${c.now > 1 ? 's' : ''} au lieu de ${c.was}`, `${c.now} set${c.now > 1 ? 's' : ''} instead of ${c.was}`)] : c.kind === 'rest' ? [n, L(`repos de ${secs(c.now)} au lieu de ${secs(c.was)}`, `${secs(c.now)} rest instead of ${secs(c.was)}`)] : c.kind === 'reps' ? [n, L(`${c.now} répétitions au lieu de ${c.was}`, `${c.now} reps instead of ${c.was}`)] : c.kind === 'load' ? [n, L(`${u.kg.s(c.now, 2)} au lieu de ${u.kg.n(c.was, 2)}`, `${u.kg.s(c.now, 2)} instead of ${u.kg.n(c.was, 2)}`)] : [L('Ordre des exercices', 'Order of the exercises'), L('changé', 'changed')]
   }
   const chosen = l.filter(c => keep.includes(changeKey(c)))
   return <section className="card stack"><div><h2 style={{ margin: 0 }}>{L('Différences avec ta séance type', 'Differences with your routine')}</h2><p className="small soft">{L('Choisis ce que « ', 'Pick what “')}{r.name}{L(' » doit garder pour la prochaine fois.', '” should keep for next time.')}</p></div>
@@ -40,6 +40,6 @@ export function TimedResult({ w }: { w: Workout }) {
 export function RepRecords({ id, sheet }: { id: string, sheet?: boolean }) {
   const done = useWorkouts(), l = useMemo(() => repRecords(sessionsOf(id, done)), [id, done])
   if (!l.length) return null
-  const body = <><h2 style={sheet ? { fontSize: '1.02rem' } : undefined}>{L('Records par répétitions', 'Records by reps')}</h2><div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '.5rem' }}>{l.map(r => <div key={r.reps} style={{ background: 'var(--bg)', borderRadius: '.8rem', padding: '.45rem .6rem' }}><span className="small soft">{r.reps} rep{r.reps > 1 ? 's' : ''}</span><b className="num" style={{ display: 'block' }}>{U.kg.s(r.kg, 2)}</b><span className="small soft">{shortDay(r.date)}</span></div>)}</div></>
+  const body = <><h2 style={sheet ? { fontSize: '1.02rem' } : undefined}>{L('Records par répétitions', 'Records by reps')}</h2><div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '.5rem' }}>{l.map(r => <div key={r.reps} style={{ background: 'var(--bg)', borderRadius: '.8rem', padding: '.45rem .6rem' }}><span className="small soft">{r.reps} rep{r.reps > 1 ? 's' : ''}</span><b className="num" style={{ display: 'block' }}>{Ux(id).kg.s(r.kg, 2)}</b><span className="small soft">{shortDay(r.date)}</span></div>)}</div></>
   return sheet ? <div className="stack" style={{ gap: '.5rem' }}>{body}</div> : <section className="card">{body}</section>
 }

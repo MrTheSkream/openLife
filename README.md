@@ -51,7 +51,8 @@ Most people who look after themselves end up with one app for meals, one for the
 - Water, supplements and fasting, if you want them
 
 ### Training
-- Routines by weekday or in rotation, supersets, circuits, warm-ups, drop sets, timed work and cardio
+- Routines by weekday or in rotation, supersets, circuits, warm-ups, drop sets, pyramids, timed work and cardio
+- A workout typed or pasted as plain text, read without any AI
 - 1,458 exercises, each with an animation drawn for openLife and instructions in French and English; favourites, your own photo or video, your own exercises, skill ladders
 - Weights filled in from last time, rest timer, records, plate calculator
 - Five ways to progress, from simple linear to double progression, and planned lighter weeks

@@ -6,7 +6,7 @@ import { aiError, useAi } from '../lib/ai.ts'
 import { api } from '../lib/api.ts'
 import { setProfile, useExercises, useProfile } from '../lib/derive.ts'
 import { L, cap, dayName, fmt, weekdayName } from '../lib/i18n.ts'
-import { U } from '../lib/units.ts'
+import { U, Ux } from '../lib/units.ts'
 import { go } from '../lib/router.ts'
 import { get, list, put, remove, save, syncNow, useList, useRec } from '../lib/store.ts'
 import { Btn, Chip, Empty, Icon, Item, Page, Sheet, Switch, useUi } from '../ui/kit.tsx'
@@ -33,7 +33,7 @@ export function CoachPage() {
 function ProposalCard({ p, state, onTake, onDecline }: { p: Proposal, state: string, onTake: () => void, onDecline: () => void }) {
   const { nameOf } = useExercises(), old = p.type === 'routine' && p.routineId ? get('routine', p.routineId) : undefined
   return <section className="coach-prop"><b>{p.type === 'routine' ? old ? L(`Modifier « ${old.name} »`, `Change “${old.name}”`) : L(`Nouvelle séance : ${p.name}`, `New routine: ${p.name}`) : p.type === 'week' ? L('Nouveau planning', 'New weekly plan') : L('Nouveaux objectifs', 'New targets')}</b><p className="small soft">{p.why}</p>
-    {p.type === 'routine' && <ul>{p.items.map((i, k) => <li key={k}>{i.group && <span className="tag">{i.group}</span>} {nameOf(i.exerciseId)} <span className="soft">{i.sets} × {i.reps ? `${i.reps}${i.repsMax ? `–${i.repsMax}` : ''}` : `${i.seconds} s`}{i.kg ? `, ${U.kg.s(i.kg, 2)}` : ''}</span></li>)}{old?.items.filter(o => !p.items.some(i => i.exerciseId === o.exerciseId)).map(o => <li key={o.exerciseId} style={{ textDecoration: 'line-through', opacity: .6 }}>{nameOf(o.exerciseId)}</li>)}</ul>}
+    {p.type === 'routine' && <ul>{p.items.map((i, k) => <li key={k}>{i.group && <span className="tag">{i.group}</span>} {nameOf(i.exerciseId)} <span className="soft">{i.pyramid ? `${{ up: L('pyramide montante', 'ascending pyramid'), down: L('pyramide descendante', 'descending pyramid'), full: L('pyramide triangle', 'triangle pyramid') }[i.pyramid]}, ` : ''}{i.sets} × {i.reps ? `${i.reps}${i.repsMax ? `–${i.repsMax}` : ''}` : `${i.seconds} s`}{i.kg ? `, ${Ux(i.exerciseId).kg.s(i.kg, 2)}` : ''}</span></li>)}{old?.items.filter(o => !p.items.some(i => i.exerciseId === o.exerciseId)).map(o => <li key={o.exerciseId} style={{ textDecoration: 'line-through', opacity: .6 }}>{nameOf(o.exerciseId)}</li>)}</ul>}
     {p.type === 'week' && <ul>{[1, 2, 3, 4, 5, 6, 0].map(d => ({ d, r: p.days.find(x => x.weekday === d)?.routines ?? [] })).filter(x => x.r.length).map(x => <li key={x.d}>{cap(weekdayName(x.d))} : {x.r.join(' + ')}</li>)}</ul>}
     {p.type === 'targets' && <ul>{p.kcal && <li>{U.kcal.s(p.kcal)} {L('par jour', 'a day')}</li>}{p.proteinG && <li>{p.proteinG} g {L('de protéines', 'of protein')}</li>}{p.paceKgWeek && <li>{U.kg.s(p.paceKgWeek, 2)} {L('par semaine', 'a week')}</li>}</ul>}
     {state === 'open' ? <div className="row"><Btn sm k="p" className="grow" onClick={onTake}><Check size={17} />{L('Accepter', 'Accept')}</Btn><Btn sm className="grow" onClick={onDecline}><X size={17} />{L('Non merci', 'No thanks')}</Btn></div> : <p className="small b">{state === 'taken' ? <span className="ok">{L('Accepté', 'Accepted')}</span> : <span className="soft">{L('Refusé', 'Declined')}</span>}</p>}</section>

@@ -33,7 +33,7 @@ It acts for your account only. It can read everything in it, and add, change and
 | `log_health` | Enter sleep, steps or heart rate by hand when the phone did not send them. |
 | `set_day_note` | Note about a day, and how it felt from 1 to 5. |
 | `search_exercises` | Find exercises by name, muscle, equipment or type, favourites first. Ids are needed to log workouts or build routines. |
-| `get_exercise` | How to set up, do it and what to avoid, in your language, and its place on a skill ladder. |
+| `get_exercise` | How to set up, do it and what to avoid, in your language, the unit it counts in when it has its own, and its place on a skill ladder. |
 | `set_favorite_exercise` | Add an exercise to the favourites, or take it out. |
 | `get_skill_ladders` | Skill ladders: rungs reached from the history, and the next one. |
 | `save_band` | Name a resistance band and its strength, so that its help or load is counted. |
@@ -43,7 +43,7 @@ It acts for your account only. It can read everything in it, and add, change and
 | `update_workout` | Replace fields of a saved workout. `exercises`, when given, replaces the whole list. |
 | `get_exercise_history` | All sessions, bests and estimated 1RM of one exercise. |
 | `get_training_plan` | Routines with their next targets and why, the weekly plan, the next 7 days, and hard sets per muscle over the last 7 days. |
-| `save_routine` | Create a routine, or replace one when id is given. Show the person the result first. |
+| `save_routine` | Create a routine, or replace one when id is given, pyramids included. Show the person the result first. |
 | `set_plan` | Weekly plan (weekday 0 = Sunday) or rotation, planned deloads, and changes for single dates (an empty list means rest). Fields left out are kept. |
 | `list_recipes` | Saved recipes and meals. |
 | `save_recipe` | Create or replace a recipe or a saved meal. Ingredient nutrients are totals for the amount used. |

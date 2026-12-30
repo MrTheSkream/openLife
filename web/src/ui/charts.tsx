@@ -44,11 +44,6 @@ export function DayBand({ items, now }: { items: BandItem[], now: number | null 
     {[0, 6, 12, 18, 24].map(h => <text key={h} x={x(h)} y="57" textAnchor={h === 0 ? 'start' : h === 24 ? 'end' : 'middle'}>{h} h</text>)}
   </svg>
 }
-/** Year of days: how many were done. */
-export function Heat({ counts, today, color, weeks = 26 }: { counts: Map<string, number>, today: string, color: string, weeks?: number }) {
-  const end = addDays(today, 6 - (weekdayOf(today) + 6) % 7), s = W / weeks, max = Math.max(1, ...counts.values()), total = [...counts].filter(([d]) => d > addDays(end, -weeks * 7)).length
-  return <svg className="ch" viewBox={`0 0 ${W} ${s * 7}`} role="img" aria-label={`${total} ${L('jours actifs', 'active days')}`}>{Array.from({ length: weeks * 7 }, (_, i) => { const d = addDays(end, i - weeks * 7 + 1), n = counts.get(d) ?? 0; return d > today ? null : <rect key={d} x={Math.floor(i / 7) * s + 1} y={i % 7 * s + 1} width={s - 2} height={s - 2} rx="3" fill={n ? color : 'var(--sunk)'} opacity={n ? 0.4 + 0.6 * n / max : 1} /> })}</svg>
-}
 const STAGES = [['awake', () => L('Éveil', 'Awake'), 'var(--warm)'], ['rem', () => L('Paradoxal', 'REM'), 'var(--water)'], ['light', () => L('Léger', 'Light'), 'var(--sleep)'], ['asleep', () => L('Sommeil', 'Asleep'), 'var(--sleep)'], ['deep', () => L('Profond', 'Deep'), 'var(--act)']] as const
 export function SleepStages({ stages }: { stages: Partial<Record<string, number>> }) {
   const rows = STAGES.filter(([k]) => (stages[k] ?? 0) > 0), max = Math.max(1, ...rows.map(([k]) => stages[k]!))
