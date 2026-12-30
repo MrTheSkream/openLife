@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="live">Workout in progress</string>
+    <string name="done">Done</string>
+    <string name="skip">Skip</string>
+    <string name="add">+15 s</string>
+    <string name="none">Start a workout on your phone</string>
+    <string name="all_done">All sets done</string>
+    <string name="finish">Finish on the phone</string>
+</resources>

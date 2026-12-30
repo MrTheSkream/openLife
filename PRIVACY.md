@@ -17,12 +17,31 @@ The Android app reads steps, distance, calories, sleep, heart rate, resting hear
 | When | What | To |
 |---|---|---|
 | You search a branded product or scan a barcode | The words or the barcode, not who you are | Open Food Facts |
+| You ask for a meal or a label to be read | The photo, without its location, and your note. Not who you are | The AI service the server's owner chose, named on the page before you send. With Ollama it stays at home |
+| You import from Hevy with a key | The key, for that reading only | Hevy |
 | You import a recipe from a link | A request for that page | That website |
 | You switch on browser notifications | The text of the reminder, encrypted | Your browser's push service |
 | You connect an assistant | What it asks to read | The company behind the assistant |
 | You create a coach link | Four weeks of your data, to whoever has the link | |
+| You create a calendar address | Your workouts, to the calendar app that reads it | |
+| You switch on the nightly backup | All your data and photos | Your own WebDAV folder |
+| You connect Strava | Finished workouts: name, time, sets and weights | Strava |
+| You add a webhook | Workouts, records or weigh-ins, as you choose | The address you gave |
 
 The person running the server can turn product lookups off with `FOOD_LOOKUP=off`.
+
+Files you import, Apple Health included, are read on your own device. openLife does not keep the photos it sends to be read.
+## Coaches
+
+Nobody sees your data until you enter a coach's code and choose, category by category. Your name and picture go with it. You can change your mind or stop at any time, and it counts at once.
+
+## Your location
+
+The Android app can tell when you arrive at the gym, if you switch it on. The place is kept in the app's private files on your phone. It is never sent to the server, and it is erased when you switch this off or sign out.
+
+## Activity log
+
+The person running the server can see who signed in, from which address, and changes of access such as a new device or a new token, for 6 months. Never what you record.
 
 ## Your control
 

@@ -2,6 +2,8 @@ import { createHash, randomBytes, randomInt, scrypt, timingSafeEqual } from 'nod
 import { promisify } from 'node:util'
 import type { Context, MiddlewareHandler } from 'hono'
 import { getCookie, setCookie, deleteCookie } from 'hono/cookie'
+import { cleanGrants, type Grants } from '@openlife/shared/access.ts'
+import { doorOpen } from './access.ts'
 import { config } from './config.ts'
 import type { Db } from './db.ts'
 
@@ -19,7 +21,8 @@ export async function checkPassword(p: string, stored: string | null | undefined
 
 export type User = { id: string, name: string, admin: boolean }
 export type SessionKind = 'web' | 'device' | 'mcp' | 'refresh'
-export type Env = { Variables: { user: User, session: { hash: string, kind: SessionKind } } }
+/** `grants` is set for a limited token only; `note` is what the activity log adds to the line. */
+export type Env = { Variables: { user: User, session: { hash: string, kind: SessionKind | 'token' }, grants?: Grants | undefined, note?: string | undefined } }
 const COOKIE = config.https ? '__Host-ol' : 'ol'
 
 export class Auth {
@@ -38,6 +41,20 @@ export class Auth {
       this.db.prepare('UPDATE sessions SET used=?, expires=? WHERE hash=?').run(Date.now(), slide ? Date.now() + config.sessionDays * 86400000 : r.expires, r.hash)
     }
     return { user: { id: r.id, name: r.name, admin: !!r.admin }, hash: r.hash, kind: r.kind, clientId: r.client_id }
+  }
+  /** A limited token made in Settings: the drawers it opens come with it, and it only opens those. */
+  issueToken(user: string, label: string, grants: Grants, days: number | null) {
+    const token = `olp_${secret()}`, now = Date.now()
+    this.db.prepare('INSERT INTO api_tokens(hash,user_id,label,grants,created,expires) VALUES(?,?,?,?,?,?)').run(sha(token), user, label.slice(0, 60), JSON.stringify(grants), now, days ? now + days * 86400000 : null)
+    return token
+  }
+  findToken(token: string): { user: User, hash: string, grants: Grants } | null {
+    if (!token.startsWith('olp_')) return null
+    const r = this.db.prepare('SELECT t.hash,t.grants,t.used,t.expires,u.id,u.name FROM api_tokens t JOIN users u ON u.id=t.user_id WHERE t.hash=?').get(sha(token)) as any
+    if (!r || (r.expires && r.expires < Date.now())) return null
+    if (Date.now() - (r.used ?? 0) > 60000) this.db.prepare('UPDATE api_tokens SET used=? WHERE hash=?').run(Date.now(), r.hash)
+    // Never an administrator, whoever made it.
+    return { user: { id: r.id, name: r.name, admin: false }, hash: r.hash, grants: cleanGrants(JSON.parse(r.grants)) }
   }
   revoke(hash: string) { this.db.prepare('DELETE FROM sessions WHERE hash=?').run(hash) }
   /** One-time secrets: sign-in codes, invites, OAuth codes, passkey challenges. Only their hash is stored. */
@@ -59,6 +76,12 @@ export class Auth {
 
   required: MiddlewareHandler<Env> = async (c, next) => {
     const h = c.req.header('authorization'), bearer = h?.startsWith('Bearer ') ? h.slice(7) : null
+    const t = bearer && this.findToken(bearer)
+    if (t) {
+      if (!doorOpen(c.req.method, c.req.path, t.grants)) return c.json({ error: 'scope' }, 403)
+      c.set('user', t.user); c.set('session', { hash: t.hash, kind: 'token' }); c.set('grants', t.grants)
+      return next()
+    }
     const s = bearer ? this.find(bearer, ['device']) : this.fromCookie(c)
     if (!s) return c.json({ error: 'signed_out' }, 401)
     if (!bearer && !sameOrigin(c)) return c.json({ error: 'origin' }, 403)

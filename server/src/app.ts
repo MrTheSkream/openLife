@@ -8,14 +8,24 @@ import { bodyLimit } from 'hono/body-limit'
 import { HTTPException } from 'hono/http-exception'
 import { z } from 'zod'
 import { change, kindNames, newId, type Change } from '@openlife/shared/schema.ts'
+import { Ai } from './ai.ts'
+import { aiFood } from './ai-food.ts'
+import { aiRoutes } from './ai-routes.ts'
+import { coachRoutes } from './ai-coach.ts'
 import { Auth, Limiter, cleanCode, checkPassword, clientIp, hashPassword, sameOrigin, secret, sha, shortCode, type Env } from './auth.ts'
 import { config } from './config.ts'
 import { type Db } from './db.ts'
+import { View } from './access.ts'
 import { byBarcode, catalogFile, searchOff } from './foods.ts'
 import { readRecipe, safeGet } from './fetch.ts'
 import { ingest } from './health.ts'
+import { cleanMp4 } from './mp4.ts'
+import { hevy } from './hevy.ts'
 import { VERSION, handleMcp } from './mcp.ts'
+import { MEDIA_MAX, MEDIA_QUOTA, mediaType } from './media.ts'
 import { oauth } from './oauth.ts'
+import { oidc } from './oidc.ts'
+import { platform } from './platform.ts'
 import { sharePage } from './share.ts'
 import { Invalid, Store } from './store.ts'
 
@@ -24,8 +34,9 @@ const password = z.string().min(10).max(200), name = z.string().trim().min(2).ma
 /** Address of the page inside the Android app. */
 const APP_ORIGIN = 'https://localhost'
 
-export function buildApp(db: Db, o: { setupCode?: string | undefined, vapid?: { publicKey: string } | undefined } = {}) {
-  const app = new Hono<Env>(), auth = new Auth(db), store = new Store(db), need = auth.required
+export function buildApp(db: Db, o: { setupCode?: string | undefined, vapid?: { publicKey: string } | undefined, ai?: Ai } = {}) {
+  const app = new Hono<Env>(), auth = new Auth(db), store = new Store(db), need = auth.required, ai = o.ai ?? new Ai(db)
+  const more = platform(auth, store), mine = more.mine
   const logins = new Limiter(10, 15 * 60000), perName = new Limiter(20, 3600000), lookups = new Limiter(120, 60000)
   const read = async <T extends z.ZodType>(c: any, s: T): Promise<z.infer<T>> => { const p = s.safeParse(await c.req.json().catch(() => null)); if (!p.success) throw new HTTPException(400, { message: 'invalid' }); return p.data as z.infer<T> }
 
@@ -50,14 +61,16 @@ export function buildApp(db: Db, o: { setupCode?: string | undefined, vapid?: { 
     c.header('Cache-Control', 'no-store')
     await next()
   })
+  app.use('/api/*', more.audit.watch)
   app.use('/api/*', async (c, next) => c.req.path === '/api/media' ? next() : bodyLimit({ maxSize: 12 * 1024 * 1024 })(c, next))
 
-  app.get('/api/info', c => c.json({ app: 'openLife', version: VERSION, registration: auth.count() ? config.registration : 'setup', lookup: !config.offline, push: o.vapid?.publicKey ?? null }))
+  app.get('/api/info', c => c.json({ app: 'openLife', version: VERSION, registration: auth.count() ? config.registration : 'setup', lookup: !config.offline, push: o.vapid?.publicKey ?? null, sso: config.oidc?.name ?? null }))
   app.get('/api/health', c => { db.prepare('SELECT 1').get(); return c.json({ ok: true }) })
 
   // Accounts. Browsers get a cookie; the app asks for a token by naming its device.
   const enter = (c: any, user: { id: string, name: string, admin: boolean | number }, device?: string) => {
     const me = { id: user.id, name: user.name, admin: !!user.admin }
+    c.set('user', me)
     if (device) return c.json({ user: me, token: auth.issue(user.id, 'device', device) })
     auth.setCookie(c, auth.issue(user.id, 'web', (c.req.header('user-agent') ?? 'web').slice(0, 80)))
     return c.json({ user: me })
@@ -81,6 +94,7 @@ export function buildApp(db: Db, o: { setupCode?: string | undefined, vapid?: { 
     const b = await read(c, z.object({ name: z.string().max(40), password: z.string().max(200), device }))
     guard(c, b.name)
     const u = auth.userByName(b.name.trim())
+    c.set('note', u?.name)
     return await checkPassword(b.password, u?.pass) && u ? enter(c, u, b.device) : c.json({ error: 'wrong' }, 401)
   })
   app.post('/api/auth/code', async c => {
@@ -108,7 +122,7 @@ export function buildApp(db: Db, o: { setupCode?: string | undefined, vapid?: { 
   })
   app.post('/api/auth/logout', need, c => { auth.revoke(c.var.session.hash); auth.clearCookie(c); return c.json({ ok: true }) })
 
-  app.get('/api/me', need, c => c.json({ user: c.var.user }))
+  app.get('/api/me', need, c => c.json({ user: c.var.user, coach: !!(db.prepare('SELECT coach FROM users WHERE id=?').get(c.var.user.id) as { coach: number }).coach, ...(c.var.grants ? { grants: c.var.grants } : {}) }))
   app.get('/api/devices', need, c => c.json({
     sessions: (db.prepare("SELECT hash,kind,label,created,used FROM sessions WHERE user_id=? AND expires>? AND kind<>'mcp' ORDER BY used DESC").all(c.var.user.id, Date.now()) as any[]).map(s => ({ id: s.hash.slice(0, 16), kind: s.kind === 'refresh' ? 'assistant' : s.kind, label: s.label, created: s.created, used: s.used, current: s.hash === c.var.session.hash })),
     passkeys: db.prepare('SELECT id,label,created FROM passkeys WHERE user_id=?').all(c.var.user.id),
@@ -138,7 +152,10 @@ export function buildApp(db: Db, o: { setupCode?: string | undefined, vapid?: { 
   app.delete('/api/passkeys/:id', need, c => { db.prepare('DELETE FROM passkeys WHERE id=? AND user_id=?').run(c.req.param('id'), c.var.user.id); return c.json({ ok: true }) })
   app.post('/api/me/password', need, async c => {
     const b = await read(c, z.object({ old: z.string().max(200), password })); guard(c, c.var.user.name)
-    if (!await checkPassword(b.old, auth.userByName(c.var.user.name)?.pass)) return c.json({ error: 'wrong' }, 401)
+    // An account made through single sign-on has no password yet: a sign-in just before stands in for the old one.
+    const had = auth.userByName(c.var.user.name)?.pass, fresh = (db.prepare('SELECT created FROM sessions WHERE hash=?').get(c.var.session.hash) as { created: number }).created > Date.now() - 15 * 60000
+    if (!had && !fresh) return c.json({ error: 'sign_in_again' }, 401)
+    if (had && !await checkPassword(b.old, had)) return c.json({ error: 'wrong' }, 401)
     db.prepare('UPDATE users SET pass=? WHERE id=?').run(await hashPassword(b.password), c.var.user.id)
     db.prepare("DELETE FROM sessions WHERE user_id=? AND hash<>? AND kind IN ('web','device')").run(c.var.user.id, c.var.session.hash)
     return c.json({ ok: true })
@@ -157,26 +174,25 @@ export function buildApp(db: Db, o: { setupCode?: string | undefined, vapid?: { 
   // Data
   app.post('/api/sync', need, async c => {
     const b = await read(c, z.object({ since: z.number().int().min(0), changes: z.array(change).max(2000) }))
-    const r = store.apply(c.var.user.id, b.changes as Change[])
+    const store = mine(c), r = store.apply(c.var.user.id, b.changes as Change[])
     const sent = new Set(b.changes.map(x => `${x.kind}/${x.id}`)), next = store.since(c.var.user.id, b.since)
     const kept = new Set(r.kept.map(x => `${x.kind}/${x.id}`)), changes = next.changes.filter(x => !sent.has(`${x.kind}/${x.id}`))
     return c.json({ rev: next.rev, more: next.more, changes: [...changes.filter(x => !kept.has(`${x.kind}/${x.id}`)), ...r.kept], invalid: r.invalid })
   })
-  app.post('/api/health/ingest', need, async c => c.json(ingest(store, c.var.user.id, await c.req.json().catch(() => null))))
+  app.post('/api/health/ingest', need, async c => c.json(ingest(mine(c), c.var.user.id, await c.req.json().catch(() => null))))
   app.get('/api/export', need, c => {
-    const u = c.var.user.id, all = kindNames.flatMap(k => store.list(u, k))
+    const u = c.var.user.id, all = kindNames.flatMap(k => mine(c).list(u, k))
     c.header('Content-Disposition', `attachment; filename="openlife-${new Date().toISOString().slice(0, 10)}.json"`)
     return c.json({ app: 'openLife', version: 1, exportedAt: new Date().toISOString(), records: all })
   })
 
-  const SNIFF: [string, (b: Buffer) => boolean][] = [['image/jpeg', b => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff], ['image/png', b => b.subarray(1, 4).toString() === 'PNG'], ['image/webp', b => b.subarray(0, 4).toString() === 'RIFF' && b.subarray(8, 12).toString() === 'WEBP'], ['image/gif', b => b.subarray(0, 4).toString() === 'GIF8'], ['video/mp4', b => b.subarray(4, 8).toString() === 'ftyp'], ['video/webm', b => b.readUInt32BE(0) === 0x1a45dfa3]]
-  app.post('/api/media', need, bodyLimit({ maxSize: 25 * 1024 * 1024 }), async c => {
-    const b = Buffer.from(await c.req.arrayBuffer()), type = b.length > 16 && SNIFF.find(([, f]) => f(b))?.[0]
+  app.post('/api/media', need, bodyLimit({ maxSize: MEDIA_MAX }), async c => {
+    const b = Buffer.from(await c.req.arrayBuffer()), type = mediaType(b)
     if (!type) return c.json({ error: 'type' }, 415)
     const used = (db.prepare('SELECT coalesce(sum(size),0) n FROM media WHERE user_id=?').get(c.var.user.id) as { n: number }).n
-    if (used + b.length > 1024 ** 3) return c.json({ error: 'full' }, 413)
+    if (used + b.length > MEDIA_QUOTA) return c.json({ error: 'full' }, 413)
     const id = newId()
-    await writeFile(join(config.dataDir, 'media', id), b, { mode: 0o600 })
+    await writeFile(join(config.dataDir, 'media', id), type === 'video/mp4' ? cleanMp4(b) : b, { mode: 0o600 })
     db.prepare('INSERT INTO media(id,user_id,type,size,created) VALUES(?,?,?,?,?)').run(id, c.var.user.id, type, b.length, Date.now())
     return c.json({ id, type })
   })
@@ -192,7 +208,7 @@ export function buildApp(db: Db, o: { setupCode?: string | undefined, vapid?: { 
     const q = (c.req.query('q') ?? '').trim().slice(0, 100)
     if (q.length < 2) return c.json({ foods: [] })
     if (!lookups.ok(c.var.user.id)) return c.json({ error: 'slow_down' }, 429)
-    try { return c.json({ foods: await searchOff(q) }) } catch { return c.json({ foods: [], error: 'unreachable' }) }
+    try { return c.json({ foods: await searchOff(q, 20, c.req.query('country')) }) } catch { return c.json({ foods: [], error: 'unreachable' }) }
   })
   app.get('/api/foods/barcode/:code', need, async c => {
     const code = c.req.param('code')
@@ -227,12 +243,18 @@ export function buildApp(db: Db, o: { setupCode?: string | undefined, vapid?: { 
   app.get('/api/app', c => c.json({ app: apk() }))
   app.get('/openLife.apk', c => { const a = apk(); if (!a) return c.text('Not found', 404); return new Response(Readable.toWeb(createReadStream(join(config.dataDir, 'app', 'openLife.apk'))) as any, { headers: { 'content-type': 'application/vnd.android.package-archive', 'content-length': String(a.size), 'content-disposition': `attachment; filename="openLife-${a.version}.apk"`, 'cache-control': 'no-store' } }) })
 
+  app.route('/', aiRoutes(ai, need)); app.route('/', aiFood(ai, need)); app.route('/', hevy(need)); coachRoutes(app, need, store, ai)
+
   // Assistants
   app.route('/', oauth(auth))
+  app.route('/', oidc(auth, (c, u) => auth.setCookie(c, auth.issue(u.id, 'web', (c.req.header('user-agent') ?? 'web').slice(0, 80)))))
+  app.route('/', more.app)
   app.all('/mcp', async c => {
     const origin = c.req.header('origin')
     if (origin && origin !== config.publicUrl && !/^https:\/\/([\w-]+\.)*(claude\.ai|claude\.com|chatgpt\.com|openai\.com)$/.test(origin)) return c.json({ error: 'origin' }, 403)
     const h = c.req.header('authorization'), s = h?.startsWith('Bearer ') ? auth.find(h.slice(7), ['mcp']) : null
+    const t = !s && h?.startsWith('Bearer ') ? auth.findToken(h.slice(7)) : null
+    if (t) return handleMcp(new View(store, t.grants), t.user.id, c.req.raw, t.grants)
     if (!s) return c.json({ error: 'unauthorized' }, 401, { 'WWW-Authenticate': `Bearer resource_metadata="${config.publicUrl}/.well-known/oauth-protected-resource/mcp"` })
     return handleMcp(store, s.user.id, c.req.raw)
   })
@@ -250,5 +272,5 @@ export function buildApp(db: Db, o: { setupCode?: string | undefined, vapid?: { 
     c.header('Cache-Control', rel.startsWith('assets/') ? 'public, max-age=31536000, immutable' : 'no-cache')
     return c.body(readFileSync(file), 200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' })
   })
-  return { app, auth, store }
+  return { app, auth, store, ai, platform: more }
 }

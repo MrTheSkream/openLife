@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="channel_live">Workout in progress</string>
+    <string name="channel_rest">End of a rest</string>
+    <string name="channel_news">News and arrival at the gym</string>
+    <string name="live_all_done">All sets done</string>
+    <string name="live_finish">Open openLife to finish %1$s</string>
+    <string name="live_rest">Rest</string>
+    <string name="live_next">Next: %1$s, %2$s</string>
+    <string name="live_sets">%1$d of %2$d sets</string>
+    <string name="live_done">Done</string>
+    <string name="live_skip">Skip</string>
+    <string name="live_add">+15 s</string>
+    <string name="live_rest_over">Rest is over</string>
+    <string name="widget_name">My day</string>
+    <string name="widget_about">Calories, protein, steps and today’s workout</string>
+    <string name="widget_add">Add a food</string>
+    <string name="widget_left">left</string>
+    <string name="widget_over">over</string>
+    <string name="widget_eaten">eaten</string>
+    <string name="widget_protein">protein</string>
+    <string name="widget_steps">steps</string>
+    <string name="widget_done">%1$s, done</string>
+    <string name="arrival_title">You are at %1$s</string>
+    <string name="arrival_workout">Your workout: %1$s</string>
+    <string name="arrival_free">Ready for a workout?</string>
+    <string name="lock_title">Open openLife</string>
+    <string name="lock_open">Unlock</string>
+    <string name="notice_assigned">%1$s sent you the workout %2$s</string>
+    <string name="notice_comment">%1$s commented on %2$s</string>
+    <string name="notice_reply">%1$s replied on %2$s</string>
+    <string name="notice_changed">%1$s changed: %2$s</string>
+    <string name="notice_joined">%1$s now shares with you</string>
+    <string name="notice_left">%1$s no longer shares with you</string>
+</resources>

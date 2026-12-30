@@ -1,0 +1,51 @@
+// The watch app. It shares its name and its signing key with the phone app: Wear OS only lets the two talk that way.
+apply plugin: 'com.android.application'
+
+android {
+    namespace = "app.openlife.wear"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "app.openlife"
+        minSdkVersion 30
+        targetSdkVersion 36
+        versionCode((System.getenv("OL_VERSION_CODE") ?: "1").toInteger())
+        versionName(System.getenv("OL_VERSION_NAME") ?: "0.1.0")
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_21; targetCompatibility JavaVersion.VERSION_21 }
+    sourceSets { main { kotlin.srcDirs += "../common/java" } }
+    testOptions { unitTests { includeAndroidResources = true } }
+    signingConfigs {
+        release {
+            if (System.getenv("OL_KEYSTORE")) {
+                storeFile file(System.getenv("OL_KEYSTORE"))
+                storePassword file(System.getenv("OL_KEYSTORE_PASS_FILE")).text.trim()
+                keyAlias "openlife"
+                keyPassword file(System.getenv("OL_KEYSTORE_PASS_FILE")).text.trim()
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (System.getenv("OL_KEYSTORE")) signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+        }
+    }
+}
+
+dependencies {
+    implementation "androidx.core:core:$androidxCoreVersion"
+    implementation "androidx.activity:activity:$androidxActivityVersion"
+    implementation "androidx.fragment:fragment:$androidxFragmentVersion"
+    implementation "androidx.wear:wear:1.4.0"
+    implementation "androidx.wear:wear-ongoing:1.1.1"
+    implementation "com.google.android.gms:play-services-wearable:20.0.1"
+    testImplementation "junit:junit:$junitVersion"
+    testImplementation "androidx.test:core:1.7.0"
+    testImplementation "org.robolectric:robolectric:4.18.1"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test:runner:1.7.0"
+    androidTestImplementation "androidx.test:core:1.7.0"
+}

@@ -23,7 +23,8 @@ export const energyFromMacros = (n: Nutrients) => r0((n.protein ?? 0) * 4 + (n.c
 
 const ACTIVITY = { sedentary: 1.35, light: 1.5, moderate: 1.65, high: 1.85 }
 /** Resting burn, Mifflin-St Jeor. "Other" uses the middle of the two published constants. */
-export function restingBurn(p: Pick<Profile, 'sex' | 'heightCm' | 'birthYear'>, kg: number, year: number) {
+export function restingBurn(p: Pick<Profile, 'sex' | 'heightCm' | 'birthYear' | 'restingKcal'>, kg: number, year: number) {
+  if (p.restingKcal) return p.restingKcal
   const age = p.birthYear ? year - p.birthYear : 35
   return 10 * kg + 6.25 * (p.heightCm ?? 170) - 5 * age + (p.sex === 'male' ? 5 : p.sex === 'female' ? -161 : -78)
 }
@@ -83,6 +84,14 @@ export function measuredBurn(o: { profile: Profile, today: string, weights: Poin
   return out
 }
 
+/** The dated target in force that day; the one that started last wins. */
+export const datedFor = (p: Pick<Profile, 'datedTargets'>, date: string) => (p.datedTargets ?? []).filter(d => d.from <= date && (!d.to || date <= d.to)).sort((a, b) => a.from < b.from ? 1 : -1)[0]
+/** Goal of each meal, for the meals that have a share or their own protein amount. */
+export function mealTargets(meals: { id: string, share?: number | undefined, proteinG?: number | undefined }[], t: Pick<Targets, 'kcal' | 'protein'>): Map<string, { kcal?: number, protein?: number }> {
+  const out = new Map<string, { kcal?: number, protein?: number }>()
+  for (const m of meals) if (m.share || m.proteinG) out.set(m.id, { ...(m.share ? { kcal: r0(t.kcal * m.share / 1000) * 10 } : {}), ...(m.proteinG ? { protein: m.proteinG } : m.share ? { protein: r0(t.protein * m.share / 100) } : {}) })
+  return out
+}
 export type Targets = { kcal: number, protein: number, proteinMin: number, carbs: number, fat: number, fiber: number, pacePerWeek: number, floor: boolean }
 export function weeklyPace(p: Profile, kg: number): number {
   if (p.goal === 'maintain') return 0
@@ -94,18 +103,22 @@ export function weeklyPace(p: Profile, kg: number): number {
 }
 export function targets(p: Profile, o: { burn: number, kg: number, date: string, training?: boolean, trainingDays?: number }): Targets {
   const pace = weeklyPace(p, o.kg)
-  let kcal = p.kcalOverride ?? o.burn + pace * KCAL_PER_KG / 7
+  const dated = datedFor(p, o.date)
+  let kcal = dated?.kcal ?? (dated?.hold ? o.burn : p.kcalOverride ?? o.burn + pace * KCAL_PER_KG / 7)
   // Food moves from rest days to training days; the week keeps its total.
   const n = o.trainingDays ?? 0
   if (p.trainingDayKcal && n > 0 && n < 7) kcal += o.training ? p.trainingDayKcal : -p.trainingDayKcal * n / (7 - n)
   kcal += p.weekdayAdjust[String(weekdayOf(o.date)) as '0'] ?? 0
   // Never below the resting burn, with 1,200 kcal as the lowest value anyone gets.
-  const low = Math.max(1200, r0(restingBurn(p, o.kg, +o.date.slice(0, 4)) * 0.95)), floor = p.kcalOverride == null && kcal < low
+  const low = Math.max(1200, r0(restingBurn(p, o.kg, +o.date.slice(0, 4)) * 0.95)), floor = p.kcalOverride == null && dated?.kcal == null && kcal < low
   if (floor) kcal = low
   kcal = r0(kcal / 10) * 10
-  const protein = r0(p.proteinG ?? p.proteinPerKg * o.kg), fat = r0(p.fatG ?? p.fatPerKg * o.kg)
-  const carbs = r0(p.carbsG ?? Math.max(0, (kcal - protein * 4 - fat * 9) / 4))
-  return { kcal, protein, proteinMin: r0(p.proteinMinG ?? protein * 0.82), carbs, fat, fiber: r0(kcal / 1000 * 14), pacePerWeek: Math.round(pace * 100) / 100, floor }
+  const pct = p.macroPct
+  const protein = r0(dated?.protein ?? p.proteinG ?? (pct ? kcal * pct.protein / 400 : p.proteinPerKg * o.kg))
+  const keto = !pct && dated?.carbs == null && p.carbsG == null ? p.ketoCarbsG : undefined
+  const fat = r0(dated?.fat ?? p.fatG ?? (pct ? kcal * pct.fat / 900 : keto != null ? Math.max(0, (kcal - protein * 4 - keto * 4) / 9) : p.fatPerKg * o.kg))
+  const carbs = r0(dated?.carbs ?? p.carbsG ?? keto ?? (pct && dated?.protein == null && dated?.fat == null && p.proteinG == null && p.fatG == null ? kcal * pct.carbs / 400 : Math.max(0, (kcal - protein * 4 - fat * 9) / 4)))
+  return { kcal, protein, proteinMin: r0(p.proteinMinG ?? protein * 0.82), carbs, fat, fiber: r0(kcal / 1000 * 14), pacePerWeek: dated?.hold ? 0 : Math.round(pace * 100) / 100, floor }
 }
 /** Date the trend reaches the goal at the pace of the last weeks; null when it is not heading there. */
 export function goalDate(today: string, kg: number, goalKg: number | undefined, ratePerWeek: number | undefined): string | null {

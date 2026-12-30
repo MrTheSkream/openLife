@@ -1,0 +1,87 @@
+package app.openlife
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.os.Build
+import androidx.fragment.app.FragmentActivity
+import com.getcapacitor.JSArray
+import com.getcapacitor.JSObject
+import com.getcapacitor.PermissionState
+import com.getcapacitor.Plugin
+import com.getcapacitor.PluginCall
+import com.getcapacitor.PluginMethod
+import com.getcapacitor.annotation.CapacitorPlugin
+import com.getcapacitor.annotation.Permission
+import com.getcapacitor.annotation.PermissionCallback
+import com.google.android.gms.location.CurrentLocationRequest
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.Priority
+import org.json.JSONArray
+import org.json.JSONObject
+import app.openlife.live.LiveState
+import java.util.concurrent.Executors
+
+/** What the page can ask of the phone, beside Health Connect. */
+@CapacitorPlugin(name = "OpenLifePhone", permissions = [
+    Permission(alias = "location", strings = [Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION]),
+    Permission(alias = "always", strings = [Manifest.permission.ACCESS_BACKGROUND_LOCATION]),
+    Permission(alias = "notifications", strings = [Manifest.permission.POST_NOTIFICATIONS]),
+])
+class PhonePlugin : Plugin() {
+    private val bg = Executors.newSingleThreadExecutor()
+    override fun load() { LiveStore.onEvent = { notifyListeners("live", JSObject()) }; LiveNotification.channels(context) }
+    override fun handleOnDestroy() { LiveStore.onEvent = null; bg.shutdown() }
+    override fun handleOnResume() { LiveStore.visible = true }
+    override fun handleOnPause() { LiveStore.visible = false }
+
+    private fun answer(call: PluginCall) = bg.execute {
+        val w = WatchLink.status(context)
+        call.resolve(JSObject().put("notifications", LiveNotification.allowed(context)).put("lock", JSObject().put("on", AppLock.isOn(context)).put("possible", AppLock.possible(context)))
+            .put("watch", JSObject().put("paired", w.paired).put("app", w.app).apply { w.name?.let { put("name", it) } })
+            // Which places are known, never where they are.
+            .put("arrival", JSObject().put("on", Arrival.on(context)).put("location", Arrival.location(context)).put("possible", Arrival.possible(context)).put("places", JSArray(Arrival.places(context).map { it.id }))))
+    }
+    @PluginMethod fun status(call: PluginCall) = answer(call)
+    @PluginMethod fun language(call: PluginCall) { Texts.setLang(context, call.getString("lang") ?: ""); LiveNotification.channels(context); GlanceWidget.refresh(context); call.resolve() }
+
+    @PluginMethod fun askNotifications(call: PluginCall) { if (Build.VERSION.SDK_INT < 33 || getPermissionState("notifications") == PermissionState.GRANTED) answer(call) else requestPermissionForAlias("notifications", call, "asked") }
+    @PermissionCallback private fun asked(call: PluginCall) { LiveStore.state(context)?.let { LiveNotification.show(context, it) }; answer(call) }
+
+    @PluginMethod fun live(call: PluginCall) { val s = LiveState.parse(call.getString("state")) ?: return call.reject("state", "state"); LiveStore.set(context, s); call.resolve(JSObject().put("shown", LiveNotification.allowed(context))) }
+    @PluginMethod fun liveClear(call: PluginCall) { LiveStore.clear(context); call.resolve() }
+    @PluginMethod fun events(call: PluginCall) = call.resolve(JSObject().put("events", JSONArray(LiveStore.events(context).map { it.toJson() })))
+    @PluginMethod fun ack(call: PluginCall) { val a = call.getArray("ids") ?: JSArray(); LiveStore.ack(context, (0 until a.length()).map { a.getString(it) }.toSet()); call.resolve() }
+    @PluginMethod fun glance(call: PluginCall) { Glance.save(context, JSONObject(call.data.toString())); call.resolve() }
+
+    /** Both ways need the person: otherwise anybody holding the open phone could take the lock off. */
+    @PluginMethod fun setLock(call: PluginCall) {
+        val on = call.getBoolean("on") ?: false; val a = activity as FragmentActivity
+        if (!AppLock.possible(context)) { if (!on) AppLock.set(context, false); return answer(call) }
+        a.runOnUiThread { AppLock.prompt(a) { ok -> if (ok) { AppLock.set(context, on); AppLock.guard(a) }; answer(call) } }
+    }
+
+    @PluginMethod fun setArrival(call: PluginCall) {
+        if (call.getBoolean("on") != true) { Arrival.set(context, false); return answer(call) }
+        if (Arrival.location(context) == "no") requestPermissionForAlias("location", call, "located") else background(call)
+    }
+    @PermissionCallback private fun located(call: PluginCall) { if (Arrival.location(context) == "no") call.reject("permission", "permission") else background(call) }
+    /** Asked by itself and last: Android opens its own page for "Allow all the time". */
+    private fun background(call: PluginCall) { Arrival.set(context, true); if (Arrival.location(context) == "always") answer(call) else requestPermissionForAlias("always", call, "allowed") }
+    @PermissionCallback private fun allowed(call: PluginCall) { Arrival.register(context); answer(call) }
+
+    @SuppressLint("MissingPermission")
+    @PluginMethod fun place(call: PluginCall) {
+        val id = call.getString("id"); if (id.isNullOrEmpty() || Arrival.location(context) == "no" || !Arrival.on(context)) return call.reject("permission", "permission")
+        LocationServices.getFusedLocationProviderClient(context).getCurrentLocation(CurrentLocationRequest.Builder().setPriority(Priority.PRIORITY_HIGH_ACCURACY).setDurationMillis(20000).setMaxUpdateAgeMillis(30000).build(), null)
+            .addOnSuccessListener { l -> if (l == null || l.accuracy > 200) call.reject("position", "position") else { Arrival.save(context, Arrival.Place(id, (call.getString("name") ?: "").take(80), l.latitude, l.longitude)); answer(call) } }
+            .addOnFailureListener { call.reject("position", "position") }
+    }
+    @PluginMethod fun forget(call: PluginCall) { Arrival.forget(context, call.getString("id") ?: ""); answer(call) }
+
+    @PluginMethod fun takeRoute(call: PluginCall) { val r = route; route = null; call.resolve(JSObject().apply { r?.let { put("route", it) } }) }
+    fun arrive(r: String) { route = r; notifyListeners("route", JSObject()) }
+    /** Signing out leaves nothing of this person on the phone. */
+    @PluginMethod fun forgetAll(call: PluginCall) { LiveStore.forget(context); Arrival.set(context, false); AppLock.set(context, false); Glance.prefs(context).edit().clear().commit(); GlanceWidget.refresh(context); activity.runOnUiThread { AppLock.guard(activity as FragmentActivity) }; call.resolve() }
+
+    companion object { @Volatile var route: String? = null; fun clean(r: String?) = r?.takeIf { Regex("/[\\w/?=&.-]{0,200}").matches(it) } }
+}

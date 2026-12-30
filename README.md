@@ -42,15 +42,24 @@ Most people who look after themselves end up with one app for meals, one for the
 - Recipes typed, pasted as a list or read from a link, saved meals, lunch boxes for tomorrow
 - A day planned from meals you really eat, and the shopping list that goes with it
 - Vitamins and minerals, with "data missing" instead of a false alarm
+- A photo of the plate or of a label read by the AI you choose (Anthropic, any OpenAI-compatible service, or Ollama at home), or the answer of any AI chat pasted in. Always checked by you before it counts
+- A weekly meal plan you tick off, what still fits today from foods you really eat, what usually goes with it
+- Macros in grams per kilo or in percent, keto, a goal per meal, targets that change on a date
+- The running week's balance, a month of rings, statistics
+- Coffee, beer and other drinks with their sugar, alcohol and caffeine
 - Water, supplements and fasting, if you want them
 
 ### Training
 - Routines by weekday or in rotation, supersets, circuits, warm-ups, drop sets, timed work and cardio
-- 206 exercises with animations drawn for openLife, and as many of your own as you like
+- 1,458 exercises, each with an animation drawn for openLife and instructions in French and English; favourites, your own photo or video, your own exercises, skill ladders
 - Weights filled in from last time, rest timer, records, plate calculator
 - Five ways to progress, from simple linear to double progression, and planned lighter weeks
 - Sets done with a band or a machine's help never count as unassisted records
 - A muscle map: trained, recovering, neglected
+- Timed sessions with a full-screen player: circuit, AMRAP, EMOM, Tabata, intervals
+- Strength levels, balance between lifts, volume and effort by week, calculators, recaps to share
+- Runs, matches and saunas count too: sports tire the muscles they use
+- An AI coach, if you add a key: it proposes routines you accept or not, and comments on your workouts
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/en-train-dark.png"><img src="assets/screenshots/en-train-light.png" width="196" alt="Training: the week, the workout planned today and the routines"></picture>
@@ -66,10 +75,26 @@ Most people who look after themselves end up with one app for meals, one for the
 
 ### Everyday
 - Works offline and syncs when the network is back
-- French and English, light and dark, four text sizes
+- English, French, German, Spanish, Italian and Portuguese; kilos or pounds, kcal or kJ
+- Light and dark, eight colours, four text sizes, and only the parts you want: just training, training and body, or everything
 - Passkeys, passwords or a one-time code; several people on one server
-- Imports from Strong, Hevy, MyFitnessPal, Cronometer and CSV, with undo
+- Imports from Apple Health, Strong, Hevy, FitNotes, MyFitnessPal, Cronometer, Lose It, FatSecret, Lifesum and any CSV, with a preview and undo
+- A day screen in your order, quiet hours, a one-minute tour and short tutorials
 - A read-only link for a coach or a doctor, which you can turn off
+
+### Coaches and gyms
+- A coach or a gym joins with a code, and you choose what they see or may change, category by category
+- They send you workouts and comment on yours; you can stop at any time
+
+### Connections
+- Calendar feed, a backup every night on your WebDAV space, Strava, signed webhooks
+- Tokens for your scripts, limited to the categories you pick
+- Single sign-on with your own identity provider
+
+### On Android
+- The workout in the notifications: tick a set and skip the rest from the lock screen
+- Home screen widget, app lock, and a reminder when you arrive at the gym
+- Wear OS app with the current set, the rest and your heart rate
 
 ## Install
 
@@ -107,7 +132,7 @@ Then just talk: "log 200 g of skyr and a banana", "how did I sleep this week?", 
 
 ## Privacy
 
-Your data stays in the database on your server. The server contacts Open Food Facts when you look up a product, and nothing else on its own; you can turn that off. Details in **[Privacy](PRIVACY.md)**.
+Your data stays in the database on your server. The server contacts Open Food Facts when you look up a product, which you can turn off, and the services you connect yourself. Nothing else. Details in **[Privacy](PRIVACY.md)**.
 
 ## Documentation
 
@@ -116,6 +141,7 @@ Your data stays in the database on your server. The server contacts Open Food Fa
 | [Self-hosting](docs/SELF_HOSTING.md) | Install, proxy, settings, updates, backups |
 | [Android app](docs/ANDROID.md) | Install, Health Connect, building it yourself |
 | [Assistants](docs/ASSISTANTS.md) | Connecting Claude, and the tools it gets |
+| [Services, access and coaches](docs/INTEGRATIONS.md) | Calendar, backup, Strava, webhooks, tokens, gyms |
 | [Architecture](docs/ARCHITECTURE.md) | How the code is organised |
 | [What is left to build](docs/PARITE.md) | The full list, in French |
 | [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) | |
@@ -127,6 +153,7 @@ TypeScript everywhere, so a calculation is written once and gives the same resul
 ## Credits
 
 - Foods: **Ciqual 2025**, Anses, CC BY 4.0 ([doi 10.5281/zenodo.17550133](https://doi.org/10.5281/zenodo.17550133)), and [Open Food Facts](https://openfoodfacts.org), ODbL
+- Caffeine per drink and daily guide: figures from the EFSA opinion on the safety of caffeine, 2015. Other usual values of drinks were entered by us
 - Fonts: Bricolage Grotesque and Figtree, OFL. Icons: Lucide, ISC. Barcode reading: zxing-wasm, MIT
 
 ## Licence

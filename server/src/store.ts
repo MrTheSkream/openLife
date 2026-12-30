@@ -4,13 +4,18 @@ import { tx, type Db } from './db.ts'
 type Row = { kind: Kind, id: string, rev: number, updated: number, deleted: number, data: string | null }
 const out = (r: Row): Change => ({ kind: r.kind, id: r.id, updatedAt: r.updated, ...(r.deleted ? { deleted: true } : { data: JSON.parse(r.data!) }) })
 
+/** What one write did, as stored: `was` and `now` are JSON, null when there is nothing. */
+export type Written = { kind: Kind, id: string, was: string | null, now: string | null }
 export class Store {
   db: Db
+  /** Called once the write is safe on disk. */
+  onChange?: (user: string, list: Written[]) => void
   constructor(db: Db) { this.db = db }
 
   /** Newest edit wins, record by record. Answers what was refused so the sender can take the kept version. */
   apply(user: string, changes: Change[], now = Date.now()): { rev: number, kept: Change[], invalid: { kind: string, id: string, error: string }[] } {
-    return tx(this.db, () => {
+    const written: Written[] = []
+    const r = tx(this.db, () => {
       const kept: Change[] = [], invalid: { kind: string, id: string, error: string }[] = []
       const get = this.db.prepare('SELECT kind,id,rev,updated,deleted,data FROM records WHERE user_id=? AND kind=? AND id=?')
       const put = this.db.prepare('INSERT INTO records(user_id,kind,id,rev,updated,deleted,data) VALUES(?,?,?,?,?,?,?) ON CONFLICT(user_id,kind,id) DO UPDATE SET rev=excluded.rev,updated=excluded.updated,deleted=excluded.deleted,data=excluded.data')
@@ -28,10 +33,13 @@ export class Store {
         if (old && old.updated > updated) { kept.push(out(old)); continue }
         if (old && old.data === data && !!old.deleted === !!c.deleted) continue
         put.run(user, c.kind, c.id, ++rev, updated, c.deleted ? 1 : 0, data)
+        written.push({ kind: c.kind, id: c.id, was: old && !old.deleted ? old.data : null, now: data })
       }
       if (rev !== start) this.db.prepare('UPDATE users SET rev=? WHERE id=?').run(rev, user)
       return { rev, kept, invalid }
     })
+    if (written.length) try { this.onChange?.(user, written) } catch (e) { console.error('after a write', e) }
+    return r
   }
   rev(user: string) { return (this.db.prepare('SELECT rev FROM users WHERE id=?').get(user) as { rev: number } | undefined)?.rev ?? 0 }
   since(user: string, rev: number, limit = 2000): { changes: Change[], rev: number, more: boolean } {
@@ -58,7 +66,8 @@ export class Store {
   }
   remove(user: string, kind: Kind, id: string): boolean {
     if (!this.get(user, kind, id)) return false
-    this.apply(user, [{ kind, id, deleted: true, updatedAt: Date.now() }])
+    const r = this.apply(user, [{ kind, id, deleted: true, updatedAt: Date.now() }])
+    if (r.invalid.length) throw new Invalid(r.invalid[0]!.error)
     return true
   }
 }

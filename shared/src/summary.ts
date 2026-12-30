@@ -25,8 +25,15 @@ export function bodyOf(s: Source): Body {
 }
 export function targetsOn(s: Source, b: Body, date: string): Targets | null {
   if (b.kg == null) return null
+  const training = isTraining(s, date)
+  return targets(s.profile, { burn: b.burn.value, kg: b.kg, date, training, trainingDays: Math.max(b.trainingDays, s.profile.dayTypes?.[date] === 'training' ? 1 : 0) })
+}
+/** Counted as a training day: what the person said, else a workout done or planned. */
+export function isTraining(s: Source, date: string): boolean {
+  const said = s.profile.dayTypes?.[date]
+  if (said) return said === 'training'
   const done = s.workouts.some(w => w.data.date === date), planned = date >= s.today && plannedFor(s.plan, date, s.workouts.map(w => w.data as Workout)).ids.length > 0
-  return targets(s.profile, { burn: b.burn.value, kg: b.kg, date, training: done || planned, trainingDays: b.trainingDays })
+  return done || planned
 }
 export function dayTotals(list: DiaryEntry[]) {
   const eaten = sum(list.filter(isEaten).map(e => e.nutrients)), planned = sum(list.filter(e => e.planned).map(e => e.nutrients))

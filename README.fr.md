@@ -42,15 +42,24 @@ Quand on prend soin de soi, on finit souvent avec une app pour les repas, une po
 - Recettes écrites, collées en liste ou lues depuis un lien, repas enregistrés, gamelle du lendemain
 - Une journée proposée à partir de tes vrais repas, et la liste de courses qui va avec
 - Vitamines et minéraux, avec « données manquantes » plutôt qu’une fausse alerte
+- Une photo de l’assiette ou d’une étiquette lue par l’IA que tu choisis (Anthropic, un service compatible OpenAI, ou Ollama chez toi), ou la réponse de n’importe quelle IA collée. Toujours vérifiée par toi avant de compter
+- Un plan de repas par jour de semaine à cocher, ce qui rentre encore d’après ce que tu manges vraiment, ce qui va d’habitude avec
+- Macros en grammes par kilo ou en %, cétogène, un objectif par repas, des objectifs qui changent à une date
+- Le bilan de la semaine en cours, un mois d’anneaux, des statistiques
+- Café, bière et autres boissons avec leur sucre, leur alcool et leur caféine
 - Eau, compléments et jeûne, si tu en veux
 
 ### Sport
 - Séances par jour ou à la suite, supersets, circuits, échauffement, séries dégressives, temps et cardio
-- 206 exercices avec des animations dessinées pour openLife, et autant des tiens que tu veux
+- 1 458 exercices, chacun avec une animation dessinée pour openLife et des explications en français et en anglais ; favoris, ta photo ou ta vidéo, tes propres exercices, échelles de progression
 - Poids repris de la dernière fois, minuteur de repos, records, calcul des disques
 - Cinq façons de progresser, de la linéaire à la double progression, et des semaines allégées
 - Les séries faites avec un élastique ou une machine d’aide ne comptent jamais comme record sans aide
 - Une carte des muscles : travaillés, en récupération, oubliés
+- Des séances au chrono avec un lecteur plein écran : circuit, AMRAP, EMOM, Tabata, intervalles
+- Niveaux de force, équilibre entre les mouvements, volume et effort par semaine, calculateurs, bilans à partager
+- Courses, matchs et saunas comptent aussi : un sport fatigue les muscles qu’il utilise
+- Un coach IA, si tu ajoutes une clé : il propose des séances que tu acceptes ou non, et commente les tiennes
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/fr-train-dark.png"><img src="assets/screenshots/fr-train-light.png" width="196" alt="Sport : la semaine, la séance du jour et les séances types"></picture>
@@ -66,10 +75,26 @@ Quand on prend soin de soi, on finit souvent avec une app pour les repas, une po
 
 ### Au quotidien
 - Marche hors ligne et se synchronise au retour du réseau
-- Français et anglais, clair et sombre, quatre tailles de texte
+- Français, anglais, allemand, espagnol, italien et portugais ; kilos ou livres, kcal ou kJ
+- Clair et sombre, huit couleurs, quatre tailles de texte, et seulement ce que tu veux voir : juste le sport, sport et corps, ou tout
 - Passkeys, mot de passe ou code à usage unique ; plusieurs personnes par serveur
-- Imports Strong, Hevy, MyFitnessPal, Cronometer et CSV, annulables
+- Imports Apple Santé, Strong, Hevy, FitNotes, MyFitnessPal, Cronometer, Lose It, FatSecret, Lifesum et tout tableau CSV, avec aperçu et retour arrière
+- Un écran du jour dans ton ordre, des heures de silence, une visite d’une minute et des tutoriels
 - Un lien en lecture seule pour un coach ou un médecin, que tu peux couper
+
+### Coachs et salles
+- Un coach ou une salle te donne un code, et tu choisis ce qu’ils voient ou peuvent modifier, catégorie par catégorie
+- Ils t’envoient des séances et commentent les tiennes ; tu arrêtes quand tu veux
+
+### Connexions
+- Calendrier, sauvegarde chaque nuit sur ton espace WebDAV, Strava, webhooks signés
+- Jetons pour tes scripts, limités aux catégories que tu choisis
+- Connexion unique avec ton propre fournisseur d’identité
+
+### Sur Android
+- La séance dans les notifications : coche une série et passe le repos depuis l’écran verrouillé
+- Widget, verrouillage de l’app, et rappel en arrivant à la salle
+- App Wear OS avec la série en cours, le repos et ton rythme cardiaque
 
 ## Installer
 
@@ -123,6 +148,7 @@ Tes données restent dans la base de ton serveur. Le serveur contacte Open Food 
 ## Crédits
 
 - Aliments : **Ciqual 2025**, Anses, CC BY 4.0 ([doi 10.5281/zenodo.17550133](https://doi.org/10.5281/zenodo.17550133)), et [Open Food Facts](https://openfoodfacts.org), ODbL
+- Caféine par boisson et repère du jour : avis de l’EFSA sur la sécurité de la caféine, 2015. Les autres valeurs usuelles des boissons ont été saisies par nous
 - Polices : Bricolage Grotesque et Figtree, OFL. Icônes : Lucide, ISC. Codes-barres : zxing-wasm, MIT
 
 ## Licence

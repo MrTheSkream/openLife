@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="health_rationale">openLife lee tus pasos, distancia, calorías, sueño, ritmo cardíaco, peso y actividades para mostrarlos junto a tus comidas y entrenos.\n\nEstos datos solo van al servidor que tú has elegido. Nunca se venden, se comparten ni se usan para publicidad. Puedes retirar el acceso en cualquier momento en Health Connect.</string>
+    <string name="channel_live">Entreno en curso</string>
+    <string name="channel_rest">Fin del descanso</string>
+    <string name="channel_news">Novedades y llegada al gimnasio</string>
+    <string name="live_all_done">Todas las series hechas</string>
+    <string name="live_finish">Abre openLife para terminar %1$s</string>
+    <string name="live_rest">Descanso</string>
+    <string name="live_next">Después: %1$s, %2$s</string>
+    <string name="live_sets">%1$d de %2$d series</string>
+    <string name="live_done">Hecha</string>
+    <string name="live_skip">Saltar</string>
+    <string name="live_add">+15 s</string>
+    <string name="live_rest_over">Fin del descanso</string>
+    <string name="widget_name">Mi día</string>
+    <string name="widget_about">Calorías, proteínas, pasos y entreno de hoy</string>
+    <string name="widget_add">Añadir un alimento</string>
+    <string name="widget_left">restantes</string>
+    <string name="widget_over">de más</string>
+    <string name="widget_eaten">consumidas</string>
+    <string name="widget_protein">proteínas</string>
+    <string name="widget_steps">pasos</string>
+    <string name="widget_done">%1$s, hecho</string>
+    <string name="arrival_title">Estás en %1$s</string>
+    <string name="arrival_workout">Tu entreno: %1$s</string>
+    <string name="arrival_free">¿Listo para entrenar?</string>
+    <string name="lock_title">Abrir openLife</string>
+    <string name="lock_open">Desbloquear</string>
+    <string name="notice_assigned">%1$s te ha enviado el entreno %2$s</string>
+    <string name="notice_comment">%1$s ha comentado %2$s</string>
+    <string name="notice_reply">%1$s ha respondido en %2$s</string>
+    <string name="notice_changed">%1$s ha cambiado: %2$s</string>
+    <string name="notice_joined">%1$s ahora comparte contigo</string>
+    <string name="notice_left">%1$s ya no comparte contigo</string>
+</resources>

@@ -13,7 +13,11 @@ Only the latest version gets fixes.
 - Cookies are `HttpOnly`, `Secure` and `SameSite=Lax`, and a change made with one must come from openLife's own pages. The Android app uses a token instead and never cookies.
 - Assistants sign in with OAuth 2.1 and PKCE. Their access can be removed in Settings, Devices.
 - A strict Content-Security-Policy: no script from elsewhere.
-- Recipe links are fetched over HTTPS only, and never from private or local addresses.
+- Addresses people type (recipes, webhooks, backups) are reached over HTTPS only, never on the private network unless the server's owner lists the machine, and the address is checked again at the moment of connecting. Redirects are not followed when a password is involved.
+- Passwords and keys of connected services are encrypted with AES-256-GCM. The key is a file of its own, outside the database and its backups.
+- Limited tokens and coaches see records through one filter that only lets the allowed categories pass. Their rights are read again at every request.
+- Single sign-on uses PKCE, a state tied to the browser, a nonce, and tokens checked with the provider's keys. It never opens an existing account by its name.
+- Webhooks are signed. Calendar links, tokens and coach codes are stored as hashes only.
 - The container runs without root rights, with a read-only file system.
 
 ## What is up to you

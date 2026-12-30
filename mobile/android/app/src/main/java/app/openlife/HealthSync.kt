@@ -58,6 +58,7 @@ class HealthWorker(c: Context, p: WorkerParameters) : CoroutineWorker(c, p) {
         val prefs = HealthSync.prefs(applicationContext)
         val server = prefs.getString("server", null) ?: return Result.success()
         val token = prefs.getString("token", null) ?: return Result.success()
+        withContext(Dispatchers.IO) { try { Glance.fetch(applicationContext, server, token) } catch (_: Exception) { } }
         return try {
             val reader = HealthReader(applicationContext)
             if (HealthReader.BACKGROUND !in reader.granted()) return Result.success()

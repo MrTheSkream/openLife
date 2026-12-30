@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight, Minus, Plus, X } from 'lucide-react'
-import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type InputHTMLAttributes, type ReactNode } from 'react'
+import { createContext, isValidElement, useCallback, useContext, useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type InputHTMLAttributes, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { L } from '../lib/i18n.ts'
+import { L, comma } from '../lib/i18n.ts'
 import { back } from '../lib/router.ts'
 import { save, type Edit } from '../lib/store.ts'
 
@@ -15,11 +15,15 @@ export const Item = ({ icon, title, sub, value, onClick, href, chevron, right }:
   const inner = <>{icon}<span className="t">{title}{sub && <small>{sub}</small>}</span>{value != null && <span className="v tn">{value}</span>}{right}{(chevron ?? !!href) && <ChevronRight size={18} className="soft" />}</>
   return href ? <a className="item" href={`#${href}`}>{inner}</a> : onClick ? <button type="button" className="item" onClick={onClick}>{inner}</button> : <div className="item">{inner}</div>
 }
-export const Field = ({ label, hint, children }: { label: ReactNode, hint?: ReactNode, children: ReactNode }) => <label className="field"><span>{label}</span>{children}{hint && <small className="soft">{hint}</small>}</label>
+export function Field({ label, hint, children }: { label: ReactNode, hint?: ReactNode, children: ReactNode }) {
+  // A group of buttons names itself: inside a label, a tap on the words would press its first button.
+  const Tag = isValidElement<{ label?: unknown }>(children) && children.props.label != null ? 'div' : 'label'
+  return <Tag className="field"><span>{label}</span>{children}{hint && <small className="soft">{hint}</small>}</Tag>
+}
 export const Input = (p: InputHTMLAttributes<HTMLInputElement>) => <input {...p} className={`in ${p.className ?? ''}`} />
 /** Number box that accepts a comma, and stays empty rather than showing a zero nobody typed. */
 export function Num({ value, onValue, int, style, ...p }: { value: number | undefined, onValue: (n: number | undefined) => void, int?: boolean } & Omit<InputHTMLAttributes<HTMLInputElement>, 'value'>) {
-  const show = (v: number | undefined) => v == null ? '' : String(v).replace('.', L(',', '.'))
+  const show = (v: number | undefined) => v == null ? '' : String(v).replace('.', comma())
   const [t, setT] = useState(show(value)), typing = useRef(false)
   useEffect(() => { if (!typing.current) setT(show(value)) }, [value])
   return <input {...p} style={style} className={`in ${p.className ?? ''}`} inputMode={int ? 'numeric' : 'decimal'} value={t} onFocus={e => { typing.current = true; e.target.select(); p.onFocus?.(e) }} onBlur={e => { typing.current = false; setT(show(value)); p.onBlur?.(e) }}

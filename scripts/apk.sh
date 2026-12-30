@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the signed Android app. Usage: scripts/apk.sh 0.1.0 1
+# Builds the signed Android app and the watch app. Usage: scripts/apk.sh 0.1.0 1
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export OL_VERSION_NAME=${1:-0.1.0} OL_VERSION_CODE=${2:-1}
@@ -12,4 +12,5 @@ docker run --rm -u "$(id -u):$(id -g)" --memory 6g -e HOME=/gradle -e GRADLE_USE
   -v "$HOME/.cache/openlife-gradle:/gradle" -v "$HOME/.config/openlife:/keys:ro" -v "$PWD:/w" -w /w/mobile/android \
   openlife-android ./gradlew --no-daemon -q assembleRelease
 cp mobile/android/app/build/outputs/apk/release/app-release.apk "out/openLife-$OL_VERSION_NAME.apk"
-ls -lh "out/openLife-$OL_VERSION_NAME.apk"
+cp mobile/android/wear/build/outputs/apk/release/wear-release.apk "out/openLife-wear-$OL_VERSION_NAME.apk"
+ls -lh "out/openLife-$OL_VERSION_NAME.apk" "out/openLife-wear-$OL_VERSION_NAME.apk"

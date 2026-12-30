@@ -24,5 +24,6 @@ async function off(url: string, pick: (j: any) => any[]): Promise<Hit[]> {
   cache.set(url, { at: Date.now(), v })
   return v
 }
-export const searchOff = (q: string, limit = 20) => off(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(q.replace(/["\\:()[\]{}]/g, ' ').slice(0, 100))}&langs=fr,en&page_size=${limit}&fields=${FIELDS}`, j => j.hits ?? [])
+/** `country` is the Open Food Facts name ("france"); without one, or with "world", products of every country. */
+export const searchOff = (q: string, limit = 20, country?: string) => off(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(q.replace(/["\\:()[\]{}]/g, ' ').slice(0, 100) + (country && country !== 'world' && /^[a-z-]{2,40}$/.test(country) ? ` countries:"en:${country}"` : ''))}&langs=fr,en&page_size=${limit}&fields=${FIELDS}`, j => j.hits ?? [])
 export const byBarcode = async (code: string) => (await off(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=${FIELDS}`, j => j.status === 1 && j.product ? [{ code, ...j.product }] : []))[0] ?? null

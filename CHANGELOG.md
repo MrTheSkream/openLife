@@ -2,6 +2,39 @@
 
 What changed for the people using openLife, newest first.
 
+## 0.2.0 (2026-12-30)
+
+**In short**: far more exercises, food, statistics and settings, an AI coach, coaches and gyms, six languages, and an Android app you can use from the lock screen. The app also opens faster.
+
+**Exercises**: 1,458 instead of 202, all animated, with how to set up, do them and what to avoid in French and English. Favourites, your own photo or video, skill ladders.
+
+**Workouts**: 5/3/1 and training-max blocks, clusters, tempo, holds, sets to failure, named bands, timed sessions (circuit, AMRAP, EMOM, Tabata), voice and sounds, one exercise per page, folders, a month calendar, workouts built from the muscle map.
+
+**AI coach**: talk about your training with the AI you choose. It proposes routines you accept or not, comments on a workout and looks at your week. Off until you add a key.
+
+**Progress**: estimated 1RM as a range, key lifts, strength levels at the body weight of the day, balance between muscles and lifts, volume and effort by week, calculators (percentages rounded to your plates, load for an RPE, DOTS, Wilks, IPF GL, BMI, FFMI, body fat). Hours before each muscle is ready again.
+
+**Sports and recovery**: runs, matches, saunas and massages, typed in or sent by the phone, in a month calendar. Sports tire the muscles they use.
+
+**Motivation**: week streak with freezes and excused weeks, levels, monthly challenges, trophies, recaps of the week, month and year, an image to share, and all your notes in one place.
+
+**Form and body**: how you feel and sleep next to how your workouts went, a lighter workout on a rough day, blood pressure, your own measurements, measuring reminders, 2 to 9 photos side by side, a camera with your last photo on top.
+
+**Seasonal themes**: Halloween and Christmas with an advent calendar, off until you turn them on.
+
+**Food**: meal and label photos read by the AI you choose, answers of any AI chat pasted in, a weekly meal plan to tick, several foods at once, what still fits, what usually goes together, drinks with sugar, alcohol and caffeine, products of one country, labels per serving, incomplete products completed. Macros in percent, keto, measured resting burn, a goal per meal, dated targets, a day switched between training and rest. The week's balance, a month of rings, statistics.
+
+**Around it**: day screen in your own order with extra tiles, the day copied as text, quiet hours, a tour and tutorials. Imports from Apple Health, Lose It, FatSecret, Lifesum, FitNotes, the Hevy API and any table, previewed before anything is written and removable later.
+
+**Everywhere**
+
+- Pounds, inches, miles, fluid ounces and kJ everywhere, one by one if you like.
+- German, Spanish, Italian and Portuguese.
+- Coaches and gyms: you choose what they see, they send you workouts and comment.
+- Calendar feed, backup every night on a WebDAV folder, Strava, signed webhooks, limited tokens for your scripts, single sign-on.
+- Android: the workout in the notifications, a widget, app lock, a reminder on arriving at the gym, and a Wear OS app.
+- Eight colours, a profile picture, ready-made choices of what to show, and an activity log for the admin.
+
 ## 0.1.3 (2026-12-30)
 
 - An entry made just before closing the app is never lost.
@@ -15,7 +48,7 @@ The first version.
 
 **Food**: 3,400 everyday foods in French and English, branded products and barcodes, meals described in plain words, recipes (typed, pasted or from a link), planning, shopping list, vitamins and minerals, water, supplements, fasting.
 
-**Training**: 206 animated exercises, routines by weekday or in rotation, supersets and circuits, rest timer, five progression rules that say why, records, plates, muscle map.
+**Training**: 202 animated exercises, routines by weekday or in rotation, supersets and circuits, rest timer, five progression rules that say why, records, plates, muscle map.
 
 **Health**: steps, sleep, heart rate, weight and activities from Health Connect, sent every hour. Weight trend, measured daily burn, weekly report, measurements, progress photos.
 

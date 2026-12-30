@@ -6,7 +6,8 @@ import { weekdayOf } from '@openlife/shared/dates.ts'
 
 const W = 340
 /** A line over time with optional dots and a goal. Tap to read a value. */
-export function LineChart({ dots, line, goal, color, unit, from, to, h = 160, digits = 1, label }: { dots: Point[], line?: Point[], goal?: number | undefined, color: string, unit: string, from: string, to: string, h?: number, digits?: number, label: string }) {
+export function LineChart({ dots: dots0, line: line0, goal: goal0, show = (v: number) => v, color, unit, from, to, h = 160, digits = 1, label }: { dots: Point[], line?: Point[], goal?: number | undefined, show?: (v: number) => number, color: string, unit: string, from: string, to: string, h?: number, digits?: number, label: string }) {
+  const conv = (l: Point[] | undefined) => l?.map(p => ({ ...p, kg: show(p.kg) })), dots = conv(dots0)!, line = conv(line0), goal = goal0 == null ? undefined : show(goal0)
   const [pick, setPick] = useState<number | null>(null), d = dots.filter(p => p.date >= from && p.date <= to), l = (line ?? []).filter(p => p.date >= from && p.date <= to)
   if (!d.length) return <p className="soft">{L('Pas encore de mesure sur cette période.', 'Nothing measured in this period yet.')}</p>
   const all = [...d, ...l].map(p => p.kg), near = goal != null && Math.abs(goal - all.at(-1)!) < (Math.max(...all) - Math.min(...all) + 4) ? [goal] : []

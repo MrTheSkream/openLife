@@ -1,5 +1,6 @@
-import type { DoneSet, Exercise, Gym, Muscle, Plan, Profile, RoutineItem, TargetSet, Workout } from './schema.ts'
+import type { Cycle, DoneSet, Exercise, Gym, Muscle, Plan, Profile, RoutineItem, TargetSet, Workout } from './schema.ts'
 import { addDays, daysBetween, startOfWeek, weekdayOf } from './dates.ts'
+import { LB, jumpIn } from './units.ts'
 
 export type Formula = Profile['oneRm']
 const r1 = (n: number) => Math.round(n * 10) / 10
@@ -12,16 +13,18 @@ export function oneRm(kg: number, reps: number, formula: Formula = 'epley'): num
 /** Finished sets that count: ticked and not a warm-up. */
 export const counts = (s: DoneSet) => s.done && s.type !== 'warmup'
 const repsOf = (s: DoneSet) => (s.reps ?? 0) + (s.repsRight ?? 0)
-export const setVolume = (s: DoneSet) => counts(s) ? (s.kg ?? 0) * repsOf(s) : 0
+/** What was really lifted: a band adds its resistance when it is known, and the kg of an assisted set are help, not load. */
+export const loadOf = (s: DoneSet) => s.assisted ? 0 : (s.kg ?? 0) + (s.band?.kg ?? 0)
+export const setVolume = (s: DoneSet) => counts(s) ? loadOf(s) * repsOf(s) : 0
 export const volumeOf = (w: Workout) => Math.round(w.exercises.reduce((a, e) => a + e.sets.reduce((b, s) => b + setVolume(s), 0), 0))
 export const setsOf = (w: Workout) => w.exercises.reduce((a, e) => a + e.sets.filter(counts).length, 0)
 export const byDate = (a: Workout, b: Workout) => (a.date + (a.start ?? '')) < (b.date + (b.start ?? '')) ? -1 : 1
 
-export type Session = { date: string, sets: DoneSet[] }
+export type Session = { date: string, sets: DoneSet[], light?: boolean, cycle?: Cycle, gymId?: string }
 export const sessionsOf = (exerciseId: string, workouts: Workout[]): Session[] =>
   workouts.filter(w => !w.active).sort(byDate).flatMap(w => {
-    const sets = w.exercises.filter(e => e.exerciseId === exerciseId).flatMap(e => e.sets.filter(s => s.done))
-    return sets.some(counts) ? [{ date: w.date, sets }] : []
+    const mine = w.exercises.filter(e => e.exerciseId === exerciseId), sets = mine.flatMap(e => e.sets.filter(s => s.done)), cycle = mine.find(e => e.cycle)?.cycle
+    return sets.some(counts) ? [{ date: w.date, sets, ...(w.light ? { light: true } : {}), ...(cycle ? { cycle } : {}), ...(w.gymId ? { gymId: w.gymId } : {}) }] : []
   })
 
 export type Best = { kg?: number, reps?: number, sec?: number, distanceM?: number, e1rm?: number, volume?: number }
@@ -30,9 +33,11 @@ export function bestOf(sets: DoneSet[], f: Formula = 'epley'): Best {
   const up = (k: keyof Best, v: number | null | undefined) => { if (v && v > (b[k] ?? 0)) b[k] = v }
   for (const s of sets) {
     if (!counts(s) || s.assisted) continue
-    up('kg', s.reps ? s.kg : undefined); up('sec', s.sec); up('distanceM', s.distanceM)
-    if (!s.kg) up('reps', s.reps)
-    up('e1rm', oneRm(s.kg ?? 0, s.reps ?? 0, f))
+    const kg = loadOf(s)
+    up('kg', s.reps ? kg : undefined); up('sec', s.sec); up('distanceM', s.distanceM)
+    // Reps against a band nobody measured say nothing about another band.
+    if (!kg && !s.band) up('reps', s.reps)
+    up('e1rm', oneRm(kg, s.reps ?? 0, f))
   }
   up('volume', sets.reduce((a, s) => a + setVolume(s), 0))
   return b
@@ -45,82 +50,178 @@ export function records(sets: DoneSet[], before: Session[], f: Formula = 'epley'
   return (Object.keys(now) as (keyof Best)[]).filter(k => old[k] != null && now[k]! > old[k]!).map(k => ({ what: k, value: now[k]!, was: old[k]! }))
 }
 
-export type Next = { sets: TargetSet[], reason: { code: string, kg?: number, reps?: number, sec?: number, n?: number } }
-const roundTo = (v: number, step: number) => step > 0 ? Math.round(Math.round(v / step) * step * 100) / 100 : v
+/** Why the target is what it is. `reasonText` in reasons.ts puts it in words. */
+export type Reason = { code: string, kg?: number, reps?: number, sec?: number, n?: number, week?: number, of?: number, phase?: Phase }
+export type Phase = '5' | '3' | '1' | 'acc' | 'int' | 'light'
+export type Next = { sets: TargetSet[], reason: Reason, cycle?: Cycle }
+/**
+ * Which loads exist where the person trains. The app says so once (kg or lb) and every target then falls on real
+ * plates; the server never does, so what it answers stays in the kilos of the routine.
+ */
+let bar: 'kg' | 'lb' | null = null
+export const countIn = (unit: 'kg' | 'lb' | null) => { bar = unit }
+/** The jump of a progression, on plates that exist. */
+export const stepOf = (kg = 2.5) => bar ? jumpIn(bar, kg) : kg
+/** Smallest change worth making to a load: 0.5 kg, or 1 lb. */
+export const grain = () => bar === 'lb' ? LB : 0.5
+/** An empty bar: 20 kg, or 45 lb. */
+export const emptyBar = () => bar === 'lb' ? 45 * LB : 20
+const fine = (n: number) => { const f = bar === 'lb' ? 1e4 : 100; return Math.round(n * f) / f }
+/** Adds a jump to a load. One already on small plates keeps them: 187.5 lb and 5 lb make 192.5, not 190. */
+const addTo = (kg: number, by: number, step: number) => { const n = bar === 'lb' ? kg / LB * 2 : kg * 4; return Math.abs(n - Math.round(n)) < 0.01 ? fine(kg + by) : roundTo(kg + by, step) }
+const roundTo = (v: number, step: number) => step > 0 ? fine(Math.round(v / step) * step) : v
+/** Sets the progression judges. Warm-ups, back-off and drop sets follow them. */
+const judged = (s: { type?: string }) => s.type === 'work' || s.type === 'cluster'
+export const loadStep = (item?: Pick<RoutineItem, 'progression'>) => { const s = item?.progression?.stepKg; return Math.min(s ? stepOf(s) : grain(), stepOf()) }
+/** Fills the loads given in %: a back-off set from the heaviest work set, a drop set from the set just before. */
+export function linkLoads<T extends TargetSet | DoneSet>(sets: T[], step = 0.5): T[] {
+  const top = Math.max(0, ...sets.filter(judged).map(s => s.kg ?? 0)), out: T[] = []
+  for (const s of sets) {
+    const from = s.type === 'backoff' ? top : s.type === 'drop' ? out.at(-1)?.kg ?? 0 : 0
+    out.push(s.pct && from > 0 && !('done' in s && s.done) ? { ...s, kg: roundTo(from * s.pct / 100, step) } : s)
+  }
+  return out
+}
+/** Which sets go to the limit, from the choice made for the exercise. */
+export function limits(item: Pick<RoutineItem, 'failure'>, sets: TargetSet[]): TargetSet[] {
+  if (!item.failure || item.failure === 'chosen') return sets
+  const last = sets.findLastIndex(judged)
+  return sets.map((s, i) => { const { failure: _, ...x } = s; return judged(s) && (item.failure === 'all' || (item.failure === 'last' && i === last)) ? { ...x, failure: true } : x })
+}
+/** Spreads a new total over the mini-sets of a cluster. */
+export function spread(parts: number[], reps: number): number[] {
+  const n = parts.length
+  return n ? parts.map((_, i) => Math.floor(reps / n) + (i < reps % n ? 1 : 0)) : parts
+}
+
+type Step = { phase: Phase, sets: { pct: number, reps: number, limit?: boolean }[] }
+/** The weeks of a cycle, in % of the training max. */
+export function cycleWeeks(item: RoutineItem): Step[] {
+  const p = item.progression, light: Step[] = p?.lightWeek === false ? [] : [{ phase: 'light', sets: p?.rule === '531' ? [{ pct: 40, reps: 5 }, { pct: 50, reps: 5 }, { pct: 60, reps: 5 }] : [{ pct: 60, reps: 5 }, { pct: 60, reps: 5 }, { pct: 60, reps: 5 }] }]
+  if (p?.rule === '531') return [
+    { phase: '5', sets: [{ pct: 65, reps: 5 }, { pct: 75, reps: 5 }, { pct: 85, reps: 5, limit: true }] },
+    { phase: '3', sets: [{ pct: 70, reps: 3 }, { pct: 80, reps: 3 }, { pct: 90, reps: 3, limit: true }] },
+    { phase: '1', sets: [{ pct: 75, reps: 5 }, { pct: 85, reps: 3 }, { pct: 95, reps: 1, limit: true }] }, ...light]
+  const n = Math.max(3, item.sets.filter(judged).length), a = p?.accWeeks ?? 3, b = p?.intWeeks ?? 3, at = (i: number, of: number, lo: number, hi: number) => of > 1 ? lo + (hi - lo) * i / (of - 1) : hi
+  return [
+    ...Array.from({ length: a }, (_, i): Step => ({ phase: 'acc', sets: Array.from({ length: n }, () => ({ pct: at(i, a, 65, 75), reps: 8 })) })),
+    ...Array.from({ length: b }, (_, i): Step => ({ phase: 'int', sets: Array.from({ length: n - 1 }, (_, k) => ({ pct: at(i, b, 80, 90), reps: Math.round(at(i, b, 5, 3)), ...(i === b - 1 && k === n - 2 ? { limit: true } : {}) })) })), ...light]
+}
+/**
+ * 5/3/1 and accumulation then intensification. The week and the training max are read from the last session that had
+ * one, so deleting or adding a session moves the cycle with it.
+ */
+function cycleTarget(item: RoutineItem, history: Session[], light: boolean): Next {
+  const p = item.progression!, rule = p.rule as Cycle['rule'], weeks = cycleWeeks(item), step = stepOf(p.stepKg), unit = loadStep(item), cut = p.deloadPct ?? 10
+  const round = (kg: number) => roundTo(kg, unit), alone = (h: Session) => h.sets.filter(counts).filter(judged).filter(s => !s.assisted)
+  const build = (tm: number, week: number, reason: Reason): Next => {
+    const w = light ? cycleWeeks({ ...item, progression: { ...p, lightWeek: true } }).at(-1)! : weeks[week - 1]!, main: TargetSet[] = w.sets.map(s => ({ type: 'work', reps: s.reps, kg: round(tm * s.pct / 100), ...(s.limit ? { failure: true } : {}) }))
+    const i = item.sets.findIndex(judged), before = item.sets.slice(0, Math.max(0, i)), after = item.sets.slice(Math.max(0, i)).filter(s => !judged(s)), rest = item.sets[i]?.restSec
+    const sets = linkLoads([...before, ...main.map(s => rest != null ? { ...s, restSec: rest } : s), ...after], unit)
+    return { sets, reason: light ? { code: 'plannedDeload' } : { ...reason, week, of: weeks.length, phase: w.phase }, ...(light ? {} : { cycle: { rule, week, tmKg: tm, ...(p.tmKg ? { fromKg: p.tmKg } : {}) } }) }
+  }
+  const at = history.findLast(h => h.cycle?.rule === rule && h.cycle.week <= weeks.length), c = at?.cycle
+  if (!at || !c) {
+    const best = bestOf(history.flatMap(alone)).e1rm, tm = p.tmKg || (best ? round(best * (p.tmPct ?? 90) / 100) : 0)
+    if (tm) return build(tm, 1, { code: 'cycleStart', kg: tm })
+    const i = item.sets.findIndex(judged), goal: TargetSet = { type: 'work', reps: 5, failure: true }
+    return { sets: [...item.sets.slice(0, Math.max(0, i)), goal], reason: { code: 'needMax' } }
+  }
+  // The training max typed in the routine changed since: that one counts, from where the cycle stands.
+  const typed = !!p.tmKg && c.fromKg !== p.tmKg, was = weeks[c.week - 1]!, done = alone(at), planned = was.sets.map(s => ({ reps: s.reps, kg: round(c.tmKg * s.pct / 100) }))
+  const missed = was.phase !== 'light' && !planned.every((s, i) => { const d = done[i]; return !!d && (d.reps ?? 0) >= s.reps && (d.kg ?? 0) >= s.kg - unit / 2 })
+  if (missed && !typed) { const tm = round(c.tmKg * (1 - cut / 100)); return build(tm, 1, { code: 'tmDown', n: cut, kg: tm }) }
+  const next = c.week + 1, over = next > weeks.length
+  if (typed) return build(p.tmKg!, over ? 1 : next, { code: 'tmSet', kg: p.tmKg! })
+  return over ? build(fine(c.tmKg + step), 1, { code: 'tmUp', n: step, kg: c.tmKg + step }) : build(c.tmKg, next, { code: 'cycle', kg: c.tmKg })
+}
+
 /**
  * The next target and why. Missed reps never add load, and only sets of the kind the routine asks for
- * are compared: band sets are not mixed with unassisted ones.
+ * are compared: assisted sets are never mixed with unassisted ones. Lighter sessions are read past.
  */
-export function nextTarget(item: RoutineItem, history: Session[], deload = false): Next {
-  const rule = item.progression?.rule ?? 'none', last = history.at(-1)
-  const plannedWork = item.sets.map((s, i) => ({ s, i })).filter(x => x.s.type === 'work')
-  const work = (h: Session) => h.sets.filter(counts).filter(s => s.type === 'work')
-  const base = (): TargetSet[] => {
-    if (!last) return item.sets.map(s => ({ ...s }))
-    const done = work(last)
-    return item.sets.map((s, i) => {
-      const k = plannedWork.findIndex(x => x.i === i), prev = k >= 0 ? done[k] ?? done.at(-1) : undefined
-      return { ...s, ...(prev?.kg != null && !!prev.assisted === !!s.assisted ? { kg: prev.kg } : {}) }
-    })
+export function nextTarget(item: RoutineItem, past: Session[], deload = false): Next {
+  const rule = item.progression?.rule ?? 'none', all = past.filter(h => !h.light)
+  if (rule === '531' || rule === 'block') return cycleTarget(item, all, deload)
+  const n = plainTarget(item, all, deload)
+  return { ...n, sets: limits(item, linkLoads(n.sets, loadStep(item))).map(s => s.parts && s.reps != null && s.parts.reduce((a, b) => a + b, 0) !== s.reps ? { ...s, parts: spread(s.parts, s.reps) } : s) }
+}
+function plainTarget(item: RoutineItem, all: Session[], deload: boolean): Next {
+  const pr = item.progression, rule = pr?.rule ?? 'none', planned = item.sets.filter(judged), kinds = new Set(planned.map(s => !!s.assisted))
+  const work = (h: Session) => h.sets.filter(counts).filter(judged).filter(s => kinds.has(!!s.assisted))
+  const history = planned.length ? all.filter(h => work(h).length) : all, last = history.at(-1)
+  /** The set done for each planned one: same place among sets of the same kind. */
+  const pair = (h: Session): (DoneSet | undefined)[] => { const n = { a: 0, u: 0 }; return planned.map(s => work(h).filter(d => !!d.assisted === !!s.assisted)[s.assisted ? n.a++ : n.u++]) }
+  const helped = planned.length > 0 && planned.every(s => s.assisted), step = stepOf(pr?.stepKg), pct = pr?.deloadPct ?? 10, unit = loadStep(item)
+  if (!last) return { sets: item.sets.map(s => ({ ...s })), reason: { code: all.length ? helped ? 'firstHelp' : 'firstAlone' : 'first' } }
+  const done = pair(last), now = work(last), base: TargetSet[] = item.sets.map(s => {
+    const k = planned.indexOf(s), of = now.filter(d => !!d.assisted === !!s.assisted)
+    const prev = k >= 0 ? done[k] ?? of.at(-1) : s.pct ? undefined : last.sets.filter(d => d.type === s.type && !!d.assisted === !!s.assisted)[item.sets.filter(x => x.type === s.type).indexOf(s)]
+    return { ...s, ...(prev?.kg != null ? { kg: prev.kg } : {}), ...(prev?.band && s.band ? { band: prev.band } : {}) }
+  })
+  const each = (l: TargetSet[], f: (s: TargetSet) => TargetSet) => l.map(s => judged(s) ? f(s) : s), kgTo = (l: TargetSet[], f: (kg: number, help: boolean) => number) => each(l, s => s.kg != null ? { ...s, kg: Math.max(0, roundTo(f(s.kg, !!s.assisted), unit)) } : s), kgBy = (l: TargetSet[], f: (help: boolean) => number) => each(l, s => s.kg != null ? { ...s, kg: Math.max(0, addTo(s.kg, f(!!s.assisted), unit)) } : s)
+  const top = Math.max(0, ...base.filter(judged).map(s => s.kg ?? 0)), ease = (by: number) => kgTo(base, (k, help) => k * (help ? 1 + by : 1 - by))
+  if (deload) return { sets: ease(0.15), reason: { code: 'plannedDeload' } }
+  if (rule === 'none') return { sets: base, reason: { code: 'same' } }
+  if (!planned.length) return { sets: base, reason: { code: 'same' } }
+  const down = (): Next => ({ sets: ease(pct / 100), reason: { code: helped ? 'moreHelp' : 'deload', n: pct } })
+  /** More load; less help when the kg are help; another band when only a band can change. */
+  const harder = (l: TargetSet[], add: number): Next => {
+    if (helped && top > 0) return top - add <= 0 ? { sets: each(l, ({ kg: _, assisted: __, ...s }) => s), reason: { code: 'tryAlone' } } : { sets: kgBy(l, () => -add), reason: { code: 'lessHelp', kg: add } }
+    if (top > 0) return { sets: kgBy(l, help => help ? -add : add), reason: { code: 'addLoad', kg: add } }
+    if (helped) return { sets: l, reason: { code: 'lighterBand' } }
+    if (l.some(s => judged(s) && s.band)) return { sets: l, reason: { code: 'heavierBand' } }
+    const least = Math.min(...done.map(d => d?.reps ?? 0)), goal = Math.max(least, ...l.filter(judged).map(s => s.repsMax ?? s.reps ?? 0)) + 1
+    return { sets: each(l, s => s.reps != null ? { ...s, reps: goal, ...(s.repsMax ? { repsMax: goal } : {}) } : s), reason: { code: 'addRep', reps: 1 } }
   }
-  if (!last) return { sets: base(), reason: { code: 'first' } }
-  const sets = base(), step = item.progression?.stepKg ?? 2.5, pct = item.progression?.deloadPct ?? 10
-  const setKg = (f: (kg: number) => number) => sets.map(s => s.type === 'work' && s.kg != null ? { ...s, kg: Math.max(0, roundTo(f(s.kg), Math.min(step || 0.5, 2.5))) } : s)
-  const topKg = Math.max(0, ...sets.filter(s => s.type === 'work').map(s => s.kg ?? 0))
-  if (deload) return { sets: setKg(k => k * 0.85), reason: { code: 'plannedDeload' } }
-  if (rule === 'none') return { sets, reason: { code: 'same' } }
 
-  const met = (h: Session, to: 'reps' | 'repsMax') => {
-    const d = work(h)
-    return d.length >= plannedWork.length && plannedWork.every(({ s }, i) => (d[i]!.reps ?? 0) >= (s[to] ?? s.reps ?? 0))
-  }
   if (rule === 'time') {
-    const up = item.progression?.stepSec ?? 5, d = work(last), ok = d.length >= plannedWork.length && d.every((x, i) => (x.sec ?? 0) >= (plannedWork[i]?.s.sec ?? 0))
-    const best = Math.min(...d.map(x => x.sec ?? 0))
-    if (!ok) return { sets, reason: { code: 'repeat' } }
-    return { sets: sets.map(s => s.type === 'work' && s.sec != null ? { ...s, sec: Math.max(s.sec, best) + up } : s), reason: { code: 'addTime', sec: up } }
+    const up = pr?.stepSec ?? 5, least = (h: Session) => Math.min(...pair(h).map(d => d?.sec ?? 0)), best = least(last), prev = history.at(-2)
+    if (!done.every((d, i) => d && (d.sec ?? 0) >= (planned[i]!.sec ?? 0))) return { sets: base, reason: { code: 'repeat' } }
+    if (prev && least(prev) >= best) return { sets: each(base, s => s.sec != null ? { ...s, sec: Math.max(s.sec, least(prev) + up) } : s), reason: { code: 'holdTime', sec: Math.max(least(prev) + up, planned[0]!.sec ?? 0) } }
+    return { sets: each(base, s => s.sec != null ? { ...s, sec: Math.max(s.sec, best) + up } : s), reason: { code: 'addTime', sec: up } }
   }
+  const met = (h: Session, to: 'reps' | 'repsMax') => pair(h).every((d, i) => d && (d.reps ?? 0) >= (planned[i]![to] ?? planned[i]!.reps ?? 0))
   if (rule === 'greyskull') {
     // Last set to the limit: enough reps adds load, twice as many adds double, a miss takes 10 % off.
-    const d = work(last), amrap = d.at(-1)?.reps ?? 0, goal = plannedWork.at(-1)?.s.reps ?? 5
-    if (!met(last, 'reps')) return { sets: setKg(k => k * (1 - pct / 100)), reason: { code: 'deload', n: pct } }
-    const add = amrap >= goal * 2 ? step * 2 : step
-    return { sets: setKg(k => k + add), reason: { code: 'addLoad', kg: add } }
+    if (!met(last, 'reps')) return top > 0 ? down() : { sets: base, reason: { code: 'repeat' } }
+    return harder(base, (now.at(-1)?.reps ?? 0) >= (planned.at(-1)!.reps ?? 5) * 2 ? step * 2 : step)
   }
-  const goal = rule === 'linear' ? 'reps' : 'repsMax'
-  if (met(last, goal)) {
-    if (rule === 'triple') {
-      const max = item.progression?.maxSets ?? plannedWork.length + 2, n = work(last).length
-      if (n < max) return { sets: [...sets, ...Array.from({ length: n + 1 - plannedWork.length }, () => ({ ...sets.findLast(s => s.type === 'work')! }))], reason: { code: 'addSet', n: n + 1 } }
-    }
-    if (topKg > 0) return { sets: setKg(k => k + step), reason: { code: 'addLoad', kg: step } }
-    return { sets: sets.map(s => s.type === 'work' && s.reps != null ? { ...s, reps: (s.repsMax ?? s.reps) + 1, ...(s.repsMax ? { repsMax: s.repsMax + 1 } : {}) } : s), reason: { code: 'addRep', reps: 1 } }
+  const kgOf = (h: Session) => Math.max(0, ...work(h).map(s => s.kg ?? 0))
+  /** Sessions in a row that brought nothing, the last one included; one that reached the goal ends the count. */
+  const stalled = (score: (h: Session) => number, goal: 'reps' | 'repsMax') => { let n = 1; for (let i = history.length - 1; i > 0; i--) { const a = history[i - 1]!, b = history[i]!; if (kgOf(a) === kgOf(b) && score(b) <= score(a) && !met(a, goal)) n++; else break } return top > 0 && n >= (pr?.stallsBeforeDeload ?? 3) }
+
+  if (rule === 'steady') {
+    // One number for all sets, set by the weakest: it only moves when every set follows.
+    const least = Math.min(...done.map(d => d?.reps ?? 0)), lo = Math.min(...planned.map(s => s.reps ?? 0)), hi = Math.max(...planned.map(s => s.repsMax ?? s.reps ?? 0))
+    if (least >= hi) return harder(base, step)
+    if (stalled(h => Math.min(...pair(h).map(d => d?.reps ?? 0)), 'repsMax')) return down()
+    const goal = Math.min(hi, Math.max(lo, least + 1)), sets = each(base, s => s.reps != null ? { ...s, reps: goal } : s)
+    return { sets, reason: least < lo ? { code: 'repeat' } : done.every(d => d?.reps === least) ? { code: 'steadyUp', n: least, reps: goal } : { code: 'steadyHold', n: least, reps: goal } }
   }
-  const kgOf = (h: Session) => Math.max(0, ...work(h).map(s => s.kg ?? 0)), total = (h: Session) => work(h).reduce((a, s) => a + (s.reps ?? 0), 0)
-  let stalls = 1
-  for (let i = history.length - 1; i > 0; i--) { const a = history[i - 1]!, b = history[i]!; if (kgOf(a) === kgOf(b) && total(b) <= total(a) && !met(a, goal)) stalls++; else break }
-  if (stalls >= (item.progression?.stallsBeforeDeload ?? 3) && topKg > 0) return { sets: setKg(k => k * (1 - pct / 100)), reason: { code: 'deload', n: pct } }
-  if (rule === 'linear') return { sets, reason: { code: 'repeat' } }
+  const goal = rule === 'linear' ? 'reps' : 'repsMax', extra = rule === 'triple' ? Math.max(0, now.length - planned.length) : 0, wide = extra ? [...base, ...Array.from({ length: extra }, () => ({ ...base.findLast(judged)! }))] : base
+  if (met(last, goal) && (!extra || now.slice(planned.length).every(d => (d.reps ?? 0) >= (planned.at(-1)!.repsMax ?? planned.at(-1)!.reps ?? 0)))) {
+    if (rule === 'triple' && now.length < (pr?.maxSets ?? planned.length + 2)) return { sets: [...wide, { ...base.findLast(judged)! }], reason: { code: 'addSet', n: now.length + 1 } }
+    return harder(base, step)
+  }
+  if (stalled(h => work(h).reduce((a, s) => a + (s.reps ?? 0), 0), goal)) return down()
+  if (rule === 'linear') return { sets: base, reason: { code: 'repeat' } }
   // Inside the rep range: one more rep than last time on each set, never past the top.
-  const d = work(last); let k = 0
-  return { sets: sets.map(s => {
-    if (s.type !== 'work' || s.reps == null) return s
-    const was = d[k++]?.reps ?? s.reps
-    return { ...s, reps: Math.min(s.repsMax ?? s.reps, Math.max(s.reps, was + 1)) }
-  }), reason: { code: 'addRep', reps: 1 } }
+  const was = [...done, ...now.slice(planned.length)]; let k = 0
+  return { sets: each(wide, s => { const d = was[k++]; return s.reps == null ? s : { ...s, reps: Math.min(s.repsMax ?? s.reps, Math.max(s.reps, (d?.reps ?? s.reps) + (d ? 1 : 0))) } }), reason: { code: 'addRep', reps: 1 } }
 }
 
 /** Plates for one side, heaviest first, from what the gym really has. */
 export function plates(totalKg: number, barKg: number, stock: Gym['plates']): { side: number[], reached: number } {
   let left = (totalKg - barKg) / 2
   const side: number[] = []
-  for (const p of [...stock].sort((a, b) => b.kg - a.kg)) for (let n = 0; n < p.pairs && left >= p.kg - 1e-6; n++) { side.push(p.kg); left -= p.kg }
-  return { side, reached: Math.round((barKg + 2 * side.reduce((a, b) => a + b, 0)) * 100) / 100 }
+  for (const p of [...stock].sort((a, b) => b.kg - a.kg)) for (let n = 0; n < p.pairs && left >= p.kg - 0.01; n++) { side.push(p.kg); left -= p.kg }
+  return { side, reached: Math.round((barKg + 2 * side.reduce((a, b) => a + b, 0)) * 1e4) / 1e4 }
 }
-export function warmups(topKg: number, barKg = 20): TargetSet[] {
+export function warmups(topKg: number, barKg = emptyBar(), step = stepOf()): TargetSet[] {
   if (topKg <= barKg) return []
   const steps: [number, number][] = topKg < 60 ? [[0.5, 8], [0.75, 4]] : [[0.4, 8], [0.6, 5], [0.8, 3]]
-  return steps.map(([p, reps]) => ({ type: 'warmup' as const, reps, kg: Math.max(barKg, roundTo(topKg * p, 2.5)) }))
+  return steps.map(([p, reps]) => ({ type: 'warmup' as const, reps, kg: fine(Math.max(barKg, roundTo(topKg * p, step))) }))
 }
 
 /** Hard sets per muscle: 1 for a main mover, one half for a helper. */
@@ -151,12 +252,17 @@ export function plannedFor(plan: Plan | undefined, date: string, workouts: Worko
   if (!plan) return { ids: [], from: 'none' }
   const o = plan.overrides[date]
   if (o) return { ids: o, from: 'override' }
-  if (plan.mode === 'week') return { ids: plan.week[String(weekdayOf(date)) as '0'] ?? [], from: 'week' }
+  if (plan.mode === 'week') {
+    // A past day follows the plan of that time, not the one of today.
+    const then = plan.since && date < plan.since ? plan.before?.find(b => b.until >= date) : undefined
+    return { ids: (then?.week ?? plan.week)[String(weekdayOf(date)) as '0'] ?? [], from: 'week' }
+  }
   if (!plan.rotation.length) return { ids: [], from: 'none' }
   const last = workouts.filter(w => !w.active && w.routineId && plan.rotation.includes(w.routineId) && w.date < date).sort(byDate).at(-1)
   return { ids: [plan.rotation[last ? (plan.rotation.indexOf(last.routineId!) + 1) % plan.rotation.length : 0]!], from: 'rotation' }
 }
 export function isDeloadWeek(plan: Plan | undefined, date: string): boolean {
+  if (plan?.lightWeeks?.includes(startOfWeek(date))) return true
   if (!plan?.deloadEveryWeeks || !plan.deloadStart) return false
   const w = Math.floor(daysBetween(startOfWeek(plan.deloadStart), date) / 7)
   return w >= 0 && w % plan.deloadEveryWeeks === plan.deloadEveryWeeks - 1

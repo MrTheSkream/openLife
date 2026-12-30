@@ -1,11 +1,11 @@
-import { EXERCISES, findExercises } from './exercises.ts'
+import { COMMON, EXERCISES, findExercises } from './exercises.ts'
 import { plain } from './foods.ts'
 import { KINDS, type DoneSet, type Kind, type Nutrients, type Workout } from './schema.ts'
 
 export type Imported = { kind: Kind, id: string, data: unknown }
 export type Preview = { from: string, records: Imported[], counts: Record<string, number>, skipped: number, unknownExercises: string[] }
 
-export function csv(text: string): Record<string, string>[] {
+export function csvRows(text: string): string[][] {
   const t = text.replace(/^﻿/, ''), first = t.slice(0, t.indexOf('\n') + 1 || undefined), sep = [',', ';', '\t'].sort((a, b) => first.split(b).length - first.split(a).length)[0]!
   const rows: string[][] = []; let row: string[] = [], cell = '', q = false
   for (let i = 0; i < t.length; i++) {
@@ -17,10 +17,13 @@ export function csv(text: string): Record<string, string>[] {
     else cell += c
   }
   if (cell || row.length) { row.push(cell); rows.push(row) }
-  const head = (rows.shift() ?? []).map(h => plain(h))
+  return rows
+}
+export function csv(text: string): Record<string, string>[] {
+  const rows = csvRows(text), head = (rows.shift() ?? []).map(h => plain(h))
   return rows.filter(r => r.some(x => x.trim())).map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] ?? '').trim()])))
 }
-const num = (s: string | undefined) => { const n = parseFloat((s ?? '').replace(/\s/g, '').replace(',', '.')); return Number.isFinite(n) ? n : undefined }
+export const num = (s: string | undefined) => { const n = parseFloat((s ?? '').replace(/\s/g, '').replace(',', '.')); return Number.isFinite(n) ? n : undefined }
 const pad = (n: number) => String(n).padStart(2, '0')
 /** Local calendar day and instant of the many date styles found in exports. */
 export function when(s: string | undefined): { date: string, at?: string } | null {
@@ -32,8 +35,8 @@ export function when(s: string | undefined): { date: string, at?: string } | nul
   if (m) { const [a, b] = [+m[1]!, +m[2]!], [d, mo] = b > 12 ? [b, a] : [a, b]; return mo <= 12 ? { date: `${m[3]}-${pad(mo)}-${pad(d)}` } : null }
   const d = new Date(s); return Number.isNaN(d.getTime()) ? null : { date: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, at: d.toISOString() }
 }
-const hash = (s: string) => { let a = 5381, b = 52711; for (let i = 0; i < s.length; i++) { a = a * 33 ^ s.charCodeAt(i); b = b * 31 ^ s.charCodeAt(i) } return ((a >>> 0).toString(36) + (b >>> 0).toString(36)) }
-const pick = (r: Record<string, string>, ...keys: string[]) => { for (const k of keys) if (r[k]) return r[k]; return undefined }
+export const hash = (s: string) => { let a = 5381, b = 52711; for (let i = 0; i < s.length; i++) { a = a * 33 ^ s.charCodeAt(i); b = b * 31 ^ s.charCodeAt(i) } return ((a >>> 0).toString(36) + (b >>> 0).toString(36)) }
+export const pick = (r: Record<string, string>, ...keys: string[]) => { for (const k of keys) if (r[k]) return r[k]; return undefined }
 const lb = 0.45359237
 
 const EQUIP: Record<string, string[]> = { barbell: ['barbell'], dumbbell: ['dumbbell'], cable: ['cable'], machine: ['machine', 'cable'], smith: ['smith'], 'smith machine': ['smith'], bodyweight: ['bodyweight'], kettlebell: ['kettlebell'], band: ['band'], weighted: ['plate'], assisted: ['machine', 'band'] }
@@ -43,9 +46,10 @@ export function matchExercise(name: string): string | null {
   const alias = ALIAS[plain(name)]; if (alias) return alias
   const gear = name.match(/\(([^)]*)\)/)?.[1]?.toLowerCase(), bare = name.replace(/\([^)]*\)/g, '').trim(), l = findExercises(EXERCISES, bare)
   const fit = gear && EQUIP[gear] ? l.filter(e => EQUIP[gear]!.some(x => (e.equipment as string[]).includes(x))) : l
-  return [...fit].sort((a, b) => a.en.length - b.en.length)[0]?.id ?? null
+  // An everyday exercise before a rare variant of it, then the plainest name.
+  return [...fit].sort((a, b) => +COMMON.has(b.id) - +COMMON.has(a.id) || a.en.length - b.en.length)[0]?.id ?? null
 }
-function workouts(rows: Record<string, string>[], hevy: boolean): Preview {
+export function workouts(rows: Record<string, string>[], hevy: boolean): Preview {
   const m = new Map<string, { w: Workout, key: string }>(), custom = new Map<string, Imported>(), unknown = new Set<string>(); let skipped = 0
   const idOf = (name: string) => {
     const hit = matchExercise(name)
@@ -70,7 +74,7 @@ function workouts(rows: Record<string, string>[], hevy: boolean): Preview {
   return { from: hevy ? 'Hevy' : 'Strong', records: [...custom.values(), ...list], counts: { workout: list.length, ...(custom.size ? { exercise: custom.size } : {}) }, skipped, unknownExercises: [...unknown] }
 }
 const FOOD: [keyof Nutrients, string[]][] = [['energy', ['energy kcal', 'calories', 'calories kcal', 'kcal', 'energie kcal', 'cals kcal']], ['protein', ['protein g', 'protein', 'proteines g', 'prot g']], ['carbs', ['carbohydrates g', 'carbs g', 'carbohydrates', 'carbs', 'glucides g', 'net carbs g']], ['fat', ['fat g', 'fat', 'lipides g', 'matieres grasses g']], ['fiber', ['fiber g', 'fiber', 'fibre', 'fibres g']], ['sugar', ['sugars g', 'sugar', 'sugars', 'sucres g']], ['satFat', ['saturated g', 'saturated fat', 'sat fat g']]]
-const SLOT = (s: string) => /break|petit|matin/i.test(s) ? 'breakfast' : /lunch|dejeuner|midi/i.test(plain(s)) ? 'lunch' : /dinner|diner|supper|soir/i.test(plain(s)) ? 'dinner' : 'snacks'
+export const SLOT = (s: string) => /break|petit|matin/i.test(s) ? 'breakfast' : /lunch|dejeuner|midi/i.test(plain(s)) ? 'lunch' : /dinner|diner|supper|soir/i.test(plain(s)) ? 'dinner' : 'snacks'
 function foods(rows: Record<string, string>[], from: string): Preview {
   const records: Imported[] = []; let skipped = 0
   rows.forEach((r, i) => {
@@ -90,7 +94,10 @@ export function readImport(name: string, text: string): Preview {
     for (const r of j.records) { const s = KINDS[r?.kind as Kind]; if (!s || typeof r.id !== 'string' || !s.safeParse(r.data).success) { skipped++; continue } records.push({ kind: r.kind, id: r.id, data: r.data }); counts[r.kind] = (counts[r.kind] ?? 0) + 1 }
     return { from: 'openLife', records, counts, skipped, unknownExercises: [] }
   }
-  const rows = csv(text), h = Object.keys(rows[0] ?? {}), has = (...k: string[]) => k.some(x => h.includes(x))
+  return readRows(name, csv(text))
+}
+export function readRows(name: string, rows: Record<string, string>[]): Preview {
+  const h = Object.keys(rows[0] ?? {}), has = (...k: string[]) => k.some(x => h.includes(x))
   if (has('exercise title')) return workouts(rows, true)
   if (has('exercise name')) return workouts(rows, false)
   if (has('date', 'day') && has(...FOOD[0]![1])) return foods(rows, has('food name') ? 'Cronometer' : /myfitness|nutrition-summary/i.test(name) ? 'MyFitnessPal' : 'CSV')

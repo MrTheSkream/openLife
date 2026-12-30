@@ -10,6 +10,10 @@ openLife speaks MCP, the protocol assistants use to reach other apps. The addres
 
 Then ask in your own words: "log two eggs and a slice of bread for lunch", "what is left for tonight?", "how did my bench move this month?".
 
+## With a limited token
+
+An assistant or a script that cannot sign in by itself can use a token from **Settings, Services and access**, sent as `Authorization: Bearer olp_…`. It only gets the tools for the categories you picked, and the others look empty to it. See [Services, access and coaches](INTEGRATIONS.md#access-for-your-programs).
+
 ## What it can do
 
 It acts for your account only. It can read everything in it, and add, change and delete meals, workouts and plans. Remove its access in **Settings, Devices**. What it reads is sent to the company behind the assistant.
@@ -28,7 +32,11 @@ It acts for your account only. It can read everything in it, and add, change and
 | `log_measurements` | Add tape measurements in cm, or body fat in %. |
 | `log_health` | Enter sleep, steps or heart rate by hand when the phone did not send them. |
 | `set_day_note` | Note about a day, and how it felt from 1 to 5. |
-| `search_exercises` | Find exercises by name, muscle or equipment. Ids are needed to log workouts or build routines. |
+| `search_exercises` | Find exercises by name, muscle, equipment or type, favourites first. Ids are needed to log workouts or build routines. |
+| `get_exercise` | How to set up, do it and what to avoid, in your language, and its place on a skill ladder. |
+| `set_favorite_exercise` | Add an exercise to the favourites, or take it out. |
+| `get_skill_ladders` | Skill ladders: rungs reached from the history, and the next one. |
+| `save_band` | Name a resistance band and its strength, so that its help or load is counted. |
 | `create_exercise` | Add an exercise the catalogue does not have. Search first. |
 | `list_workouts` | Past workouts with every set, newest first. |
 | `log_workout` | Save a finished workout. Mark band or machine help as assisted: those sets never count as unassisted records. |
@@ -46,4 +54,12 @@ It acts for your account only. It can read everything in it, and add, change and
 | `list_supplements` | Supplements, schedule and stock. |
 | `save_supplement` | Create or replace a supplement. |
 | `log_supplement` | Mark a supplement as taken. |
+| `get_progress` | Key lifts with their estimated 1RM range and level, total and points, balance, volume and effort by week, week streak, challenges, trophies. |
+| `get_recovery` | Hours before each muscle is ready again, today's form, and whether sleep or feelings go with better workouts. |
+| `get_recap` | Numbers of a whole week, month or year. |
+| `list_activities` | Sports and recovery sessions, typed in or sent by the phone, each once. |
+| `log_activity` | Log a run, a match, a ride, or a recovery session such as a sauna. |
+| `update_activity` | Correct a sport or recovery session that was typed in. |
+| `get_notes` | Every note written anywhere, newest first. |
+| `get_blood_pressure` | Blood pressure readings with their European category. Never a diagnosis. |
 | `delete_record` | Delete one record for good. Ask the person first. |

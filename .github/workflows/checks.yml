@@ -16,6 +16,7 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
+      - run: npm run build:mobile
       - name: Walk through the app in a browser
         run: e2e/run.sh "$RUNNER_TEMP/e2e" | tee e2e.log && ! grep -q FAIL e2e.log
       - uses: actions/upload-artifact@v7

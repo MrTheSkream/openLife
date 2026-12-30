@@ -1,4 +1,4 @@
-export type Me = { id: string, name: string, admin: boolean }
+export type Me = { id: string, name: string, admin: boolean, coach?: boolean }
 type Session = { server: string, token?: string, user: Me } | { local: true }
 const KEY = 'ol.session'
 export const getSession = (): Session | null => { try { return JSON.parse(localStorage.getItem(KEY) ?? 'null') } catch { return null } }

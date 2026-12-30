@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="live">Treino em curso</string>
+    <string name="done">Feita</string>
+    <string name="skip">Saltar</string>
+    <string name="add">+15 s</string>
+    <string name="none">Começa um treino no telemóvel</string>
+    <string name="all_done">Tudo feito</string>
+    <string name="finish">Termina no telemóvel</string>
+</resources>

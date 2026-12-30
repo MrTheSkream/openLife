@@ -20,15 +20,43 @@ Android 8 or newer. Health Connect is part of Android 14 and newer, and an app f
 
 **Weigh-ins twice?** The same weight within ten minutes is kept once, even when two apps pass it on.
 
+## Around the app
+
+All of it is in **Settings, Phone and watch**.
+
+- **During a workout**, a notification shows the current set and counts the rest down. Done, Skip and +15 s work from the lock screen, and with the app closed. The phone rings at the end of the rest.
+- **Widget**: press and hold the home screen, Widgets, openLife. Calories, protein, steps and today's workout, refreshed every hour.
+- **App lock**: fingerprint, face or the phone's own code. It works without a network, and hides openLife in the list of recent apps.
+- **On arriving at the gym**: off until you switch it on. Android then asks for your location, and for "Allow all the time". At the gym, touch **I am here**. The place stays on the phone; the server never gets it. It needs Google Play services.
+
+## Wear OS watch
+
+Wear OS 3 or newer. The watch app shows the current set, ticks it, counts the rest and reads your heart rate. Sets ticked out of reach of the phone are kept on the watch and sent when it is back.
+
+It has the same name and key as the phone app, so both must come from the same build. A release holds `openLife-wear-<version>.apk`. Turn on developer options and wireless debugging on the watch, then:
+
+```bash
+adb pair <watch address>:<port>
+adb connect <watch address>:<port>
+adb install openLife-wear-<version>.apk
+```
+
 ## Build it yourself
 
 Everything happens in Docker. You need a signing key of your own, in `~/.config/openlife/release.jks` with its password in `keystore.pass`, under the alias `openlife`.
 
 ```bash
 docker build -t openlife-android -f docker/android.Dockerfile docker
-scripts/apk.sh 0.1.2 4        # version, build number
+scripts/apk.sh 0.1.2 4        # version, build number: phone and watch, in out/
 ```
 
 Keep the key safe: Android only accepts updates signed with the same one.
 
-`scripts/emulator.sh` runs the Health Connect tests on a throwaway Android phone. It needs KVM and about 11 GB of disk.
+Tests:
+
+| | |
+|---|---|
+| `./gradlew testDebugUnitTest` in the build container | Notification, widget, arrival, outbox and watch screens, without a device. Drawings land in `build/shots` |
+| `scripts/emulator.sh` | Health Connect, live notification and widget on a throwaway Android phone. Needs KVM and about 11 GB of disk |
+| `e2e/phone.mjs` | On that phone, signed in: ticks sets from the lock screen, also with the app closed |
+| `scripts/weartest.sh` | The watch app on the same phone, or on a Wear OS emulator with `ADB=…` |

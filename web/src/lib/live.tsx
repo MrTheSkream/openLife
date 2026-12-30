@@ -1,0 +1,66 @@
+import { useEffect, useRef } from 'react'
+import { isoOf } from '@openlife/shared/dates.ts'
+import { applyDone, stepsOf, type Live } from '@openlife/shared/live.ts'
+import type { DoneSet, Workout } from '@openlife/shared/schema.ts'
+import { dayTotals, targetsOn } from '@openlife/shared/summary.ts'
+import { plannedFor } from '@openlife/shared/training.ts'
+import { useBody, useExercises, useSource, useWorkouts } from './derive.ts'
+import { L, clock, uiLang } from './i18n.ts'
+import { native } from './native.ts'
+import { Phone, onPhone, type Glance } from './phone.ts'
+import { go } from './router.ts'
+import { get, list, put, useList, useRec } from './store.ts'
+import { addRest, startRest, stopRest, useRest } from './timer.ts'
+import { U } from './units.ts'
+
+const setText = (s: DoneSet) => [s.distanceM ? U.km.s(s.distanceM, 2) : '', s.sec != null ? (s.sec >= 120 ? clock(s.sec) : `${s.sec} s`) : '', s.reps != null ? (s.kg ? `${s.reps} × ${U.kg.s(s.kg, 2)}` : `${s.reps} ${L('reps', 'reps')}`) : s.kg ? U.kg.s(s.kg, 2) : ''].filter(Boolean).join(' · ')
+/** Ticks what was done on the lock screen or on the watch, in the order it happened. Each event is applied once, then forgotten by the phone. */
+async function drain(nameOf: (id: string, saved?: string) => string) {
+  const r = await onPhone(() => Phone.events()); if (!r?.events.length) return
+  for (const ev of [...r.events].sort((a, b) => a.at - b.at)) {
+    const rec = list('workout').find(w => w.id === ev.workout), now = Date.now()
+    if (ev.type === 'done' && rec) {
+      const w = applyDone(rec.data, ev); if (!w) continue
+      put('workout', rec.id, w); if (!w.active) continue
+      const next = stepsOf(w, { title: e => nameOf(e.exerciseId, e.name), sub: setText })[0], was = stepsOf(rec.data, { title: () => '', sub: () => '' }).find(s => s.k === ev.k), left = ev.at + (was?.rest ?? 0) * 1000 - now
+      if (left > 1000 && next) startRest(Math.round(left / 1000), `${next.title}, ${next.sub}`); else stopRest()
+    } else if (ev.type === 'skip' && now - ev.at < 600000) stopRest()
+    else if (ev.type === 'add' && now - ev.at < 600000) addRest(ev.sec ?? 15)
+  }
+  await onPhone(() => Phone.ack({ ids: r.events.map(e => e.id) }))
+}
+/** Watches the running workout and the rest timer, and keeps the notification and the watch in step with them. */
+function LiveBridge() {
+  const rec = useList('workout').find(w => w.data.active), rest = useRest(), { nameOf } = useExercises(), name = useRef(nameOf); name.current = nameOf
+  useEffect(() => {
+    let off: (() => void)[] = []; const run = () => void drain(name.current), route = () => void onPhone(() => Phone.takeRoute()).then(r => { if (r?.route) go(r.route) })
+    run(); route(); void Phone.addListener('live', run).then(h => off.push(() => void h.remove())); void Phone.addListener('route', route).then(h => off.push(() => void h.remove()))
+    const vis = () => { if (!document.hidden) run() }; document.addEventListener('visibilitychange', vis); off.push(() => document.removeEventListener('visibilitychange', vis))
+    void onPhone(() => Phone.language({ lang: uiLang() }))
+    return () => off.forEach(f => f())
+  }, [])
+  useEffect(() => {
+    const t = setTimeout(() => void (async () => {
+      await drain(name.current); const w: Workout | undefined = rec && get('workout', rec.id)
+      if (!rec || !w?.active) { localStorage.removeItem('ol.live'); await onPhone(() => Phone.liveClear()); return }
+      const sets = w.exercises.flatMap(e => e.sets), state: Live = { id: rec.id, name: w.name, start: Date.parse(w.start ?? new Date().toISOString()), done: sets.filter(s => s.done).length, total: sets.length, steps: stepsOf(w, { title: e => name.current(e.exerciseId, e.name), sub: setText }), restEnd: rest?.end ?? 0, restTotal: rest?.total ?? 0 }
+      const r = await onPhone(() => Phone.live({ state: JSON.stringify(state) })); if (r?.shown) localStorage.setItem('ol.live', '1'); else localStorage.removeItem('ol.live')
+    })(), 150)
+    return () => clearTimeout(t)
+  }, [rec, rest])
+  return null
+}
+/** The home screen widget shows the same numbers as the day page. */
+function GlanceBridge() {
+  const s = useSource(), b = useBody(s), h = useRec('health', s.today), done = useWorkouts(), last = useRef('')
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const target = targetsOn(s, b, s.today), eat = dayTotals(s.diary.filter(d => d.data.date === s.today).map(d => d.data)).eaten, today = done.filter(w => w.date === s.today), next = plannedFor(s.plan, s.today, done).ids.filter(id => !today.some(w => w.routineId === id)).map(id => get('routine', id)?.name).filter(Boolean)
+      const g: Glance = { date: isoOf(new Date(), s.profile.dayStartH), kcal: Math.round(eat.energy ?? 0), kcalTarget: target?.kcal ?? 0, protein: Math.round(eat.protein ?? 0), proteinTarget: target?.protein ?? 0, steps: h?.steps ?? 0, stepsTarget: s.profile.stepsGoal, workout: next[0] ?? today[0]?.name ?? '', workoutDone: !next.length && today.length > 0, energyUnit: U.kcal.u() }, k = JSON.stringify(g)
+      if (k !== last.current) { last.current = k; void onPhone(() => Phone.glance(g)) }
+    }, 800)
+    return () => clearTimeout(t)
+  }, [s, b, h, done])
+  return null
+}
+export const PhoneBridge = () => native ? <><LiveBridge /><GlanceBridge /></> : null

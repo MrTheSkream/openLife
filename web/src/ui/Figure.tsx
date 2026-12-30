@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Exercise, Muscle } from '@openlife/shared/schema.ts'
-import { MOVES } from '../anim/moves.ts'
+import { moveOf } from '../anim/resolve.ts'
 import { draw, poseAt, type Seg } from '../anim/rig.ts'
 import { L } from '../lib/i18n.ts'
 
 const C: Record<Seg['c'], string> = { body: 'var(--fig)', far: 'var(--fig-far)', hot: 'var(--hot)', warm: 'var(--warm)', prop: 'var(--fig-prop)', propFill: 'var(--fig-prop)' }
 /** The moving figure. `still` shows one frame, for lists. */
-export function Figure({ ex, still, size }: { ex: Pick<Exercise, 'anim' | 'primary' | 'secondary' | 'name'>, still?: boolean, size?: number }) {
-  const m = MOVES[ex.anim ?? ''], g = useRef<SVGGElement>(null), [run, setRun] = useState(!still && !matchMedia('(prefers-reduced-motion:reduce)').matches)
+export function Figure({ ex, still, size, fill }: { ex: Pick<Exercise, 'anim' | 'primary' | 'secondary' | 'name'>, still?: boolean, size?: number, /** as high as its box */ fill?: boolean }) {
+  const m = moveOf(ex.anim), g = useRef<SVGGElement>(null), [run, setRun] = useState(!still && !matchMedia('(prefers-reduced-motion:reduce)').matches)
   const paint = (phase: number) => m ? draw(m, poseAt(m, phase), ex.primary, ex.secondary) : []
   useEffect(() => {
     if (!m || !run) return
@@ -25,15 +25,15 @@ export function Figure({ ex, still, size }: { ex: Pick<Exercise, 'anim' | 'prima
     return () => cancelAnimationFrame(id)
   }, [m, run, ex])
   if (!m) return null
-  const svg = <svg viewBox="-12 -34 224 224" width={size} height={size} className={still ? '' : 'figure'} aria-hidden={still} role={still ? undefined : 'img'} aria-label={still ? undefined : `${L('Animation', 'Animation')} : ${ex.name}`} style={still ? { flex: 'none', background: 'var(--bg)', borderRadius: '.8rem' } : { cursor: 'pointer' }} onClick={still ? undefined : () => setRun(r => !r)}>
-    <path d="M-4 181H204" stroke="var(--line)" strokeWidth="2.5" strokeLinecap="round" />
+  const svg = <svg viewBox="-12 -34 224 224" width={size} height={size} className={still ? '' : 'figure'} aria-hidden={still} role={still ? undefined : 'img'} aria-label={still ? undefined : `${L('Animation', 'Animation')} : ${ex.name}`} style={still ? { flex: 'none', background: 'var(--bg)', borderRadius: '.8rem' } : { cursor: 'pointer', ...(fill ? { height: '100%' } : {}) }} onClick={still ? undefined : () => setRun(r => !r)}>
+    {!m.top && <path d="M-4 181H204" stroke="var(--line)" strokeWidth="2.5" strokeLinecap="round" />}
     <g ref={g}>{paint(still ? 1 : 0).map((s, i) => <path key={i} d={s.d} strokeLinecap="round" strokeLinejoin="round" stroke={s.w ? C[s.c] : 'none'} strokeWidth={s.w} fill={s.fill ? C[s.c] : 'none'} />)}</g>
   </svg>
   return svg
 }
 
 /** Front and back of a body, as simple shapes we drew ourselves. Values from 0 to 1. */
-const SHAPES: { m: Muscle[], d: string, back?: boolean }[] = [
+export const SHAPES: { m: Muscle[], d: string, back?: boolean }[] = [
   { m: ['traps'], d: 'M38 34q12-8 24 0l4 5H34Z' }, { m: ['frontDelts', 'sideDelts'], d: 'M31 38a9 9 0 0 0-9 10l1 6 9-7 2-8ZM69 38a9 9 0 0 1 9 10l-1 6-9-7-2-8Z' }, { m: ['chest'], d: 'M35 41h14v15q-9 5-16-3ZM65 41H51v15q9 5 16-3Z' }, { m: ['biceps'], d: 'M22 57l8-6 1 14-7 6ZM78 57l-8-6-1 14 7 6Z' }, { m: ['forearms'], d: 'M21 74l8-5-3 22h-6ZM79 74l-8-5 3 22h6Z' },
   { m: ['abs'], d: 'M42 60h16v26q-8 6-16 0Z' }, { m: ['obliques'], d: 'M34 58l6 2v24l-5-4ZM66 58l-6 2v24l5-4Z' }, { m: ['hipFlexors'], d: 'M36 84l8 6-3 7-7-4ZM64 84l-8 6 3 7 7-4Z' }, { m: ['quads'], d: 'M34 97l8 2 3 32-9 1ZM66 97l-8 2-3 32 9 1Z' }, { m: ['adductors'], d: 'M44 98l5 2v20l-3 6ZM56 98l-5 2v20l3 6Z' }, { m: ['abductors'], d: 'M32 90l3 4-1 14-3-6ZM68 90l-3 4 1 14 3-6Z' },
   { m: ['traps', 'neck'], d: 'M136 32l14-6 14 6-8 10-6 16-6-16Z', back: true }, { m: ['rearDelts', 'sideDelts'], d: 'M131 38a9 9 0 0 0-9 10l1 6 9-6 3-9ZM169 38a9 9 0 0 1 9 10l-1 6-9-6-3-9Z', back: true }, { m: ['triceps'], d: 'M122 57l8-6 1 15-7 5ZM178 57l-8-6-1 15 7 5Z', back: true }, { m: ['forearms'], d: 'M121 74l8-5-3 22h-6ZM179 74l-8-5 3 22h6Z', back: true },
