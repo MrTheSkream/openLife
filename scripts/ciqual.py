@@ -36,6 +36,12 @@ for code, f in foods.items():
     if 'energy' not in n and all(k in n for k in ('protein','carbs','fat')): n['energy'] = round(n['protein']*4+n['carbs']*4+n['fat']*9+n.get('alcohol',0)*7+n.get('fiber',0)*2)
     if 'energy' not in n: continue
     out.append([code, f['fr'], f['en'], f['g'], {k: (int(v) if v == int(v) else v) for k, v in n.items()}])
+# Missing from Ciqual and eaten every day. Typical label values, rounded, entered by us.
+out += [
+ ['ol-skyr', 'Skyr nature (valeurs typiques)', 'Plain skyr (typical values)', '0501', dict(energy=60, protein=10.5, carbs=4, fat=0.2, sugar=4, satFat=0.1, salt=0.1)],
+ ['ol-whey', 'Protéine de lait en poudre, whey (valeurs typiques)', 'Whey protein powder (typical values)', '0501', dict(energy=385, protein=75, carbs=8, fat=6, sugar=6, satFat=3.5, salt=0.5)],
+ ['ol-casein', 'Caséine en poudre (valeurs typiques)', 'Casein powder (typical values)', '0501', dict(energy=360, protein=78, carbs=6, fat=2, sugar=4, satFat=1.2, salt=0.4)],
+]
 json.dump(out, open('shared/data/ciqual.json','w'), ensure_ascii=False, separators=(',',':'))
 print(len(foods), 'foods read,', len(out), 'kept')
 from collections import Counter

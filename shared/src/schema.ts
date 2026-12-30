@@ -191,4 +191,6 @@ export const change = z.object({
 })
 export type Change = { kind: Kind, id: string, updatedAt: number, deleted?: boolean, data?: unknown }
 export type Rec<K extends Kind = Kind> = { kind: K, id: string, updatedAt: number, data: DataOf<K> }
-export const newId = () => Date.now().toString(36) + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => (b % 36).toString(36)).join('')
+let lastId = 0
+/** Ids sort in the order they were made, even within one millisecond. */
+export const newId = () => (lastId = Math.max(Date.now(), lastId + 1)).toString(36) + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => (b % 36).toString(36)).join('')

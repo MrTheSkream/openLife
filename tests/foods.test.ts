@@ -23,3 +23,8 @@ test('Open Food Facts: units, missing values, impossible energy', () => {
   expect(f.per100).toEqual({ energy: 60, protein: 10, calciumMg: 120 }); expect(f.brand).toBe('Marque'); expect(f.portions[0]!.g).toBe(140)
   expect(fromOff({ product_name: 'x', nutriments: {} })).toBeNull(); expect(fromOff({ product_name: 'x', nutriments: { 'energy-kcal_100g': 5000 } })).toBeNull()
 })
+test('a bare word means the food on the plate', () => {
+  const want: [string, RegExp][] = [['oeufs', /^Oeuf dur/], ['pommes de terre', /bouillie/], ['steak haché', /cuit/], ['pâtes', /cuites/], ['skyr', /^Skyr/], ['mayo allégée', /allégée/], ['courgettes', /cuite/], ['protéine', /whey/], ['sweet potato', /^Patate douce, cuite/]]
+  expect(want.filter(([q, re]) => !re.test(first(q)[0] ?? '')).map(([q]) => [q, first(q)])).toEqual([])
+  expect(toFood(searchCatalog(rows, 'oeufs', 1)[0]!).portions[0]!.g).toBe(55)
+})

@@ -4,7 +4,7 @@ import type { Food, Nutrients } from './schema.ts'
 export type CatalogRow = [string, string, string, string, Nutrients]
 export const plain = (s: string) => s.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9%]+/g, ' ').trim()
 const STOP = new Set('de du des d l la le les un une a au aux et en avec of the and with in g ml grammes'.split(' '))
-const stem = (w: string) => w.length > 3 ? w.replace(/(?<=[a-z]{3})(x|s|es)$/, '') : w
+const stem = (w: string) => w.length > 3 ? w.replace(/[xs]$/, '') : w
 export const words = (s: string) => plain(s).split(' ').filter(w => w && !STOP.has(w)).map(stem)
 
 /** What people say, and how the table names it. */
@@ -12,6 +12,14 @@ const SYNONYMS: Record<string, string> = {
   colin: 'lieu', steak: 'steak boeuf', 'steak hache': 'boeuf steak hache', 'viande hachee': 'boeuf steak hache', patate: 'pomme terre', patates: 'pomme terre', 'patate douce': 'patate douce', frites: 'frite pomme terre',
   jambon: 'jambon cuit', yaourt: 'yaourt', soda: 'boisson gazeuse', coca: 'cola', 'coca zero': 'cola edulcorant', chevre: 'fromage chevre', 'pain mie': 'pain mie', semoule: 'couscou graine', mais: 'mai doux', 'huile olive': 'huile olive', beurre: 'beurre doux', cafe: 'cafe',
 }
+/** What a bare word means on a plate: cooked when it is eaten cooked. Codes of the Ciqual table. */
+const EVERYDAY: Record<string, string[]> = Object.fromEntries(Object.entries({
+  'oeuf|egg': '22010 22000', 'oeuf dur|boiled egg|hard boiled egg': '22010', 'pomme terre|potato|patate': '4003 4026', 'pate|pasta|spaghetti|coquillette': '9811 9871', 'riz|rice|riz blanc': '9104 9125 9103', 'poulet|chicken|blanc poulet|filet poulet|chicken breast': '36018 36006',
+  'steak|steak hache|viande hachee|boeuf hache|ground beef|minced beef': '6251 6255 6259', 'saumon|salmon': '25996 26230', 'colin|lieu|pollock': '26192 26015', 'cabillaud|cod|poisson blanc': '25997', 'thon|tuna|thon boite|thon naturel': '26039', 'carotte|carrot|carotte crue|carotte rapee': '20009 20305', 'lentille|lentil': '20360',
+  'yaourt|yogurt|yaourt nature': '19593 19594', 'fromage blanc': '19644 19646', 'pain|bread|baguette': '7001', 'patate douce|sweet potato': '4102', 'brocoli|broccoli': '20351', 'haricot vert|green bean': '20030', 'jambon|ham|jambon blanc': '28900', 'dinde|turkey|escalope dinde': '36306', 'cafe|coffee|cafe noir': '18004',
+  'salade|salade verte|lettuce': '25604', 'champignon|mushroom': '20102 20010', 'chou fleur|cauliflower': '20017', 'epinard|spinach': '20336', 'semoule|couscou|couscous': '9683', 'quinoa': '9341', 'poi chiche|chickpea': '20507', 'chevre|fromage chevre|goat cheese': '12812 12805', 'beurre|butter': '16400', 'mayonnaise|mayo': '11054', 'mayonnaise allegee|mayo allegee|mayo light|light mayonnaise': '11079',
+  'crevette|shrimp|prawn': '10007', 'frite|french fry|fries': '4030', 'avoine|flocon avoine|oat|oatmeal': '32140', 'amande|almond': '15000', 'soupe|soup|soupe legume': '25903', 'vermicelle|vermicelle riz|rice noodle': '9901', 'courgette|zucchini': '20021 20020', 'oignon|onion': '20035 20034', 'concombre|cucumber': '20019', 'pomme|apple': '13039', 'skyr': 'ol-skyr', 'whey|proteine|proteine poudre|protein powder': 'ol-whey', 'caseine|casein': 'ol-casein',
+}).flatMap(([k, v]) => k.split('|').map(w => [words(w).join(' '), v.split(' ')])))
 const PLAIN_FORM = /\b(cru|crue|cuit|cuite|nature|aliment moyen|entier|bouilli|bouillie|egoutte|demi ecreme|raw|cooked|boiled|plain)\b/
 const ODD = /\b(bebe|nourrisson|poudre|deshydrat\w*|lyophilise\w*|dietetique|preemballe\w*|surgele\w*|infant|baby|powder\w*|dried|prepacked|sans gluten|label rouge|bio)\b/
 
@@ -50,7 +58,8 @@ export function searchCatalog(rows: CatalogRow[], query: string, limit = 25, lan
     for (const q of variants) s = Math.max(s, score(q, x.fr, x.hf, x.wf) * (lang === 'fr' ? 1 : 0.9), score(q, x.en, x.he, x.we) * (lang === 'en' ? 1 : 0.9))
     if (s > 0) found.push({ row: x.row, s })
   }
-  return found.sort((a, b) => b.s - a.s).slice(0, limit).map(f => f.row)
+  const usual = (EVERYDAY[base.join(' ')] ?? []).map(c => rows.find(r => r[0] === c)).filter(r => r != null)
+  return [...new Set([...usual, ...found.sort((a, b) => b.s - a.s).map(f => f.row)])].slice(0, limit)
 }
 
 /** Usual weights, matched on the start of the French name. */
@@ -60,7 +69,7 @@ const PORTIONS: [RegExp, { name: string, g: number }[]][] = [
   [/^(orange|poire|peche|nectarine)\b/, [{ name: '1 fruit', g: 150 }]], [/^(clementine|mandarine|kiwi|prune)\b/, [{ name: '1 fruit', g: 70 }]], [/^raisin\b.*(frais|cru)/, [{ name: '1 grappe', g: 125 }]],
   [/^(carotte)\b/, [{ name: '1 carotte', g: 100 }]], [/^tomate\b.*cru/, [{ name: '1 tomate', g: 120 }]], [/^concombre/, [{ name: '½ concombre', g: 175 }]], [/^courgette/, [{ name: '1 courgette', g: 220 }]], [/^oignon/, [{ name: '1 oignon', g: 90 }]], [/^avocat/, [{ name: '½ avocat', g: 75 }]],
   [/^pain de mie|^pain\b/, [{ name: '1 tranche', g: 35 }]], [/^baguette/, [{ name: '¼ de baguette', g: 62 }]], [/^(biscotte)/, [{ name: '1 biscotte', g: 9 }]], [/^croissant/, [{ name: '1 croissant', g: 55 }]],
-  [/^(yaourt|fromage blanc|petit suisse|skyr)/, [{ name: '1 pot', g: 125 }]], [/^(huile|beurre|margarine)/, [{ name: '1 c. à café', g: 5 }, { name: '1 c. à soupe', g: 12 }]], [/^(mayonnaise|moutarde|ketchup|sauce|vinaigrette|miel|confiture)/, [{ name: '1 c. à café', g: 6 }, { name: '1 c. à soupe', g: 16 }]],
+  [/^(proteine|caseine)/, [{ name: '1 dose', g: 30 }]], [/^skyr/, [{ name: '1 portion', g: 150 }]], [/^(yaourt|fromage blanc|petit suisse)/, [{ name: '1 pot', g: 125 }]], [/^(huile|beurre|margarine)/, [{ name: '1 c. à café', g: 5 }, { name: '1 c. à soupe', g: 12 }]], [/^(mayonnaise|moutarde|ketchup|sauce|vinaigrette|miel|confiture)/, [{ name: '1 c. à café', g: 6 }, { name: '1 c. à soupe', g: 16 }]],
   [/^(lait|jus|cola|boisson|eau|biere|the|cafe|soupe|potage|veloute)\b/, [{ name: '1 verre', g: 200 }, { name: '1 bol', g: 300 }]], [/^vin\b/, [{ name: '1 verre', g: 125 }]],
   [/^(riz|pates|quinoa|semoule|boulgour).*cuit/, [{ name: '1 assiette', g: 200 }]], [/^(riz|pates|quinoa|semoule|boulgour).*cru/, [{ name: '1 portion', g: 70 }]],
   [/^(poulet|dinde|boeuf|veau|agneau|canard|saumon|cabillaud|lieu|colin|merlu|thon|truite)/, [{ name: '1 portion', g: 130 }]], [/^jambon/, [{ name: '1 tranche', g: 45 }]], [/^(camembert|comte|emmental|chevre|fromage)/, [{ name: '1 part', g: 30 }]], [/^(amande|noix|noisette|cacahuete|pistache)/, [{ name: '1 poignée', g: 30 }]], [/^chocolat/, [{ name: '1 carré', g: 8 }]],
