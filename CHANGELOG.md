@@ -2,6 +2,10 @@
 
 What changed for the people using openLife, newest first.
 
+## 0.4.2 (2026-12-30)
+
+- Android: the app has a new technical name, `app.openlife`. Android sees it as another app: install it, sign in, then remove the old one, on the phone and on the watch. Everything on your server stays.
+
 ## 0.4.1 (2026-12-30)
 
 - Steps, distance and active calories of the day in progress are right again: the phone's own count is no longer added to the watch's, and a day written as one block is read whole. The last three days correct themselves.
