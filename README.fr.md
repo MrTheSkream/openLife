@@ -36,7 +36,7 @@ Quand on prend soin de soi, on finit souvent avec une app pour les repas, une po
 ## Fonctions
 
 ### Alimentation
-- 3 400 aliments du quotidien en français et en anglais, jusqu’à 30 nutriments, d’après la table officielle Ciqual 2025
+- 13 700 aliments en français et en anglais, jusqu’à 30 nutriments, issus de cinq tables officielles, tous trouvables sans réseau. Les 3 400 aliments du quotidien de Ciqual 2025 passent d’abord, puis la Suisse, le Canada, le Royaume-Uni et les États-Unis pour les plats du reste du monde. Chaque aliment dit [d’où viennent ses valeurs](docs/FOODS.md)
 - Produits de marque et scan de code-barres avec Open Food Facts : Nutri-Score, NOVA, alerte allergènes
 - Un repas décrit avec tes mots : « 2 œufs, 150 g de pommes de terre et une courgette »
 - Recettes écrites, collées en liste ou lues depuis un lien, repas enregistrés, gamelle du lendemain
@@ -148,6 +148,7 @@ Tes données restent dans la base de ton serveur. Le serveur contacte Open Food 
 ## Crédits
 
 - Aliments : **Ciqual 2025**, Anses, CC BY 4.0 ([doi 10.5281/zenodo.17550133](https://doi.org/10.5281/zenodo.17550133)), et [Open Food Facts](https://openfoodfacts.org), ODbL
+- Autres aliments, détails dans [docs/FOODS.md](docs/FOODS.md) : **Fichier canadien sur les éléments nutritifs 2026**, Santé Canada. Contient de l’information visée par la [Licence du gouvernement ouvert – Canada](https://ouvert.canada.ca/fr/licence-du-gouvernement-ouvert-canada). **Base de données suisse des valeurs nutritives 7.1**, Office fédéral de la sécurité alimentaire et des affaires vétérinaires. **CoFID 2021**, Office for Health Improvement and Disparities, sous [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). **FoodData Central**, ministère de l’Agriculture des États-Unis, domaine public (CC0)
 - Caféine par boisson et repère du jour : avis de l’EFSA sur la sécurité de la caféine, 2015. Les autres valeurs usuelles des boissons ont été saisies par nous
 - Polices : Bricolage Grotesque et Figtree, OFL. Icônes : Lucide, ISC. Codes-barres : zxing-wasm, MIT
 

@@ -1,0 +1,2893 @@
+5386 Lait demi-écrémé, 2 % MG
+5389 Lait sans lactose, 1 % MG
+5390 Lait sans lactose, écrémé
+5391 Lait sans lactose, demi-écrémé (2 % MG)
+5392 Lait sans lactose, entier
+5394 Kéfir
+5395 Lait de chèvre
+5400 Lait concentré non sucré, 2 % MG
+5401 Lait concentré non sucré, écrémé
+5406 Boisson au soja, chocolat
+5407 Boisson à l'amande, sucrée
+5408 Boisson à l'amande, chocolat
+5411 Boisson au riz
+5412 Boisson à l'avoine
+5422 Yaourt grec nature, lait entier
+5423 Yaourt grec nature, allégé
+5424 Yaourt grec nature, 0 % MG
+5430 Yaourt grec aux fruits, lait entier
+5431 Yaourt grec aux fruits, allégé
+5432 Yaourt grec aux fruits, 0 % MG
+5441 Yaourt grec à l'avoine
+5442 Yaourt à boire
+5443 Yaourt en tube à presser
+5444 Dip au piment chipotle, à base de yaourt
+5445 Dip à l'oignon, à base de yaourt
+5446 Dip ranch, à base de yaourt
+5447 Dip aux épinards, à base de yaourt
+5449 Dip aux légumes, à base de yaourt
+5450 Parfait au yaourt et aux fruits
+5452 Yaourt glacé à la vanille
+5456 Sandwich au yaourt glacé
+5457 Bâtonnet de yaourt glacé à la vanille
+5458 Bâtonnet de yaourt glacé au chocolat
+5459 Cornet de yaourt glacé au chocolat
+5460 Cornet de yaourt glacé à la vanille
+5461 Cornet gaufré de yaourt glacé à la vanille
+5462 Cornet gaufré de yaourt glacé au chocolat
+5468 Lait chocolaté, 2 % MG
+5470 Lait chocolaté, 1 % MG
+5473 Chocolat chaud, lait entier ou demi-écrémé
+5474 Chocolat chaud, lait écrémé
+5475 Chocolat chaud, boisson végétale
+5476 Chocolat chaud à la chantilly
+5479 Lait chocolaté allégé en sucre, entier
+5480 Lait chocolaté allégé en sucre, 2 % MG
+5481 Lait chocolaté allégé en sucre, 1 % MG
+5482 Lait chocolaté allégé en sucre, écrémé
+5483 Chocolat chaud en poudre, préparé à l'eau
+5484 Chocolat chaud en poudre, préparé au lait entier ou demi-écrémé
+5485 Chocolat chaud en poudre, préparé au lait écrémé
+5486 Chocolat chaud en poudre, préparé avec une boisson végétale
+5488 Chocolat chaud en poudre allégé en sucre, préparé à l'eau
+5489 Chocolat chaud en poudre allégé en sucre, préparé au lait entier ou demi-écrémé
+5490 Chocolat chaud allégé en sucre, boisson végétale
+5491 Chocolat chaud allégé en sucre, lait entier ou demi-écrémé
+5493 Chocolat chaud allégé en sucre, lait écrémé
+5497 Lait à la fraise, 2 % MG
+5498 Lait à la fraise, 1 % MG
+5499 Lait à la fraise, écrémé
+5500 Lait à la fraise, allégé en sucre
+5501 Lait malté
+5502 Lait de poule (eggnog)
+5503 Milk-shake au chocolat, maison
+5507 Milk-shake malté
+5510 Milk-shake au chocolat, en bouteille
+5512 Licuado (boisson lactée aux fruits)
+5514 Smoothie aux fruits entiers et au lait
+5515 Smoothie aux fruits entiers et au lait, enrichi en protéines
+5516 Boisson smoothie aux fruits et au lait
+5517 Boisson lactée au chocolat
+5596 Crème légère pour café (half and half), sans matière grasse
+5597 Crème liquide entière
+5598 Crème fouettée
+5600 Crème végétale pour café, liquide
+5601 Crème végétale pour café, liquide, aromatisée
+5602 Crème végétale pour café, liquide, sans matière grasse
+5603 Crème végétale pour café, liquide, aromatisée, sans matière grasse
+5604 Crème végétale pour café, liquide, aromatisée, sans sucres ni matière grasse
+5605 Crème végétale pour café, liquide, aromatisée, sans sucres
+5606 Crème végétale pour café, en poudre
+5607 Crème végétale pour café, en poudre, aromatisée
+5608 Crème végétale pour café, en poudre, sans matière grasse
+5609 Crème végétale pour café, en poudre, aromatisée, sans sucres
+5610 Crème de soja pour café
+5611 Garniture fouettée
+5612 Garniture fouettée sans matière grasse
+5613 Garniture fouettée sans sucres
+5614 Crème aigre
+5617 Substitut de crème aigre
+5619 Dip au piment chipotle
+5621 Dip à l'oignon
+5623 Dip ranch
+5625 Dip aux épinards
+5627 Dip aux légumes
+5631 Crème glacée à la vanille avec morceaux
+5633 Crème glacée au chocolat avec morceaux
+5634 Glace à l'italienne à la vanille
+5635 Glace à l'italienne au chocolat
+5636 Gelato à la vanille
+5637 Gelato au chocolat
+5638 Bâtonnet glacé à la vanille
+5639 Bâtonnet glacé à la vanille enrobé de chocolat
+5640 Barre chocolatée glacée
+5642 Sandwich glacé à la vanille
+5643 Sandwich glacé au chocolat
+5644 Sandwich glacé aux cookies
+5645 Cornet de glace à la vanille, une boule
+5646 Cornet gaufré de glace à la vanille, une boule
+5648 Cornet de glace au chocolat, une boule
+5649 Cornet gaufré de glace au chocolat, une boule
+5650 Cornet de glace à l'italienne, vanille
+5651 Cornet de glace à l'italienne, chocolat
+5652 Cornet gaufré de glace à l'italienne, vanille
+5653 Cornet gaufré de glace à l'italienne, chocolat
+5654 Cône glacé à la vanille, préemballé
+5655 Cône glacé au chocolat, préemballé
+5657 Ice cream soda au chocolat
+5659 Sundae, nappage aux fruits
+5661 Sundae, nappage au chocolat chaud
+5662 Sundae, nappage au caramel
+5663 Glace frite
+5668 Sandwich glacé allégé à la vanille
+5669 Sandwich glacé allégé au chocolat
+5670 Bâtonnet glacé allégé à la vanille
+5671 Bâtonnet glacé allégé à la vanille enrobé de chocolat
+5672 Bâtonnet glacé allégé au chocolat
+5673 Bâtonnet glacé orange et vanille
+5674 Bâtonnet glacé au fudge
+5675 Cône glacé allégé à la vanille, préemballé
+5676 Cône glacé allégé au chocolat, préemballé
+5677 Sorbet au lait, tous parfums
+5682 Crème aux œufs
+5683 Flan au caramel
+5684 Crème brûlée
+5685 Riz au lait
+5686 Firni (riz au lait indien)
+5689 Pudding au chocolat, en poudre, préparé
+5691 Pudding au chocolat sans sucres, en poudre, préparé
+5695 Pudding au chocolat sans sucres, prêt à manger
+5697 Banana pudding (crème et biscuits à la banane)
+5698 Mousse sucrée
+5700 Barfi (confiserie indienne au lait)
+5703 Sauce blanche
+5710 Cheddar allégé en matières grasses
+5711 Cheddar sans matière grasse
+5717 Gouda ou edam
+5721 Monterey Jack allégé en matières grasses
+5723 Mozzarella partiellement écrémée
+5728 Parmesan râpé
+5731 Parmesan râpé sans matière grasse
+5735 Fromage suisse à trous
+5738 Fromage suisse à trous, sans matière grasse
+5741 Mélange de fromages râpés à la mexicaine
+5742 Mélange de fromages râpés à la mexicaine, allégé
+5744 Queso asadero (fromage mexicain)
+5745 Queso fresco (fromage frais mexicain)
+5746 Queso cotija (fromage mexicain)
+5748 Cottage cheese à la crème
+5749 Fromage frais pressé (farmer's cheese)
+5751 Cottage cheese aux fruits
+5752 Cottage cheese aux légumes
+5753 Cottage cheese sec
+5754 Cottage cheese sec, salé
+5756 Cottage cheese allégé
+5757 Cottage cheese allégé aux fruits
+5759 Cottage cheese allégé, réduit en lactose
+5761 Fromage frais à tartiner (cream cheese), aromatisé
+5763 Fromage fondu américain et suisse
+5764 Fromage fondu américain
+5765 Fromage fondu américain, allégé
+5766 Fromage fondu américain, sans matière grasse
+5768 Fromage à tartiner au cheddar, allégé
+5770 Spécialité fromagère fondue
+5771 Fromage fondu aux légumes
+5772 Fromage au vin
+5773 Fromage à tartiner au cheddar
+5774 Fromage à tartiner au fromage suisse
+5775 Fromage à tartiner au cream cheese
+5776 Fromage à tartiner en bombe
+5777 Imitation de fromage
+5780 Cottage cheese en gelée avec légumes
+5781 Boule de fromage (cheese ball)
+5782 Dip à l'artichaut
+5783 Dip aux épinards et à l'artichaut
+5784 Dip aux fruits de mer
+5786 Dip au fromage
+5787 Garniture de pizza au fromage, sans la pâte
+5788 Garniture de pizza aux légumes, sans la pâte
+5789 Garniture de pizza à la viande, sans la pâte
+5790 Garniture de pizza à la viande et aux légumes, sans la pâte
+5795 Sandwich au fromage fondu américain, pain blanc
+5796 Sandwich au fromage fondu américain, pain bis
+5797 Sandwich au cheddar, pain blanc
+5798 Sandwich au cheddar, pain bis
+5799 Sandwich au fromage allégé, pain blanc
+5800 Sandwich au fromage allégé, pain bis
+5802 Sandwich grillé au fromage fondu américain, pain blanc
+5803 Sandwich grillé au fromage fondu américain, pain bis
+5804 Sandwich grillé au cheddar, pain blanc
+5805 Sandwich grillé au cheddar, pain bis
+5806 Sandwich grillé au fromage allégé, pain blanc
+5807 Sandwich grillé au fromage allégé, pain bis
+5808 Sauce au fromage
+5809 Sauce Alfredo (crème et parmesan)
+5810 Sauce Alfredo aux légumes
+5811 Sauce Alfredo à la viande
+5812 Sauce Alfredo à la viande et aux légumes
+5813 Sauce Alfredo à la volaille
+5814 Sauce Alfredo à la volaille et aux légumes
+5815 Sauce Alfredo aux fruits de mer
+5816 Sauce Alfredo aux fruits de mer et aux légumes
+5818 Salade caprese (tomate, mozzarella, basilic)
+5825 Steak de bœuf, paleron
+5826 Steak de bœuf attendri (cube steak)
+5827 Steak de bœuf, bavette de flanchet
+5829 Entrecôte de bœuf, maigre et gras
+5830 Entrecôte de bœuf, maigre
+5831 Steak de bœuf, rond de gîte
+5833 Steak de bœuf, surlonge, maigre et gras
+5834 Steak de bœuf, surlonge, maigre
+5836 Steak de bœuf, faux-filet, maigre et gras
+5837 Steak de bœuf, faux-filet, maigre
+5839 T-bone de bœuf, maigre et gras
+5840 T-bone de bœuf, maigre
+5841 Steak de bœuf, filet
+5842 Steak de bœuf pané et frit (country fried)
+5843 Queue de bœuf, cuite
+5844 Collier de bœuf avec os, cuit
+5845 Plat de côtes de bœuf, cuit
+5846 Joue et tête de bœuf, cuites
+5847 Rôti de bœuf
+5848 Bœuf braisé en cocotte (pot roast)
+5849 Bœuf pour ragoût, cuit
+5850 Bœuf salé (corned beef)
+5852 Émincé de bœuf pour sandwich
+5856 Bacon de bœuf, cuit
+5858 Bœuf séché en lamelles
+5859 Bœuf séché en lamelles, poêlé
+5860 Bœuf séché (beef jerky)
+5863 Porc haché, cuit
+5864 Carnitas de porc (effiloché mexicain)
+5865 Porc séché (pork jerky)
+5867 Côte de porc, maigre et gras
+5868 Côte de porc, maigre
+5870 Côte de porc panée, maigre et gras
+5871 Côte de porc panée, maigre
+5872 Côte de porc farcie
+5874 Steak de porc, maigre et gras
+5875 Steak de porc, maigre
+5876 Steak de porc pané
+5877 Filet mignon de porc, cuit
+5878 Jambon rôti
+5879 Jambon cru (prosciutto)
+5880 Jambon en conserve
+5881 Jambon haché
+5882 Rôti de porc
+5883 Pork roll (charcuterie de porc)
+5884 Bacon canadien, cuit
+5890 Poitrine de porc fraîche en tranches, cuite
+5892 Lard gras, cuit
+5894 Travers de porc, cuits
+5895 Couenne et gras de porc frits
+5897 Os de porc à viande, cuits
+5898 Pieds de porc, cuits
+5900 Jarret de porc demi-sel, cuit
+5901 Poitrine de porc, cuite
+5902 Couennes de porc soufflées
+5906 Côtelette d'agneau, cuite
+5907 Agneau haché, cuit
+5908 Chèvre, viande cuite
+5909 Côte de veau, cuite
+5914 Steak de chevreuil ou cerf
+5915 Viande de cerf séchée
+5916 Saucisse de cerf
+5917 Élan (orignal), cuit
+5918 Ours, viande cuite
+5919 Caribou, viande cuite
+5920 Bison, viande cuite
+5923 Écureuil, viande cuite
+5924 Castor, viande cuite
+5927 Sanglier, viande cuite
+5955 Blanc de poulet avec la peau, rôti ou grillé
+5956 Blanc de poulet sans la peau, rôti ou grillé
+5961 Blanc de poulet mariné avec la peau, rôti ou grillé
+5962 Blanc de poulet mariné sans la peau, rôti ou grillé
+5963 Blanc de poulet rôti à la broche, avec la peau
+5964 Blanc de poulet rôti à la broche, sans la peau
+5966 Blanc de poulet sans la peau, mijoté
+5967 Blanc de poulet avec la peau, au barbecue sans sauce
+5968 Blanc de poulet sans la peau, au barbecue sans sauce
+5969 Blanc de poulet avec la peau, au barbecue avec sauce
+5970 Blanc de poulet sans la peau, au barbecue avec sauce
+5971 Blanc de poulet avec la peau, sauté
+5972 Blanc de poulet sans la peau, sauté
+5973 Blanc de poulet pané et frit, avec la peau
+5975 Blanc de poulet pané et frit, sans la peau
+5980 Blanc de poulet pané, au four
+5984 Cuisse de poulet avec la peau, au four ou grillée
+5985 Cuisse de poulet sans la peau, au four ou grillée
+5986 Cuisse de poulet rôtie à la broche, avec la peau
+5987 Cuisse de poulet rôtie à la broche, sans la peau
+5988 Cuisse de poulet avec la peau, mijotée
+5989 Cuisse de poulet sans la peau, mijotée
+5990 Cuisse de poulet avec la peau, au barbecue sans sauce
+5991 Cuisse de poulet sans la peau, au barbecue sans sauce
+5992 Cuisse de poulet avec la peau, au barbecue avec sauce
+5993 Cuisse de poulet sans la peau, au barbecue avec sauce
+5994 Cuisse de poulet avec la peau, sautée
+5995 Cuisse de poulet sans la peau, sautée
+5996 Cuisse de poulet panée et frite
+5998 Cuisse de poulet panée, au four
+6002 Pilon de poulet avec la peau, rôti ou grillé
+6003 Pilon de poulet sans la peau, rôti ou grillé
+6008 Pilon de poulet rôti à la broche, avec la peau
+6009 Pilon de poulet rôti à la broche, sans la peau
+6010 Pilon de poulet avec la peau, au barbecue sans sauce
+6011 Pilon de poulet sans la peau, au barbecue sans sauce
+6012 Pilon de poulet avec la peau, au barbecue avec sauce
+6013 Pilon de poulet sans la peau, au barbecue avec sauce
+6014 Pilon de poulet avec la peau, mijoté
+6015 Pilon de poulet sans la peau, mijoté
+6016 Pilon de poulet avec la peau, sauté
+6017 Pilon de poulet sans la peau, sauté
+6018 Pilon de poulet pané et frit, avec la peau
+6020 Pilon de poulet pané et frit, sans la peau
+6025 Pilon de poulet pané, au four
+6029 Haut de cuisse de poulet avec la peau, rôti ou grillé
+6030 Haut de cuisse de poulet sans la peau, rôti ou grillé
+6035 Haut de cuisse de poulet rôti à la broche, avec la peau
+6036 Haut de cuisse de poulet rôti à la broche, sans la peau
+6037 Haut de cuisse de poulet avec la peau, mijoté
+6038 Haut de cuisse de poulet sans la peau, mijoté
+6039 Haut de cuisse de poulet avec la peau, au barbecue sans sauce
+6040 Haut de cuisse de poulet sans la peau, au barbecue sans sauce
+6041 Haut de cuisse de poulet avec la peau, au barbecue avec sauce
+6042 Haut de cuisse de poulet sans la peau, au barbecue avec sauce
+6043 Haut de cuisse de poulet avec la peau, sauté
+6044 Haut de cuisse de poulet sans la peau, sauté
+6045 Haut de cuisse de poulet pané et frit, avec la peau
+6047 Haut de cuisse de poulet pané et frit, sans la peau
+6054 Haut de cuisse de poulet pané, au four
+6057 Aile de poulet, rôtie ou grillée
+6060 Aile de poulet rôtie à la broche
+6062 Aile de poulet, au barbecue sans sauce
+6063 Aile de poulet, au barbecue avec sauce
+6064 Aile de poulet, sautée
+6065 Aile de poulet panée et frite
+6069 Aile de poulet panée, au four
+6073 Ailes de poulet épicées (Buffalo wings), précuites
+6074 Ailes de poulet en sauce, précuites
+6075 Ailes de poulet nature, précuites
+6076 Ailes de poulet épicées (Buffalo wings)
+6077 Ailes de poulet en sauce
+6078 Ailes de poulet nature
+6080 Bouchées de poulet épicées, sans os
+6081 Dos de poulet, cuit
+6082 Cou de poulet, cuit
+6083 Croupion de poulet, cuit
+6084 Peau de poulet, cuite
+6086 Poulet en conserve, viande seule
+6087 Roulé de poulet, rôti
+6088 Galette de poulet panée
+6089 Filet de poulet pané
+6090 Filet de poulet grillé
+6091 Poulet haché, cuit
+6096 Nuggets de poulet surgelés, cuits
+6097 Nuggets de poulet
+6103 Aiguillettes de poulet panées
+6105 Dinde, viande blanche, sans la peau
+6106 Dinde, viande blanche, avec la peau
+6107 Dinde panée, viande blanche, sans la peau
+6108 Dinde panée, viande blanche, avec la peau
+6109 Dinde rôtie, viande blanche, sans la peau
+6111 Dinde rôtie, viande brune, sans la peau
+6112 Dinde rôtie, viande brune, avec la peau
+6113 Dinde rôtie, viande blanche et brune, sans la peau
+6114 Dinde rôtie, viande blanche et brune, avec la peau
+6123 Pilon de dinde rôti, sans la peau
+6124 Pilon de dinde rôti, avec la peau
+6125 Haut de cuisse de dinde, cuit, avec la peau
+6126 Haut de cuisse de dinde, cuit, sans la peau
+6127 Cou de dinde, cuit
+6128 Aile de dinde, cuite, sans la peau
+6129 Aile de dinde, cuite, avec la peau
+6130 Croupion de dinde, cuit
+6131 Dos de dinde, cuit
+6132 Dinde en conserve
+6133 Dinde hachée, cuite
+6134 Nuggets de dinde
+6137 Canard cuit, avec la peau
+6138 Canard cuit, sans la peau
+6140 Canard rôti, sans la peau
+6141 Canard laqué de Pékin
+6142 Oie sauvage, rôtie
+6144 Coquelet cuit, sans la peau
+6148 Tourterelle, frite
+6154 Foies de volaille, cuits
+6155 Pâté de foie à tartiner
+6156 Cœur, cuit
+6157 Rognons, cuits
+6158 Ris, cuits
+6159 Cervelle, cuite
+6160 Langue, cuite
+6162 Tripes, cuites
+6163 Andouilles de porc (chitterlings), cuites
+6164 Estomac de porc, cuit
+6165 Gésier, cuit
+6167 Saucisse à hot-dog de bœuf
+6168 Saucisse à hot-dog viande et volaille
+6169 Saucisse à hot-dog allégée
+6170 Saucisse à hot-dog de dinde
+6171 Saucisse de bœuf
+6172 Saucisse de bœuf au fromage
+6173 Boudin noir
+6174 Bratwurst (saucisse allemande)
+6175 Bratwurst au fromage
+6176 Mortadelle américaine (bologna)
+6177 Mortadelle américaine (bologna), allégée
+6181 Knackwurst (saucisse à l'ail)
+6184 Pastrami allégé
+6186 Pepperoni allégé
+6188 Saucisse polonaise (kielbasa)
+6189 Saucisse italienne
+6191 Saucisse de porc, cuite
+6192 Saucisse de porc allégée, cuite
+6194 Saucisse de porc et bœuf
+6196 Salami allégé
+6199 Thuringer (saucisson allemand)
+6200 Saucisse de dinde ou poulet
+6202 Saucisse de volaille et porc
+6203 Saucisses de Vienne, en conserve
+6204 Saucisse au vinaigre
+6206 Jambon en tranches, au rayon charcuterie
+6208 Poulet en tranches, au rayon charcuterie
+6210 Pain de jambon en tranches
+6211 Pâté de jambon en boîte (type Spam)
+6213 Pâté de foie en saucisse (liverwurst)
+6214 Pain de viande en tranches (charcuterie)
+6215 Dinde en tranches, au rayon charcuterie
+6217 Jambon de dinde en tranches
+6218 Bœuf en tranches, au rayon charcuterie
+6221 Tartinade de poulet
+6222 Tartinade de jambon
+6229 Poisson en conserve
+6230 Poisson fumé
+6232 Anchois
+6233 Carpe, cuite
+6235 Poisson-chat, au four
+6236 Poisson-chat, grillé
+6237 Poisson-chat pané, au four
+6238 Poisson-chat, frit
+6239 Poisson-chat, à la vapeur
+6241 Cabillaud, au four
+6243 Cabillaud pané, au four
+6244 Cabillaud, frit
+6245 Cabillaud, à la vapeur
+6246 Tambour (croaker), cuit
+6247 Anguille, cuite
+6249 Limande ou flet, au four
+6250 Limande ou flet, grillé
+6251 Limande ou flet pané, au four
+6252 Limande ou flet, frit
+6257 Églefin pané, au four
+6258 Églefin, frit
+6260 Flétan, cuit
+6261 Hareng, cuit
+6262 Poisson mariné au vinaigre
+6265 Maquereau, grillé
+6266 Maquereau pané, au four
+6267 Maquereau, frit
+6269 Mulet, cuit
+6271 Perche, au four
+6272 Perche, grillée
+6273 Perche panée, au four
+6274 Perche, frite
+6275 Perche, à la vapeur
+6276 Brochet, cuit
+6278 Pompano, au four
+6279 Pompano, grillé
+6280 Pompano pané, au four
+6281 Pompano, frit
+6282 Pompano, à la vapeur
+6283 Vivaneau, cuit
+6286 Saumon, au four
+6287 Saumon, grillé
+6288 Saumon pané, au four
+6289 Saumon, frit
+6290 Saumon, à la vapeur
+6291 Saumon en conserve
+6293 Sardines en conserve
+6295 Bar, au four
+6296 Bar, grillé
+6297 Bar pané, au four
+6298 Bar, frit
+6299 Bar, à la vapeur
+6300 Requin, cuit
+6301 Espadon, cuit
+6303 Truite, au four
+6304 Truite, grillée
+6305 Truite panée, au four
+6306 Truite, frite
+6307 Truite, à la vapeur
+6310 Thon, cuit
+6311 Thon en conserve
+6313 Merlan, au four
+6314 Merlan, grillé
+6315 Merlan pané, au four
+6316 Merlan, frit
+6317 Merlan, à la vapeur
+6321 Tilapia pané, au four
+6322 Tilapia, frit
+6323 Tilapia, à la vapeur
+6326 Poisson blanc pané, au four
+6327 Poisson blanc, frit
+6328 Poisson blanc, à la vapeur
+6329 Poisson blanc, grillé
+6330 Cuisses de grenouille, cuites
+6331 Poulpe, cuit
+6332 Caviar
+6333 Calamars, cuits
+6334 Calamars frits
+6337 Ormeau, cuit
+6340 Palourdes, au four
+6341 Palourdes frites
+6343 Palourdes en conserve
+6344 Crabe, cuit
+6345 Crabe en conserve
+6346 Crabe à carapace molle, cuit
+6347 Écrevisses frites
+6352 Huîtres, au four
+6353 Huîtres, à la vapeur
+6354 Huîtres frites
+6355 Huîtres en conserve
+6356 Noix de Saint-Jacques, au four
+6357 Noix de Saint-Jacques, grillées
+6359 Noix de Saint-Jacques frites
+6361 Crevettes, au four
+6362 Crevettes, grillées
+6363 Crevettes, à la vapeur ou à l'eau
+6364 Crevettes frites
+6365 Crevettes panées, au four
+6367 Crevettes en conserve
+6370 Bœuf à la sauce tomate
+6371 Bœuf à la bourguignonne
+6372 Guisada de bœuf (ragoût latino)
+6375 Chili à la viande et aux haricots
+6376 Chili à la viande, en conserve
+6377 Chili à la viande
+6378 Sloppy joe (bœuf haché en sauce), sans pain
+6379 Bœuf en sauce brune
+6381 Bœuf à la crème ou en sauce blanche
+6383 Bœuf séché à la crème
+6384 Boulettes à la suédoise, sauce à la crème
+6385 Bœuf, sauce aux champignons
+6386 Bœuf, sauce soja
+6387 Bœuf teriyaki
+6389 Curry de bœuf avec riz
+6390 Bœuf effiloché, sauce barbecue
+6391 Bœuf fumé au barbecue, sans sauce
+6392 Bœuf, sauce aigre-douce
+6393 Bœuf haché mijoté aux épices, à la mexicaine
+6394 Steak tartare
+6398 Porc ou jambon en sauce brune
+6399 Porc effiloché, sauce barbecue
+6400 Porc fumé au barbecue, sans sauce
+6402 Stroganoff au jambon
+6403 Porc ou jambon, sauce aux champignons
+6404 Porc ou jambon à la sauce tomate
+6405 Saucisse à la sauce tomate
+6406 Sauce blanche à la saucisse (sausage gravy)
+6407 Guisada de porc (ragoût latino)
+6408 Porc ou jambon, sauce soja
+6409 Chili dog, sans pain
+6410 Saucisses à hot-dog à la sauce tomate
+6411 Porc au piment et à la tomate
+6413 Agneau ou mouton en sauce brune
+6415 Escalope de veau en sauce (scaloppine)
+6416 Veau au marsala
+6417 Veau à la parmigiana
+6419 Cerf ou chevreuil à la sauce tomate
+6420 Cerf ou chevreuil en sauce brune
+6421 Poulet ou dinde cacciatora (chasseur)
+6422 Sauce tomate à la volaille pour pâtes
+6423 Sauce tomate à la volaille et aux légumes pour pâtes
+6424 Poulet mijoté à la tomate, à la mexicaine
+6425 Chili au poulet et aux haricots
+6426 Chili au poulet
+6427 Chili blanc
+6428 Poulet en sauce brune
+6430 Dinde en sauce brune
+6431 Poulet ou dinde à la crème
+6432 Poulet ou dinde, sauce aux champignons
+6433 Poulet ou dinde teriyaki
+6434 Poulet, sauce barbecue
+6435 Poulet ou dinde à l'aigre-douce
+6436 Poulet ou dinde à l'aigre-douce, sans légumes
+6437 Curry de poulet
+6438 Curry de poulet avec riz
+6439 Poulet sauce mole
+6440 Poulet ou dinde, sauce au fromage
+6442 Poulet ou dinde à la parmigiana
+6443 Poulet à l'orange, à la chinoise
+6444 Poulet au sésame, à la chinoise
+6445 Poulet à la Kiev
+6447 Poisson à la crème ou en sauce blanche
+6448 Timbale ou mousse de poisson
+6450 Thon à la crème ou en sauce blanche
+6451 Fruits de mer thermidor
+6452 Sauce aux fruits de mer
+6453 Sauce tomate aux fruits de mer pour pâtes
+6454 Sauce tomate aux fruits de mer et aux légumes pour pâtes
+6455 Crevettes, sauce homard, à la chinoise
+6456 Crevettes à l'aigre-douce
+6457 Sauce de poisson
+6458 Crevettes scampi (ail et beurre)
+6459 Poisson à la sauce tomate
+6461 Curry de poisson avec riz
+6462 Crevettes teriyaki
+6463 Ceviche
+6466 Ragoût de poisson
+6469 Viande à la sauce tomate
+6471 Sauce tomate à la viande et aux légumes pour pâtes
+6472 Bœuf et porc hachés mijotés aux épices, à la mexicaine
+6474 Bœuf et pommes de terre, sans sauce
+6475 Bœuf et pommes de terre, sauce à la crème ou aux champignons
+6476 Hachis de rôti de bœuf et pommes de terre
+6478 Bœuf et pommes de terre, sauce au fromage
+6479 Bœuf haché mijoté aux épices et pommes de terre, à la mexicaine
+6480 Bœuf et nouilles, sans sauce
+6481 Bœuf et macaronis, sauce au fromage
+6482 Bœuf et nouilles, sauce tomate
+6483 Chili aux macaronis
+6484 Bœuf et nouilles, sauce brune
+6485 Bœuf et nouilles, sauce à la crème
+6486 Bœuf Stroganoff avec nouilles
+6487 Bœuf et nouilles, sauce aux champignons
+6488 Bœuf et nouilles, sauce soja
+6489 Bœuf et riz, sans sauce
+6490 Biryani à la viande
+6491 Bœuf et riz, sauce tomate
+6492 Boulettes de bœuf au riz, sauce tomate
+6493 Bœuf et riz, sauce brune
+6494 Bœuf et riz, sauce à la crème
+6495 Bœuf et riz, sauce aux champignons
+6496 Boulettes de bœuf au riz, sauce aux champignons
+6497 Bœuf et riz, sauce soja
+6498 Bœuf et riz, sauce au fromage
+6499 Pain de viande au bœuf
+6500 Pain de viande au bœuf, sauce tomate
+6502 Galette de corned-beef
+6504 Pain de viande au jambon
+6505 Jambon et nouilles, sauce à la crème
+6506 Jambon et riz, sauce aux champignons
+6507 Porc ou jambon avec farce
+6508 Croquette de jambon
+6509 Porc et riz, sauce tomate
+6510 Saucisse et riz, sauce tomate
+6511 Saucisse et riz, sauce aux champignons
+6512 Saucisse et riz, sauce au fromage
+6513 Saucisse et nouilles, sauce à la crème
+6514 Jambon et nouilles, sans sauce
+6515 Porc ou jambon et riz, sans sauce
+6516 Porc ou jambon et pommes de terre, sauce brune
+6517 Porc ou jambon et pommes de terre, sauce au fromage
+6519 Ragoût de porc
+6520 Ragoût de porc aux pâtes
+6521 Pain de viande à l'agneau
+6522 Agneau et pommes de terre, sauce brune
+6523 Agneau et pommes de terre, sauce tomate
+6524 Agneau et nouilles, sauce brune
+6525 Pain de viande au cerf
+6526 Cerf ou chevreuil et nouilles, sauce à la crème
+6527 Hachis de poulet ou dinde et pommes de terre
+6528 Poulet ou dinde et pommes de terre, sauce brune
+6529 Poulet ou dinde et nouilles, sans sauce
+6530 Poulet ou dinde et nouilles, sauce brune
+6531 Poulet ou dinde et nouilles, sauce aux champignons
+6532 Poulet ou dinde et nouilles, sauce à la crème
+6533 Poulet ou dinde et nouilles, sauce au fromage
+6534 Tetrazzini de poulet ou dinde (gratin de pâtes)
+6535 Poulet ou dinde et nouilles, sauce tomate
+6536 Poulet ou dinde et nouilles, sauce soja
+6537 Poulet ou dinde et riz, sans sauce
+6538 Biryani au poulet
+6539 Poulet ou dinde et riz, sauce à la crème
+6540 Poulet ou dinde et riz, sauce aux champignons
+6541 Poulet ou dinde et riz, sauce tomate
+6542 Poulet ou dinde et riz, sauce soja
+6543 Poulet ou dinde aux boulettes de pâte
+6544 Poulet ou dinde avec farce
+6545 Croquette ou galette de poulet ou dinde
+6546 Soufflé au poulet ou à la dinde
+6547 Pain de viande au poulet ou à la dinde
+6548 Pain de viande au poulet ou à la dinde, sauce tomate
+6549 Galette de crabe (crab cake)
+6551 Gefilte fish (carpe farcie)
+6552 Galette de saumon
+6553 Crevettes et nouilles, sans sauce
+6554 Crevettes et nouilles, sauce brune
+6555 Crevettes et nouilles, sauce aux champignons
+6556 Crevettes et nouilles, sauce à la crème
+6557 Crevettes et nouilles, sauce soja
+6558 Crevettes et nouilles, sauce au fromage
+6559 Crevettes et nouilles, sauce tomate
+6560 Galette de thon
+6561 Galette de palourdes
+6562 Limande farcie au crabe
+6563 Homard farci au pain, au four
+6564 Palourdes casino (gratinées au bacon)
+6565 Galette de crevettes
+6566 Crevettes farcies au crabe
+6567 Toast de crevettes
+6568 Surimi (imitation de crabe)
+6569 Soufflé aux fruits de mer
+6570 Gratin de nouilles au thon, sauce à la crème
+6571 Gratin de nouilles au thon, sauce aux champignons
+6572 Thon et riz, sauce aux champignons
+6573 Poisson et riz, sauce tomate
+6574 Poisson et riz, sauce à la crème
+6575 Poisson et riz, sauce aux champignons
+6576 Poisson et nouilles, sauce aux champignons
+6577 Fruits de mer et nouilles, sauce tomate
+6581 Pain de viande au bœuf et au porc
+6582 Pain de viande au bœuf, veau et porc
+6583 Pain de viande au bœuf et au porc, sauce tomate
+6586 Bœuf et porc hachés mijotés aux épices et pommes de terre, à la mexicaine
+6587 Bœuf, pommes de terre et légumes, sans sauce
+6589 Corned-beef, pommes de terre et légumes, sans sauce
+6592 Ragoût de bœuf
+6593 Ragoût de bœuf aux pâtes
+6595 Bœuf, pommes de terre et légumes, sauce brune
+6597 Bœuf, pommes de terre et légumes, sauce à la crème ou aux champignons
+6599 Bœuf, pommes de terre et légumes, sauce tomate
+6601 Bœuf, pommes de terre et légumes, sauce au fromage
+6603 Bœuf, pommes de terre et légumes, sauce soja
+6605 Bœuf, nouilles et légumes, sans sauce
+6607 Chow mein ou chop suey de bœuf avec nouilles
+6608 Bœuf, nouilles et légumes, sauce soja
+6610 Bœuf, nouilles et légumes, sauce tomate
+6612 Bœuf, nouilles et légumes, sauce aux champignons
+6614 Bœuf, nouilles et légumes, sauce brune
+6616 Bœuf, riz et légumes, sans sauce
+6618 Bœuf, riz et légumes, sauce tomate
+6620 Chou farci au bœuf et au riz
+6621 Feuilles de vigne farcies au bœuf et au riz
+6622 Bœuf, riz et légumes, sauce aux champignons
+6624 Bœuf, riz et légumes, sauce au fromage
+6626 Bœuf, riz et légumes, sauce brune
+6628 Bœuf, riz et légumes, sauce soja
+6630 Tourte au bœuf (pot pie)
+6631 Bœuf, boulettes de pâte et légumes, sauce brune
+6635 Porc ou jambon, nouilles et légumes, sans sauce
+6637 Porc, pommes de terre et légumes, sans sauce
+6638 Porc ou jambon, nouilles et légumes, sauce tomate
+6640 Saucisse, nouilles et légumes, sauce tomate
+6641 Porc, pommes de terre et légumes, sauce tomate
+6643 Saucisse, pommes de terre et légumes, sauce brune
+6645 Porc, pommes de terre et légumes, sauce brune
+6648 Chow mein ou chop suey de porc avec nouilles
+6649 Porc, riz et légumes, sauce soja
+6651 Porc, riz et légumes, sauce tomate
+6654 Jambon, pommes de terre et légumes, sans sauce
+6655 Porc à l'aigre-douce avec riz
+6657 Agneau, riz et légumes, sauce tomate
+6658 Agneau, riz et légumes, sauce brune
+6659 Feuilles de vigne farcies à l'agneau et au riz
+6660 Ragoût d'agneau
+6662 Cerf ou chevreuil, pommes de terre et légumes, sauce brune
+6664 Cerf ou chevreuil, nouilles et légumes, sauce tomate
+6666 Poulet ou dinde, pommes de terre, maïs et fromage, sauce brune
+6667 Poulet ou dinde, pommes de terre et légumes, sans sauce
+6669 Poulet ou dinde, pommes de terre et légumes, sauce brune
+6671 Poulet ou dinde, pommes de terre et légumes, sauce à la crème ou aux champignons
+6673 Poulet ou dinde, pommes de terre et légumes, sauce au fromage
+6675 Poulet ou dinde, pommes de terre et légumes, sauce tomate
+6677 Ragoût de poulet aux pâtes
+6678 Ragoût de poulet
+6679 Poulet ou dinde, nouilles et légumes, sans sauce
+6681 Poulet ou dinde, nouilles et légumes, sauce brune
+6683 Poulet ou dinde, nouilles et légumes, sauce à la crème ou aux champignons
+6685 Poulet ou dinde, nouilles et légumes, sauce tomate
+6687 Chow mein ou chop suey de poulet avec nouilles
+6688 Poulet ou dinde, nouilles et légumes, sauce au fromage
+6690 Poulet ou dinde, riz et légumes, sans sauce
+6692 Poulet ou dinde, riz et légumes, sauce brune
+6694 Poulet ou dinde, riz, maïs et fromage, sauce brune
+6695 Poulet ou dinde, riz et légumes, sauce soja
+6697 Poulet ou dinde, riz et légumes, sauce à la crème ou aux champignons
+6699 Poulet ou dinde, riz et légumes, sauce au fromage
+6701 Poulet ou dinde, riz et légumes, sauce tomate
+6703 Tourte au poulet (pot pie)
+6704 Poulet ou dinde, farce et légumes, sans sauce
+6706 Poulet ou dinde, farce et légumes, sauce brune
+6711 Paella aux fruits de mer
+6712 Chow mein ou chop suey de crevettes avec nouilles
+6713 Crevettes à la créole avec riz
+6714 Gratin de nouilles au thon et légumes, sauce à la crème
+6717 Bouillabaisse
+6718 Gratin de nouilles au thon et légumes, sauce aux champignons
+6724 Chow mein ou chop suey aux viandes variées avec nouilles
+6726 Gombo louisianais (gumbo) avec riz
+6727 Jambalaya à la viande et au riz
+6728 Bœuf et légumes, sans sauce
+6731 Bœuf et légumes, sauce tomate
+6732 Swiss steak (bœuf braisé à la tomate)
+6733 Paupiettes de bœuf, sauce tomate
+6735 Bœuf et légumes, sauce aux champignons
+6738 Bœuf au brocoli, à la chinoise
+6739 Bœuf, tofu et légumes, sauce soja
+6740 Bœuf du Sichuan
+6741 Bœuf du Hunan
+6742 Chow mein ou chop suey de bœuf, sans nouilles
+6743 Bœuf Kung Pao
+6747 Bœuf aux poivrons, à la chinoise
+6748 Bœuf haché aux œufs et à l'oignon
+6749 Salade de bœuf
+6750 Garniture de taco : bœuf, fromage, tomate
+6751 Bœuf et légumes sautés à la sauce soja
+6752 Bœuf et légumes, sauce brune
+6755 Chou au jarret de porc
+6756 Salade de jambon ou porc
+6757 Saucisses et choucroute
+6758 Porc et légumes, sans sauce
+6759 Légumes verts à feuilles au jambon
+6760 Porc, tofu et légumes, sauce soja
+6762 Porc au cresson, sauce soja
+6763 Porc Kung Pao
+6764 Porc mu shu, sans crêpe
+6765 Porc aux oignons, sauce soja
+6766 Hachis de porc et pommes de terre
+6767 Jambon et légumes, sans sauce
+6771 Chow mein ou chop suey de porc, sans nouilles
+6772 Porc et légumes, sauce tomate
+6774 Saucisse et légumes, sauce tomate
+6776 Saucisse et poivrons, sans sauce
+6777 Porc et légumes, sauce soja
+6781 Poulet ou dinde et légumes, sans sauce
+6784 Poulet ou dinde à la créole, sans riz
+6785 Poulet ou dinde et légumes, sauce brune
+6787 Poulet ou dinde à la king (crème et légumes)
+6789 Poulet ou dinde Divan (gratin au brocoli)
+6790 Poulet ou dinde et légumes, sauce soja
+6792 Poulet ou dinde et légumes, sauce tomate
+6794 Poulet du général Tao
+6795 Moo goo gai pan (poulet aux champignons)
+6797 Poulet aux amandes
+6798 Chow mein ou chop suey de poulet, sans nouilles
+6799 Salade de poulet ou dinde à la mayonnaise
+6800 Salade de poulet ou dinde aux noix et fruits
+6801 Salade de poulet ou dinde aux œufs
+6802 Salade de poulet ou dinde à la mayonnaise allégée
+6805 Salade de poulet ou dinde, sauce crémeuse
+6806 Salade de poulet ou dinde, sauce crémeuse allégée
+6807 Salade de poulet ou dinde, vinaigrette à l'italienne
+6808 Salade de poulet ou dinde, vinaigrette à l'italienne allégée
+6809 Salade de poulet ou dinde, sauce sans matière grasse
+6810 Salade composée au poulet ou à la dinde, sans sauce
+6812 Salade composée poulet ou dinde, bacon et fromage, sans sauce
+6813 Salade composée poulet pané, bacon et fromage, sans sauce
+6814 Salade composée poulet ou dinde et fromage, sans sauce
+6815 Salade composée poulet pané et fromage, sans sauce
+6816 Salade asiatique au poulet, fruits et noix, sans sauce
+6817 Salade asiatique au poulet et nouilles croustillantes, sans sauce
+6818 Salade César au poulet, sans sauce
+6819 Salade César au poulet pané, sans sauce
+6820 Poulet ou dinde et légumes, sauce au fromage
+6824 Salade de crabe
+6825 Salade de homard
+6826 Salade de saumon
+6827 Chow mein ou chop suey de crevettes, sans nouilles
+6828 Salade de thon à la mayonnaise
+6829 Salade de thon à la mayonnaise allégée
+6832 Salade de thon, sauce crémeuse
+6833 Salade de thon, sauce crémeuse allégée
+6834 Salade de thon, vinaigrette à l'italienne
+6835 Salade de thon, vinaigrette à l'italienne allégée
+6836 Salade de thon, sauce sans matière grasse
+6837 Salade de crevettes
+6838 Salade de fruits de mer
+6839 Salade de thon au fromage
+6840 Salade de thon aux œufs
+6841 Salade composée aux crevettes et aux œufs, sans sauce
+6843 Salade de surimi
+6844 Tempura de poisson, tofu et légumes
+6846 Salade composée aux fruits de mer, sans sauce
+6848 Salade composée aux fruits de mer et aux œufs, sans sauce
+6849 Huîtres Rockefeller (gratinées aux herbes)
+6850 Lomi salmon (saumon salé à la tomate)
+6851 Crevettes et légumes, sans sauce
+6853 Crevettes et légumes, sauce soja
+6856 Crevettes à la créole, sans riz
+6857 Crevettes Kung Pao
+6858 Gratin de thon et légumes, sauce aux champignons
+6859 Fruits de mer et légumes, sauce soja
+6861 Fruits de mer et légumes, sauce aux champignons
+6863 Poisson et légumes, sauce tomate
+6865 Poisson et légumes, sauce soja
+6873 Lau lau (porc et poisson en feuilles)
+6874 Antipasto : jambon, poisson, fromage et légumes
+6875 Foies de volaille hachés aux œufs et à l'oignon
+6876 Foie de bœuf ou veau aux oignons
+6879 Gombo louisianais (gumbo), sans riz
+6883 Sandwich sloppy joe (bœuf haché en sauce), pain blanc
+6884 Sandwich sloppy joe (bœuf haché en sauce), pain bis
+6885 Sandwich au bœuf effiloché barbecue, pain blanc
+6886 Sandwich au bœuf effiloché barbecue, pain bis
+6894 Mini-cheeseburger (slider)
+6895 Cheeseburger, petit steak, pain blanc
+6896 Cheeseburger, petit steak, pain complet
+6901 Cheeseburger, steak moyen, pain blanc
+6902 Cheeseburger, steak moyen, pain complet
+6903 Cheeseburger, grand steak, pain blanc
+6904 Cheeseburger, grand steak, pain complet
+6905 Double cheeseburger, petits steaks, pain blanc
+6906 Double cheeseburger, petits steaks, pain complet
+6907 Double cheeseburger, steaks moyens, pain blanc
+6908 Double cheeseburger, steaks moyens, pain complet
+6910 Double cheeseburger, grands steaks, pain blanc
+6911 Double cheeseburger, grands steaks, pain complet
+6926 Mini-hamburger (slider)
+6927 Hamburger, petit steak, pain blanc
+6928 Hamburger, petit steak, pain complet
+6932 Hamburger, steak moyen, pain blanc
+6933 Hamburger, steak moyen, pain complet
+6934 Hamburger, grand steak, pain blanc
+6935 Hamburger, grand steak, pain complet
+6936 Double hamburger, petits steaks, pain blanc
+6937 Double hamburger, petits steaks, pain complet
+6938 Double hamburger, steaks moyens, pain blanc
+6939 Double hamburger, steaks moyens, pain complet
+6940 Double hamburger, grands steaks, pain blanc
+6941 Double hamburger, grands steaks, pain complet
+6945 Sandwich aux boulettes de viande
+6946 Sandwich au pain de viande
+6947 Chiliburger
+6948 Sandwich au corned-beef, pain blanc
+6949 Sandwich au corned-beef et fromage, pain blanc
+6950 Sandwich au corned-beef, pain complet
+6951 Sandwich au corned-beef et fromage, pain complet
+6952 Sandwich Reuben (corned-beef, choucroute, fromage)
+6953 Sandwich au rôti de bœuf, pain blanc
+6954 Sandwich au rôti de bœuf et fromage, pain blanc
+6955 Sandwich au rôti de bœuf, pain complet
+6956 Sandwich au rôti de bœuf et fromage, pain complet
+6957 Sandwich French dip (rôti de bœuf et jus)
+6958 Sandwich au steak, pain blanc
+6959 Sandwich au steak, pain complet
+6960 Sandwich steak et fromage (philly cheesesteak), pain blanc
+6961 Sandwich steak et fromage (philly cheesesteak), pain complet
+6962 Sandwich gyros
+6964 Sandwich au jambon, pain blanc
+6965 Sandwich jambon-fromage, pain blanc
+6966 Sandwich au jambon, pain complet
+6967 Sandwich jambon-fromage, pain complet
+6970 Wrap au jambon
+6971 Sandwich à la salade de jambon, pain blanc
+6972 Sandwich à la salade de jambon, pain complet
+6974 Sandwich aux travers de porc barbecue
+6975 Sandwich au porc effiloché barbecue, pain blanc
+6976 Sandwich au porc effiloché barbecue, pain complet
+6977 Sandwich au porc
+6978 Sandwich au porc et fromage
+6979 Sandwich bacon, laitue, tomate (BLT), pain blanc
+6980 Sandwich bacon, laitue, tomate (BLT), pain complet
+6981 Sandwich à la dinde, pain blanc
+6982 Sandwich dinde et fromage, pain blanc
+6983 Sandwich à la dinde, pain complet
+6984 Sandwich dinde et fromage, pain complet
+6987 Wrap à la dinde
+6990 Sandwich poulet mayonnaise, pain blanc
+6991 Sandwich poulet mayonnaise, pain complet
+6992 Wrap poulet mayonnaise
+6993 Club sandwich, pain blanc
+6994 Club sandwich au fromage, pain blanc
+6995 Club sandwich, pain complet
+6996 Club sandwich au fromage, pain complet
+6998 Sandwich au poulet barbecue, pain blanc
+6999 Sandwich au poulet barbecue, pain complet
+7008 Burger au poulet pané, pain blanc
+7009 Burger au poulet pané et fromage, pain blanc
+7010 Burger au poulet pané, pain complet
+7011 Burger au poulet pané et fromage, pain complet
+7012 Burger au filet de poulet grillé, pain blanc
+7013 Burger au filet de poulet grillé et fromage, pain blanc
+7014 Burger au filet de poulet grillé, pain complet
+7015 Burger au filet de poulet grillé et fromage, pain complet
+7018 Burger de dinde ou poulet haché, pain blanc
+7019 Burger de dinde ou poulet haché, pain complet
+7022 Sandwich à la galette de crabe
+7023 Sandwich à la galette de saumon
+7024 Sandwich aux fruits de mer frits
+7027 Burger au poisson pané, pain blanc
+7028 Burger au poisson pané et fromage, pain blanc
+7029 Burger au poisson pané, pain complet
+7030 Burger au poisson pané et fromage, pain complet
+7031 Sandwich au poisson grillé
+7032 Wrap au poisson
+7033 Sandwich aux sardines
+7034 Sandwich thon mayonnaise, pain de mie blanc
+7035 Sandwich thon mayonnaise et fromage, pain blanc
+7036 Sandwich thon mayonnaise, pain complet
+7037 Sandwich thon mayonnaise et fromage, pain complet
+7038 Wrap thon mayonnaise
+7039 Sandwich à la salade de fruits de mer
+7040 Sandwich à la mortadelle, pain blanc
+7041 Sandwich mortadelle et fromage, pain blanc
+7042 Sandwich à la mortadelle, pain complet
+7043 Sandwich mortadelle et fromage, pain complet
+7044 Corn dog (saucisse en beignet de maïs)
+7045 Saucisse feuilletée (pig in a blanket)
+7046 Sandwich au salami, pain blanc
+7047 Sandwich salami et fromage, pain blanc
+7048 Sandwich au salami, pain complet
+7049 Sandwich salami et fromage, pain complet
+7050 Sandwich à l'italienne (charcuteries et fromage), pain blanc
+7051 Sandwich à l'italienne (charcuteries et fromage), pain complet
+7053 Sandwich à la saucisse italienne, pain blanc
+7054 Sandwich à la saucisse italienne, pain complet
+7055 Sandwich au pâté de jambon en boîte
+7060 Hot-dog au bœuf, pain blanc
+7061 Hot-dog au bœuf, pain complet
+7064 Hot-dog viande et volaille, pain blanc
+7065 Hot-dog viande et volaille, pain complet
+7068 Hot-dog à la dinde, pain blanc
+7069 Hot-dog à la dinde, pain complet
+7072 Hot-dog allégé, pain blanc
+7073 Hot-dog allégé, pain complet
+7076 Hot-dog végétarien
+7078 Chili dog, pain blanc
+7079 Chili dog, pain complet
+7089 Sandwich dinde et jambon, pain blanc
+7090 Sandwich dinde, jambon et fromage, pain blanc
+7091 Sandwich dinde et jambon, pain complet
+7092 Sandwich dinde, jambon et fromage, pain complet
+7123 Soupe aux boulettes de viande
+7124 Soupe pho à la viande
+7125 Soupe pho sans viande
+7126 Soupe pepper pot (tripes et poivre)
+7128 Caldo de res (soupe de bœuf mexicaine)
+7129 Pozole (soupe de maïs et porc)
+7130 Soupe italienne aux boulettes et légumes verts
+7131 Soupe au porc ou jambon
+7134 Soupe de poulet
+7135 Caldo de pollo (soupe de poulet mexicaine)
+7136 Soupe pékinoise aigre-piquante
+7137 Velouté de poulet
+7138 Chaudrée de palourdes à la tomate (Manhattan)
+7140 Bisque
+7141 Gumbo au homard
+7142 Gumbo aux crevettes
+7143 Soupe de poisson ou de crevettes
+7144 Sauce brune de volaille
+7146 Sauce brune de bœuf, sans matière grasse
+7147 Sauce brune de volaille, sans matière grasse
+7148 Sauce brune à la sauce soja
+7151 Sauce mole
+7158 Œuf au plat, à l'huile
+7159 Œuf au plat, au beurre
+7161 Œuf au plat, avec spray de cuisson
+7165 Œuf au four, sans matière grasse
+7166 Œuf au four, avec matière grasse
+7167 Œuf au vinaigre
+7171 Blanc d'œuf cuit, avec matière grasse
+7176 Œuf de cane, cuit
+7177 Œuf d'oie, cuit
+7178 Œufs de caille en conserve
+7179 Œufs durs à la béchamel
+7181 Œuf mimosa
+7182 Salade d'œufs à la mayonnaise
+7183 Salade d'œufs à la mayonnaise allégée
+7186 Salade d'œufs, sauce crémeuse
+7187 Salade d'œufs, sauce crémeuse allégée
+7188 Salade d'œufs, vinaigrette à l'italienne
+7189 Salade d'œufs, vinaigrette à l'italienne allégée
+7190 Salade d'œufs, sauce sans matière grasse
+7191 Huevos rancheros (œufs, tortilla et sauce tomate)
+7192 Gratin aux œufs, pain, fromage et viande
+7194 Omelette chinoise (egg foo young) au poulet
+7195 Omelette chinoise (egg foo young) au porc
+7196 Omelette chinoise (egg foo young) aux crevettes
+7197 Omelette chinoise (egg foo young) au bœuf
+7200 Omelette ou œufs brouillés, à l'huile
+7201 Omelette ou œufs brouillés, au beurre
+7205 Omelette ou œufs brouillés, sans matière grasse
+7208 Omelette ou œufs brouillés au fromage, à l'huile
+7209 Omelette ou œufs brouillés au fromage, au beurre
+7212 Omelette ou œufs brouillés au fromage, sans matière grasse
+7229 Omelette ou œufs brouillés à la tomate, avec matière grasse
+7230 Omelette ou œufs brouillés à la tomate, sans matière grasse
+7232 Omelette ou œufs brouillés aux légumes verts, avec matière grasse
+7233 Omelette ou œufs brouillés aux légumes verts, sans matière grasse
+7235 Omelette ou œufs brouillés, tomate et légumes verts, avec matière grasse
+7236 Omelette ou œufs brouillés, tomate et légumes verts, sans matière grasse
+7241 Omelette ou œufs brouillés, fromage et tomate, avec matière grasse
+7242 Omelette ou œufs brouillés, fromage et tomate, sans matière grasse
+7244 Omelette ou œufs brouillés, fromage et légumes verts, avec matière grasse
+7245 Omelette ou œufs brouillés, fromage et légumes verts, sans matière grasse
+7247 Omelette ou œufs brouillés, fromage, tomate et légumes verts, avec matière grasse
+7248 Omelette ou œufs brouillés, fromage, tomate et légumes verts, sans matière grasse
+7277 Omelette ou œufs brouillés, pommes de terre et oignons, avec matière grasse
+7278 Omelette ou œufs brouillés, pommes de terre et oignons, sans matière grasse
+7280 Sandwich œuf mayonnaise, pain de mie blanc
+7281 Sandwich œuf mayonnaise, pain complet
+7282 Soupe aux filaments d'œuf (egg drop soup)
+7285 Omelette de blancs d'œufs, à l'huile
+7286 Omelette de blancs d'œufs, au beurre
+7289 Omelette de blancs d'œufs, sans matière grasse
+7290 Omelette de blancs d'œufs au fromage
+7291 Omelette de blancs d'œufs à la viande
+7292 Omelette de blancs d'œufs aux légumes
+7294 Omelette de blancs d'œufs, fromage et légumes
+7295 Omelette de blancs d'œufs, viande et légumes
+7298 Omelette de substitut d'œuf, avec matière grasse
+7299 Omelette de substitut d'œuf, sans matière grasse
+7300 Omelette de substitut d'œuf au fromage
+7301 Omelette de substitut d'œuf à la viande
+7302 Omelette de substitut d'œuf aux légumes
+7307 Sandwich à l'œuf, pain blanc
+7308 Sandwich œuf et fromage, pain blanc
+7309 Sandwich œuf et viande, pain blanc
+7310 Sandwich œuf, viande et fromage, pain blanc
+7311 Sandwich à l'œuf, pain complet
+7312 Sandwich œuf et fromage, pain complet
+7313 Sandwich œuf et viande, pain complet
+7314 Sandwich œuf, viande et fromage, pain complet
+7315 Muffin anglais à l'œuf
+7316 Muffin anglais œuf et saucisse
+7317 Muffin anglais œuf et bacon
+7318 Muffin anglais œuf et jambon
+7319 Croissant à l'œuf
+7320 Croissant œuf et saucisse
+7321 Croissant œuf et bacon
+7322 Croissant œuf et jambon
+7323 Biscuit américain (petit pain) à l'œuf
+7324 Biscuit américain (petit pain) œuf et saucisse
+7325 Biscuit américain (petit pain) œuf, saucisse et fromage
+7326 Biscuit américain (petit pain) œuf et bacon
+7327 Biscuit américain (petit pain) œuf, bacon et fromage
+7328 Bagel à l'œuf
+7329 Bagel œuf et saucisse
+7330 Bagel œuf et bacon
+7331 Bagel œuf et jambon
+7332 Sandwich de pancakes à l'œuf
+7333 Sandwich de pancakes œuf et viande
+7334 Sandwich au blanc d'œuf
+7335 Sandwich blanc d'œuf et fromage
+7336 Sandwich blanc d'œuf et viande
+7337 Biscuit américain (petit pain) au bacon
+7338 Biscuit américain (petit pain) au jambon
+7339 Biscuit américain (petit pain) à la saucisse
+7340 Biscuit américain (petit pain) saucisse et fromage
+7341 Muffin anglais à la saucisse
+7342 Sandwich de pancakes à la saucisse
+7343 Burrito aux œufs
+7344 Burrito œufs et saucisse
+7345 Burrito œufs et bacon
+7346 Burrito œufs et jambon
+7354 Haricots blancs secs, cuits, avec matière grasse
+7355 Haricots blancs secs, cuits, sans matière grasse
+7360 Haricots noirs secs, cuits, avec matière grasse
+7361 Haricots noirs secs, cuits, sans matière grasse
+7366 Haricots noirs à la viande
+7367 Fèves, cuites
+7369 Haricots de Lima secs, cuits
+7370 Haricots roses, cuits
+7372 Haricots pinto secs, cuits, avec matière grasse
+7378 Haricots pinto à la viande
+7380 Haricots rouges secs, cuits, avec matière grasse
+7386 Haricots rouges à la viande
+7387 Haricots du Pérou, cuits
+7388 Soja en grains, cuit
+7393 Haricots à la tomate, sans matière grasse
+7394 Haricots à la tomate, avec matière grasse
+7395 Salade de haricots noirs
+7401 Dip mexicain à étages (haricots, avocat, crème)
+7404 Sauce aux haricots noirs
+7405 Haricots blancs aux saucisses
+7406 Haricots blancs au porc
+7409 Gâteau de haricots
+7411 Chili végétarien
+7413 Haricots cornilles secs, cuits
+7415 Pois chiches secs, cuits, avec matière grasse
+7421 Pois cassés, cuits, avec matière grasse
+7424 Lentilles, cuites, avec matière grasse
+7426 Lentilles en conserve
+7427 Dahl
+7428 Chips de légumineuses
+7429 Papadum, grillé
+7430 Sambar (ragoût de légumes et lentilles)
+7431 Curry de lentilles
+7432 Curry de lentilles avec riz
+7433 Graines de soja grillées
+7434 Chips de soja
+7435 Tofu nature
+7436 Edamame, cuits
+7438 Sauce miso
+7440 Natto
+7444 Yaourt au soja
+7448 Tofu frit à l'huile
+7449 Tofu pané et frit
+7450 Vermicelles de soja
+7452 Glace végétale
+7453 Soupe de haricots
+7454 Soupe de haricots, en conserve
+7455 Soupe miso ou au tofu
+7457 Soupe de haricots à la viande
+7458 Soupe de pois cassés à la viande
+7459 Soupe de pois cassés
+7464 Soupe mulligatawny
+7467 Saucisse ou galette végétale pour petit-déjeuner
+7470 Saucisse à hot-dog végétarienne
+7473 Steak végétal, sans pain
+7474 Steak végétal en sauce brune
+7476 Tofu et légumes, sauce soja
+7478 Filet végétal
+7479 Ragoût végétarien
+7480 Stroganoff végétarien
+7481 Burger végétarien, avec pain
+7482 Burger végétarien au fromage, avec pain
+7483 Sandwich aux falafels
+7490 Amandes aromatisées
+7491 Amandes grillées au miel
+7494 Noix de cajou crues
+7498 Noix de cajou grillées au miel
+7505 Mélange de fruits à coque, non grillés
+7511 Mélange de fruits à coque, grillés au miel
+7513 Cacahuètes bouillies
+7514 Cacahuètes non grillées
+7520 Cacahuètes grillées au miel
+7522 Noix de pécan crues
+7525 Noix de pécan grillées au miel
+7532 Noix grillées au miel
+7533 Beurre d'amande
+7536 Beurre de cajou
+7543 Beurre de cacahuète et gelée de fruits
+7544 Pâte à tartiner cacahuète et chocolat
+7545 Beurre de graines de soja
+7546 Sauce à la cacahuète
+7547 Soupe à la cacahuète
+7548 Sauce brune végétarienne
+7550 Sandwich au beurre de cacahuète, pain blanc
+7551 Sandwich au beurre de cacahuète, pain complet
+7552 Sandwich au beurre de cacahuète allégé, pain blanc
+7553 Sandwich au beurre de cacahuète allégé, pain complet
+7555 Sandwich beurre de cacahuète et confiture, pain blanc
+7556 Sandwich beurre de cacahuète et confiture, pain complet
+7562 Sandwich au beurre d'amande, pain blanc
+7563 Sandwich au beurre d'amande, pain complet
+7564 Sandwich beurre d'amande et confiture, pain blanc
+7565 Sandwich beurre d'amande et confiture, pain complet
+7566 Sandwich à la pâte à tartiner chocolat-noisette, pain blanc
+7567 Sandwich à la pâte à tartiner chocolat-noisette, pain complet
+7569 Yaourt végétal à la noix de coco
+7570 Yaourt végétal à l'amande
+7575 Mélange de randonnée (trail mix) aux fruits à coque
+7576 Mélange de randonnée (trail mix) aux fruits à coque et fruits secs
+7577 Mélange de randonnée (trail mix) au chocolat
+7578 Mélange de randonnée (trail mix) aux bretzels ou céréales
+7580 Graines de courge salées
+7588 Graines de lin
+7589 Mélange de graines
+7600 Pain blanc de boulangerie ou maison
+7602 Pain blanc marbré au blé complet
+7613 Naan
+7620 Pain à la cannelle
+7622 Pain à la farine de maïs et mélasse
+7630 Pain à l'ail au parmesan, surgelé
+7632 Pain à l'ail au fromage fondu, surgelé
+7633 Pain à l'oignon
+7646 Pain au levain
+7648 Pain à la patate douce
+7650 Pain aux légumes
+7652 Bruschetta
+7653 Pain frit
+7654 Petit pain blanc moelleux
+7655 Petit pain blanc croustillant
+7656 Pain à hot-dog
+7657 Pain à hamburger
+7658 Petit pain allégé
+7659 Petit pain aux œufs
+7660 Petit pain au fromage
+7661 Petit pain à la française
+7662 Petit pain à l'ail
+7663 Pain à sandwich long (sous-marin)
+7664 Bolillo (petit pain mexicain)
+7665 Petit pain au levain
+7666 Petit pain sucré, sans glaçage
+7667 Roulé à la cannelle, sans glaçage
+7668 Roulé à la cannelle, glacé
+7670 Pan dulce aux fruits, sans glaçage
+7671 Petit pain sucré aux fruits, glacé
+7672 Petit pain sucré aux fruits, glacé, allégé
+7673 Petit pain sucré, glacé
+7674 Pan dulce (brioche mexicaine), nature
+7675 Pan dulce (brioche mexicaine), nappage au sucre
+7676 Pan dulce aux raisins, glacé
+7677 Gâteau brioché pour le café (coffee cake)
+7682 Brioche
+7683 Pain espagnol sucré pour le café
+7687 Farce au pain
+7688 Farce au pain et aux œufs
+7694 Gressins moelleux, surgelés
+7700 Muffin anglais au fromage
+7703 Biscotte à l'anis
+7704 Panettone
+7705 Biscotte (zwieback)
+7706 Pain blanc aux céréales complètes
+7708 Bagel blanc aux céréales complètes
+7711 Pain complet de boulangerie ou maison
+7713 Chapati ou roti
+7716 Pain complet aux raisins
+7720 Pain de blé concassé
+7722 Pain de blé concassé, de boulangerie ou maison
+7724 Pain de blé concassé aux raisins
+7731 Pain pita au blé concassé
+7734 Bagel de blé aux raisins
+7736 Bagel de blé aux fruits et noix
+7738 Muffin anglais au son de blé
+7740 Muffin anglais au blé concassé
+7742 Muffin anglais au blé concassé et raisins
+7745 Gressins complets
+7746 Petit pain au blé concassé
+7752 Petit pain blanc aux céréales complètes
+7753 Pain à hot-dog aux céréales complètes
+7754 Pain à hamburger aux céréales complètes
+7757 Pain marbré seigle et pumpernickel
+7759 Muffin anglais au seigle
+7762 Bagel pumpernickel
+7763 Muffin anglais pumpernickel
+7764 Pain noir
+7766 Petit pain de seigle
+7768 Pain à l'avoine
+7770 Pain au son d'avoine
+7773 Petit pain à l'avoine
+7774 Muffin anglais au son d'avoine
+7775 Muffin anglais au son d'avoine et raisins
+7778 Pain multicéréales aux raisins
+7782 Petit pain multicéréales
+7788 Pain d'orge
+7790 Pain au soja
+7792 Pain à la farine de tournesol
+7794 Pain de riz
+7796 Injera (galette éthiopienne)
+7799 Gressins sans gluten
+7800 Petit pain sans gluten
+7802 Biscuit américain (petit pain), pâte réfrigérée
+7804 Biscuit américain (petit pain), maison
+7805 Biscuit américain (petit pain) au blé
+7807 Biscuit américain (petit pain) aux fruits
+7808 Scone
+7810 Pain de maïs (cornbread), préparation en sachet
+7811 Pain de maïs (cornbread), maison
+7813 Muffin de pain de maïs
+7814 Muffin de pain de maïs, maison
+7815 Galette de farine de maïs, frite
+7816 Corn pone (pain de maïs), au four
+7817 Corn pone (pain de maïs), frit
+7818 Coque de gordita ou sope, nature
+7820 Johnnycake (galette de maïs)
+7821 Spoonbread (soufflé de maïs)
+7823 Tortilla de maïs
+7824 Tortilla de blé
+7825 Tortilla de blé complet
+7827 Coque de taco au blé
+7828 Arepa dominicaine
+7830 Muffin aux fruits
+7831 Muffin aux fruits, allégé
+7834 Muffin complet
+7836 Muffin aux céréales complètes
+7837 Muffin au son de blé
+7838 Muffin au son et aux fruits, allégé
+7839 Muffin à l'avoine
+7841 Muffin nature
+7842 Muffin au fromage
+7843 Muffin au potiron
+7844 Muffin à la courgette
+7846 Popover (petit pain soufflé)
+7847 Pain brun de Boston
+7848 Cake aux noix
+7849 Cake au potiron
+7850 Cake aux fruits (pain sucré)
+7851 Cake à la courgette (zucchini bread)
+7855 Gâteau ou cupcake aux pommes
+7856 Gâteau ou cupcake à la banane
+7857 Forêt-noire
+7859 Carrot cake ou cupcake à la carotte
+7860 Gâteau ou cupcake à la noix de coco
+7861 Cheesecake nature
+7863 Cheesecake au chocolat
+7864 Gâteau ou cupcake au chocolat, glaçage blanc
+7865 Gâteau ou cupcake au chocolat, glaçage blanc, préparation en sachet
+7866 Gâteau ou cupcake au chocolat, glaçage au chocolat
+7867 Gâteau ou cupcake au chocolat, glaçage au chocolat, préparation en sachet
+7868 Gâteau ou cupcake au chocolat, sans glaçage
+7869 Gâteau au chocolat, coco et pécan (German chocolate)
+7870 Gâteau ou cupcake sans gluten
+7871 Gâteau au chocolat sans farine
+7872 Gâteau à la crème
+7873 Petit gâteau emballé au chocolat
+7874 Petit gâteau emballé à la vanille
+7875 Cake aux fruits confits
+7876 Gâteau ou cupcake au pain d'épices
+7877 Gâteau glacé
+7878 Gâteau roulé à la confiture
+7879 Gâteau ou cupcake au citron
+7880 Gâteau marbré ou cupcake marbré
+7881 Gâteau ou cupcake au beurre de cacahuète
+7883 Gâteau ou cupcake au potiron
+7884 Red velvet cake ou cupcake
+7885 Gâteau ou cupcake aux épices
+7887 Gâteau ou cupcake à la fraise
+7888 Torte (gâteau à étages)
+7889 Gâteau aux trois laits (tres leches)
+7891 Gâteau blanc ou cupcake, glaçage blanc
+7892 Gâteau blanc ou cupcake, glaçage blanc, préparation en sachet
+7895 Gâteau blanc ou cupcake, sans glaçage
+7896 Strawberry shortcake (gâteau aux fraises et à la crème)
+7897 Gâteau ou cupcake à la courgette
+7898 Pâte à cookies crue
+7900 Biscuit aux amandes
+7901 Biscuit à la compote de pommes
+7902 Biscotti
+7905 Brownie glacé ou fourré
+7908 Barre biscuitée au chocolat
+7910 Cookie aux pépites de chocolat, de boulangerie ou maison
+7914 Biscuit chocolat, avoine et coco, sans cuisson
+7915 Biscuit au chocolat
+7920 Biscuit au chocolat fourré à la crème
+7925 S'more (biscuit, chocolat et guimauve)
+7926 Barre biscuitée chocolat et noix
+7928 Barre biscuitée fourrée aux fruits
+7931 Cornet à glace, sans glace
+7932 Biscuit croquant au gingembre
+7933 Biscuit au granola
+7935 Carré au citron
+7938 Carré de riz soufflé à la guimauve
+7940 Carré d'avoine, guimauve et beurre de cacahuète
+7942 Biscuit à la mélasse
+7943 Lebkuchen (pain d'épices allemand)
+7951 Biscuit avoine, chocolat et beurre de cacahuète, sans cuisson
+7954 Biscuit beurre de cacahuète et riz soufflé, sans cuisson
+7957 Pfeffernüsse (biscuit aux épices)
+7958 Pizzelle (gaufrette italienne)
+7959 Biscuit au potiron
+7961 Biscuit aux raisins fourré à la crème
+7962 Boule au rhum
+7966 Sablé glacé ou fourré
+7967 Bâtonnet biscuité enrobé de chocolat
+7968 Biscuit en forme d'animaux
+7969 Biscuit en forme d'animaux, glacé
+7972 Biscuit au beurre aux fruits ou noix
+7974 Barre biscuitée au caramel (toffee)
+7978 Biscuit au beurre, glaçage ou fourrage au chocolat
+7980 Biscuit japonais pour le thé
+7981 Gaufrette à la vanille
+7983 Biscuit vanille, caramel, coco et chocolat
+7984 Rugelach (petit roulé fourré)
+7985 Cookie aux pépites de chocolat, allégé en sucre
+7986 Biscuit à l'avoine, allégé en sucre
+7987 Biscuit fourré, allégé en sucre
+7991 Biscuit sans gluten
+7994 Tarte sucrée, toutes sortes
+7995 Tourte aux pommes (apple pie)
+7997 Tourte aux fruits rouges
+7998 Tourte aux myrtilles
+8000 Tarte au citron
+8001 Tarte au citron vert (key lime pie)
+8002 Tourte aux pêches
+8003 Tarte aux fraises
+8008 Pizza sucrée
+8009 Tarte à la crème de cacahuète
+8010 Tarte à la crème d'ananas
+8012 Tarte à la patate douce
+8016 Tarte à l'avoine
+8017 Fond de tarte
+8018 Fond de tarte aux biscuits graham
+8019 Cobbler aux pommes
+8020 Cobbler aux fruits rouges
+8021 Cobbler aux cerises
+8022 Cobbler aux pêches
+8023 Crumble aux pommes
+8024 Beignet nature
+8025 Beignet aux fruits
+8026 Crumble aux fruits rouges
+8027 Crumble aux cerises
+8028 Crumble aux pêches
+8030 Chou ou éclair à la crème, sans glaçage
+8032 Chou ou éclair à la crème, glacé, allégé
+8033 Chou nature, sans garniture
+8034 Sopaipilla (beignet mexicain), nature
+8035 Sopaipilla (beignet mexicain) au sirop ou miel
+8037 Crêpe aux fruits
+8038 Tamale sucré
+8040 Strudel aux fruits rouges
+8041 Strudel aux cerises
+8042 Strudel au fromage
+8043 Strudel aux pêches
+8045 Basbousa (gâteau de semoule)
+8046 Chausson aux fruits
+8047 Pâtisserie fourrée aux fruits
+8048 Pâtisserie chinoise fourrée à la pâte de haricot ou lotus
+8049 Pâtisserie chinoise, haricot et jaune d'œuf salé
+8050 Pâtisserie chinoise à la farine de riz
+8051 Biscuit frit (oreillette)
+8052 Pâtisserie italienne au fromage (cannolo)
+8053 Pâte feuilletée, nature
+8054 Feuilleté à la crème
+8055 Feuilletés au fromage
+8057 Empanada aux fruits
+8059 Viennoiserie danoise nature ou aux épices
+8060 Viennoiserie danoise aux fruits
+8063 Donut nature, sans levure de boulanger
+8064 Donut au chocolat
+8065 Donut au sucre glace
+8066 Donut glacé, pâte à gâteau
+8067 Donut, pâte à gâteau, glaçage au chocolat
+8068 Donut au chocolat, glaçage au chocolat
+8069 Mini-beignets ronds (donut holes)
+8070 Churros
+8071 Beignet de La Nouvelle-Orléans
+8072 Donut levé, nature
+8073 Donut levé, glaçage au chocolat
+8074 Beignet fourré à la gelée de fruits
+8075 Beignet fourré à la crème
+8076 Beignet fourré à la crème, glacé
+8077 Tartelette fourrée à griller
+8078 Tartelette fourrée à griller, allégée
+8079 Gâteau streusel (coffee cake)
+8080 Gâteau streusel (coffee cake) aux fruits
+8081 Gâteau streusel (coffee cake) fourré au fromage
+8100 Barre d'avoine
+8103 Barre de céréales sans matière grasse
+8105 Barre de céréales, fruits et noix
+8106 Barre de céréales, cacahuètes et avoine
+8108 Barre de céréales à la noix de coco, enrobée de chocolat
+8109 Barre de céréales aux noix, enrobée de chocolat
+8110 Barre d'avoine et noix, enrobage sans chocolat
+8111 Barre de céréales, enrobage sans chocolat
+8113 Barre de céréales au riz soufflé
+8116 Barre de petit-déjeuner fourrée aux fruits, allégée
+8133 Biscuits graham
+8135 Biscuits graham enrobés de chocolat
+8136 Crackers à l'avoine
+8138 Biscuits graham allégés
+8139 Biscuits graham fourrés
+8140 Biscuit de petit-déjeuner
+8146 Crackers au beurre
+8147 Crackers au beurre, aromatisés
+8149 Crackers au beurre, allégés
+8157 Crackers plats (flatbread)
+8160 Petits crackers à soupe (oyster crackers)
+8161 Chips de riz
+8162 Galette de riz soufflé
+8164 Crackers de riz aux noix
+8166 Feuille de riz (galette pour rouleaux)
+8167 Crackers salés (saltines)
+8168 Crackers salés (saltines), allégés
+8169 Crackers salés (saltines), multicéréales
+8171 Crackers fourrés
+8172 Crackers fourrés au beurre de cacahuète
+8176 Crackers fourrés au fromage
+8178 Crackers à l'eau
+8179 Crackers wonton
+8180 Crackers de blé tissé
+8196 Chips de maïs, nature
+8197 Chips de maïs, aromatisées
+8201 Soufflés de maïs au fromage, allégés
+8209 Chips tortilla allégées, nature
+8210 Chips tortilla allégées, aromatisées
+8213 Mélange apéritif
+8214 Chips multicéréales de pomme de terre reconstituée
+8215 Chips de pain pita
+8217 Popcorn de cinéma, au beurre
+8218 Popcorn de cinéma, sans beurre
+8220 Popcorn à l'air chaud, au beurre
+8222 Popcorn à l'huile, au beurre
+8224 Popcorn au micro-ondes, nature
+8229 Popcorn au micro-ondes, au fromage
+8230 Popcorn au micro-ondes, sucré-salé
+8232 Popcorn prêt à manger, nature
+8235 Popcorn prêt à manger, goût beurre
+8236 Popcorn prêt à manger, au fromage
+8238 Popcorn prêt à manger, sucré-salé
+8241 Popcorn enrobé de chocolat
+8242 Chips de popcorn, nature
+8243 Chips de popcorn, aromatisées
+8244 Chips de popcorn, sucrées
+8245 Anneaux soufflés à l'oignon
+8246 Chips de crevettes
+8249 Bretzels secs, salés
+8252 Bretzels secs, aromatisés
+8253 Bretzels secs, multicéréales
+8254 Bretzels secs sans gluten
+8255 Bretzels secs sans gluten, aromatisés
+8257 Chips de bretzel, aromatisées
+8258 Chips de bretzel, sans gluten
+8262 Bretzels secs enrobés de yaourt
+8265 Bretzels secs fourrés au fromage
+8266 Bretzels secs fourrés au beurre de cacahuète
+8269 Bretzel moelleux salé, au beurre
+8270 Bretzel moelleux non salé, au beurre
+8271 Bretzel moelleux salé, sans beurre
+8272 Bretzel moelleux non salé, sans beurre
+8273 Bretzel moelleux, sucre et cannelle
+8274 Bretzel moelleux, enrobé ou aromatisé
+8278 Bretzel moelleux surgelé, salé
+8280 Bretzel moelleux surgelé, sucre et cannelle
+8284 Bretzel moelleux fourré au fromage
+8287 Bretzel moelleux sans gluten
+8293 Chips de crackers
+8295 Pancakes nature, surgelés
+8296 Pancakes aux fruits, surgelés
+8297 Pancakes au chocolat, surgelés
+8298 Pancakes complets, surgelés
+8305 Pancakes nature, allégés
+8306 Pancakes aux fruits
+8307 Pancakes au potiron
+8308 Pancakes au chocolat
+8309 Pancakes complets
+8310 Pancakes complets, allégés
+8313 Gaufre nature, surgelée
+8314 Gaufre nature, allégée
+8315 Gaufre aux fruits, surgelée
+8316 Gaufre au chocolat, surgelée
+8317 Gaufre complète, surgelée
+8318 Gaufre complète, allégée
+8319 Gaufre complète aux fruits, surgelée
+8327 Gaufre au chocolat
+8328 Gaufre à la cannelle
+8329 Gaufre complète
+8332 Pain perdu, surgelé
+8335 Pain perdu, nature
+8336 Pain perdu au pain complet
+8337 Pain perdu sans gluten
+8338 Bâtonnets de pain perdu
+8342 Crêpe nature
+8343 Crêpe chinoise
+8344 Ravioli chinois sans viande
+8345 Gâteau de riz gluant
+8346 Idli
+8347 Dosa nature
+8348 Gâteau de riz gluant aux haricots
+8349 Funnel cake (beignet spirale) au sucre
+8350 Funnel cake (beignet spirale) au sucre et aux fruits
+8351 Pâtes aux légumes, cuites
+8352 Nouilles, cuites
+8353 Nouilles complètes, cuites
+8354 Nouilles chow mein croustillantes
+8355 Vermicelles de haricot mungo, cuits
+8357 Pâtes, cuites
+8358 Pâtes complètes, cuites
+8359 Pâtes sans gluten, cuites
+8361 Orge, cuite
+8368 Gruau de maïs (grits) au fromage
+8374 Bouillie de semoule de maïs, sans matière grasse
+8375 Bouillie de semoule de maïs, avec matière grasse
+8376 Masa harina, cuite
+8383 Porridge au lait, sans matière grasse ajoutée
+8385 Porridge à la boisson végétale, sans matière grasse ajoutée
+8386 Porridge à la boisson végétale, avec matière grasse
+8389 Porridge instantané nature au lait
+8390 Porridge instantané nature au lait, avec matière grasse
+8391 Porridge instantané nature à la boisson végétale
+8393 Porridge instantané au sirop d'érable
+8394 Porridge instantané au sirop d'érable, avec matière grasse
+8395 Porridge instantané aux fruits
+8396 Porridge instantané aux fruits, avec matière grasse
+8397 Porridge allégé en sucre
+8398 Porridge multicéréales
+8401 Quinoa cuit, avec matière grasse
+8404 Riz blanc cuit, à l'huile
+8405 Riz blanc cuit, au beurre
+8410 Riz complet cuit, à l'huile
+8411 Riz complet cuit, au beurre
+8415 Crème de riz, cuite
+8416 Riz cuit au lait
+8417 Riz sucré cuit au miel
+8418 Congee (bouillie de riz)
+8420 Riz jaune cuit, sans matière grasse
+8421 Riz jaune cuit, avec matière grasse
+8425 Riz sauvage cuit, avec matière grasse
+8426 Riz blanc et sauvage, cuit, sans matière grasse
+8427 Riz complet et sauvage, cuit, sans matière grasse
+8428 Riz blanc et sauvage, cuit, avec matière grasse
+8430 Riz complet et sauvage, cuit, avec matière grasse
+8439 Boulgour cuit, avec matière grasse
+8442 Bouillie de blé complet
+8443 Bouillie de blé au chocolat
+8444 Bouillie de son d'avoine
+8446 Céréales en anneaux, aromatisées
+8447 Céréales croquantes au maïs
+8448 Céréales en anneaux, nature
+8449 Céréales soufflées au chocolat
+8450 Céréales à la cannelle
+8451 Riz croustillant au chocolat
+8452 Céréales en carrés, au maïs
+8454 Maïs soufflé en céréales
+8455 Riz croustillant, nature
+8456 Pétales de son de blé
+8457 Blé filamenté aromatisé
+8458 Riz croustillant aromatisé
+8459 Anneaux de céréales aux fruits
+8460 Céréales croustillantes aux fruits
+8461 Granola
+8462 Céréales, pépites d'avoine
+8463 Céréales en carrés, au maïs, aromatisées
+8464 Céréales en anneaux, miel et noix
+8465 Céréales multigrains
+8466 Céréales en carrés, à l'avoine
+8467 Céréales d'avoine sucrées aux guimauves
+8468 Céréales en anneaux, multicéréales
+8470 Céréales en carrés, au riz
+8471 Pétales de riz et blé, nature
+8472 Pétales de riz et blé, aromatisés
+8473 Céréales soufflées aromatisées
+8474 Corn flakes aromatisés
+8476 Céréales en carrés, au blé
+8478 Céréales soufflées nature
+8479 Blé filamenté nature
+8480 Pétales de blé
+8483 Céréales aux fruits
+8484 Céréales au chocolat
+8485 Céréales au beurre de cacahuète
+8486 Céréales au miel
+8487 Céréales allégées en sucre
+8490 Céréales au son d'avoine, prêtes à manger
+8505 Chilaquiles (tortillas frites en sauce)
+8506 Frito pie (chili sur chips de maïs)
+8507 Pizza mexicaine
+8508 Salade taco à la viande
+8509 Salade taco au poulet
+8510 Salade taco sans viande
+8511 Salade taco à la viande et crème aigre
+8512 Salade taco au poulet et crème aigre
+8513 Salade taco sans viande, crème aigre
+8515 Taco au bœuf et fromage, tortilla de maïs
+8516 Taco bœuf, haricots et fromage, tortilla de maïs
+8517 Taco au porc et fromage, tortilla de maïs
+8518 Taco porc, haricots et fromage, tortilla de maïs
+8519 Taco au poulet et fromage, tortilla de maïs
+8520 Taco poulet, haricots et fromage, tortilla de maïs
+8521 Taco haricots et fromage, tortilla de maïs
+8522 Taco au bœuf et fromage, tortilla de blé
+8523 Taco bœuf, haricots et fromage, tortilla de blé
+8524 Taco au porc et fromage, tortilla de blé
+8525 Taco porc, haricots et fromage, tortilla de blé
+8526 Taco au poulet et fromage, tortilla de blé
+8527 Taco poulet, haricots et fromage, tortilla de blé
+8528 Taco haricots et fromage, tortilla de blé
+8529 Taco au poisson
+8530 Taco à la viande, sans fromage
+8531 Taco viande et haricots, sans fromage
+8532 Taco aux haricots, sans fromage
+8533 Taco au fromage
+8535 Burrito bœuf et fromage
+8536 Burrito bœuf, riz et fromage
+8537 Burrito bœuf, haricots et fromage
+8538 Burrito bœuf, haricots, riz et fromage
+8539 Burrito porc et fromage
+8540 Burrito porc, riz et fromage
+8541 Burrito porc, haricots et fromage
+8542 Burrito porc, haricots, riz et fromage
+8543 Burrito poulet et fromage
+8544 Burrito poulet, riz et fromage
+8545 Burrito poulet, haricots et fromage
+8546 Burrito poulet, haricots, riz et fromage
+8547 Burrito aux haricots, sans fromage
+8550 Burrito à la viande, sans fromage
+8551 Burrito viande et riz, sans fromage
+8552 Burrito viande et haricots, sans fromage
+8553 Burrito viande, haricots et riz, sans fromage
+8554 Burrito au fromage
+8556 Bol burrito au bœuf ou porc
+8557 Bol burrito au bœuf ou porc et riz
+8558 Bol burrito au bœuf ou porc et haricots
+8559 Bol burrito au bœuf ou porc, haricots et riz
+8560 Bol burrito au poulet
+8561 Bol burrito au poulet et riz
+8562 Bol burrito au poulet et haricots
+8563 Bol burrito au poulet, haricots et riz
+8564 Bol burrito aux haricots
+8567 Enchilada au porc
+8568 Enchilada au poulet
+8569 Enchilada sans viande
+8575 Gratin de tamale à la viande
+8577 Nachos au fromage
+8578 Nachos au bœuf ou porc
+8579 Nachos au bœuf ou porc et haricots
+8580 Nachos au poulet
+8581 Nachos au poulet et haricots
+8582 Nachos aux haricots
+8583 Gordita au fromage
+8584 Gordita aux haricots
+8585 Gordita à la viande
+8586 Gordita viande et haricots
+8587 Chimichanga à la viande
+8588 Chimichanga aux haricots
+8589 Chimichanga au poulet
+8591 Quesadilla au fromage
+8592 Quesadilla au bœuf ou porc
+8593 Quesadilla au poulet
+8594 Quesadilla aux légumes
+8595 Quesadilla bœuf ou porc et légumes
+8596 Quesadilla poulet et légumes
+8597 Quesadilla à l'œuf
+8599 Taquito au fromage
+8600 Taquito au bœuf ou porc
+8601 Taquito au poulet
+8602 Taquito à l'œuf
+8604 Fajita au poulet
+8605 Fajita au bœuf ou porc
+8606 Fajita aux crevettes
+8607 Fajita aux légumes
+8608 Pupusa au fromage
+8609 Pupusa aux haricots
+8610 Pupusa à la viande
+8611 Pupusa viande et haricots
+8613 Pizza au fromage surgelée, pâte épaisse
+8618 Pizza au fromage, croûte fourrée
+8622 Pizza double fromage, pâte fine
+8625 Pizza fromage et légumes surgelée, pâte épaisse
+8629 Pizza fromage et beaucoup de légumes, pâte fine
+8630 Pizza fromage et beaucoup de légumes, pâte moyenne
+8631 Pizza fromage et beaucoup de légumes, pâte épaisse
+8632 Pizza au fromage et à l'ananas, pâte fine
+8633 Pizza au fromage et à l'ananas, pâte moyenne
+8634 Pizza au fromage et à l'ananas, pâte épaisse
+8635 Pizza au pepperoni surgelée, pâte fine
+8636 Pizza au pepperoni surgelée, pâte moyenne
+8637 Pizza au pepperoni surgelée, pâte épaisse
+8642 Pizza au pepperoni, croûte fourrée
+8657 Pizza garnie de viandes, pâte fine
+8658 Pizza garnie de viandes, pâte moyenne
+8659 Pizza garnie de viandes, pâte épaisse
+8662 Pizza viande et légumes surgelée, pâte épaisse
+8666 Pizza bien garnie, viande et légumes, pâte fine
+8667 Pizza bien garnie, viande et légumes, pâte épaisse
+8668 Pizza bien garnie, viande et légumes, pâte moyenne
+8669 Pizza viande et ananas, pâte fine
+8670 Pizza viande et ananas, pâte moyenne
+8671 Pizza viande et ananas, pâte épaisse
+8672 Pizza haricots et légumes, pâte fine
+8673 Pizza haricots et légumes, pâte épaisse
+8674 Pizza sans fromage, pâte fine
+8675 Pizza sans fromage, pâte épaisse
+8678 Pizza blanche fromage et légumes, pâte fine
+8679 Pizza blanche fromage et légumes, pâte épaisse
+8680 Pizza blanche fromage et viande, pâte fine
+8681 Pizza blanche fromage et viande, pâte épaisse
+8682 Pizza blanche fromage, viande et légumes, pâte fine
+8683 Pizza blanche fromage, viande et légumes, pâte épaisse
+8684 Calzone au fromage, sans viande
+8685 Calzone viande et fromage
+8686 Mini-rouleaux de pizza
+8687 Pizza au fromage, pâte complète fine
+8689 Pizza à la viande, pâte complète fine
+8690 Pizza à la viande, pâte complète épaisse
+8691 Pizza fromage et légumes, pâte complète fine
+8692 Pizza fromage et légumes, pâte complète épaisse
+8693 Pizza au fromage, pâte sans gluten fine
+8694 Pizza au fromage, pâte sans gluten épaisse
+8695 Pizza à la viande, pâte sans gluten fine
+8696 Pizza à la viande, pâte sans gluten épaisse
+8697 Pizza fromage et légumes, pâte sans gluten fine
+8698 Pizza fromage et légumes, pâte sans gluten épaisse
+8699 Pizza de petit-déjeuner à l'œuf
+8700 Rouleau impérial sans viande
+8701 Rouleau impérial aux crevettes
+8702 Rouleau impérial au bœuf ou porc
+8703 Rouleau impérial au poulet ou à la dinde
+8704 Rouleau de printemps frais (galette de riz)
+8705 Raviolis chinois (wonton, gyoza), frits
+8707 Beignets au crabe et au fromage frais (crab rangoon)
+8708 Raviolis chinois (wonton, gyoza), à la vapeur
+8710 Empanada sans viande
+8711 Empanada au bœuf
+8712 Empanada bœuf et légumes
+8713 Empanada au poulet
+8714 Empanada poulet et légumes
+8717 Beignets de morue (bacalaítos)
+8719 Crêpe à la viande
+8720 Pierogi (raviolis polonais)
+8721 Gnocchis au fromage
+8722 Gnocchis de pomme de terre
+8723 Knish (chausson à la pomme de terre)
+8724 Bao (brioche vapeur farcie)
+8725 Bao (brioche vapeur farcie), sans viande
+8726 Feuilleté salé au fromage
+8727 Feuilleté œuf et fromage
+8728 Feuilleté à la viande ou volaille
+8729 Spanakopita (feuilleté épinards et feta)
+8730 Samoussa
+8731 Quiche à la viande, volaille ou poisson
+8732 Quiche aux épinards
+8733 Quiche au fromage
+8735 Chausson salé sans viande
+8736 Chausson salé au bœuf
+8737 Chausson salé au jambon
+8738 Chausson façon pizza à la viande
+8739 Chausson façon pizza
+8740 Chausson salé au poulet
+8741 Chausson aux fruits de mer
+8742 Chausson salé allégé
+8743 Chausson à l'œuf pour petit-déjeuner
+8744 Biscuit américain (petit pain) en sauce blanche
+8745 Poulet et pain de maïs au four
+8746 Farce de pain de maïs, volaille et légumes
+8747 Farce aux huîtres
+8748 Farce au poulet ou à la dinde et légumes
+8749 Farce à la viande et légumes
+8750 Lasagnes à la viande
+8751 Lasagnes à la viande, en conserve
+8753 Lasagnes à la viande, maison
+8755 Lasagnes viande et épinards
+8756 Lasagnes au poulet ou à la dinde
+8757 Lasagnes au poulet ou à la dinde et épinards
+8758 Lasagnes sans viande
+8759 Lasagnes aux légumes
+8763 Raviolis à la viande, sans sauce
+8764 Raviolis à la viande, sauce tomate ou bolognaise
+8766 Raviolis à la viande, sauce à la crème
+8767 Raviolis au fromage, sans sauce
+8770 Raviolis au fromage, sauce à la viande
+8771 Raviolis au fromage, sauce à la crème
+8772 Raviolis fromage et épinards, sans sauce
+8773 Raviolis fromage et épinards, sauce à la crème
+8774 Raviolis fromage et épinards, sauce tomate
+8775 Manicotti au fromage, sans sauce
+8776 Manicotti au fromage, sauce tomate
+8777 Manicotti au fromage, sauce à la viande
+8778 Manicotti légumes et fromage, sauce tomate
+8779 Coquilles géantes farcies au fromage, sans sauce
+8780 Coquilles géantes farcies au fromage, sauce tomate
+8781 Coquilles géantes farcies au fromage, sauce à la viande
+8782 Coquilles géantes farcies fromage et épinards, sans sauce
+8783 Coquilles géantes farcies au poulet, sauce tomate
+8784 Coquilles géantes farcies au poisson ou fruits de mer, sauce tomate
+8785 Tortellinis à la viande, sauce tomate
+8786 Tortellinis à la viande, sauce tomate, en conserve
+8787 Tortellinis au fromage, sauce tomate
+8788 Tortellinis au fromage, sauce tomate, en conserve
+8789 Tortellinis au fromage, vinaigrette
+8790 Tortellinis à la viande, sans sauce
+8791 Tortellinis au fromage, sauce à la crème
+8792 Tortellinis au fromage, sans sauce
+8793 Tortellinis aux épinards, sauce tomate
+8794 Tortellinis aux épinards, sans sauce
+8795 Cannellonis fromage et épinards, sans sauce
+8796 Nouilles de riz larges sautées, viande et légumes
+8797 Nouilles de riz larges sautées aux légumes
+8799 Lo mein (nouilles sautées) sans viande
+8800 Lo mein (nouilles sautées) aux crevettes
+8801 Lo mein (nouilles sautées) au porc
+8802 Lo mein (nouilles sautées) au bœuf
+8803 Lo mein (nouilles sautées) au poulet
+8805 Pad thaï sans viande
+8806 Pad thaï au poulet
+8807 Pad thaï aux fruits de mer
+8808 Pad thaï à la viande
+8809 Adobo avec nouilles
+8811 Macaronis au fromage
+8813 Macaronis au fromage, préparation en boîte
+8815 Macaronis au fromage pour micro-ondes
+8816 Macaronis au fromage, préparation en boîte allégée
+8817 Macaronis au fromage et au thon
+8818 Macaronis au fromage et à la viande
+8820 Macaronis au fromage et à la tomate
+8821 Macaronis au fromage et aux saucisses
+8822 Macaronis au fromage et à l'œuf
+8823 Macaronis au fromage et au poulet ou à la dinde
+8824 Macaronis complets au fromage
+8825 Pâtes à la sauce tomate, fromage et viande
+8826 Pâtes à la sauce tomate et fromage
+8827 Pâtes aux légumes, sans sauce
+8831 Pâtes à la sauce tomate, maison
+8838 Pâtes à la sauce tomate et à la viande
+8844 Pâtes à la sauce tomate et à la volaille
+8847 Pâtes à la sauce tomate, volaille et légumes
+8850 Pâtes à la sauce tomate et aux fruits de mer
+8853 Pâtes à la sauce tomate, fruits de mer et légumes
+8856 Pâtes à la sauce crème
+8859 Pâtes à la sauce crème et aux légumes
+8862 Pâtes à la sauce crème et à la viande
+8865 Pâtes à la sauce crème, viande et légumes
+8868 Pâtes à la sauce crème et à la volaille
+8871 Pâtes à la sauce crème, volaille et légumes
+8874 Pâtes à la sauce crème et aux fruits de mer
+8877 Pâtes à la sauce crème, fruits de mer et légumes
+8880 Pâtes complètes à la sauce tomate
+8883 Pâtes complètes à la sauce tomate et aux légumes
+8886 Pâtes complètes à la sauce tomate et à la viande
+8889 Pâtes complètes à la sauce tomate, viande et légumes
+8892 Pâtes complètes à la sauce tomate et à la volaille
+8895 Pâtes complètes à la sauce tomate, volaille et légumes
+8898 Pâtes complètes à la sauce tomate et aux fruits de mer
+8901 Pâtes complètes à la sauce tomate, fruits de mer et légumes
+8904 Pâtes complètes à la sauce crème
+8907 Pâtes complètes à la sauce crème et aux légumes
+8910 Pâtes complètes à la sauce crème et à la viande
+8913 Pâtes complètes à la sauce crème, viande et légumes
+8916 Pâtes complètes à la sauce crème et à la volaille
+8919 Pâtes complètes à la sauce crème, volaille et légumes
+8922 Pâtes complètes à la sauce crème et aux fruits de mer
+8925 Pâtes complètes à la sauce crème, fruits de mer et légumes
+8927 Pâtes à la sauce tomate et aux haricots ou lentilles
+8928 Pâtes à la crème et au fromage
+8929 Pâtes à la crème, fromage et thon
+8930 Pâtes aromatisées
+8931 Yat ga mein (soupe de nouilles à la viande)
+8932 Salade de pâtes à la mayonnaise
+8933 Salade de pâtes à la mayonnaise allégée
+8937 Salade de pâtes, vinaigrette à l'italienne allégée
+8938 Salade de pâtes, sauce crémeuse
+8939 Salade de pâtes, sauce crémeuse allégée
+8940 Salade de pâtes, sauce sans matière grasse
+8941 Salade de pâtes aux œufs
+8942 Salade de pâtes au thon
+8943 Salade de pâtes au crabe
+8944 Salade de pâtes aux crevettes
+8945 Salade de pâtes au thon et aux œufs
+8946 Salade de pâtes au poulet
+8947 Salade de pâtes au fromage
+8948 Salade de pâtes à la viande
+8949 Kugel (gâteau de nouilles)
+8950 Bibimbap
+8951 Riz frit sans viande
+8953 Riz frit au poulet
+8954 Riz frit au porc
+8955 Riz frit au bœuf
+8956 Riz frit aux crevettes
+8957 Tteokbokki (gâteaux de riz coréens épicés)
+8958 Adobo avec riz
+8960 Maki à l'avocat
+8961 California roll
+8962 Maki à l'anguille
+8963 Maki au saumon
+8964 Maki aux crevettes
+8965 Maki au thon
+8966 Maki aux légumes
+8981 Congee à la viande, volaille ou fruits de mer
+8982 Congee à la viande et aux légumes
+8983 Congee aux légumes
+8984 Congee à l'œuf
+8985 Biryani aux légumes
+8990 Haricots et riz blanc
+8991 Haricots et riz à la tomate
+8992 Haricots et riz à la viande
+8993 Haricots rouges et riz blanc
+8994 Haricots noirs et riz blanc
+8995 Haricots pinto et riz blanc
+8997 Riz blanc au maïs, sans matière grasse
+8998 Riz blanc au maïs, avec matière grasse
+9000 Riz blanc aux petits pois, sans matière grasse
+9001 Riz blanc aux petits pois, avec matière grasse
+9003 Riz blanc aux carottes, sans matière grasse
+9004 Riz blanc aux carottes, avec matière grasse
+9006 Riz blanc aux petits pois et carottes, sans matière grasse
+9007 Riz blanc aux petits pois et carottes, avec matière grasse
+9009 Riz blanc à la tomate, sans matière grasse
+9010 Riz blanc à la tomate, avec matière grasse
+9015 Riz blanc aux carottes et à la tomate, sans matière grasse
+9016 Riz blanc aux carottes et à la tomate, avec matière grasse
+9027 Riz blanc aux légumes, sans matière grasse
+9028 Riz blanc aux légumes, avec matière grasse
+9030 Riz blanc aux lentilles, avec matière grasse
+9031 Riz blanc aux lentilles, sans matière grasse
+9032 Riz au lait de coco
+9033 Haricots et riz complet
+9034 Haricots rouges et riz complet
+9035 Haricots noirs et riz complet
+9036 Haricots pinto et riz complet
+9038 Riz complet au maïs, sans matière grasse
+9039 Riz complet au maïs, avec matière grasse
+9041 Riz complet aux petits pois, sans matière grasse
+9042 Riz complet aux petits pois, avec matière grasse
+9044 Riz complet aux carottes, sans matière grasse
+9045 Riz complet aux carottes, avec matière grasse
+9047 Riz complet aux petits pois et carottes, sans matière grasse
+9048 Riz complet aux petits pois et carottes, avec matière grasse
+9050 Riz complet à la tomate, sans matière grasse
+9051 Riz complet à la tomate, avec matière grasse
+9064 Feuilles de vigne farcies au riz
+9069 Riz complet aux légumes, sans matière grasse
+9070 Riz complet aux légumes, avec matière grasse
+9071 Croquette de riz
+9072 Poivron farci à la viande
+9073 Poivron farci au riz et à la viande
+9074 Poivron farci au riz, sans viande
+9076 Tomate farcie au riz, sans viande
+9078 Dirty rice (riz cajun aux abats)
+9079 Riz cuisiné aromatisé
+9080 Riz cuisiné aromatisé au fromage
+9081 Riz complet et sauvage aromatisé
+9082 Riz et vermicelles aromatisés
+9085 Riz à l'espagnole (tomate), avec matière grasse
+9086 Riz à l'espagnole (tomate), sans matière grasse
+9088 Riz à l'espagnole au bœuf haché
+9089 Farce de riz
+9090 Riz aux raisins secs
+9091 Dessert ou salade de riz aux fruits
+9094 Riz blanc, sauce au fromage ou à la crème
+9097 Riz blanc, sauce brune
+9100 Riz blanc, sauce soja
+9106 Riz complet, sauce brune
+9109 Riz complet, sauce soja
+9111 Riz blanc aux légumes, sauce au fromage ou à la crème
+9114 Riz blanc aux légumes, sauce brune
+9118 Riz blanc aux légumes, sauce soja
+9120 Riz complet aux légumes, sauce au fromage ou à la crème
+9123 Riz complet aux légumes, sauce brune
+9128 Upma (semoule indienne épicée)
+9129 Dosa farcie
+9130 Vada (beignet de lentilles)
+9132 Sandwich aux crudités, pain blanc
+9133 Sandwich crudités et fromage, pain blanc
+9134 Sandwich aux crudités, pain complet
+9135 Sandwich crudités et fromage, pain complet
+9136 Wrap aux crudités
+9138 Tartine de confiture (sandwich), pain blanc
+9139 Tartine de confiture (sandwich), pain complet
+9146 Soupe au riz
+9147 Soupe à l'orge
+9151 Soupe aux boulettes de matza
+9152 Soupe de nouilles ramen instantanées
+9154 Ramen au bœuf
+9155 Ramen au poulet
+9156 Ramen au poisson
+9157 Ramen végétarien
+9158 Ramen à la viande et à l'œuf
+9159 Ramen végétarien à l'œuf
+9160 Soupe wonton
+9161 Sopa de fideo (soupe mexicaine aux vermicelles)
+9162 Soupe tortilla
+9163 Substitut de viande aux céréales et légumes, frit
+9166 Pamplemousse en conserve
+9169 Garniture au citron pour tarte
+9173 Orange au jus, en conserve
+9174 Orange au sirop, en conserve
+9176 Jus de pamplemousse pressé
+9178 Jus de pamplemousse 100 %, en bouteille
+9184 Jus de citron vert pressé
+9188 Jus d'orange 100 %, en bouteille
+9190 Jus d'orange 100 %, concentré surgelé reconstitué
+9193 Jus de tangerine 100 %
+9194 Jus d'agrumes 100 %
+9199 Cerises séchées
+9206 Papaye séchée
+9207 Pêche séchée
+9209 Kaki séché
+9214 Fruits au vinaigre
+9216 Compote de pommes sucrée
+9218 Compote de pommes aromatisée
+9220 Pomme au four
+9222 Abricot en conserve
+9225 Banane cuite au four
+9227 Melon surgelé
+9229 Cerises au marasquin
+9232 Cerises en conserve
+9233 Cerises surgelées
+9234 Pitaya (fruit du dragon)
+9236 Figue en conserve
+9247 Papaye en conserve
+9252 Pêche au jus, en conserve
+9253 Pêche surgelée
+9258 Poire au jus, en conserve
+9264 Ananas surgelé
+9266 Prune en conserve
+9272 Fruits rouges surgelés
+9276 Myrtilles en conserve
+9284 Fraises en conserve
+9286 Ambrosia (salade de fruits, coco et crème)
+9288 Salade de fruits frais, sans sauce
+9292 Mélange de fruits surgelés
+9293 Salade de pommes avec sauce
+9294 Pomme d'amour
+9295 Fruit enrobé de chocolat
+9300 Salade de fruits au pudding
+9302 Salade de fruits à la mayonnaise
+9303 Salade de fruits à la crème fouettée
+9305 Salade de fruits aux guimauves
+9306 Soufflé au citron vert
+9308 Guacamole à la tomate
+9309 Chutney
+9310 Salade d'ananas avec sauce
+9311 Soupe de fruits
+9312 Glace à l'eau au jus de fruits
+9313 Glace à l'eau au jus de fruits, sans sucres ajoutés
+9314 Sorbet aux fruits
+9316 Jus multifruits 100 %
+9317 Jus de canneberge et autres fruits, 100 %
+9319 Jus de pomme trouble (apple cider)
+9320 Jus de pomme 100 %
+9323 Jus de myrtille
+9324 Jus de canneberge pur
+9325 Jus de raisin 100 %
+9327 Jus de papaye 100 %
+9329 Jus d'ananas 100 %
+9332 Jus de fraise 100 %
+9333 Jus de pastèque 100 %
+9334 Smoothie aux fruits entiers, sans lait
+9336 Smoothie aux fruits entiers, boisson végétale
+9337 Boisson smoothie aux fruits, sans lait
+9339 Smoothie aux fruits, en bouteille
+9343 Nectar de melon
+9350 Nectar de corossol
+9384 Pomme de terre au four, chair seule
+9390 Pomme de terre bouillie sans la peau, à l'huile
+9391 Pomme de terre bouillie sans la peau, au beurre
+9404 Pommes de terre rôties avec la peau, sans matière grasse
+9406 Pommes de terre rôties avec la peau, à l'huile
+9407 Pommes de terre rôties avec la peau, au beurre
+9422 Chips nature
+9426 Chips aromatisées
+9427 Chips ondulées, nature
+9430 Chips ondulées, au fromage
+9431 Chips ondulées, aromatisées
+9432 Chips tuiles, nature
+9433 Chips tuiles, aromatisées
+9434 Chips au four, nature
+9435 Chips au four, aromatisées
+9438 Chips sans sel
+9441 Chips soufflées, nature
+9442 Chips soufflées, aromatisées
+9446 Bâtonnets de pomme de terre croustillants
+9450 Gratin de pommes de terre, maison
+9452 Gratin de pommes de terre, préparation en sachet
+9458 Frites fraîches, frites
+9459 Frites fraîches, au four
+9460 Frites surgelées, au four
+9463 Frites surgelées, frites
+9469 Frites au fromage
+9470 Frites au chili et au fromage
+9471 Frites au chili
+9474 Pommes de terre sautées, maison
+9476 Pommes de terre sautées aux légumes
+9483 Galette de pommes de terre râpées (hash brown), maison
+9484 Galette de pommes de terre râpées (hash brown) au fromage
+9485 Galette de pommes de terre râpées (hash brown), préparation en sachet
+9488 Peaux de pommes de terre au four
+9489 Peaux de pommes de terre gratinées au fromage
+9490 Peaux de pommes de terre gratinées, fromage et bacon
+9497 Purée de pommes de terre au lait et au fromage
+9498 Purée de pommes de terre au lait, sauce brune
+9504 Purée de pommes de terre en flocons, préparée au lait
+9505 Purée de pommes de terre en flocons au fromage
+9506 Purée de pommes de terre en flocons, sauce brune
+9510 Galette de pommes de terre
+9514 Croquettes de pommes de terre (tots), maison
+9515 Croquettes de pommes de terre (tots) surgelées, au four
+9516 Croquettes de pommes de terre (tots) surgelées, frites
+9518 Pomme de terre au four, au beurre
+9519 Pomme de terre au four, à la crème aigre
+9520 Pomme de terre au four, au fromage
+9521 Pomme de terre au four, à la viande
+9522 Pomme de terre au four, au chili
+9523 Pomme de terre au four, aux légumes
+9533 Salade de pommes de terre aux œufs, mayonnaise allégée
+9536 Salade de pommes de terre aux œufs, sauce crémeuse
+9538 Salade de pommes de terre aux œufs, vinaigrette à l'italienne
+9540 Salade de pommes de terre aux œufs, sauce sans matière grasse
+9541 Salade de pommes de terre à l'allemande
+9544 Salade de pommes de terre à la mayonnaise allégée
+9547 Salade de pommes de terre, sauce crémeuse
+9549 Salade de pommes de terre, vinaigrette à l'italienne
+9551 Salade de pommes de terre, sauce sans matière grasse
+9553 Lefse (galette norvégienne de pomme de terre)
+9554 Pommes de terre à l'étouffée
+9555 Pommes de terre à l'étouffée aux tomates
+9556 Soupe de pommes de terre
+9557 Soupe de pommes de terre à la viande
+9559 Banane plantain cuite à l'huile
+9565 Frites de manioc
+9566 Cassave (galette de manioc)
+9568 Foufou
+9573 Brocoli-rave (cime di rapa), cuit
+9574 Blettes, crues
+9575 Blettes, cuites
+9582 Chou cavalier frais, cuit à l'huile
+9587 Cresson alénois, cuit
+9591 Salade César à la romaine, sans sauce
+9593 Légumes verts à feuilles, cuits, sans matière grasse
+9596 Légumes verts à feuilles, cuits, avec matière grasse
+9598 Légumes verts à feuilles en conserve
+9603 Chou kale, cuit, avec matière grasse
+9610 Feuilles de moutarde, cuites, avec matière grasse
+9616 Épinards surgelés, cuits, sans matière grasse
+9618 Épinards frais, cuits à l'huile
+9628 Épinards à la crème
+9630 Gratin d'épinards au fromage
+9631 Palak paneer (épinards et fromage indien)
+9632 Chana saag (pois chiches et épinards)
+9637 Fanes de navet, cuites, avec matière grasse
+9640 Cresson de fontaine, cuit
+9641 Feuilles de margose, raifort ou radis, cuites
+9642 Feuilles de patate douce ou courge, cuites
+9650 Brocoli frais, cuit à l'huile
+9654 Gratin de brocoli aux nouilles
+9655 Gratin de brocoli au riz
+9656 Beignets de brocoli
+9659 Soupe au brocoli et fromage
+9661 Salade de carottes râpées
+9662 Salade de carottes râpées aux pommes
+9667 Carottes fraîches, cuites à l'huile
+9677 Carottes glacées
+9682 Jus de betterave
+9684 Petits pois et carottes, cuits, sans matière grasse
+9688 Petits pois et carottes, cuits, avec matière grasse
+9691 Potiron en conserve, cuit
+9695 Courge d'hiver, cuite, avec matière grasse
+9696 Soufflé de courge
+9700 Patate douce au four, avec matière grasse
+9703 Patate douce bouillie, avec matière grasse
+9706 Patate douce en conserve
+9708 Purée ou gratin de patate douce
+9711 Frites de patate douce, surgelées
+9712 Frites de patate douce, maison
+9715 Croquettes de patate douce
+9718 Soupe de potiron
+9721 Tomates fraîches, cuites
+9722 Tomates en conserve, cuites
+9723 Gratin de tomates au pain
+9725 Tomates vertes frites
+9726 Tomate verte au vinaigre
+9730 Cocktail de jus de tomate
+9731 Jus de tomate et légumes 100 %
+9735 Sauce chili à la tomate
+9737 Pico de gallo (salsa fraîche)
+9738 Salsa rouge
+9740 Sauce à tacos
+9741 Sauce enchilada rouge
+9742 Sauce enchilada verte
+9743 Salsa verte
+9744 Sauce pimentée thaïe
+9746 Sauce tomate aux légumes
+9748 Sauce tomate sans matière grasse
+9749 Sauce tomate à la crème et vodka
+9751 Sauce Buffalo
+9752 Sauce à steak
+9756 Salade de tomates et concombre, vinaigrette
+9758 Crème de tomate
+9761 Sandwich à la tomate, pain blanc
+9762 Sandwich à la tomate, pain complet
+9771 Chou romanesco, cru
+9776 Nopal (raquette de cactus), cru
+9787 Jicama, cru
+9790 Laitue beurre, crue
+9792 Mesclun
+9805 Algues, crues
+9806 Pois gourmands, crus
+9810 Jus de légumes mélangés
+9811 Jus de céleri
+9812 Salade de brocoli, chou-fleur, fromage et bacon
+9813 Salade de brocoli râpé
+9817 Coleslaw aux fruits
+9818 Namasu (concombre et légumes au vinaigre)
+9819 Salade de concombre à la crème
+9820 Salade de concombre, vinaigrette à l'italienne
+9821 Salade de concombre au vinaigre
+9822 Salade verte et crudités, sans sauce
+9824 Salade verte à l'avocat et à la tomate, sans sauce
+9825 Salade verte au fromage et à la tomate, sans sauce
+9826 Salade verte à l'œuf et à la tomate, sans sauce
+9827 Salade verte à l'œuf, fromage et tomate, sans sauce
+9828 Salade tiède au bacon
+9829 Salade à sept étages (laitue, œufs, fromage, mayonnaise)
+9830 Salade grecque, sans sauce
+9831 Salade d'épinards, sans sauce
+9832 Salade Cobb, sans sauce
+9841 Asperges fraîches, cuites à l'huile
+9847 Pousses de bambou, cuites
+9850 Haricots de Lima en conserve
+9859 Haricots verts frais, cuits à l'huile
+9869 Beignets de haricots verts
+9870 Haricots beurre, cuits
+9871 Germes de haricot, cuits
+9875 Betteraves, cuites, avec matière grasse
+9878 Margose (melon amer), cuite
+9880 Chou romanesco, cuit
+9884 Choux de Bruxelles, cuits, avec matière grasse
+9886 Bardane, cuite
+9888 Chou chinois, cuit, avec matière grasse
+9891 Chou vert, cuit à l'huile
+9896 Nopal (raquette de cactus), cuit, avec matière grasse
+9895 Nopal (raquette de cactus), cuit, sans matière grasse
+9902 Chou-fleur, cuit à l'huile
+9907 Fenouil, cuit
+9908 Chayote, cuite
+9917 Maïs frais, cuit à l'huile
+9923 Maïs à la crème
+9928 Concombre, cuit
+9930 Aubergine, cuite, avec matière grasse
+9931 Fleurs de courge ou de lis, cuites
+9932 Ail, cuit
+9933 Hominy (maïs nixtamalisé), cuit
+9940 Champignons en conserve, cuits
+9941 Champignons frais, cuits à l'huile
+9943 Champignons asiatiques séchés, cuits
+9947 Gombos, cuits, avec matière grasse
+9949 Laitue, cuite
+9951 Oignons, cuits, avec matière grasse
+9952 Oignons grelots, cuits
+9953 Oignons nouveaux, cuits
+9954 Cœurs de palmier, cuits
+9956 Haricots cornilles surgelés, cuits
+9957 Haricots cornilles en conserve
+9966 Petits pois frais, cuits à l'huile
+9976 Poivrons verts, cuits
+9977 Poivrons rouges, cuits
+9978 Piments, cuits
+9979 Piment doux (pimiento)
+9983 Pois gourmands frais, cuits, sans matière grasse
+9986 Pois gourmands frais, cuits, avec matière grasse
+9988 Algues séchées
+9989 Algues cuites, sans matière grasse
+9990 Algues cuites, avec matière grasse
+9997 Courgette ou courge d'été, cuite à l'huile
+10001 Courge spaghetti, cuite
+10003 Châtaigne d'eau
+10004 Courge cireuse, cuite
+10005 Levure
+10007 Haricots de Lima et maïs, cuits, sans matière grasse
+10008 Haricots de Lima et maïs, cuits, avec matière grasse
+10009 Salade de haricots verts et beurre
+10010 Poivrons et oignons, cuits, sans matière grasse
+10011 Poivrons et oignons, cuits, avec matière grasse
+10026 Petits pois et maïs, cuits, sans matière grasse
+10027 Petits pois et maïs, cuits, avec matière grasse
+10029 Légumes pour ragoût, cuits, avec matière grasse
+10030 Légumes pour ragoût, cuits, sans matière grasse
+10032 Brocoli et chou-fleur, cuits, avec matière grasse
+10033 Brocoli, chou-fleur et carottes, cuits, sans matière grasse
+10034 Brocoli, chou-fleur et carottes, cuits, avec matière grasse
+10035 Légumes pour wok, cuits, sans matière grasse
+10036 Légumes pour wok, cuits, avec matière grasse
+10037 Jai (légumes du moine bouddhiste)
+10038 Mélange de légumes séchés
+10039 Artichauts farcis
+10040 Gratin de haricots verts
+10041 Haricots verts à la sichuanaise
+10042 Beignets de chou-fleur
+10043 Chiles rellenos (piments farcis au fromage)
+10045 Piments jalapeños farcis
+10046 Gratin de maïs
+10048 Beignets d'aubergine
+10049 Caviar d'aubergine
+10050 Aubergines à la parmigiana
+10051 Aubergine au fromage et à la sauce tomate
+10052 Champignons farcis
+10053 Beignets de champignons
+10054 Beignets de gombos
+10055 Rondelles d'oignon frites
+10056 Salade de petits pois
+10057 Salade de petits pois au fromage
+10058 Beignets de courgette
+10059 Gratin de courgettes à la tomate et au fromage
+10060 Gratin de courgettes au riz et à la sauce tomate
+10061 Gratin de courgettes, sauce au fromage
+10062 Soufflé de courgettes
+10063 Ragoût de légumes
+10064 Chow mein ou chop suey sans viande, sans nouilles
+10065 Tempura de légumes
+10067 Curry de légumes
+10069 Chow mein ou chop suey sans viande, avec nouilles
+10070 Haricots verts au vinaigre
+10072 Céleri au vinaigre
+10073 Relish de maïs
+10074 Chou-fleur au vinaigre
+10075 Chou vert au vinaigre
+10076 Chou rouge au vinaigre
+10078 Gros cornichons à l'aneth
+10084 Champignons au vinaigre
+10086 Sauce moutarde et miel
+10087 Gombos au vinaigre
+10091 Olives farcies
+10092 Tapenade
+10093 Sauce pimentée
+10094 Poivrons au vinaigre
+10098 Cornichons frits
+10099 Radis au vinaigre
+10100 Algues marinées
+10101 Légumes au vinaigre
+10102 Navet au vinaigre
+10104 Courgette au vinaigre
+10105 Bortsch
+10107 Crème de champignons
+10109 Crème de légumes
+10110 Soupe aux algues
+10113 Soupe de légumes
+10115 Soupe de bœuf
+10116 Soupe de légumes à la viande
+10144 Gratin d'aubergine à la viande
+10146 Smoothie fruits et légumes, au lait
+10147 Smoothie fruits et légumes, enrichi en protéines
+10148 Smoothie fruits et légumes, boisson végétale
+10149 Smoothie fruits et légumes, boisson végétale, enrichi en protéines
+10150 Smoothie fruits et légumes, en bouteille
+10152 Smoothie aux légumes
+10156 Beurre tendre en barquette
+10159 Margarine en plaquette
+10160 Margarine en barquette
+10161 Substitut de beurre, liquide
+10169 Sauce à l'ail
+10170 Sauce au beurre et au citron
+10172 Pâte à tartiner pour sandwich
+10176 Sauce à frites (ketchup et mayonnaise)
+10178 Sauce curry
+10179 Beurre au miel
+10201 Sauce salade à la tomate (French dressing)
+10203 Vinaigrette à l'italienne
+10205 Mayonnaise végétalienne
+10208 Sauce à l'avocat
+10209 Sauce italienne crémeuse
+10211 Sauce au sésame
+10214 Sauce salade aux fruits
+10228 Sauce ou marinade coréenne
+10235 Mayonnaise sans matière grasse
+10236 Sauce ranch sans matière grasse
+10261 Sucre à la cannelle
+10262 Mélange de sucre et d'édulcorant
+10271 Édulcorant à l'aspartame, en poudre
+10263 Édulcorant au sucralose, en poudre
+10269 Édulcorant à la saccharine, en poudre
+10265 Édulcorant à la stévia, liquide
+10273 Sirop pour pancakes
+10275 Sirop de myrtille
+10276 Sirop de chocolat
+10278 Sirop de sucre
+10279 Sirop de fraise pour boisson
+10285 Nappage au chocolat
+10286 Nappage aux fruits
+10290 Glaçage au chocolat
+10291 Glaçage blanc
+10292 Sauce au caramel à tremper
+10294 Sauce au chocolat à tremper
+10295 Dip sucré
+10297 Coulis pour dessert
+10298 Sauce prune à la chinoise (duck sauce)
+10302 Beurre de fruits
+10304 Confiture sans sucres
+10305 Confiture allégée en sucres
+10306 Confiture sucrée au jus de fruits
+10307 Pâte de goyave
+10308 Pâte de patate douce
+10309 Pâte de haricot sucrée
+10312 Salade en gelée aux légumes
+10313 Dessert en gelée sans sucres
+10314 Dessert en gelée sans sucres, aux fruits
+10315 Yokan (gelée de haricot japonaise)
+10316 Haupia (dessert hawaïen à la noix de coco)
+10317 Granité à l'italienne
+10318 Granité à l'italienne, sans sucres ajoutés
+10320 Glace à l'eau en bâtonnet
+10321 Glace à l'eau en bâtonnet, sans sucres ajoutés
+10322 Glace à l'eau en tube
+10323 Glace pilée au sirop
+10328 Bonbon au chocolat au lait
+10330 Chocolat au lait aux noix
+10332 Chocolat fourré au biscuit
+10333 Pépites de chocolat
+10334 Vermicelles et décors en sucre
+10336 Bonbon au chocolat noir
+10338 Chocolat noir aux noix
+10339 Bonbon au chocolat blanc
+10341 Chocolat fourré au caramel
+10342 Chocolat fourré au caramel et aux noix
+10343 Chocolat fourré à la noix de coco
+10344 Chocolat fourré à la crème
+10345 Chocolat fourré au nougat
+10346 Chocolat fourré au nougat et aux noix
+10347 Chocolat fourré au beurre de cacahuète
+10348 Chocolat aux fruits secs
+10349 Chocolat sans sucres
+10351 Ladoo (boule sucrée indienne)
+10352 Réglisse
+10355 Nougat aux noix
+10356 Cacahuètes enrobées de chocolat
+10358 Bonbon à la menthe
+10359 Bonbons gélifiés
+10362 Pastilles pour la gorge
+10363 Barbe à papa
+10364 Bonbons aux fruits
+10365 Dragées au chocolat au lait
+10366 Dragées au chocolat et aux cacahuètes
+10367 Friandises aux fruits
+10368 Pâte de fruits séchée en feuille
+10370 Bonbons sans sucres
+10377 Café turc
+10378 Café expresso
+10382 Café macchiato
+10383 Café macchiato, sucré
+10384 Café con leche
+10387 Café latte, lait écrémé
+10388 Café latte, boisson végétale
+10389 Café latte aromatisé
+10390 Café latte aromatisé, lait écrémé
+10391 Café latte aromatisé, boisson végétale
+10398 Café frappé
+10399 Café frappé, lait écrémé
+10400 Café frappé, boisson végétale
+10401 Café frappé à la chantilly
+10402 Café frappé à la chantilly, lait écrémé
+10403 Café frappé à la chantilly, boisson végétale
+10410 Café moka
+10411 Café moka, lait écrémé
+10412 Café moka, boisson végétale
+10416 Moka frappé
+10417 Moka frappé, lait écrémé
+10418 Moka frappé, boisson végétale
+10419 Moka frappé à la chantilly
+10420 Moka frappé à la chantilly, lait écrémé
+10421 Moka frappé à la chantilly, boisson végétale
+10428 Café glacé
+10431 Café latte glacé
+10432 Café latte glacé, lait écrémé
+10433 Café latte glacé, boisson végétale
+10434 Café latte glacé aromatisé
+10435 Café latte glacé aromatisé, lait écrémé
+10436 Café latte glacé aromatisé, boisson végétale
+10443 Café moka glacé
+10444 Café moka glacé, lait écrémé
+10445 Café moka glacé, boisson végétale
+10451 Café soluble à teneur réduite en caféine, préparé
+10456 Café soluble sucré, préparé
+10466 Café sucré
+10470 Café à la chicorée, infusé
+10473 Cappuccino, lait écrémé
+10474 Cappuccino, boisson végétale
+10478 Café froid en bouteille ou canette
+10486 Succédané de café, préparé
+10487 Boisson à la chicorée
+10492 Thé oolong, infusé
+10494 Thé glacé instantané sucré
+10500 Thé vert glacé instantané sucré
+10504 Boisson au maïs
+10506 Thé au lait
+10507 Infusion de gingembre
+10508 Bubble tea (thé aux perles)
+10509 Kombucha
+10512 Boisson thé glacé et citronnade
+10514 Boisson thé glacé et citronnade, light
+10515 Thé glacé infusé, sucré
+10521 Thé vert glacé infusé, sucré
+10527 Thé glacé en bouteille
+10529 Thé glacé en bouteille, light
+10533 Thé vert glacé en bouteille
+10534 Thé vert glacé en bouteille, light
+10545 Soda type Dr Pepper
+10546 Soda type Dr Pepper, light
+10550 Cream soda (soda à la vanille), light
+10552 Soda aux fruits, light, sans caféine
+10553 Soda aux fruits, avec caféine
+10554 Soda aux fruits, light, avec caféine
+10556 Ginger ale, light
+10558 Root beer, light
+10559 Soda au chocolat
+10560 Soda au chocolat, light
+10561 Cola aromatisé cerise ou vanille
+10562 Cola aromatisé au chocolat
+10563 Cola aromatisé cerise ou vanille, light
+10565 Boisson gazeuse aux agrumes
+10566 Boisson gazeuse aux fruits, sans agrumes
+10568 Boisson au tamarin
+10569 Punch aux fruits et soda, sans alcool
+10574 Piña colada sans alcool
+10575 Base pour margarita, sans alcool
+10576 Granité à boire
+10577 Granité à boire, sans sucres ajoutés
+10583 Boisson aux fruits en poudre, préparée
+10587 Boisson aux fruits light
+10599 Boisson aux fruits en poudre light, préparée
+10602 Horchata à l'eau
+10603 Horchata au lait
+10605 Atole d'avoine (boisson mexicaine)
+10606 Jus de canne à sucre
+10607 Atole (boisson de maïs mexicaine)
+10608 Atole au chocolat
+10609 Vin sans alcool
+10610 Bière sans alcool
+10611 Shirley Temple (cocktail sans alcool)
+10619 Boisson maltée alcoolisée, sucrée
+10620 Boisson maltée alcoolisée
+10622 Eau gazeuse alcoolisée (hard seltzer)
+10625 Liqueur de café
+10627 Brandy Alexander
+10628 Bloody Mary
+10629 Cape Cod (vodka et canneberge)
+10630 Daïquiri
+10631 Shot de gelée alcoolisée
+10632 Gimlet (gin et citron vert)
+10633 Gin tonic
+10634 Greyhound (vodka et pamplemousse)
+10635 Jägerbomb
+10636 Kamikaze (vodka, triple sec, citron vert)
+10637 Manhattan (cocktail)
+10638 Margarita
+10639 Martini dry (cocktail)
+10640 Martini aromatisé (cocktail)
+10641 Michelada (bière épicée)
+10642 Mimosa (champagne et jus d'orange)
+10643 Mint julep
+10644 Mojito
+10645 Moscow mule
+10646 Old fashioned (cocktail)
+10647 Orange blossom (gin et jus d'orange)
+10648 Rob Roy (cocktail)
+10649 Rusty nail (cocktail)
+10650 Vodka orange (screwdriver)
+10651 Sea breeze (cocktail)
+10652 Whisky et soda citron
+10653 Tom Collins
+10654 Whiskey sour
+10655 Whisky soda
+10656 Whisky à l'eau
+10657 Whisky cola
+10658 Whisky cola light
+10659 Whisky ginger ale
+10660 Rhum cola (cuba libre)
+10661 Rhum cola light
+10662 Piña colada
+10663 Brandy cola
+10664 Vodka soda
+10665 Vodka limonade
+10666 Vodka cola
+10667 Vodka cola light
+10668 Vodka et boisson énergisante
+10670 Vodka tonic
+10671 Sloe gin fizz
+10672 Black Russian (vodka et liqueur de café)
+10673 White Russian (vodka, liqueur de café, crème)
+10674 Punch aux fruits alcoolisé
+10675 Punch au champagne
+10676 Singapore sling
+10677 Mai tai
+10678 Tequila sunrise
+10679 Long Island iced tea
+10680 Fuzzy navel (liqueur de pêche et orange)
+10681 Café alcoolisé
+10682 Daïquiri glacé
+10683 Margarita glacée
+10684 Lait de poule alcoolisé
+10685 Gin fizz
+10686 Grog au rhum et au beurre
+10691 Saké (vin de riz)
+10692 Vin de dessert doux
+10694 Boisson au vin et aux fruits (wine cooler)
+10695 Sangria rouge
+10696 Sangria blanche
+10698 Glögg (vin chaud nordique)
+10705 Tequila
+10710 Eau aromatisée aux fruits
+10775 Solution de réhydratation
+10777 Jus à l'açaï
+321360 Tomates raisin, crues
+330415 Yaourt grec à la fraise, 0 % MG
+330869 Dinde hachée à 7 % MG, poêlée
+332791 Olives vertes farcies au piment doux
+790276 Farine de maïs jaune fine, enrichie
+790774 Banane très mûre, crue
+1105547 Pomme Honeycrisp avec la peau, crue
+1750337 Boisson au soja nature, sans sucres, longue conservation
+1750338 Boisson à l'amande nature, sans sucres, longue conservation
+1750352 Pousses d'épinard, crues
+1750354 Tomate roma, crue
+1999626 Hydne hérisson (crinière de lion), cru
+2003586 Farine type 00
+2003588 Semoule de blé dur, grosse
+2003589 Semoule de blé dur, fine
+2003599 Pleurote du panicaut, cru
+2003603 Champignon shimeji brun, cru
+2003604 Pholiote du peuplier (pioppino), crue
+2257046 Boisson à l'avoine nature, sans sucres
+2261420 Farine d'amande
+2262073 Purée de sésame, crémeuse
+2346397 Avoine concassée (steel cut), crue
+2346401 Pomme de terre russet sans la peau, crue
+2346402 Pomme de terre rouge sans la peau, crue
+2346403 Pomme de terre à chair jaune sans la peau, crue
+2346404 Patate douce orange sans la peau, crue
+2512377 Farine de manioc
+2514747 Dinde hachée à 7 % MG, crue
+2515382 Farine de coco
+2644285 Haricots noirs en conserve, égouttés et rincés
+2644286 Petits haricots blancs en conserve, égouttés et rincés
+2644287 Haricots cannellini en conserve, égouttés et rincés
+2644289 Haricots rouges foncés en conserve, égouttés et rincés
+2644290 Haricots rouges clairs en conserve, égouttés et rincés
+2644291 Petits pois en conserve, égouttés et rincés
+2644292 Haricots pinto en conserve, égouttés et rincés
+2644293 Haricots cornilles en conserve, égouttés et rincés
+2644294 Haricots great northern en conserve, égouttés et rincés
+2646168 Longe de porc désossée, crue
+2646171 Haut de cuisse de poulet sans os ni peau, cru
+2684442 Tilapia d'élevage, cru
+2684443 Crevettes d'élevage, crues
+2684444 Cabillaud d'Atlantique sauvage, cru
+2684446 Crabe bleu en morceaux, pasteurisé
+2685569 Courge jaune d'été avec la peau, crue
+2710825 Riz noir, cru
+2710827 Petit épeautre (engrain), cru
+2710828 Farro (amidonnier) perlé, cru
+2710829 Fonio, cru
+2710830 Blé khorasan en grains, cru
+2710831 Kiwi vert, épluché
+2710832 Mandarine sans pépins, épluchée
+2710833 Mangue Tommy Atkins, épluchée
+2710834 Mangue Ataulfo, épluchée
+2710835 Masa harina (farine de maïs nixtamalisé), sèche
+2710837 Prune noire avec la peau, crue
+2710839 Son de sorgho blanc
+2710840 Farine de sorgho blanc
+2710841 Sorgho blanc perlé, cru
+2710842 Sorgho blanc en grains entiers, cru
+2710843 Banane plantain très mûre, crue
+2727566 Pilon de poulet avec la peau, cru
+2727570 Agneau haché cru, moyenne
+2727571 Bison haché, cru
+2727572 Faux-filet de bœuf (New York strip), cru
+2727575 Côte de porc, milieu de longe, crue
+2727576 Poitrine de porc avec la couenne, crue
+2727578 Citrouille à tarte, crue
+2747656 Flétan sauvage surgelé, cru
+2747658 Mahi-mahi sauvage surgelé, cru
+2747660 Piment banane (piment de Hongrie), cru
+2747662 Piment poblano, cru
+2747668 Légine australe sauvage surgelée, crue
+2747669 Vivaneau sauvage surgelé, cru
+2747672 Espadon sauvage surgelé, cru
+2747673 Thon albacore sauvage surgelé, cru
+2747676 Pastèque, écorce seule, crue
+2758996 Tortilla de farine de blé, longue conservation
+2779250 Riz blanc soufflé
+2779251 Sorgho soufflé
+2779252 Quinoa soufflé
+2779253 Avoine soufflée
+2779254 Blé dur soufflé
+2779255 Pois chiches soufflés
+2779256 Riz complet soufflé
+2779243 Millet soufflé, bio
+2779247 Sarrasin soufflé, bio
+2779249 Amarante soufflée, bio
+2779244 Blé khorasan soufflé, bio
+2779263 Farine de riz blanc prégélatinisée
+2779264 Farine de sorgho prégélatinisée
+2779265 Farine de millet prégélatinisée
+2779266 Farine de maïs prégélatinisée
+2779267 Farine de pois chiche prégélatinisée
+2779259 Farine de quinoa prégélatinisée, bio
+2779262 Farine d'amarante prégélatinisée, bio
+167528 Feuilleté à la pâte de goyave (pastelito)
+167542 Barre granola croquante, nature
+167543 Barre granola croquante, aux amandes
+167952 Barre granola croquante, pépites de chocolat
+169681 Barre granola croquante, au beurre de cacahuète
+167954 Barre granola moelleuse, nature
+167544 Barre granola moelleuse, aux raisins secs
+169674 Barre granola moelleuse, pépites de chocolat
+169676 Barre granola moelleuse, noix et raisins
+167955 Barre granola moelleuse, au beurre de cacahuète
+167786 Nectar de tamarin
+167789 Nance (fruit tropical), surgelé
+167790 Pulpe de naranjilla (lulo), surgelée
+168185 Nectar de pêche
+168186 Nectar de poire
+168376 Travers de longe de porc, maigre, crus
+168377 Travers de longe de porc, maigre, rôtis
+170281 Bonbons au tamarin
+170282 Barre à la noix de coco, sans chocolat
+170464 Fougère arborescente, cuite
+170606 Saucisse de bœuf fumée
+171174 Sofrito (sauce à l'oignon, ail et poivron), maison
+171280 Lait de bufflonne
+171424 Huile de pépins de tomate
+171425 Huile de graines de thé
+171429 Beurre de karité
+172198 Substitut de mozzarella
+172449 Tofu soyeux, au sulfate de calcium et nigari
+174291 Tofu extra-ferme, au nigari
+172475 Tofu ferme, au sulfate de calcium
+172831 Gélinotte, poitrine sans la peau, crue
+173040 Raisin muscadine, cru
+173152 Chips de manioc, salées
+173847 Bison haché nourri à l'herbe, cuit
+175293 Bison haché nourri à l'herbe, cru
+173563 Beurre de cupuaçu
+173859 Chorizo mexicain de porc, cru
+172089 Spaghettis à la sauce à la viande, plat surgelé
+172106 Lasagnes aux légumes, surgelées, cuites
+174595 Bratwurst de veau, cuite
+171925 Vin rouge, merlot
+174110 Vin blanc, chardonnay
+174344 Élan (orignal), cru
+173853 Caribou, cru
+174542 Sauce blanche légère au beurre, maison

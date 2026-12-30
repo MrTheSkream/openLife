@@ -8,10 +8,11 @@ import { toCsv } from '@openlife/shared/import.ts'
 import { kindNames, newId, type Profile } from '@openlife/shared/schema.ts'
 import { ApiError, api, base, getSession, isLocal, setSession } from '../lib/api.ts'
 import { ACCENTS } from '../lib/accents.ts'
+import { CREDITS } from '@openlife/shared/foods.ts'
 import { MODULES, PRESETS, moduleOn, setProfile, slotsOf, useBody, useProfile, useSource } from '../lib/derive.ts'
 import { connectHealth, pullHealth } from '../lib/health.ts'
 import { giveText } from '../lib/files.ts'
-import { L, LANGS, fmt, setLang, shortDay, timeOf, uiLang, weekdayName } from '../lib/i18n.ts'
+import { L, LANGS, fmt, getLang, setLang, shortDay, timeOf, uiLang, weekdayName } from '../lib/i18n.ts'
 import { U } from '../lib/units.ts'
 import { Health, native, type HealthStatus } from '../lib/native.ts'
 import { look, setLook } from '../lib/look.ts'
@@ -36,7 +37,7 @@ export function SettingsPage() {
     <div className="list"><Item icon={<Palette size={21} />} href="/look" title={L('Apparence et langue', 'Look and language')} /><Item icon={<Puzzle size={21} />} href="/modules" title={L('Ce que j’affiche', 'What I show')} /><Item icon={<LayoutList size={21} />} href="/day-screen" title={L('Mon écran du jour', 'My day screen')} /><Item icon={<BookOpen size={21} />} href="/guide" title={L('Visite et tutoriels', 'Tour and tutorials')} /><Item icon={<Megaphone size={21} />} href="/news" title={L('Nouveautés', 'What’s new')} /></div>
     {me && <div className="list">{me.coach && <Item icon={<UsersRound size={21} />} href="/members" title={L('Mes membres', 'My members')} />}<Item icon={<Users size={21} />} href="/sharing" title={L('Mes coachs', 'My coaches')} /><Item icon={<Plug size={21} />} href="/services" title={L('Services et accès', 'Services and access')} sub={broken?.error ? <span className="bad">{why(broken.error)}</span> : L('Calendrier, sauvegarde, Strava, webhooks, jetons', 'Calendar, backup, Strava, webhooks, tokens')} /></div>}
     <div className="list">{me && <><Item icon={<Laptop size={21} />} href="/devices" title={L('Appareils et connexion', 'Devices and sign-in')} /><Item icon={<Puzzle size={21} />} href="/assistant" title={L('Assistant (Claude…)', 'Assistant (Claude…)')} /></>}<Item icon={<Download size={21} />} href="/data" title={L('Importer et exporter', 'Import and export')} />{me?.admin && <Item icon={<Sparkles size={21} />} href="/ai" title={L('Intelligence artificielle', 'Artificial intelligence')} />}{me?.admin && <Item icon={<Users size={21} />} href="/admin" title={L('Administration', 'Administration')} sub={L('Comptes, coachs, salles, journal', 'Accounts, coaches, gyms, log')} />}</div>
-    <Btn onClick={() => void out()}><LogOut size={18} />{me ? L('Se déconnecter', 'Sign out') : L('Se connecter à un serveur', 'Connect to a server')}</Btn><p className="small soft" style={{ textAlign: 'center' }}>openLife {__APP_VERSION__} · {L('logiciel libre, AGPL-3.0', 'free software, AGPL-3.0')}<br />{L('Aliments', 'Foods')} : Ciqual 2025 (Anses, CC BY 4.0), Open Food Facts (ODbL)</p></Page>
+    <Btn onClick={() => void out()}><LogOut size={18} />{me ? L('Se déconnecter', 'Sign out') : L('Se connecter à un serveur', 'Connect to a server')}</Btn><p className="small soft" style={{ textAlign: 'center' }}>openLife {__APP_VERSION__} · {L('logiciel libre, AGPL-3.0', 'free software, AGPL-3.0')}</p><details className="small soft"><summary>{L('D’où viennent les valeurs des aliments', 'Where the food values come from')}</summary><ul>{Object.values(CREDITS).map(x => <li key={x.en}>{x[getLang()]}</li>)}<li>Open Food Facts (ODbL)</li></ul><p>{L('Les noms français des aliments britanniques et américains sont de nous. Aucun de ces organismes ne cautionne openLife.', 'The French names of the British and American foods are ours. None of these bodies endorses openLife.')}</p></details></Page>
 }
 /** Who is signed in, asked again so that a role given meanwhile shows. */
 function useMe() {

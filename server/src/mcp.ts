@@ -12,7 +12,7 @@ import { changePlan, repRecords, sessionsAt } from '@openlife/shared/session.ts'
 import { toolAllowed, type Grants } from '@openlife/shared/access.ts'
 import { bodyOf, dayTotals, nightOf, proteinMeals, report, targetsOn, type Source } from '@openlife/shared/summary.ts'
 import { bestOf, isDeloadWeek, muscleSets, nextTarget, plannedFor, records, sessionsOf, volumeOf } from '@openlife/shared/training.ts'
-import { byBarcode, searchLocal, searchOff, type Hit } from './foods.ts'
+import { byBarcode, catalogFood, isCatalogId, searchLocal, searchOff, type Hit } from './foods.ts'
 import { progressTools } from './mcp-progress.ts'
 import { Invalid, type Store } from './store.ts'
 
@@ -68,7 +68,7 @@ export function buildMcp(store: Store, user: string, grants?: Grants): McpServer
     return { summary: report(s, h, from, to), burn: b.burn, days }
   })
 
-  tool('search_food', 'Look up foods per 100 g: the French Ciqual table, the person\'s own foods, and Open Food Facts for brands or a barcode.', { query: z.string().max(100).optional(), barcode: z.string().regex(/^\d{6,14}$/).optional(), brands: z.boolean().optional().describe('Also search branded products') }, 'read', async a => {
+  tool('search_food', 'Look up foods per 100 g, in French or English: 13,700 foods of official tables (France first, then Switzerland, Canada, the United Kingdom and the United States; `source` says which), the person\'s own foods, and Open Food Facts for brands or a barcode.', { query: z.string().max(100).optional(), barcode: z.string().regex(/^\d{6,14}$/).optional(), brands: z.boolean().optional().describe('Also search branded products') }, 'read', async a => {
     if (a.barcode) return need(await byBarcode(a.barcode), 'Product')
     const q = a.query ?? '', own = findExercises(store.list(user, 'food').map(f => ({ id: f.id, ...f.data })), q).slice(0, 8)
     let off: Hit[] = [], note: string | undefined
@@ -80,7 +80,7 @@ export function buildMcp(store: Store, user: string, grants?: Grants): McpServer
     foodId: z.string().max(80).optional().describe('Id from search_food: nutrients are then computed from grams'), nutrients: macros.optional().describe('Totals for this amount when there is no foodId'),
     estimated: z.boolean().optional().describe('true when guessed from a photo or a description'), note: z.string().max(500).optional(),
   })
-  const lookup = async (id: string): Promise<S.Food | undefined | null> => id.startsWith('ciqual-') ? (await import('./foods.ts')).catalog.filter(r => `ciqual-${r[0]}` === id).map(r => ({ name: r[1], per100: r[4], portions: [] }))[0] : id.startsWith('off-') ? byBarcode(id.slice(4)) : store.get(user, 'food', id)
+  const lookup = async (id: string): Promise<S.Food | undefined | null> => isCatalogId(id) ? catalogFood(id) : id.startsWith('off-') ? byBarcode(id.slice(4)) : store.get(user, 'food', id)
   tool('log_meal', 'Add one or more foods to a meal. Returns the day\'s new totals.', { date, meal: z.string().describe('Meal slot id, see get_profile: breakfast, lunch, dinner, snacks…'), items: z.array(itemShape).min(1).max(40), planned: z.boolean().optional().describe('true for food not eaten yet') }, 'write', async a => {
     const d = a.date ?? today(), slot = slots().find(s => s.id === a.meal || s.name.toLowerCase() === a.meal.toLowerCase())
     if (!slot) throw new Invalid(`Unknown meal. Use one of: ${slots().map(s => s.id).join(', ')}`)

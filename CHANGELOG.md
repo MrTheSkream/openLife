@@ -4,6 +4,7 @@ What changed for the people using openLife, newest first.
 
 ## Next
 
+- Food: 13,700 foods instead of 3,400, from the official tables of France, Switzerland, Canada, the United Kingdom and the United States, with household portions. The everyday French foods still come first, and everything can be searched without a network. The app opens as fast as before: the rest of the foods is read at the first search.
 - Samsung Health: bring in the whole history from its data export, with steps, sleep, pulse, activities and weight.
 - Bringing in a year of health data no longer adds empty days.
 

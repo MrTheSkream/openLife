@@ -24,7 +24,7 @@ It acts for your account only. It can read everything in it, and add, change and
 | `update_profile` | Change goal, pace, targets or habits. Send only the fields to change. |
 | `get_day` | Everything about one day: food, targets and what is left, water, weight, sleep, steps, heart rate, workouts, plan, note. |
 | `get_report` | Averages over a period (7 days by default) plus one line per day. |
-| `search_food` | Look up foods per 100 g: the French Ciqual table, the person's own foods, and Open Food Facts for brands or a barcode. |
+| `search_food` | Look up foods per 100 g, in French or English: 13,700 foods of official tables (`source` says which), the person's own foods, and Open Food Facts for brands or a barcode. |
 | `log_meal` | Add one or more foods to a meal. Returns the day's new totals. |
 | `update_entry` | Correct a food already logged. |
 | `log_water` | Add a drink of water. |

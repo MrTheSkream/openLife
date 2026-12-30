@@ -1,13 +1,22 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { fromOff, searchCatalog, toFood, type CatalogRow } from '@openlife/shared/foods.ts'
+import { foodIdOf, fromOff, isMore, rowById, searchCatalog, toFood, type CatalogRow, type MoreTable } from '@openlife/shared/foods.ts'
 import type { Food } from '@openlife/shared/schema.ts'
 import { config } from './config.ts'
 
 export const catalogFile = fileURLToPath(new URL('../../shared/data/ciqual.json', import.meta.url))
 export const catalog = JSON.parse(readFileSync(catalogFile, 'utf8')) as CatalogRow[]
 export type Hit = Food & { id: string }
-export const searchLocal = (q: string, limit = 20, lang: 'fr' | 'en' = 'fr'): Hit[] => searchCatalog(catalog, q, limit, lang).map(r => ({ id: `ciqual-${r[0]}`, ...toFood(r, lang) }))
+let more: MoreTable | null = null, rest: NodeJS.Timeout | undefined
+/** The tables of other countries take about 10 MB once read: they are read when someone searches, and let go after ten quiet minutes. */
+export const moreFoods = (): MoreTable => {
+  clearTimeout(rest); rest = setTimeout(() => { more = null }, 600000).unref()
+  return more ??= JSON.parse(readFileSync(fileURLToPath(new URL('../../shared/data/foods-more.json', import.meta.url)), 'utf8')) as MoreTable
+}
+const hit = (r: CatalogRow, lang: 'fr' | 'en'): Hit => ({ id: foodIdOf(r), ...toFood(r, lang) })
+export const searchLocal = (q: string, limit = 20, lang: 'fr' | 'en' = 'fr'): Hit[] => searchCatalog(catalog, q, limit, lang, moreFoods()).map(r => hit(r, lang))
+export const isCatalogId = (id: string) => id.startsWith('ciqual-') || isMore(id)
+export const catalogFood = (id: string, lang: 'fr' | 'en' = 'fr'): Hit | undefined => { const r = rowById(id, catalog, isMore(id) ? moreFoods() : null); return r && hit(r, lang) }
 
 const FIELDS = 'code,product_name,product_name_fr,product_name_en,brands,nutriments,serving_quantity,product_quantity,product_quantity_unit,nutriscore_grade,nova_group,allergens_tags'
 const cache = new Map<string, { at: number, v: Hit[] }>()
