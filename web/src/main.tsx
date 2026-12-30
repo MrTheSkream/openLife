@@ -23,6 +23,7 @@ import * as H from './pages/health.tsx'
 import { AddFood } from './pages/food/add.tsx'
 import { GuidePage, Tour } from './pages/guide.tsx'
 import { LoginPage } from './pages/login.tsx'
+import { LateMerges } from './pages/merge.tsx'
 import { NewsSheet } from './pages/news.tsx'
 import { PROGRESS_GROUP } from './pages/progress/group.ts'
 import './pages/progress/progress.css'
@@ -49,7 +50,7 @@ function Screen() {
     default: return <Suspense fallback={<main className="app" aria-busy="true" />}><Rest r={r} /></Suspense>
   }
 }
-const GROUP: Record<string, string> = { ...PROGRESS_GROUP, '': '/', day: '/', food: '/food', add: '/food', recipes: '/food', recipe: '/food', 'plan-food': '/food', shopping: '/food', 'food-month': '/food', 'meal-plan': '/food', nutrients: '/food', supplements: '/food', fasting: '/food', train: '/train', coach: '/train', routine: '/train', plan: '/train', starters: '/train', calendar: '/train', build: '/train', workout: '/train', history: '/train', exercises: '/train', exercise: '/train', ladders: '/train', gyms: '/train', health: '/health', sleep: '/health', steps: '/health', heart: '/health', weight: '/health', report: '/health' }
+const GROUP: Record<string, string> = { ...PROGRESS_GROUP, '': '/', day: '/', food: '/food', add: '/food', recipes: '/food', recipe: '/food', 'plan-food': '/food', shopping: '/food', 'food-month': '/food', 'meal-plan': '/food', nutrients: '/food', supplements: '/food', fasting: '/food', train: '/train', coach: '/train', routine: '/train', plan: '/train', starters: '/train', calendar: '/train', build: '/train', write: '/train', workout: '/train', history: '/train', exercises: '/train', exercise: '/train', ladders: '/train', gyms: '/train', health: '/health', sleep: '/health', steps: '/health', heart: '/health', weight: '/health', report: '/health' }
 function Shell() {
   // Every target then falls on plates that exist: 2.5 kg, or 5 lb.
   countIn(units().kg, { unitOf: ownUnit, loadOf: realLoad })
@@ -68,7 +69,7 @@ function Shell() {
   const tab = (to: string, icon: ReactNode, label: string) => <a href={`#${to}`} aria-current={here === to ? 'page' : undefined}>{icon}{label}</a>
   if (a === 'session' || a === 'setup') return <><Screen /><T.StillTraining /></>
   const food = moduleOn(p, 'food'), body = moduleOn(p, 'health') || moduleOn(p, 'body'), here = !food && a === 'stats' ? '/stats' : !body && a === 'history' ? '/history' : cur
-  return <><Screen /><SeasonLayer home={a === '' || a === 'day' || a === 'advent'} /><Tour /><NewsSheet /><T.StillTraining />{run && <div className="live"><button onClick={() => go('/session')}><Timer size={20} /><span className="grow">{L('Séance en cours', 'Workout running')}</span>{rest && <span className="tn">{L('repos', 'rest')} {clock((rest.end - Date.now()) / 1000)}</span>}</button></div>}
+  return <><Screen /><SeasonLayer home={a === '' || a === 'day' || a === 'advent'} /><Tour /><NewsSheet /><T.StillTraining /><LateMerges />{run && <div className="live"><button onClick={() => go('/session')}><Timer size={20} /><span className="grow">{L('Séance en cours', 'Workout running')}</span>{rest && <span className="tn">{L('repos', 'rest')} {clock((rest.end - Date.now()) / 1000)}</span>}</button></div>}
     <nav className="tabs" aria-label={L('Navigation', 'Navigation')}><div>{tab('/', <CalendarDays size={23} />, L('Journée', 'Day'))}{food ? tab('/food', <UtensilsCrossed size={23} />, L('Repas', 'Food')) : tab('/stats', <TrendingUp size={23} />, L('Progrès', 'Progress'))}<button className="plus" aria-label={food ? L('Ajouter un aliment', 'Add a food') : L('Commencer une séance', 'Start a workout')} onClick={() => go(food ? '/add' : run ? '/session' : '/train')}>{food ? <Plus size={28} strokeWidth={2.6} /> : <Play size={26} strokeWidth={2.6} />}</button>{moduleOn(p, 'train') ? tab('/train', <Dumbbell size={23} />, L('Sport', 'Training')) : <span />}{body ? tab('/health', <Heart size={23} />, L('Santé', 'Health')) : tab('/history', <History size={23} />, L('Historique', 'History'))}</div></nav></>
 }
 class Guard extends Component<{ children: ReactNode }, { e: Error | null }> {

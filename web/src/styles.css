@@ -35,7 +35,7 @@ button.item:active,a.item:active{background:var(--sunk)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.9rem;padding:.5rem 1.15rem;border-radius:.95rem;font-weight:650;background:var(--sunk);text-align:center}
 .btn.p{background:var(--act);color:var(--on-act)}.btn.t{background:var(--act-soft);color:var(--act)}.btn.d{background:var(--bad-soft);color:var(--bad)}.btn.g{background:none;color:var(--act)}
 .btn.w{width:100%}.btn.s{min-height:2.4rem;padding:.3rem .85rem;border-radius:.8rem;font-size:.93rem}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.45}
-.ib{width:2.75rem;height:2.75rem;display:grid;place-items:center;border-radius:.9rem;flex:none}.ib:active{background:var(--sunk)}
+.ib{width:2.75rem;height:2.75rem;display:grid;place-items:center;border-radius:.9rem;flex:none}.ib:active{background:var(--sunk)}.ib:disabled{opacity:.3}
 .chips{display:flex;gap:.45rem;flex-wrap:wrap}.chips.scroll{flex-wrap:nowrap;overflow-x:auto;margin:0 -1rem;padding:0 1rem;scrollbar-width:none}.chips.scroll::-webkit-scrollbar{display:none}
 .chip{min-height:2.4rem;padding:.3rem .85rem;border-radius:2rem;background:var(--sunk);font-weight:560;font-size:.93rem;white-space:nowrap;display:inline-flex;align-items:center;gap:.35rem}
 .card .chip,.sheet .chip{background:var(--bg)}.chip[aria-pressed=true]{background:var(--ink)!important;color:var(--card)}
@@ -73,5 +73,7 @@ svg.ch{display:block;width:100%;height:auto;overflow:visible}svg text{font:560 1
 @media(min-width:56rem){.two{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;align-items:start}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.tabs,.top button,.noprint{display:none!important}.card,.list{box-shadow:none;border:1px solid #ccc}}
+/* End of a rest, when asked for. Three times 600 ms at most, see lib/flash.ts. */
+.flash{position:fixed;inset:0;z-index:90;pointer-events:none;background:#1f3fd6;opacity:0;animation:flash .6s ease-in-out 3}:root[data-theme=dark] .flash{background:#ffe9a8}.flash.still{opacity:.85}@keyframes flash{0%,100%{opacity:0}35%,60%{opacity:.92}}
 /* Shown from the very first moment, until the records are read. */
 .splash{min-height:100dvh;display:grid;place-items:center}.splash img{border-radius:22px}

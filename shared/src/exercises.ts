@@ -65,6 +65,8 @@ const STOP = new Set('a au aux de du des la le les l d un une et en sur the on i
 const stem = (w: string) => w.length > 3 ? w.replace(/(es|s|x|e)$/, '') : w
 // Longest first, so that "single leg" is read before "leg".
 const PAIRS = SAME.flatMap(g => g.slice(1).map(x => [x, g[0]!] as const)).sort((a, b) => b[0].length - a[0].length), QUICK = new RegExp(` (${PAIRS.map(p => p[0]).join('|')})s? `, 'g'), TO = new Map(PAIRS)
+/** Every word of the table above: they are not spelling mistakes. */
+export const SYNONYMS = new Set(SAME.flatMap(g => g.flatMap(x => x.split(' '))))
 const unify = (s: string) => ` ${s.replace(/ /g, '  ')} `.replace(/ {2}/g, ' ').replace(QUICK, (_, x) => ` ${TO.get(x)} `).replace(QUICK, (_, x) => ` ${TO.get(x)} `).trim()
 const tokens = (s: string) => { const l = unify(plain(s)).split(' ').filter(w => w && !STOP.has(w)).map(stem); return l.length ? l : plain(s).split(' ').filter(Boolean).map(stem) }
 /** What a bare word means: "tractions" is the pull-up, not the weighted one. */

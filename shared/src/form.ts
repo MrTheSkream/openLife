@@ -2,7 +2,7 @@
 import type { DataOf, HealthDay, Rec, Workout } from './schema.ts'
 import { addDays } from './dates.ts'
 import { nightOf } from './summary.ts'
-import { bestOf, byDate, counts, stepOf, type Formula } from './training.ts'
+import { bestOf, byDate, counts, inUnitOf, stepOf, type Formula } from './training.ts'
 
 type DayNote = DataOf<'dayNote'>
 export const FACTORS = ['sleep', 'sleepFeel', 'energy', 'soreness', 'stress'] as const
@@ -84,8 +84,8 @@ export function todayForm(date: string, notes: Rec<'dayNote'>[], health: Rec<'he
 /** A lighter version of what is still to do: a tenth less weight and one set less where there are three or more. */
 export function lighten(w: Workout): Workout {
   const step = (kg: number) => stepOf(kg >= 20 ? 2.5 : 1)
-  return { ...w, exercises: w.exercises.map(e => {
+  return { ...w, exercises: w.exercises.map(e => inUnitOf(e.exerciseId, () => {
     const work = e.sets.filter(s => s.type === 'work'), drop = work.length >= 3 && !work.some(s => s.ramp) ? e.sets.findLastIndex(s => s.type === 'work' && !s.done) : -1
     return { ...e, sets: e.sets.filter((_, i) => i !== drop).map(s => s.done || s.type === 'warmup' || !s.kg ? s : { ...s, kg: Math.max(0, Math.round(Math.floor(s.kg * 0.9 / step(s.kg) + 1e-9) * step(s.kg) * 1e4) / 1e4) }) }
-  }) }
+  })) }
 }

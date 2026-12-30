@@ -1,4 +1,4 @@
-import { Check, Copy, Film, ImagePlus, Pencil, Plus, SlidersHorizontal, Star, Trash2, TrendingUp, X } from 'lucide-react'
+import { Check, Copy, Film, ImagePlus, Merge, Pencil, Plus, SlidersHorizontal, Star, Trash2, TrendingUp, X } from 'lucide-react'
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { TYPES, doable, exerciseById, findExercises, matches, type CatalogExercise, type ExerciseType, type Filter } from '@openlife/shared/exercises.ts'
 import type { HowTo } from '@openlife/shared/howto/index.ts'
@@ -18,6 +18,7 @@ import { UNum } from '../ui/units.tsx'
 import { cleanImage } from './health.tsx'
 import { RepRecords } from './session/after.tsx'
 import { summary } from './session/text.tsx'
+import { MergeSheet } from './merge.tsx'
 import { equipName, muscleName } from './train.tsx'
 
 const typeName = (t: ExerciseType) => ({ compound: L('Plusieurs articulations', 'Compound'), isolation: L('Isolation', 'Isolation'), hold: L('Maintien', 'Hold'), power: L('Explosif', 'Explosive'), cardio: 'Cardio', mobility: L('Souplesse', 'Mobility') })[t]
@@ -42,7 +43,7 @@ export function UnitChoice({ id, onChange }: { id: string, onChange?: () => void
 function OwnSettings({ id, ex }: { id: string, ex: Exercise }) {
   const pref = usePrefs().get(id), u = Ux(id), stack = ex.equipment.some(x => x === 'machine' || x === 'cable' || x === 'kettlebell')
   return <section className="card stack"><h2 style={{ margin: 0 }}>{L('Mes réglages', 'My settings')}</h2>
-    {(ex.measure === 'weightReps' || ex.measure === 'reps') && <><UnitChoice id={id} /><p className="small soft">{L('Pour une machine marquée en livres dans une salle en kilos, par exemple. Ce que tu as déjà noté est converti, rien n’est perdu.', 'For a machine marked in pounds in a gym that uses kilos, for example. What you already logged is converted, nothing is lost.')}</p>
+    {(ex.measure === 'weightReps' || ex.measure === 'reps') && <><UnitChoice id={id} /><p className="small soft">{L('Pour une machine marquée dans une autre unité que le reste de ta salle, par exemple. Ce que tu as déjà noté est converti, rien n’est perdu.', 'For a machine marked in another unit than the rest of your gym, for example. What you already logged is converted, nothing is lost.')}</p>
       {stack && <Field label={`${L('Écart entre deux poids', 'Gap between two loads')} (${u.kg.u()})`} hint={L('Pour que les pyramides tombent sur un poids qui existe. Vide si tu ne sais pas.', 'So that pyramids land on a load that exists. Empty if you do not know.')}><UNum q="kg" u={u} aria-label={L('Écart entre deux poids', 'Gap between two loads')} value={pref?.stackKg} onValue={v => setPref(id, { stackKg: v && v >= 0.05 ? Math.min(100, v) : undefined })} /></Field>}</>}
     <Field label={L('Ma note', 'My note')}><textarea className="in" style={{ minHeight: '4rem' }} maxLength={3000} value={pref?.note ?? ''} onChange={e => setPref(id, { note: e.target.value || undefined })} /></Field></section>
 }
@@ -169,7 +170,7 @@ export function OwnGear({ id, gym: g }: { id: string, gym: Gym }) {
 }
 
 export function ExercisePage({ id }: { id: string }) {
-  const { of, nameOf } = useExercises(), ex = of(id), done = useWorkouts(), p = useProfile(), s = useMemo(() => sessionsOf(id, done), [id, done]), today = useToday(), [edit, setEdit] = useState<'edit' | 'copy' | null>(null), body = useBody(useSource()), { ask, toast } = useUi()
+  const { of, nameOf } = useExercises(), ex = of(id), done = useWorkouts(), p = useProfile(), s = useMemo(() => sessionsOf(id, done), [id, done]), today = useToday(), [edit, setEdit] = useState<'edit' | 'copy' | 'merge' | null>(null), body = useBody(useSource()), { ask, toast } = useUi(); usePrefs() // its unit
   if (!ex) return <Page title={L('Exercice', 'Exercise')} parent="/exercises"><Empty>{L('Introuvable.', 'Not found.')}</Empty></Page>
   const b = bestOf(s.flatMap(x => x.sets), p.oneRm), pts = s.map(x => { const y = bestOf(x.sets, p.oneRm); return { date: x.date, kg: y.e1rm ?? y.reps ?? y.sec ?? (y.distanceM ?? 0) / 1000 } }).filter(x => x.kg > 0), u = Ux(id), unit = b.e1rm ? u.kg.u() : b.reps ? 'reps' : b.sec ? 's' : U.km.u(), show = (v: number) => b.e1rm ? u.kg.v(v) : b.reps || b.sec ? v : U.km.v(v * 1000), mine = !!get('exercise', id), ladder = ladderOf(id)
   const erase = async () => { if (!await ask({ title: L('Supprimer cet exercice ?', 'Delete this exercise?'), text: L('Tes séances déjà faites restent, avec son nom.', 'Workouts already done stay, with its name.'), ok: L('Supprimer', 'Delete'), danger: true })) return; toast(L('Exercice supprimé', 'Exercise deleted'), remove('exercise', id)); leave('/exercises') }
@@ -179,6 +180,7 @@ export function ExercisePage({ id }: { id: string }) {
     {s.length ? <><div className="tiles">{([[L('Meilleur poids', 'Best load'), b.kg && `${u.kg.s(b.kg, 2)}`], [L('1RM estimé', 'Est. 1RM'), b.e1rm && `${u.kg.s(b.e1rm, 1)}`], [L('Le plus de reps', 'Most reps'), b.reps && String(b.reps)], [L('Le plus long', 'Longest'), b.sec && clock(b.sec)], [L('Par rapport à ton poids', 'Against your weight'), b.e1rm && body.kg && `× ${fmt(b.e1rm / body.kg, 2)}`]] as const).filter(x => x[1]).map(([a, v]) => <div className="tile" key={a} style={{ '--c': 'var(--sport)' } as never}><span className="lab">{a}</span><span className="num" style={{ fontSize: '1.25rem' }}>{v}</span></div>)}</div><section className="card"><h2>{b.e1rm ? L('1RM estimé', 'Estimated 1RM') : L('Meilleure série', 'Best set')}</h2><LineChart label={nameOf(id)} dots={pts} color="var(--sport)" unit={unit} show={show} from={pts[0]?.date ?? today} to={today} /></section><RepRecords id={id} /><h2 className="sec">{L('Séances', 'Sessions')}</h2><div className="list">{[...s].reverse().slice(0, 20).map((x, i) => <Item key={i} title={shortDay(x.date)} sub={summary(x.sets, ex.measure, u)} />)}</div></> : <Empty>{L('Pas encore fait. Ton historique apparaîtra ici.', 'Not done yet. Your history will show up here.')}</Empty>}
     <OwnSettings id={id} ex={ex} />
     <Btn onClick={() => setEdit('copy')}><Copy size={18} />{mine ? L('Dupliquer', 'Duplicate') : L('Créer ma version', 'Make my own version')}</Btn>
+    <Btn onClick={() => setEdit('merge')}><Merge size={18} />{L('Fusionner avec un doublon', 'Merge with a duplicate')}</Btn>{edit === 'merge' && <MergeSheet id={id} onClose={() => setEdit(null)} />}
     {edit === 'edit' && <ExerciseEditor id={id} ex={{ ...copyOf(id, ex, ex.name), ...(ex.mediaId ? { mediaId: ex.mediaId } : {}) }} onClose={() => setEdit(null)} onDelete={() => { setEdit(null); void erase() }} />}{edit === 'copy' && <ExerciseEditor title={mine ? L('Dupliquer l’exercice', 'Duplicate the exercise') : L('Ma version', 'My version')} ex={copyOf(id, ex, `${nameOf(id)} (${mine ? L('copie', 'copy') : L('moi', 'mine')})`)} onClose={e => { setEdit(null); if (e) { toast(L('Exercice ajouté', 'Exercise added')); go(`/exercise/${e.id}`) } }} />}</Page>
 }
 

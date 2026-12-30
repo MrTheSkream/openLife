@@ -76,7 +76,8 @@ export const emptyBar = () => bar === 'lb' ? 45 * LB : 20
 const fine = (n: number) => { const f = bar === 'lb' ? 1e4 : 100; return Math.round(n * f) / f }
 /** Adds a jump to a load. One already on small plates keeps them: 187.5 lb and 5 lb make 192.5, not 190. */
 const addTo = (kg: number, by: number, step: number) => { const n = bar === 'lb' ? kg / LB * 2 : kg * 4; return Math.abs(n - Math.round(n)) < 0.01 ? fine(kg + by) : roundTo(kg + by, step) }
-const roundTo = (v: number, step: number) => step > 0 ? fine(Math.round(v / step) * step) : v
+/** A step in pounds needs its four decimals, whichever unit is being counted in just now. */
+const roundTo = (v: number, step: number) => { if (!(step > 0)) return v; const f = bar !== 'lb' && Math.abs(step * 100 - Math.round(step * 100)) < 1e-6 ? 100 : 1e4; return Math.round(Math.round(v / step) * step * f) / f }
 /** A load written in the other unit goes to a whole number of this one: 60 kg is 132 lb, not 132.28. */
 const settle = (kg: number) => { if (!bar) return kg; const n = bar === 'lb' ? kg / LB * 4 : kg * 100; return Math.abs(n - Math.round(n)) < 0.01 ? kg : roundTo(kg, grain()) }
 /** Sets the progression judges. Warm-ups, back-off sets, drop sets and the steps of a pyramid follow them. */
@@ -88,7 +89,7 @@ export const loadNear = (kg: number, item: Partial<Pick<RoutineItem, 'progressio
 export function linkLoads<T extends TargetSet | DoneSet>(sets: T[], step = 0.5, near: (kg: number) => number = kg => roundTo(kg, step)): T[] {
   const top = Math.max(0, ...sets.filter(judged).map(s => s.kg ?? 0)), out: T[] = []
   for (const s of sets) {
-    if (s.ramp) { const kg = !top || ('done' in s && s.done) ? 0 : s.pct ? top * s.pct / 100 : s.underKg != null ? top - s.underKg : 0; out.push(kg > 0 ? { ...s, kg: fine(Math.min(top, near(kg))) } : s); continue }
+    if (s.ramp) { const kg = !top || ('done' in s && s.done) ? 0 : s.pct ? top * s.pct / 100 : s.underKg != null ? top - s.underKg : 0; out.push(kg > 0 ? { ...s, kg: Math.min(top, near(kg)) } : s); continue }
     const from = s.type === 'backoff' ? top : s.type === 'drop' ? out.at(-1)?.kg ?? 0 : 0
     out.push(s.pct && from > 0 && !('done' in s && s.done) ? { ...s, kg: roundTo(from * s.pct / 100, step) } : s)
   }

@@ -6,6 +6,12 @@ What changed for the people using openLife, newest first.
 
 - Samsung Health: bring in the whole history from its data export, with steps, sleep, pulse, activities and weight.
 - Bringing in a year of health data no longer adds empty days.
+- Write a whole workout as text, in French or English ("Bench press 3x8 80 kg / Pull-ups 10 8 6 / run 20 min 3.5 km"), check what was understood, and save it as a workout or a routine.
+- Pyramid sets: ascending, descending or both, in percent or by a load step, on plates and dumbbells you have. The heaviest set drives the progression and the others follow.
+- Kilos or pounds per exercise, for the machine marked in pounds in a gym that counts in kilos. The dumbbells of a gym and the gap between two loads of a machine can be given too.
+- Merge a duplicate into another exercise: history, records, routines, notes and favourites follow, and you can undo.
+- The year at a glance, with every training day to open, and everything lifted since the first day.
+- An optional screen flash at the end of a rest and when a timed exercise changes, three slow flashes at most.
 
 ## 0.2.0 (2026-12-30)
 

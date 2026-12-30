@@ -1,7 +1,8 @@
-import { CheckCheck, Volume2 } from 'lucide-react'
+import { CheckCheck, Volume2, Zap } from 'lucide-react'
 import type { Profile } from '@openlife/shared/schema.ts'
 import { MOMENTS, VOICES, canSpeak, cue, momentName, speak, voiceName, wakeSound } from '../../lib/cues.ts'
 import { setProfile, useProfile } from '../../lib/derive.ts'
+import { flash } from '../../lib/flash.ts'
 import { L } from '../../lib/i18n.ts'
 import { U } from '../../lib/units.ts'
 import { useList } from '../../lib/store.ts'
@@ -17,6 +18,8 @@ export function SessionOptions({ gymId, onGym, onAll, timed, onClose }: { gymId?
     {onGym && gyms.length > 0 && <div className="field"><span>{L('Où tu t’entraînes', 'Where you train')}</span><div className="chips">{gyms.map(g => <Chip key={g.id} on={g.id === gymId} onClick={() => onGym(g.id)}>{g.data.name}</Chip>)}</div></div>}
     {onAll && <Btn onClick={onAll}><CheckCheck size={18} />{L('Cocher toute la séance', 'Tick the whole workout')}</Btn>}
     <label className="row between">{L('Sons', 'Sounds')}<Switch label={L('Sons', 'Sounds')} on={t.sound !== false} onChange={v => { set({ sound: v }); if (v) { wakeSound(); setTimeout(() => cue('next'), 60) } }} /></label>
+    <label className="row between"><span className="grow">{L('Flash à l’écran', 'Screen flash')}<small className="soft" style={{ display: 'block' }}>{L('À la fin du repos et quand un exercice au chrono change. Utile sans le son. Trois éclats lents au plus.', 'When the rest ends and when a timed exercise changes. Handy without sound. Three slow flashes at most.')}</small></span><Switch label={L('Flash à l’écran', 'Screen flash')} on={!!t.flash} onChange={v => set({ flash: v || undefined })} /></label>
+    {t.flash && <Btn sm onClick={() => flash(true)}><Zap size={17} />{L('Essayer le flash', 'Try the flash')}</Btn>}
     <div className="field"><span>{L('Voix', 'Voice')}</span>{canSpeak() ? <><div className="chips">{VOICES.map(v => <Chip key={v} on={voice === v} onClick={() => { set({ voice: v }); wakeSound(); speak(v === 'coach' ? L('Je serai ton coach. On y va !', 'I will be your coach. Let’s go!') : v === 'calm' ? L('Je te guiderai tout en douceur.', 'I will guide you gently.') : 'OK', v) }}>{voiceName(v)}</Chip>)}</div>{voice !== 'off' && <Btn sm onClick={() => { wakeSound(); cue('ready', U.imperial('kg') ? L('Développé couché, 8 répétitions à 135 livres', 'Bench press, 8 reps at 135 pounds') : L('Développé couché, 8 répétitions à 60 kilos', 'Bench press, 8 reps at 60 kilos')) }}><Volume2 size={17} />{L('Écouter', 'Listen')}</Btn>}</> : <p className="small soft">{L('Cet appareil n’a pas de synthèse vocale ici. Les sons et vibrations restent actifs.', 'This device has no speech here. Sounds and vibration still work.')}</p>}</div>
     <Group label={L('Me préparer avant la fin du repos', 'Get me ready before the rest ends')}><Stepper label={L('Préparation', 'Get ready')} unit="s" value={t.prepSec ?? 10} step={5} max={60} onValue={v => set({ prepSec: v })} /></Group>
     <div className="field"><span>{L('Moments annoncés', 'Moments announced')}</span><div className="chips">{MOMENTS.map(m => <Chip key={m} on={!mute.includes(m)} onClick={() => set({ mute: mute.includes(m) ? mute.filter(x => x !== m) : [...mute, m] })}>{momentName(m)}</Chip>)}</div></div>

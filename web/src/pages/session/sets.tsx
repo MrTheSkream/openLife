@@ -9,6 +9,7 @@ import { L, clock, fmt } from '../../lib/i18n.ts'
 import { U, Ux, type Show } from '../../lib/units.ts'
 import { buzz } from '../../lib/native.ts'
 import { cue, wakeSound } from '../../lib/cues.ts'
+import { flash } from '../../lib/flash.ts'
 import { useList } from '../../lib/store.ts'
 import { Btn, Chip, Field, Num, Sheet, Stepper, Switch, useUi } from '../../ui/kit.tsx'
 import { UNum, UStepper } from '../../ui/units.tsx'
@@ -98,6 +99,6 @@ function Hold({ id, sec, done, onEnd }: { id: string, sec: number, done: boolean
   const [t0, setT0] = useState<number | null>(() => done ? null : heldAt(id)), [now, setNow] = useState(Date.now()), said = useRef(0)
   useEffect(() => { if (t0 == null) return; said.current = Math.round((Date.now() - t0) / 1000); const i = setInterval(() => setNow(Date.now()), 200); return () => clearInterval(i) }, [t0])
   const s = t0 == null ? 0 : Math.max(0, Math.round((now - t0) / 1000))
-  useEffect(() => { if (t0 == null || s <= said.current) return; said.current = s; if (s === sec) cue('stop'); else if (sec - s <= 3 && s < sec) cue('count'); else if (sec >= 20 && s === Math.round(sec / 2)) cue('half') }, [s, sec, t0])
+  useEffect(() => { if (t0 == null || s <= said.current) return; said.current = s; if (s === sec) { cue('stop'); flash() } else if (sec - s <= 3 && s < sec) cue('count'); else if (sec >= 20 && s === Math.round(sec / 2)) cue('half') }, [s, sec, t0])
   return <Btn sm {...(t0 == null ? {} : { k: 'p' as const })} disabled={done} onClick={() => { if (t0 == null) { wakeSound(); const t = Date.now(); setNow(t); setT0(t); localStorage.setItem('ol.hold', JSON.stringify({ id, t0: t })) } else { onEnd(s); setT0(null); localStorage.removeItem('ol.hold') } }}><Timer size={16} />{t0 == null ? L('Chrono', 'Timer') : clock(s)}</Btn>
 }

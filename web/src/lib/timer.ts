@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { cue } from './cues.ts'
+import { flash } from './flash.ts'
 import { L } from './i18n.ts'
 import { native } from './native.ts'
 import { get } from './store.ts'
@@ -28,7 +29,7 @@ function arm() {
   const left = t.end - Date.now(), p = prep() * 1000
   if (p >= 5000 && t.total * 1000 > p + 3000) at(left - p, () => { if (heard()) cue('ready', mine.say ?? mine.next) })
   for (const s of [3, 2, 1]) at(left - s * 1000, () => { if (heard()) cue('count') })
-  const end = () => { if (t !== mine) return; if (mine.end > Date.now() + 50) return arm(); if (heard()) cue('go'); t = null; emit() }
+  const end = () => { if (t !== mine) return; if (mine.end > Date.now() + 50) return arm(); if (heard()) { cue('go'); flash() } t = null; emit() }
   ids.push(window.setTimeout(end, Math.max(0, left)))
 }
 /** `say` is the same thing written to be spoken. */

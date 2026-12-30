@@ -6,7 +6,7 @@ import { mostSteps, orderOf, pyramidOf, pyramidSets, topFrom, usualReps, type Py
 import { reasonText } from '../shared/src/reasons.ts'
 import { gym, routine, routineItem, workout, type DoneSet, type TargetSet } from '../shared/src/schema.ts'
 import { keepChanges, routineChanges, routineFrom, sessionFrom } from '../shared/src/session.ts'
-import { countIn, inUnitOf, loadNear, loadStep, nextTarget, stepOf, type Session } from '../shared/src/training.ts'
+import { countIn, inUnitOf, linkLoads, loadNear, loadStep, nextTarget, stepOf, type Session } from '../shared/src/training.ts'
 import { gymDefaults, toShown, toStored, unitsOf } from '../shared/src/units.ts'
 
 const p = (o: Partial<Pyramid> = {}): Pyramid => ({ shape: 'up', steps: 4, topKg: 100, by: { pct: 10 }, reps: usualReps(6, 4), ...o }), kgs = (l: { kg?: number | undefined }[]) => l.map(s => s.kg), reps = (l: { reps?: number | undefined }[]) => l.map(s => s.reps)
@@ -79,7 +79,7 @@ test('the coach can ask for one', () => {
 })
 
 describe('one exercise in its own unit', () => {
-  const lb = unitsOf({ units: 'imperial', energyUnit: 'kcal' }), inLb = (kg = 0) => toShown(lb, 'kg', kg), machine = (sets: object[], rule = 'linear') => routineItem.parse({ exerciseId: 'machine', sets, progression: { rule, stepKg: 2.5 } }), did1 = (kg: number): Session[] => [{ date: 'a', sets: [{ type: 'work', reps: 8, kg, done: true }] }]
+  const lb = unitsOf({ units: 'imperial', energyUnit: 'kcal' }), inLb = (kg = 0) => toShown(lb, 'kg', kg), machine = (sets: object[], rule = 'linear') => routineItem.parse({ exerciseId: 'machine', sets: sets.length ? sets : [{}], progression: { rule, stepKg: 2.5 } }), did1 = (kg: number): Session[] => [{ date: 'a', sets: [{ type: 'work', reps: 8, kg, done: true }] }]
   const kilosButOne = () => countIn('kg', { unitOf: id => id === 'machine' ? 'lb' : undefined })
   test('its targets climb by pounds, the others by kilos', () => {
     kilosButOne(); const n = nextTarget(machine([{ reps: 8 }]), did1(toStored(lb, 'kg', 70))); expect(inLb(n.sets[0]!.kg)).toBe(75); expect(reasonText(n.reason, 'en', lb)).toBe('Done last time: +5 lb')
@@ -88,6 +88,9 @@ describe('one exercise in its own unit', () => {
   test('and the other way round, in a gym in pounds', () => { countIn('lb', { unitOf: id => id === 'machine' ? 'kg' : undefined }); expect(nextTarget(machine([{ reps: 8 }]), did1(40)).sets[0]!.kg).toBe(42.5); expect(inLb(stepOf())).toBe(5) })
   test('a load noted before the change becomes a whole number, typed ones stay', () => {
     kilosButOne(); expect(inLb(nextTarget(machine([{ reps: 8 }], 'none'), did1(60)).sets[0]!.kg)).toBe(132); expect(inLb(nextTarget(machine([{ reps: 8 }], 'none'), did1(toStored(lb, 'kg', 132.5))).sets[0]!.kg)).toBe(132.5); expect(nextTarget({ ...machine([{ reps: 8 }], 'none'), exerciseId: 'squat' }, did1(61.25)).sets[0]!.kg).toBe(61.25)
+  })
+  test('steps and back-off sets stay whole pounds while the app counts in kilos', () => {
+    kilosButOne(); const it = machine([]), top = toStored(lb, 'kg', 225), l = linkLoads([{ type: 'work', ramp: true, pct: 70 }, { type: 'work', ramp: true, pct: 80 }, { type: 'work', kg: top }, { type: 'backoff', pct: 70 }] as TargetSet[], loadStep(it), kg => loadNear(kg, it)); expect(kgs(l).map(inLb)).toEqual([155, 180, 225, 155])
   })
   test('what exists is asked for that exercise only', () => { countIn('kg', { loadOf: (id, kg) => id === 'machine' ? Math.round(kg / 7) * 7 : undefined }); expect(loadNear(45, { exerciseId: 'machine' })).toBe(42); expect(loadNear(45.2, { exerciseId: 'squat' })).toBe(45); expect(gymDefaults(lb).plates).toHaveLength(6) })
 })

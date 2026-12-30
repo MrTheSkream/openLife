@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Walks through the real app in a real browser, each part on a fresh server with a scratch database.
-# e2e/run.sh [folder for screenshots] [part …]   parts: oauth run exercises session progress food coach platform units live
+# e2e/run.sh [folder for screenshots] [part …]   parts: oauth run exercises session lifts progress food coach platform units live
 set -euo pipefail
 cd "$(dirname "$0")/.."; OUT=${1:-/tmp/openlife-e2e}; [ $# -gt 0 ] && shift; mkdir -p "$OUT"; rm -f "$OUT"/*.png
 FAILED=0; P=${OL_E2E_PORT:-7098}; PIDS=(); TMP=$(mktemp -d); trap 'kill "${PIDS[@]}" 2>/dev/null; rm -rf "$TMP"' EXIT
@@ -16,12 +16,15 @@ browse() {
   docker run --rm --network host -e DARK="${DARK:-}" -v "$PWD:/w:ro" -v "$OUT:/out" -w /w -u "$(id -u):$(id -g)" -e HOME=/tmp mcr.microsoft.com/playwright:v1.64.1-noble \
     node "e2e/$1.mjs" "http://localhost:$2" /out ${FAKE:-} || { echo "FAIL $1 stopped"; FAILED=1; }
 }
-PARTS="${*:-oauth run exercises session progress food coach platform units live}"
+PARTS="${*:-oauth run exercises session lifts progress food coach platform units live}"
+# exercises walks on the account that run makes.
+[[ " $PARTS " != *" exercises "* || " $PARTS " == *" run "* ]] || PARTS="run $PARTS"
 FAKEPORT=$P; P=$((P + 1))
 walk oauth
 RUN=$P; walk run
 [[ " $PARTS " != *" exercises "* ]] || browse exercises $RUN # on the account made by run
 walk session
+walk lifts
 walk progress FOOD_LOOKUP=off
 if [[ " $PARTS " == *" food "* || " $PARTS " == *" coach "* ]]; then node e2e/fake.mjs $FAKEPORT & PIDS+=($!); fi
 FAKE=http://127.0.0.1:$FAKEPORT walk food AI_LOCAL_NETWORK=true HEVY_URL=http://127.0.0.1:$FAKEPORT

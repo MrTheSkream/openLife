@@ -4,6 +4,7 @@ import { jump, pause, playAt, playedSets, segments, unpause } from '@openlife/sh
 import type { Player, Workout } from '@openlife/shared/schema.ts'
 import { cue, wakeSound } from '../../lib/cues.ts'
 import { useExercises } from '../../lib/derive.ts'
+import { flash } from '../../lib/flash.ts'
 import { L, clock, fmt } from '../../lib/i18n.ts'
 import { Ux } from '../../lib/units.ts'
 import { back, go } from '../../lib/router.ts'
@@ -33,9 +34,9 @@ export function PlayerPage({ id, w }: { id: string, w: Workout }) {
     const h = heard.current, sec = left != null ? Math.ceil(left) : -1; heard.current = { i: at.i, sec, over: at.over }
     if (p.paused) return
     if (!h) { if (!at.over && s.kind === 'prep' && at.elapsed < 2) cue('ready', say(at.i + 1)); return }
-    if (at.over) { if (!h.over) cue('end'); return }
+    if (at.over) { if (!h.over) { cue('end'); flash() } return }
     if (at.i !== h.i) {
-      const from = segs[h.i]?.kind
+      const from = segs[h.i]?.kind; flash()
       if (!work) { cue('stop'); const i = at.i, t = setTimeout(() => { if (heard.current?.i === i) cue('next', say(i)) }, 1300); void t }
       else if (from === 'prep' || from === 'rest' || from === 'round') cue('go')
       else cue('next', say(at.i))
