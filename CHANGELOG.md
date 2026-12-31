@@ -2,6 +2,24 @@
 
 What changed for the people using openLife, newest first.
 
+## 0.4.4 (2026-12-31)
+
+New:
+- Your assistant can follow the workout you are doing: tick a set, change a load, swap or add an exercise, start and finish. The phone shows it within seconds, and nothing is lost when both change something at once.
+- A goal for each exercise, such as 100 kg on the bench or 10 pull-ups, with how close you are. They are listed under Strength.
+- Weeks that differ: two to eight of them take turns in your plan.
+- A Bluetooth heart-rate strap in the Android app, without a watch: your pulse during the workout, and the highest one of each set.
+- Pull-ups, dips, push-ups and rows under a bar count your own weight in the volume, minus the help of a machine. Totals, recaps and trophies follow, for past workouts too.
+- Body fat is read from Health Connect. Open Settings, Health Connect, Review permissions to allow it.
+- Webhooks when a finished workout is changed or deleted, with the routine it followed.
+- Assistants read your measurements, add blood pressure, gyms and exercise settings, and can show a workout, a routine or a plan before saving it.
+
+Fixed, for assistants:
+- A start time such as 18:30 is understood as your own clock. It used to be kept as it came, and the workout went missing from muscle recovery.
+- A field openLife does not know is refused, with the right name, instead of being dropped while the answer said "saved".
+- The same sets are not logged twice the same day, and a workout cannot be logged in the future.
+- Deleting a routine takes it out of the plan. It used to stay there and block later changes to the plan.
+
 ## 0.4.3 (2026-12-31)
 
 - A workout can be said, not only written: a microphone on the page “Write or say a workout”, reached by “Say my workout”. Each go adds a line, numbers may be spoken.

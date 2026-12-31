@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord
+import androidx.health.connect.client.records.BodyFatRecord
 import androidx.health.connect.client.records.DistanceRecord
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.HeartRateRecord
@@ -33,7 +34,7 @@ import kotlin.reflect.KClass
  * Turns Health Connect records into one JSON object per local day.
  * A value that was not measured, or not allowed, is left out: it is never sent as zero.
  */
-class HealthReader(private val context: Context) {
+class HealthReader(context: Context, /** Records of this app are its own writings and never come back. */ private val self: String = context.packageName) {
     private val client = HealthConnectClient.getOrCreate(context)
     private val zone: ZoneId = ZoneId.systemDefault()
 
@@ -48,6 +49,7 @@ class HealthReader(private val context: Context) {
             "restingHeartRate" to RestingHeartRateRecord::class,
             "hrv" to HeartRateVariabilityRmssdRecord::class,
             "weight" to WeightRecord::class,
+            "bodyFat" to BodyFatRecord::class,
             "exercise" to ExerciseSessionRecord::class,
         )
         const val BACKGROUND = "android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND"
@@ -150,16 +152,25 @@ class HealthReader(private val context: Context) {
         if ("weight" in types) {
             for (w in readAll(WeightRecord::class, start, end)) {
                 // Our own weigh-ins must not come back as new ones.
-                if (w.metadata.dataOrigin.packageName == context.packageName) continue
+                if (w.metadata.dataOrigin.packageName == self) continue
                 list(w.time.atZone(zone).toLocalDate(), "weights").put(
                     JSONObject().put("id", w.metadata.id).put("time", w.time.toString())
                         .put("kg", Math.round(w.weight.inKilograms * 100) / 100.0)
                         .put("source", w.metadata.dataOrigin.packageName))
             }
         }
+        if ("bodyFat" in types) {
+            for (f in readAll(BodyFatRecord::class, start, end)) {
+                if (f.metadata.dataOrigin.packageName == self) continue
+                list(f.time.atZone(zone).toLocalDate(), "fats").put(
+                    JSONObject().put("id", f.metadata.id).put("time", f.time.toString())
+                        .put("pct", Math.round(f.percentage.value * 10) / 10.0)
+                        .put("source", f.metadata.dataOrigin.packageName))
+            }
+        }
         if ("exercise" in types) {
             for (e in readAll(ExerciseSessionRecord::class, start, end)) {
-                if (e.metadata.dataOrigin.packageName == context.packageName) continue
+                if (e.metadata.dataOrigin.packageName == self) continue
                 list(e.startTime.atZone(zone).toLocalDate(), "activities").put(
                     JSONObject().put("id", e.metadata.id).put("start", e.startTime.toString()).put("end", e.endTime.toString())
                         .put("type", e.exerciseType).put("title", e.title ?: "")

@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="health_rationale">openLife legge passi, distanza, calorie, sonno, battito, peso e attività per mostrarli accanto ai tuoi pasti e allenamenti.\n\nQuesti dati vanno solo al server che hai scelto tu. Non vengono mai venduti, condivisi o usati per la pubblicità. Puoi togliere l’accesso in qualsiasi momento in Health Connect.</string>
+    <string name="health_rationale">openLife legge passi, distanza, calorie, sonno, battito, peso, massa grassa e attività per mostrarli accanto ai tuoi pasti e allenamenti.\n\nQuesti dati vanno solo al server che hai scelto tu. Non vengono mai venduti, condivisi o usati per la pubblicità. Puoi togliere l’accesso in qualsiasi momento in Health Connect.</string>
     <string name="channel_live">Allenamento in corso</string>
     <string name="channel_rest">Fine del recupero</string>
     <string name="channel_news">Novità e arrivo in palestra</string>

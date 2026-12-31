@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 import { gym, profile, workout, type Exercise, type Workout } from '../shared/src/schema.ts'
-import { bmi, bodyOn, dots, ffmi, ipfGl, liftBalance, lifts, loadAtRpe, loadFor, muscleBalance, nearestLoad, recordLog, rmRange, strengthLevel, total, weeklyLoad, wilks, yardstick } from '../shared/src/progress.ts'
+import { bmi, dots, ffmi, ipfGl, liftBalance, lifts, loadAtRpe, loadFor, muscleBalance, nearestLoad, recordLog, rmRange, strengthLevel, total, weeklyLoad, wilks, yardstick } from '../shared/src/progress.ts'
+import { bodyOn } from '../shared/src/bodyload.ts'
 import { navyBodyFat } from '../shared/src/nutrition.ts'
 
 export const w = (date: string, exerciseId: string, sets: object[], o: object = {}): Workout => workout.parse({ date, name: 'W', exercises: [{ exerciseId, name: exerciseId, sets }], ...o })

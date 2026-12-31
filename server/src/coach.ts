@@ -7,6 +7,7 @@ import { z } from 'zod'
 import { CATEGORIES, CATEGORY_OF, COACH_FIELDS, COACH_MAY_CHANGE, canRead, canWrite, cleanGrants, mergeGrants, type Grants } from '@openlife/shared/access.ts'
 import { addDays, isoIn } from '@openlife/shared/dates.ts'
 import * as S from '@openlife/shared/schema.ts'
+import { weekPlanOn } from '@openlife/shared/training.ts'
 import { View } from './access.ts'
 import { Limiter, cleanCode, clientIp, sha, shortCode, type Auth, type Env } from './auth.ts'
 import { config } from './config.ts'
@@ -157,7 +158,7 @@ export function coaching(auth: Auth, store: Store) {
     const wanted = new Set(b.routine.items.flatMap(i => [i.exerciseId, ...(i.backupId ? [i.backupId] : [])]))
     for (const x of store.list(c.var.user.id, 'exercise')) if (wanted.has(x.id) && !view.get(id, 'exercise', x.id)) { const { mediaId: _, ...data } = x.data; view.put(id, 'exercise', x.id, data) }
     const rid = S.newId(); view.put(id, 'routine', rid, { ...b.routine, from: c.var.user.name })
-    if (b.date) { const plan = S.plan.parse(view.get(id, 'plan', 'me') ?? { mode: 'week' }), day = plan.overrides[b.date] ?? (plan.mode === 'week' ? plan.week[String(new Date(`${b.date}T12:00:00Z`).getUTCDay()) as '0'] ?? [] : []); view.put(id, 'plan', 'me', { ...plan, overrides: { ...plan.overrides, [b.date]: [...day, rid].slice(-5) } }) }
+    if (b.date) { const plan = S.plan.parse(view.get(id, 'plan', 'me') ?? { mode: 'week' }), day = plan.overrides[b.date] ?? (plan.mode === 'week' ? weekPlanOn(plan, b.date)[String(new Date(`${b.date}T12:00:00Z`).getUTCDay()) as '0'] ?? [] : []); view.put(id, 'plan', 'me', { ...plan, overrides: { ...plan.overrides, [b.date]: [...day, rid].slice(-5) } }) }
     tell(db, store, id, { type: 'assigned', by: c.var.user.name, what: b.routine.name, url: `/routine/${rid}` })
     return c.json({ id: rid })
   })

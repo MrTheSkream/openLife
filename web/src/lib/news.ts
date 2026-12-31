@@ -1,6 +1,13 @@
 import { L } from './i18n.ts'
 /** What changed, newest first. Add an entry with the next number when something is worth telling; it shows once after the update. */
 export const NEWS: { n: number, title: () => string, items: () => [string, string, string?][] }[] = [
+  { n: 4, title: () => L('Tes objectifs, et ton assistant pendant la séance', 'Your goals, and your assistant during the workout'), items: () => [
+    [L('Un objectif par exercice', 'A goal for each exercise'), L('100 kg au développé couché, 10 tractions : l’app dit où tu en es.', '100 kg on the bench, 10 pull-ups: the app says how close you are.'), '/strength'],
+    [L('Des semaines qui changent', 'Weeks that differ'), L('Alterne deux semaines ou plus dans ton planning.', 'Alternate two weeks or more in your plan.'), '/plan'],
+    [L('Ceinture cardio', 'Heart-rate strap'), L('Ton pouls en direct dans l’app Android, sans montre.', 'Your live pulse in the Android app, without a watch.'), '/phone'],
+    [L('Ton poids compte', 'Your weight counts'), L('Les tractions, les dips et les pompes entrent dans le volume.', 'Pull-ups, dips and push-ups are part of the volume.'), '/stats'],
+    [L('Parle à ton assistant en pleine séance', 'Talk to your assistant mid-workout'), L('« Remplace le prochain exercice, la machine est prise. »', '“Swap the next exercise, the machine is taken.”'), '/connect'],
+  ] },
   { n: 3, title: () => L('Plus de 5 600 exercices', 'More than 5,600 exercises'), items: () => [
     [L('Un nouveau personnage', 'A new character'), L('Un vrai corps, avec les muscles travaillés en couleur, de face comme de dos.', 'A real body, with the muscles at work in colour, front and back.'), '/exercises'],
     [L('Salle, maison, sport, souplesse', 'Gym, home, sport, mobility'), L('Haltérophilie, massues, sangles, sauts, yoga, Pilates, rééducation, chaise et grossesse, tous animés et expliqués.', 'Weightlifting, clubs, straps, jumps, yoga, Pilates, rehabilitation, chair and pregnancy, all animated and explained.'), '/exercises'],

@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="health_rationale">O openLife lê os teus passos, distância, calorias, sono, ritmo cardíaco, peso e atividades para os mostrar ao lado das tuas refeições e treinos.\n\nEstes dados vão apenas para o servidor que escolheste. Nunca são vendidos, partilhados nem usados para publicidade. Podes retirar o acesso a qualquer momento no Health Connect.</string>
+    <string name="health_rationale">O openLife lê os teus passos, distância, calorias, sono, ritmo cardíaco, peso, massa gorda e atividades para os mostrar ao lado das tuas refeições e treinos.\n\nEstes dados vão apenas para o servidor que escolheste. Nunca são vendidos, partilhados nem usados para publicidade. Podes retirar o acesso a qualquer momento no Health Connect.</string>
     <string name="channel_live">Treino em curso</string>
     <string name="channel_rest">Fim do descanso</string>
     <string name="channel_news">Novidades e chegada ao ginásio</string>

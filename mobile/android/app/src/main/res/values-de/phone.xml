@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="health_rationale">openLife liest deine Schritte, Strecke, Kalorien, deinen Schlaf, Puls, dein Gewicht und deine Aktivitäten, um sie neben deinen Mahlzeiten und Trainings zu zeigen.\n\nDiese Daten gehen nur an den Server, den du selbst gewählt hast. Sie werden nie verkauft, geteilt oder für Werbung genutzt. Du kannst den Zugriff jederzeit in Health Connect entziehen.</string>
+    <string name="health_rationale">openLife liest deine Schritte, Strecke, Kalorien, deinen Schlaf, Puls, dein Gewicht, deinen Körperfettanteil und deine Aktivitäten, um sie neben deinen Mahlzeiten und Trainings zu zeigen.\n\nDiese Daten gehen nur an den Server, den du selbst gewählt hast. Sie werden nie verkauft, geteilt oder für Werbung genutzt. Du kannst den Zugriff jederzeit in Health Connect entziehen.</string>
     <string name="channel_live">Laufendes Training</string>
     <string name="channel_rest">Ende der Pause</string>
     <string name="channel_news">Neuigkeiten und Ankunft im Studio</string>

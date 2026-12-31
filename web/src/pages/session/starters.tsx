@@ -1,6 +1,7 @@
 import { timed, type RoutineItem, type Timed } from '@openlife/shared/schema.ts'
 import { useExercises } from '../../lib/derive.ts'
 import { setPlan } from '../../lib/derive.ts'
+import { weeksOf } from '@openlife/shared/training.ts'
 import { L } from '../../lib/i18n.ts'
 import { go } from '../../lib/router.ts'
 import { add, get } from '../../lib/store.ts'
@@ -43,9 +44,9 @@ export function Starters() {
   const { of, nameOf } = useExercises(), { toast, ask } = useUi()
   const item = ([id, n, reps, max, restSec, rule]: Line, clock: boolean): RoutineItem => { const e = of(id)!, time = e.measure === 'time', d = defaultsFor(e); return { ...d, restSec, sets: Array.from({ length: n }, () => ({ type: 'work' as const, ...(time ? { sec: reps } : reps ? { reps, ...(max ? { repsMax: max } : {}) } : {}) })), progression: clock ? { rule: 'none' } : { ...d.progression!, ...(rule ? { rule } : {}), ...(rule === '531' && (id === 'squat' || id === 'deadlift') ? { stepKg: 5 } : {}) } } }
   return <Page title={L('Programmes tout prêts', 'Ready-made plans')} parent="/plan">{STARTERS.map(s => <section className="card stack" key={s.id}><div><h2 style={{ fontSize: '1.2rem' }}>{s.name()}</h2><p className="soft">{s.about()}</p></div>{s.r.map(x => <p key={x.name()} className="small"><b>{x.name()}</b>{x.timed ? ` (${timedText(timed.parse(x.timed))})` : ''} : {x.l.map(y => nameOf(y[0])).join(', ')}</p>)}<Btn k="t" onClick={async () => {
-    if (Object.values(get('plan', 'me')?.week ?? {}).some(x => x?.length) && !await ask({ title: L('Remplacer ton planning ?', 'Replace your plan?'), text: L('Tes séances types actuelles sont gardées.', 'Your current routines are kept.'), ok: L('Remplacer', 'Replace') })) return
+    if (weeksOf(get('plan', 'me') ?? { week: {} }).some(w => Object.values(w).some(x => x?.length)) && !await ask({ title: L('Remplacer ton planning ?', 'Replace your plan?'), text: L('Tes séances types actuelles sont gardées.', 'Your current routines are kept.'), ok: L('Remplacer', 'Replace') })) return
     const ids = s.r.map(x => add('routine', { name: x.name(), folder: s.name(), ...(x.note ? { notes: x.note() } : {}), ...(x.timed ? { timed: timed.parse(x.timed) } : {}), items: x.l.filter(y => of(y[0])).map(y => item(y, !!x.timed)) }))
-    if (s.rotate) setPlan({ mode: 'rotation', rotation: ids }); else setPlan({ mode: 'week', week: Object.fromEntries(s.days.map((d, i) => [d, [ids[i % ids.length]!]])) })
+    if (s.rotate) setPlan({ mode: 'rotation', rotation: ids }); else setPlan({ mode: 'week', weeks: [], week: Object.fromEntries(s.days.map((d, i) => [d, [ids[i % ids.length]!]])) })
     toast(L('Programme ajouté', 'Plan added')); go('/train', true)
   }}>{L('Choisir', 'Choose')}</Btn></section>)}</Page>
 }

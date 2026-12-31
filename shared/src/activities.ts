@@ -1,6 +1,6 @@
 // Sports and recovery sessions, from the phone or typed in, and how long each muscle needs to be fresh again.
 import type { Activity, Exercise, Muscle, Rec, Workout } from './schema.ts'
-import { counts } from './training.ts'
+import { counts, endOf } from './training.ts'
 
 /** `load`: hard sets one hour at a medium pace is worth for each muscle. Our own estimate, shown as one in the app. */
 type Kind = { fr: string, en: string, hc?: number[], load?: Partial<Record<Muscle, number>>, distance?: true, recovery?: true }
@@ -57,7 +57,7 @@ const overlap = (a: [number, number], b: [number, number]) => Math.max(0, Math.m
 export function allActivities(mine: Rec<'activity'>[], health: Rec<'health'>[], workouts: Workout[]): Done[] {
   const out: Done[] = [], fixed = new Set(mine.flatMap(a => a.data.healthId ?? [])), busy = new Map<string, [number, number][]>()
   const taken = (date: string, s: [number, number]) => (busy.get(date) ?? []).some(b => overlap(b, s) > 0.5), take = (date: string, s: [number, number]) => busy.set(date, [...(busy.get(date) ?? []), s])
-  for (const w of workouts) if (w.start) take(w.date, [Date.parse(w.start), w.end ? Date.parse(w.end) : Date.parse(w.start) + (w.durationSec ?? 3600) * 1000])
+  for (const w of workouts) if (w.start && Date.parse(w.start)) take(w.date, [Date.parse(w.start), w.end ? Date.parse(w.end) : Date.parse(w.start) + (w.durationSec ?? 3600) * 1000])
   for (const { id, data: a } of mine) {
     if (a.hidden) continue
     const s = a.start ? span(a.start, a.min) : null; if (s) take(a.date, s)
@@ -98,7 +98,7 @@ export type Fresh = { readyAt: string, hoursLeft: number, share: number, since: 
 export function freshness(workouts: Workout[], activities: Done[], of: (id: string) => Exercise | undefined, now: Date): Partial<Record<Muscle, Fresh>> {
   const t = now.getTime(), H = 3600000
   const events = [
-    ...workouts.filter(w => !w.active).map(w => ({ at: Date.parse(w.end ?? w.start ?? `${w.date}T12:00:00`), name: w.name, load: workoutLoad(w, of) })),
+    ...workouts.filter(w => !w.active).map(w => ({ at: endOf(w).getTime(), name: w.name, load: workoutLoad(w, of) })),
     ...activities.filter(a => !isRecovery(a.type)).map(a => ({ at: Date.parse(a.end ?? a.start ?? `${a.date}T18:00:00`), name: a.type, load: activityLoad(a) })),
   ].filter(e => e.at > t - 14 * 24 * H).map(e => ({ ...e, at: Math.min(e.at, t) })).sort((a, b) => a.at - b.at)
   const st: Partial<Record<Muscle, { from: number, ready: number, why: string[] }>> = {}

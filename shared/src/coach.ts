@@ -69,7 +69,7 @@ export function applyProposals(list: Proposal[], w: { routines: { id: string, da
   const edits: Edit[] = [], byName = new Map(w.routines.map(r => [r.data.name.toLowerCase(), r.id]))
   for (const p of list) if (p.type === 'routine') { const old = w.routines.find(r => r.id === p.routineId), id = old?.id ?? S.newId(); edits.push({ kind: 'routine', id, data: routineOf(p, old?.data) }); byName.set(p.name.toLowerCase(), id) }
   for (const p of list) {
-    if (p.type === 'week') { const week = Object.fromEntries(p.days.flatMap(d => { const ids = d.routines.flatMap(n => byName.get(n.trim().toLowerCase()) ?? []); return ids.length ? [[d.weekday, ids]] : [] })); edits.push({ kind: 'plan', id: 'me', data: { ...(w.plan ?? S.plan.parse({ mode: 'week' })), mode: 'week', week } }) }
+    if (p.type === 'week') { const week = Object.fromEntries(p.days.flatMap(d => { const ids = d.routines.flatMap(n => byName.get(n.trim().toLowerCase()) ?? []); return ids.length ? [[d.weekday, ids]] : [] })); edits.push({ kind: 'plan', id: 'me', data: { ...(w.plan ?? S.plan.parse({ mode: 'week' })), mode: 'week', week, weeks: undefined, weeksFrom: undefined } }) }
     if (p.type === 'targets') edits.push({ kind: 'profile', id: 'me', data: { ...w.profile, ...(p.kcal ? { kcalOverride: p.kcal } : {}), ...(p.proteinG ? { proteinG: p.proteinG } : {}), ...(p.paceKgWeek ? { paceKgWeek: p.paceKgWeek, pacePctWeek: undefined } : {}) } })
   }
   return edits

@@ -108,7 +108,8 @@ export type Exercise = z.infer<typeof exercise>
 export const exercisePref = z.object({ favorite: z.boolean().optional(), mediaId: id.optional(), mediaType: text(40).optional(), note: text(3000).optional(),
   /** This exercise counts in kilos or in pounds, whatever the person's own unit: a machine marked in pounds in a gym in kilos. */ unit: z.enum(['kg', 'lb']).optional(),
   /** Gap between two loads of this machine, when its stack is known. */ stackKg: num(0.05, 100).optional(),
-  /** Exercises merged into this one. A phone that was offline can still send workouts under the old id. */ merged: z.array(id).max(100).optional() })
+  /** Exercises merged into this one. A phone that was offline can still send workouts under the old id. */ merged: z.array(id).max(100).optional(),
+  /** What the person aims for: a load for so many reps, reps, or a time held. */ goal: z.object({ kg: num(0, 2000).optional(), reps: num(1, 1000).optional(), sec: num(1, 86400).optional(), by: isoDate.optional(), set: isoDate.optional() }).optional() })
 export type ExercisePref = z.infer<typeof exercisePref>
 
 export const SET_TYPES = ['work', 'warmup', 'drop', 'restpause', 'backoff', 'cluster'] as const
@@ -153,6 +154,22 @@ export const player = timed.extend({
   got: z.record(z.string().max(6), z.object({ reps: num(0, 1000).optional(), sec: num(0, 14400).optional(), skip: z.boolean().optional() })).default({}),
 })
 export type Player = z.infer<typeof player>
+/** One change to the running workout. `ex` is the place of the exercise, from 1; `exerciseId` settles it when the list moved since. */
+const at = { ex: num(1, 60).optional().describe('Place of the exercise in the workout, from 1'), exerciseId: id.optional() }, setNo = num(1, 100).describe('Set number, from 1')
+const setValues = { reps: num(0, 1000).optional(), repsRight: num(0, 1000).optional(), kg: num(0, 2000).optional(), sec: num(0, 86400).optional(), distanceM: num(0, 1e6).optional(), rir: num(0, 10).optional() }
+export const liveAct = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('done'), ...at, set: setNo, ...setValues, undo: z.boolean().optional().describe('Untick it instead') }).describe('Tick a set, with what was really done when it differs'),
+  z.object({ type: z.literal('set'), ...at, set: setNo.optional().describe('Set number, from 1; left out, every set not done yet'), ...setValues }).describe('Change sets without ticking them'),
+  z.object({ type: z.literal('addSet'), ...at, ...setValues }).describe('Add a set at the end, like the last one unless told otherwise'),
+  z.object({ type: z.literal('removeSet'), ...at, set: setNo }),
+  z.object({ type: z.literal('replace'), ...at, by: id, name: text(120).optional(), sets: z.array(doneSet).max(100).optional() }).describe('Another exercise instead; sets already done stay under the old one'),
+  z.object({ type: z.literal('add'), exerciseId: id, name: text(120).optional(), before: num(1, 60).optional().describe('Place it takes, from 1; left out, last'), sets: z.array(doneSet).max(100).optional() }),
+  z.object({ type: z.literal('remove'), ...at }),
+  z.object({ type: z.literal('move'), ...at, to: num(1, 60).describe('New place, from 1') }),
+  z.object({ type: z.literal('note'), ...at, text: text(500) }).describe('Note on an exercise, or on the whole workout when no exercise is given'),
+  z.object({ type: z.literal('rest'), ...at, sec: num(0, 3600) }).describe('Rest after the sets of an exercise'),
+])
+export type LiveAct = z.infer<typeof liveAct>
 export const workout = z.object({
   date: isoDate, name: text(120).min(1), start: instant.optional(), end: instant.optional(), durationSec: num(0, 172800).optional(),
   routineId: id.optional(), notes: text(3000).optional(), gymId: id.optional(), active: z.boolean().optional(), importId: id.optional(),
@@ -162,9 +179,13 @@ export const workout = z.object({
     groupRestSec: num(0, 3600).optional(), tempo: text(20).optional(), repHoldSec: num(0, 120).optional(), cycle: cycle.optional(),
     /** The exercise of the routine this one stands in for. */
     planned: id.optional(),
+    /** Kilos of the body lifted on each rep, at the weight of that day (bodyload.ts). */
+    bodyKg: num(0, 500).optional(),
   })).max(60),
   /** A lighter session: progression reads past it. */
   light: z.boolean().optional(), autoEnded: z.boolean().optional(), seenAt: instant.optional(), timer: player.optional(),
+  /** Changes an assistant asked for while the workout runs, so that a phone that had not heard of them yet does not undo them (live-edit.ts). */
+  asked: z.array(z.object({ id: text(40), at: instant, do: liveAct })).max(60).optional(),
 })
 export type Workout = z.infer<typeof workout>
 
@@ -196,14 +217,17 @@ export const routine = z.object({
 })
 export type Routine = z.infer<typeof routine>
 
+export const weekPlan = z.partialRecord(z.enum(['0', '1', '2', '3', '4', '5', '6']), z.array(id).max(5))
 export const plan = z.object({
-  mode: z.enum(['week', 'rotation']), week: z.partialRecord(z.enum(['0', '1', '2', '3', '4', '5', '6']), z.array(id).max(5)).default({}),
+  mode: z.enum(['week', 'rotation']), week: weekPlan.default({}),
   rotation: z.array(id).max(20).default([]), overrides: z.record(isoDate, z.array(id).max(5)).default({}),
   deloadEveryWeeks: num(0, 52).optional(), deloadStart: isoDate.optional(),
   /** Mondays of weeks made lighter by hand, and until when the suggestion stays quiet. */
   lightWeeks: z.array(isoDate).max(200).optional(), lightSnooze: isoDate.optional(),
   /** First day of the current week plan, and the plans before it with their last day: the calendar keeps the past as it was. */
-  since: isoDate.optional(), before: z.array(z.object({ until: isoDate, week: z.record(z.string().max(1), z.array(id).max(5)) })).max(60).optional(),
+  since: isoDate.optional(), before: z.array(z.object({ until: isoDate, week: z.record(z.string().max(1), z.array(id).max(5)), weeks: z.array(weekPlan).max(7).optional(), weeksFrom: isoDate.optional() })).max(60).optional(),
+  /** Weeks that differ: `week` is the first, these follow, then it starts again. `weeksFrom` is a day of the first one. */
+  weeks: z.array(weekPlan).max(7).optional(), weeksFrom: isoDate.optional(),
 })
 export type Plan = z.infer<typeof plan>
 
@@ -246,6 +270,7 @@ export const healthIngest = z.object({
   days: z.array(healthDay.omit({ manual: true }).extend({
     date: isoDate,
     weights: z.array(z.object({ id: text(120), time: instant, kg: num(20, 500), source: text(120).optional() })).max(100).optional(),
+    fats: z.array(z.object({ id: text(120), time: instant, pct: num(1, 80), source: text(120).optional() })).max(100).optional(),
   })).max(400),
 })
 

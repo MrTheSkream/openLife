@@ -15,8 +15,10 @@ export const counts = (s: DoneSet) => s.done && s.type !== 'warmup'
 const repsOf = (s: DoneSet) => (s.reps ?? 0) + (s.repsRight ?? 0)
 /** What was really lifted: a band adds its resistance when it is known, and the kg of an assisted set are help, not load. */
 export const loadOf = (s: DoneSet) => s.assisted ? 0 : (s.kg ?? 0) + (s.band?.kg ?? 0)
-export const setVolume = (s: DoneSet) => counts(s) ? loadOf(s) * repsOf(s) : 0
-export const volumeOf = (w: Workout) => Math.round(w.exercises.reduce((a, e) => a + e.sets.reduce((b, s) => b + setVolume(s), 0), 0))
+const helpOf = (s: DoneSet) => s.kg || s.band?.kg || 0
+/** `bodyKg` is the share of the body lifted on each rep (bodyload.ts). Help comes off it; help nobody measured leaves nothing to count. */
+export const setVolume = (s: DoneSet, bodyKg = 0) => !counts(s) ? 0 : (s.assisted ? helpOf(s) ? Math.max(0, bodyKg - helpOf(s)) : 0 : loadOf(s) + bodyKg) * repsOf(s)
+export const volumeOf = (w: Workout) => Math.round(w.exercises.reduce((a, e) => a + e.sets.reduce((b, s) => b + setVolume(s, e.bodyKg), 0), 0))
 export const setsOf = (w: Workout) => w.exercises.reduce((a, e) => a + e.sets.filter(counts).length, 0)
 export const byDate = (a: Workout, b: Workout) => (a.date + (a.start ?? '')) < (b.date + (b.start ?? '')) ? -1 : 1
 
@@ -256,11 +258,13 @@ export function muscleSets(workouts: Workout[], exerciseOf: (id: string) => Exer
   }
   return out
 }
+/** When a workout ended. Noon of its day when no real instant was kept. */
+export const endOf = (w: Workout) => new Date([w.end, w.start].find(x => x && !Number.isNaN(Date.parse(x))) ?? `${w.date}T12:00:00`)
 /** 0 = just worked, 1 = rested. More hard sets need more time, from about 1 to 3 days. */
 export function recovery(workouts: Workout[], exerciseOf: (id: string) => Exercise | undefined, now: Date): Partial<Record<Muscle, number>> {
   const out: Partial<Record<Muscle, number>> = {}
   for (const w of workouts) {
-    const end = new Date(w.end ?? w.start ?? `${w.date}T12:00:00`), hours = (now.getTime() - end.getTime()) / 3600000
+    const end = endOf(w), hours = (now.getTime() - end.getTime()) / 3600000
     if (hours < 0 || hours > 96) continue
     for (const [m, n] of Object.entries(muscleSets([w], exerciseOf, w.date, w.date)) as [Muscle, number][])
       out[m] = Math.min(out[m] ?? 1, Math.round(Math.min(1, hours / Math.min(72, 24 + n * 4)) * 100) / 100)
@@ -268,15 +272,28 @@ export function recovery(workouts: Workout[], exerciseOf: (id: string) => Exerci
   return out
 }
 
+type Week = Plan['week']
+type Weeks = { week: Week, weeks?: Week[] | undefined, weeksFrom?: string | undefined }
+/** The different weeks of a plan, in order. Most plans have one. */
+export const weeksOf = (p: Weeks): Week[] => [p.week, ...(p.weeks ?? [])]
+export const weekEdit = (l: Week[]): { week: Week, weeks: Week[] } => ({ week: l[0] ?? {}, weeks: l.slice(1) })
+/** Which of them a date falls in, from 0. They follow each other from the Monday the first one began, and start again. */
+export function weekIndex(p: Weeks, date: string): number {
+  const n = 1 + (p.weeks?.length ?? 0); if (n < 2 || !p.weeksFrom) return 0
+  return ((Math.floor(daysBetween(startOfWeek(p.weeksFrom), date) / 7) % n) + n) % n
+}
+/** The week a date follows. A past day follows the plan of that time, not the one of today. */
+export function weekPlanOn(plan: Plan, date: string): Week {
+  const p: Weeks = (plan.since && date < plan.since ? plan.before?.find(b => b.until >= date) : undefined) ?? plan
+  return weeksOf(p)[weekIndex(p, date)] ?? {}
+}
 /** Routines planned for a date, and where that comes from. */
 export function plannedFor(plan: Plan | undefined, date: string, workouts: Workout[]): { ids: string[], from: 'override' | 'week' | 'rotation' | 'none' } {
   if (!plan) return { ids: [], from: 'none' }
   const o = plan.overrides[date]
   if (o) return { ids: o, from: 'override' }
   if (plan.mode === 'week') {
-    // A past day follows the plan of that time, not the one of today.
-    const then = plan.since && date < plan.since ? plan.before?.find(b => b.until >= date) : undefined
-    return { ids: (then?.week ?? plan.week)[String(weekdayOf(date)) as '0'] ?? [], from: 'week' }
+    return { ids: weekPlanOn(plan, date)[String(weekdayOf(date)) as '0'] ?? [], from: 'week' }
   }
   if (!plan.rotation.length) return { ids: [], from: 'none' }
   const last = workouts.filter(w => !w.active && w.routineId && plan.rotation.includes(w.routineId) && w.date < date).sort(byDate).at(-1)

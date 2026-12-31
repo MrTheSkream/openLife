@@ -7,7 +7,7 @@ import { reasonText } from '@openlife/shared/reasons.ts'
 import * as S from '@openlife/shared/schema.ts'
 import { bodyOf, report, targetsOn, type Source } from '@openlife/shared/summary.ts'
 import { unitsOf } from '@openlife/shared/units.ts'
-import { bestOf, isDeloadWeek, muscleSets, nextTarget, sessionsOf } from '@openlife/shared/training.ts'
+import { bestOf, isDeloadWeek, muscleSets, nextTarget, sessionsOf, weekIndex } from '@openlife/shared/training.ts'
 import { AiError, aiFail, type Ai } from './ai.ts'
 import type { Env } from './auth.ts'
 import type { Store } from './store.ts'
@@ -36,7 +36,7 @@ export function coachData(store: Store, user: string, workoutId?: string) {
   if (on('training')) {
     const gym = store.list(user, 'gym').find(g => g.data.current)?.data
     out.training = {
-      equipment: gym?.equipment ?? 'not described', plan: source.plan && { mode: source.plan.mode, week: source.plan.week, rotation: source.plan.rotation }, lighterWeek: isDeloadWeek(source.plan, today),
+      equipment: gym?.equipment ?? 'not described', plan: source.plan && { mode: source.plan.mode, week: source.plan.week, ...(source.plan.weeks?.length ? { otherWeeks: source.plan.weeks, weekNow: weekIndex(source.plan, today) + 1 } : {}), rotation: source.plan.rotation }, lighterWeek: isDeloadWeek(source.plan, today),
       routines: routines.filter(r => !r.data.archived).slice(0, 20).map(r => ({ id: r.id, name: r.data.name, notes: r.data.notes, items: r.data.items.map(i => { const n = nextTarget(i, sessionsOf(i.exerciseId, done)); return { exerciseId: i.exerciseId, group: i.group, restSec: i.restSec, rule: i.progression?.rule ?? 'none', next: n.sets.map(s => [s.kg && `${s.kg} kg`, s.reps && `${s.reps}${s.repsMax ? `-${s.repsMax}` : ''} reps`, s.sec && `${s.sec} s`, s.assisted && 'assisted'].filter(Boolean).join(' ')), why: reasonText(n.reason, 'en') } }) })),
       lastWorkouts: done.slice(-10).map(x => ({ date: x.date, name: x.name, min: x.durationSec && Math.round(x.durationSec / 60), notes: on('notes') ? x.notes : undefined, exercises: x.exercises.map(e => `${e.exerciseId}: ${e.sets.filter(s => s.done).map(s => [s.kg && `${s.kg}kg`, s.reps && `x${s.reps}`, s.sec && `${s.sec}s`, s.rir != null && `rir${s.rir}`, s.type !== 'work' && s.type, s.assisted && 'assisted'].filter(Boolean).join('')).join(', ')}`) })),
       setsPerMuscle7days: muscleSets(done, of, addDays(today, -6), today),

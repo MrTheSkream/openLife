@@ -3,6 +3,7 @@ import { exerciseById } from '@openlife/shared/exercises.ts'
 import * as S from '@openlife/shared/schema.ts'
 import { plannedFor, setsOf, volumeOf } from '@openlife/shared/training.ts'
 import { toShown, unitName, unitsOf } from '@openlife/shared/units.ts'
+import { bodied } from './body.ts'
 import type { Store } from './store.ts'
 import { localeOf, say } from './text.ts'
 
@@ -16,12 +17,12 @@ export function fold(line: string): string {
 const stamp = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''), day = (iso: string) => iso.replace(/-/g, '')
 /** A year of workouts done and two months of planned ones, for the calendar app of the person. */
 export function calendar(store: Store, user: string, now = new Date()): string {
-  const p = S.profile.parse(store.get(user, 'profile', 'me') ?? {}), today = isoIn(now, p.timeZone ?? 'UTC', p.dayStartH), plan = store.get(user, 'plan', 'me'), all = store.list(user, 'workout'), done = all.filter(w => !w.data.active), u = unitsOf(p)
+  const p = S.profile.parse(store.get(user, 'profile', 'me') ?? {}), today = isoIn(now, p.timeZone ?? 'UTC', p.dayStartH), plan = store.get(user, 'plan', 'me'), all = store.list(user, 'workout'), done = all.filter(w => !w.data.active), kg = bodied(store, user), u = unitsOf(p)
   const own = new Map(store.list(user, 'exercise').map(e => [e.id, e.data.name])), nameOf = (id: string, saved = '?') => { const e = exerciseById.get(id); return own.get(id) ?? (e ? say(p.lang, e.name, e.en) : saved) }
   const events: string[][] = []
   for (const w of done) {
     if (w.data.date < addDays(today, -365)) continue
-    const vol = volumeOf(w.data), text = [`${setsOf(w.data)} ${say(p.lang, 'séries', 'sets')}${vol ? `, ${Math.round(toShown(u, 'kg', vol, 0)).toLocaleString(localeOf(p.lang))} ${unitName(u, 'kg')}` : ''}`, ...w.data.exercises.map(e => nameOf(e.exerciseId, e.name))].join('\n')
+    const vol = volumeOf(kg(w.data)), text = [`${setsOf(w.data)} ${say(p.lang, 'séries', 'sets')}${vol ? `, ${Math.round(toShown(u, 'kg', vol, 0)).toLocaleString(localeOf(p.lang))} ${unitName(u, 'kg')}` : ''}`, ...w.data.exercises.map(e => nameOf(e.exerciseId, e.name))].join('\n')
     const at = w.data.start ? new Date(w.data.start) : null, end = w.data.end ? new Date(w.data.end) : at && new Date(at.getTime() + (w.data.durationSec ?? 3600) * 1000)
     events.push([`UID:${w.id}@openlife`, ...(at && end && end >= at ? [`DTSTART:${stamp(at)}`, `DTEND:${stamp(end)}`] : [`DTSTART;VALUE=DATE:${day(w.data.date)}`, `DTEND;VALUE=DATE:${day(addDays(w.data.date, 1))}`]), `SUMMARY:${esc(w.data.name)}`, `DESCRIPTION:${esc(text)}`, `LAST-MODIFIED:${stamp(new Date(w.updatedAt))}`])
   }

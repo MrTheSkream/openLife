@@ -8,8 +8,10 @@ import { dbName, get, list, put, save, settled, syncNow, type Edit } from './sto
 /** Without a server the phone files its own days, with the same rules as the server. */
 function keepLocal(days: any[]) {
   const edits: Edit[] = []
-  for (const { date, weights = [], ...day } of days) {
+  for (const { date, weights = [], fats = [], ...day } of days) {
     if (!hollowDay(day)) edits.push({ kind: 'health', id: date, data: { ...get('health', date), ...day } as HealthDay })
+    const fatId = `hc-fat-${date}`, fat = [...fats].sort((a: any, b: any) => a.time < b.time ? -1 : 1)[0]
+    if (fat && !list('measurement').some(m => m.data.date === date && (m.id === fatId || m.data.values.bodyFat != null))) edits.push({ kind: 'measurement', id: fatId, data: { date, values: { bodyFat: Math.round(fat.pct * 10) / 10 } } })
     const known = list('weight').filter(w => w.data.date === date)
     for (const w of weights) { const id = `hc-${w.id}`.slice(0, 80); if (known.some(k => k.id === id || Math.abs(k.data.kg - w.kg) < 0.051)) continue; edits.push({ kind: 'weight', id, data: { date, kg: w.kg, time: w.time, source: w.source } }) }
   }

@@ -25,7 +25,7 @@ Finished workouts go to Strava as activities, with your own Strava app, so nobod
 
 ## Webhooks
 
-openLife sends a `POST` to your address when a workout is done (`workout`), a record is beaten (`record`) or you weigh in (`weighin`). Imports and days older than two days say nothing. Weights are in kg.
+openLife sends a `POST` to your address when a workout is done (`workout`), a record is beaten (`record`) or you weigh in (`weighin`). Imports and days older than two days say nothing. Two more events follow what happens to a finished workout, whatever its day: `workoutChanged` sends it again in full, `workoutDeleted` sends its `id`, `name` and `date`. More than twenty workouts rewritten at once, by a merge or a restore, say nothing. Weights are in kg; `volumeKg` counts your body weight on pull-ups, dips and push-ups. `routineId` and `routine` say which routine it followed.
 
 ```json
 { "id": "mj8…", "event": "workout", "at": "2026-12-30T18:42:10.000Z",
@@ -57,7 +57,7 @@ A token opens only the categories you pick, for reading or also for changing: fo
 | Category | Kinds |
 |---|---|
 | food | `diary`, `food`, `recipe`, `water`, `supplement`, `intake`, `fast`, `shopping` |
-| train | `workout`, `routine`, `plan`, `exercise`, `gym`, `comment` |
+| train | `workout`, `routine`, `plan`, `exercise`, `exercisePref`, `gym`, `comment` |
 | body | `weight`, `measurement`, `photo`, `checkin` |
 | health | `health`, `dayNote` |
 | profile | `profile`, `avatar` |

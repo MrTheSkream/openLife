@@ -2,6 +2,7 @@ import * as webpush from 'web-push'
 import { isoIn, weekdayOf } from '@openlife/shared/dates.ts'
 import { dueDates, reminderOf, type MeasureReminder } from '@openlife/shared/recap.ts'
 import { isQuiet } from '@openlife/shared/quiet.ts'
+import { weekPlanOn } from '@openlife/shared/training.ts'
 import { config } from './config.ts'
 import { say } from './text.ts'
 import { lastMeasure } from './mcp-progress.ts'
@@ -26,7 +27,7 @@ export function dueNow(store: Store, user: string, now: Date): { body: string, t
   for (const [id, r] of Object.entries(p.reminders)) {
     const t = TEXT[id]; if (!t || !r.on || r.time !== time || (t.weekly != null && t.weekly !== day)) continue
     if (id === 'weigh' && store.list(user, 'weight', { from: today, to: today }).length) continue
-    if (id === 'train') { const plan = store.get(user, 'plan', 'me'); if (!(plan?.overrides[today] ?? plan?.week[String(day) as '0'])?.length || store.list(user, 'workout', { from: today, to: today }).length) continue }
+    if (id === 'train') { const plan = store.get(user, 'plan', 'me'); if (!(plan?.overrides[today] ?? (plan && weekPlanOn(plan, today)[String(day) as '0']))?.length || store.list(user, 'workout', { from: today, to: today }).length) continue }
     if (id === 'measure' || id === 'photo' || id === 'pressure') if (dueDates(lastMeasure(store, user, id), reminderOf(p, id as MeasureReminder).everyDays, today)[0] !== today) continue
     out.push({ body: say(p.lang, t.fr, t.en), tag: id, url: t.url })
   }

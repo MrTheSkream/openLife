@@ -8,9 +8,9 @@ export function lifetime(workouts: Workout[], sports: Done[] = [], from = '', to
   const out: Lifetime = { kg: 0, sets: 0, reps: 0, minutes: 0, workouts: 0, distanceM: 0, since: null }, seen = (d: string) => { if (!out.since || d < out.since) out.since = d }
   for (const w of workouts) {
     if (w.active || w.date < from || w.date > to) continue
-    const l = w.exercises.flatMap(e => e.sets.filter(counts)); if (!l.length) continue
+    const l = w.exercises.flatMap(e => e.sets.filter(counts).map(s => ({ s, body: e.bodyKg }))); if (!l.length) continue
     out.workouts++; out.minutes += (w.durationSec ?? 0) / 60; seen(w.date)
-    for (const s of l) { out.sets++; out.reps += (s.reps ?? 0) + (s.repsRight ?? 0); out.kg += setVolume(s); out.distanceM += s.distanceM ?? 0 }
+    for (const { s, body } of l) { out.sets++; out.reps += (s.reps ?? 0) + (s.repsRight ?? 0); out.kg += setVolume(s, body); out.distanceM += s.distanceM ?? 0 }
   }
   for (const a of sports) if (a.distanceM && !isRecovery(a.type) && a.date >= from && a.date <= to) { out.distanceM += a.distanceM; seen(a.date) }
   return { ...out, kg: Math.round(out.kg), minutes: Math.round(out.minutes), distanceM: Math.round(out.distanceM) }

@@ -1,7 +1,7 @@
 import type { DiaryEntry, HealthDay, Plan, Profile, Rec, Weight, Workout } from './schema.ts'
 import { addDays, range } from './dates.ts'
 import { dailyWeights, measuredBurn, sum, targets, trend, type Burn, type Point, type Targets } from './nutrition.ts'
-import { plannedFor } from './training.ts'
+import { plannedFor, weeksOf } from './training.ts'
 
 export type Source = {
   profile: Profile, plan: Plan | undefined, today: string,
@@ -17,7 +17,7 @@ export function energyByDay(list: Rec<'diary'>[]): Map<string, number> {
 /** Training days in an average week, for sharing food out over the week. */
 function trainingDays(plan: Plan | undefined) {
   if (!plan) return 0
-  return plan.mode === 'week' ? Object.values(plan.week).filter(x => x?.length).length : Math.min(7, plan.rotation.length)
+  return plan.mode === 'week' ? weeksOf(plan).reduce((a, w) => a + Object.values(w).filter(x => x?.length).length, 0) / weeksOf(plan).length : Math.min(7, plan.rotation.length)
 }
 export function bodyOf(s: Source): Body {
   const points = dailyWeights(s.weights.map(w => w.data as Weight)), t = trend(points)

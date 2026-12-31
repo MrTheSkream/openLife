@@ -1,6 +1,6 @@
 import { addDays, startOfWeek } from './dates.ts'
 import type { DoneSet, Exercise, Gym, Plan, Routine, RoutineItem, TargetSet, Workout } from './schema.ts'
-import { bestOf, byDate, counts, isDeloadWeek, judged, linkLoads, loadNear, loadOf, loadStep, nextTarget, oneRm, plannedFor, sessionsOf, type Best, type Formula, type Next, type Session } from './training.ts'
+import { bestOf, byDate, counts, isDeloadWeek, judged, linkLoads, loadNear, loadOf, loadStep, nextTarget, oneRm, plannedFor, sessionsOf, weeksOf, type Best, type Formula, type Next, type Session } from './training.ts'
 
 /** Drops empty keys, so records stay small and comparable. */
 export const tidy = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T
@@ -30,6 +30,16 @@ export function routineFrom(w: Workout): Routine {
   }) }
 }
 const timedOf = ({ i: _i, since: _s, begun: _b, paused: _p, got: _g, ...t }: NonNullable<Workout['timer']>) => t
+
+/** An exercise that joins a running session: the sets of the one it stands in for, last time's, or blank ones. */
+export function joining(e: Pick<Exercise, 'measure' | 'name' | 'equipment'> & { id: string }, history: Session[], like?: RoutineItem): Workout['exercises'][number] {
+  const last = history.at(-1)?.sets.filter(counts), t = e.measure === 'time' ? { sec: 45 } : e.measure === 'distanceTime' ? { sec: 1200 } : {}
+  const sets: TargetSet[] = like ? like.sets.map(({ kg: _, band: _b, ...s }) => s) : last?.length ? last.map(({ done: _, at: _a, hr: _h, rir: _r, mini: _m, ...s }) => s) : Array.from({ length: e.measure === 'distanceTime' ? 1 : 3 }, () => ({ type: 'work' as const, ...t }))
+  const item: RoutineItem = { exerciseId: e.id, restSec: like?.restSec ?? 90, sets, group: like?.group, progression: { rule: 'none', stepKg: like?.progression?.stepKg } }
+  return sessionExercise(item, e.name, nextTarget(item, history))
+}
+/** What the exercise replaced asked for, seen as an item of a routine. */
+export const standIn = (was: Workout['exercises'][number]): RoutineItem => ({ exerciseId: was.exerciseId, restSec: was.restSec ?? 90, group: was.group, sets: was.sets.map(({ type, reps, sec }) => tidy({ type, reps, sec })) })
 
 // --- Records -----------------------------------------------------------------------------------------------------
 export type RepRecord = { reps: number, kg: number, date: string }
@@ -136,8 +146,14 @@ export const lastActivity = (w: Workout) => Math.max(...[w.start, w.seenAt, w.ti
  * nowhere, and "resume" brings the session back exactly as it was.
  */
 export function autoEnd(w: Workout): Workout {
-  const { active: _, seenAt: _s, ...x } = w, start = Date.parse(w.start ?? ''), last = Math.max(0, ...w.exercises.flatMap(e => e.sets.map(s => s.done && s.at ? Date.parse(s.at) || 0 : 0))), end = last || start || lastActivity(w)
+  const { active: _, seenAt: _s, asked: _q, ...x } = w, start = Date.parse(w.start ?? ''), last = Math.max(0, ...w.exercises.flatMap(e => e.sets.map(s => s.done && s.at ? Date.parse(s.at) || 0 : 0))), end = last || start || lastActivity(w)
   return { ...x, autoEnded: true, end: new Date(end).toISOString(), durationSec: Math.min(172800, Math.max(0, Math.round((end - (start || end)) / 1000))) }
+}
+/** The running session once it is over: ticked sets only. Null when nothing was ticked, there is nothing to keep then. */
+export function finished(w: Workout, now: Date): Workout | null {
+  const exercises = w.exercises.map(e => ({ ...e, sets: e.sets.filter(s => s.done) })).filter(e => e.sets.length); if (!exercises.length) return null
+  const { active: _, seenAt: _s, asked: _q, ...x } = w
+  return { ...x, exercises, end: now.toISOString(), durationSec: Math.min(172800, Math.max(0, Math.round((now.getTime() - (Date.parse(w.start ?? '') || now.getTime())) / 1000))) }
 }
 export function resume(w: Workout, now: Date): Workout { const { end: _, durationSec: _d, autoEnded: _a, ...x } = w; return { ...x, active: true, seenAt: now.toISOString() } }
 
@@ -153,11 +169,19 @@ export function dayState(plan: Plan | undefined, date: string, today: string, wo
 }
 /** Changes the plan and keeps the old week for the days already gone. */
 export function changePlan(old: Plan, c: Partial<Plan>, today: string): Plan {
-  const next = { ...old, ...c }
-  if (JSON.stringify(next.week) === JSON.stringify(old.week)) return next
-  const had = Object.values(old.week).some(x => x?.length)
+  const next = { ...old, ...c }, sig = (p: Plan) => JSON.stringify([weeksOf(p), p.weeks?.length ? p.weeksFrom : 0])
+  if (!next.weeks?.length) { delete next.weeks; delete next.weeksFrom } else next.weeksFrom = startOfWeek(next.weeksFrom ?? today)
+  if (sig(next) === sig(old)) return next
+  const had = weeksOf(old).some(w => Object.values(w).some(x => x?.length))
   if (!had || old.since === today) return { ...next, since: old.since ?? today }
-  return { ...next, since: today, before: [...(old.before ?? []), { until: addDays(today, -1), week: old.week as Record<string, string[]> }].slice(-60) }
+  return { ...next, since: today, before: [...(old.before ?? []), tidy({ until: addDays(today, -1), week: old.week as Record<string, string[]>, weeks: old.weeks, weeksFrom: old.weeksFrom })].slice(-60) }
+}
+/** The plan once a routine is gone, or null when it was not in it. The days already past keep what they were. */
+export function withoutRoutine(plan: Plan | undefined, gone: (id: string) => boolean, today: string): Plan | null {
+  if (!plan) return null
+  const cut = (l: string[] | undefined) => (l ?? []).filter(id => !gone(id)), week = (w: Plan['week']) => Object.fromEntries(Object.entries(w).map(([d, l]) => [d, cut(l)])) as Plan['week']
+  const next = { ...plan, week: week(plan.week), rotation: cut(plan.rotation), overrides: Object.fromEntries(Object.entries(plan.overrides).map(([d, l]) => [d, d < today ? l : cut(l)])), ...(plan.weeks ? { weeks: plan.weeks.map(week) } : {}) }
+  return JSON.stringify(next) === JSON.stringify(plan) ? null : changePlan(plan, next, today)
 }
 export type LightAdvice = { weeks: number, lifts: string[] }
 /** Suggests a lighter week after a long hard run, or sooner when several lifts go down. */

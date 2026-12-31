@@ -1,6 +1,7 @@
 // Strength: how much, compared with what, and how it moves. Every formula names where it was published.
 import type { DoneSet, Exercise, Gym, Muscle, Profile, Workout } from './schema.ts'
 import { addDays, startOfWeek } from './dates.ts'
+import { bodyOn } from './bodyload.ts'
 import { bestOf, byDate, counts, emptyBar, muscleSets, oneRm, sessionsOf, setsOf, stepOf, volumeOf, type Best, type Formula } from './training.ts'
 import type { Point } from './nutrition.ts'
 
@@ -98,12 +99,6 @@ export function strengthLevel(lift: BigLift, sex: Sex, bodyKg: number, kg: numbe
   return { level: Math.max(0, level), share: round(share, 3), yardstick: round(y), next: up == null ? null : round(up * y) }
 }
 
-/** Body weight on a day: the trend up to then, or the first weigh-in when it came at most a month later. */
-export function bodyOn(trend: Point[], date: string): number | null {
-  const before = trend.findLast(p => p.date <= date)
-  if (before) return before.date >= addDays(date, -90) ? before.kg : null
-  return trend[0] && trend[0].date <= addDays(date, 30) ? trend[0].kg : null
-}
 export type LiftPoint = { date: string, kg: number, set: DoneSet, body: number | null }
 /** Best estimated max of each session. */
 export function liftHistory(exerciseId: string, workouts: Workout[], trend: Point[], f: Formula): LiftPoint[] {

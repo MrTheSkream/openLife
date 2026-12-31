@@ -20,6 +20,12 @@ Android 8 or newer. Health Connect is part of Android 14 and newer, and an app f
 
 **Weigh-ins twice?** The same weight within ten minutes is kept once, even when two apps pass it on.
 
+## Heart-rate strap
+
+In **Settings, Phone and watch**, put the strap on and choose **Look for my strap**. Any strap or armband that speaks the standard Bluetooth heart-rate profile works, and so do watches that broadcast their pulse. Android asks for the *Nearby devices* permission only then; openLife declares that it never uses it to work out where you are.
+
+During a workout your pulse shows next to the clock, and each set you tick keeps its highest one, also from the lock screen. The strap is linked for the length of the workout, and by itself again after a drop. Many straps accept one or two apps at a time: close the others if yours is not found.
+
 ## Meals and water to Health Connect
 
 Off until you switch it on, in **Settings, Health Connect**. Android then asks for two more permissions, to write nutrition and hydration. The last 7 days go first, then each meal and drink when the app opens or closes. What you correct or delete in openLife follows, for 90 days. Planned meals are not sent. Energy, macros, vitamins and minerals are written when known; Health Connect has no place for alcohol and omega-3. The choice belongs to this phone and this account.
@@ -66,5 +72,6 @@ Tests:
 |---|---|
 | `./gradlew testDebugUnitTest` in the build container | Notification, widget, arrival, outbox and watch screens, without a device. Drawings land in `build/shots` |
 | `scripts/emulator.sh` | Health Connect, live notification and widget on a throwaway Android phone. Needs KVM and about 11 GB of disk |
+| `e2e/strap.mjs` | On that phone: finds a pretend heart-rate strap, trains with it, also locked |
 | `e2e/phone.mjs` | On that phone, signed in: ticks sets from the lock screen, also with the app closed |
 | `scripts/weartest.sh` | The watch app on the same phone, or on a Wear OS emulator with `ADB=…` |

@@ -10,7 +10,11 @@ What you enter and what your phone sends: meals, workouts, weight, measurements,
 
 ## Health Connect
 
-The Android app reads steps, distance, calories, sleep, heart rate, resting heart rate, heart rate variability, weight and activities, and only what you allow. It sends them to your server to show them next to your meals and workouts. It can write your finished workouts and typed weigh-ins back. If you switch it on, and only then, it also writes your meals (name, time, energy and nutrients) and your water; other apps you allow in Health Connect can then read them. openLife never reads food from Health Connect. Switched off again, a button takes back what was sent. This data is never sold, never used for advertising, and never sent anywhere else. You can withdraw access at any time in Health Connect.
+The Android app reads steps, distance, calories, sleep, heart rate, resting heart rate, heart rate variability, weight, body fat and activities, and only what you allow. It sends them to your server to show them next to your meals and workouts. It can write your finished workouts and typed weigh-ins back. If you switch it on, and only then, it also writes your meals (name, time, energy and nutrients) and your water; other apps you allow in Health Connect can then read them. openLife never reads food from Health Connect. Switched off again, a button takes back what was sent. This data is never sold, never used for advertising, and never sent anywhere else. You can withdraw access at any time in Health Connect.
+
+## Heart-rate strap
+
+The Android app talks to a Bluetooth strap only if you look for one, and only during a workout or while its settings page is open. Which strap it is stays on the phone. The highest pulse of each set is saved with the workout.
 
 ## What leaves the server
 
@@ -26,7 +30,7 @@ The Android app reads steps, distance, calories, sleep, heart rate, resting hear
 | You create a calendar address | Your workouts, to the calendar app that reads it | |
 | You switch on the nightly backup | All your data and photos | Your own WebDAV folder |
 | You connect Strava | Finished workouts: name, time, sets and weights | Strava |
-| You add a webhook | Workouts, records or weigh-ins, as you choose | The address you gave |
+| You add a webhook | Workouts, their corrections and deletions, records or weigh-ins, as you choose | The address you gave |
 
 The person running the server can turn product lookups off with `FOOD_LOOKUP=off`.
 

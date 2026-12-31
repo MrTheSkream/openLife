@@ -1,4 +1,5 @@
 import { KINDS, type Change, type DataOf, type Kind, type Rec } from '@openlife/shared/schema.ts'
+import { mergeLive } from '@openlife/shared/live-edit.ts'
 import { tx, type Db } from './db.ts'
 
 type Row = { kind: Kind, id: string, rev: number, updated: number, deleted: number, data: string | null }
@@ -29,7 +30,13 @@ export class Store {
           data = JSON.stringify(p.data)
         }
         // A phone with a clock in the future must not win every later conflict.
-        const updated = Math.min(c.updatedAt, now + 60000), old = get.get(user, c.kind, c.id) as Row | undefined
+        let updated = Math.min(c.updatedAt, now + 60000)
+        const old = get.get(user, c.kind, c.id) as Row | undefined
+        // A running workout changed on both sides at once, by a phone and by an assistant: nothing of either is lost.
+        if (c.kind === 'workout' && old?.data && data && !old.deleted && old.data !== data) {
+          const both = mergeLive(JSON.parse(old.data), JSON.parse(data), updated >= old.updated)
+          if (both) { data = JSON.stringify(KINDS.workout.parse(both)); updated = Math.max(updated, old.updated) + 1; kept.push({ kind: c.kind, id: c.id, updatedAt: updated, data: JSON.parse(data) }) }
+        }
         if (old && old.updated > updated) { kept.push(out(old)); continue }
         if (old && old.data === data && !!old.deleted === !!c.deleted) continue
         put.run(user, c.kind, c.id, ++rev, updated, c.deleted ? 1 : 0, data)

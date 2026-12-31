@@ -104,6 +104,8 @@ async function run() {
 addEventListener('online', () => { tries = 0; void syncNow() })
 document.addEventListener('visibilitychange', () => { if (!document.hidden) void syncNow() })
 setInterval(() => { if (!document.hidden) void syncNow() }, 60000)
+// While a workout runs, an assistant can change it too: listen more often.
+setInterval(() => { if (!document.hidden && navigator.onLine && sync.state !== 'offline' && all('workout').some(w => w.data.active)) void syncNow() }, 5000)
 
 /** What was written without an account joins the account. */
 export async function localRecords(): Promise<Edit[]> {

@@ -2,8 +2,9 @@ import { isoOf } from '@openlife/shared/dates.ts'
 import { exerciseById } from '@openlife/shared/exercises.ts'
 import { endPlayer, startPlayer } from '@openlife/shared/player.ts'
 import type { Routine, Workout } from '@openlife/shared/schema.ts'
-import { sessionFrom } from '@openlife/shared/session.ts'
+import { finished, sessionFrom } from '@openlife/shared/session.ts'
 import { isDeloadWeek } from '@openlife/shared/training.ts'
+import { heavyNow } from '../../lib/derive.ts'
 import { stopRest } from '../../lib/timer.ts'
 import { L, getLang } from '../../lib/i18n.ts'
 import { go } from '../../lib/router.ts'
@@ -41,8 +42,6 @@ export function finishNow(id: string) {
   const w = get('workout', id), now = new Date(); if (!w) return
   stopRest(); localStorage.removeItem('ol.hold')
   if (w.timer) { const x = endPlayer(w, now.getTime()); if (!x.exercises.length) { remove('workout', id); return go('/train', true) } put('workout', id, x); return go(`/workout/${id}?new=1`, true) }
-  const exercises = w.exercises.map(e => ({ ...e, sets: e.sets.filter(s => s.done) })).filter(e => e.sets.length)
-  if (!exercises.length) { remove('workout', id); return go('/train', true) }
-  const { active: _, seenAt: _s, ...x } = w
-  put('workout', id, { ...x, exercises, end: now.toISOString(), durationSec: Math.min(172800, Math.max(0, Math.round((now.getTime() - Date.parse(w.start ?? now.toISOString())) / 1000))) }); go(`/workout/${id}?new=1`, true)
+  const x = finished(w, now); if (!x) { remove('workout', id); return go('/train', true) }
+  put('workout', id, heavyNow(x)); go(`/workout/${id}?new=1`, true)
 }

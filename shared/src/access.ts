@@ -30,10 +30,11 @@ export const TOOL_NEEDS: Record<string, [Category, Right] | null> = {
   get_profile: ['profile', 'read'], update_profile: ['profile', 'write'], get_day: null, get_report: null,
   search_food: ['food', 'read'], log_meal: ['food', 'write'], update_entry: ['food', 'write'], log_water: ['food', 'write'], list_recipes: ['food', 'read'], save_recipe: ['food', 'write'], save_food: ['food', 'write'],
   get_shopping_list: ['food', 'read'], add_to_shopping_list: ['food', 'write'], check_shopping_item: ['food', 'write'], list_supplements: ['food', 'read'], save_supplement: ['food', 'write'], log_supplement: ['food', 'write'],
-  log_weight: ['body', 'write'], log_measurements: ['body', 'write'], log_health: ['health', 'write'], set_day_note: ['health', 'write'],
+  log_weight: ['body', 'write'], log_measurements: ['body', 'write'], get_measurements: ['body', 'read'], log_health: ['health', 'write'], set_day_note: ['health', 'write'],
   search_exercises: ['train', 'read'], create_exercise: ['train', 'write'], list_workouts: ['train', 'read'], log_workout: ['train', 'write'], update_workout: ['train', 'write'], get_exercise_history: ['train', 'read'], get_training_plan: ['train', 'read'], save_routine: ['train', 'write'], set_plan: ['train', 'write'],
   get_exercise: ['train', 'read'], get_skill_ladders: ['train', 'read'], set_favorite_exercise: ['train', 'write'], save_band: ['train', 'write'],
-  get_progress: ['train', 'read'], get_recovery: ['train', 'read'], list_activities: ['train', 'read'], log_activity: ['train', 'write'], update_activity: ['train', 'write'], get_recap: null, get_notes: ['health', 'read'], get_blood_pressure: ['health', 'read'],
+  get_progress: ['train', 'read'], get_recovery: ['train', 'read'], list_activities: ['train', 'read'], log_activity: ['train', 'write'], update_activity: ['train', 'write'], get_recap: null, get_notes: ['health', 'read'], get_blood_pressure: ['health', 'read'], log_blood_pressure: ['health', 'write'],
+  save_gym: ['train', 'write'], set_exercise_settings: ['train', 'write'], get_live_workout: ['train', 'read'], start_live_workout: ['train', 'write'], change_live_workout: ['train', 'write'], finish_live_workout: ['train', 'write'],
   delete_record: null,
 }
 export const toolAllowed = (g: Grants, tool: string) => { const n = TOOL_NEEDS[tool]; return n === undefined ? false : n === null || g[n[0]] === 'write' || g[n[0]] === n[1] }

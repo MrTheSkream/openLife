@@ -5,12 +5,12 @@ import { lengthOf } from '@openlife/shared/player.ts'
 import { TIMED, newId, timed as timedSchema, type Routine, type RoutineItem, type TargetSet, type Timed } from '@openlife/shared/schema.ts'
 import { sessionsAt, tidy } from '@openlife/shared/session.ts'
 import { bestOf, cycleWeeks, emptyBar, inUnitOf, judged, linkLoads, loadNear, loadStep, nextTarget, stepOf, warmups } from '@openlife/shared/training.ts'
-import { useExercises, useProfile, useWorkouts } from '../../lib/derive.ts'
+import { dropRoutine, useExercises, useProfile, useWorkouts } from '../../lib/derive.ts'
 import { giveText } from '../../lib/files.ts'
 import { L } from '../../lib/i18n.ts'
 import { Ux } from '../../lib/units.ts'
 import { go, leave } from '../../lib/router.ts'
-import { get, put, remove, useList } from '../../lib/store.ts'
+import { get, put, useList } from '../../lib/store.ts'
 import { wakeSound } from '../../lib/timer.ts'
 import { Figure } from '../../ui/Figure.tsx'
 import { Btn, Chip, Empty, Field, Icon, Input, Item, Num, Page, Seg, Sheet, Stepper, Switch, useUi } from '../../ui/kit.tsx'
@@ -40,7 +40,7 @@ export function RoutinePage({ id }: { id: string }) {
     const items = o.timed?.mode === 'runwalk' && x.mode !== 'runwalk' ? [] : rest.items.map(i => { const { group: _g, ...y } = i; return { ...y, restSec: 0, sets: i.sets.slice(0, 1).map(({ repsMax: _m, ...s }) => s), progression: { rule: 'none' as const } } })
     return { ...rest, timed: x, items }
   })
-  return <Page title={isNew ? L('Nouvelle séance type', 'New routine') : r.name || '…'} parent="/train" right={!isNew && <Icon label={L('Supprimer', 'Delete')} onClick={async () => { if (await ask({ title: L('Supprimer cette séance type ?', 'Delete this routine?'), text: L('Tes séances déjà faites restent.', 'Workouts already done stay.'), ok: L('Supprimer', 'Delete'), danger: true })) { toast(L('Supprimée', 'Deleted'), remove('routine', id)); leave('/train') } }}><Trash2 /></Icon>}>
+  return <Page title={isNew ? L('Nouvelle séance type', 'New routine') : r.name || '…'} parent="/train" right={!isNew && <Icon label={L('Supprimer', 'Delete')} onClick={async () => { if (await ask({ title: L('Supprimer cette séance type ?', 'Delete this routine?'), text: L('Tes séances déjà faites restent.', 'Workouts already done stay.'), ok: L('Supprimer', 'Delete'), danger: true })) { toast(L('Supprimée', 'Deleted'), dropRoutine(id)); leave('/train') } }}><Trash2 /></Icon>}>
     {!isNew && !dirty && <Btn k="p" wide onClick={() => { wakeSound(); startWorkout(id) }}><Play size={18} />{L('Commencer', 'Start')}</Btn>}
     {!isNew && !dirty && r.notes && <p className="card" style={{ whiteSpace: 'pre-wrap' }}>{r.notes}</p>}
     <Field label={L('Nom', 'Name')}><Input value={r.name} placeholder="Push, Pull, Legs…" onChange={e => setR({ ...r, name: e.target.value })} /></Field>

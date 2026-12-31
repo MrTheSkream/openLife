@@ -6,7 +6,7 @@ import { dayText } from '@openlife/shared/daytext.ts'
 import { nightOf, targetsOn } from '@openlife/shared/summary.ts'
 import { plannedFor, setsOf, volumeOf } from '@openlife/shared/training.ts'
 import { glasses } from '@openlife/shared/units.ts'
-import { moduleOn, slotsOf, useBody, useProfile, useSource, useWorkouts } from '../lib/derive.ts'
+import { moduleOn, slotsOf, useBody, useHeavy, useProfile, useSource, useWorkouts } from '../lib/derive.ts'
 import { cardsOf, tilesOf } from '../lib/day.ts'
 import { L, cap, dayName, fmt, getLang, hm, locale, timeOf } from '../lib/i18n.ts'
 import { U, units } from '../lib/units.ts'
@@ -35,7 +35,7 @@ import { startWorkout } from './train.tsx'
 
 const Tile = ({ c, icon, label, children, sub, onClick }: { c: string, icon: ReactNode, label: string, children: ReactNode, sub?: ReactNode, onClick: () => void }) => <button type="button" className="tile" style={{ '--c': c } as CSSProperties} onClick={onClick}><span className="lab">{icon}{label}</span><span className="num">{children}</span><span className="small soft">{sub ?? ' '}</span></button>
 export function TodayPage({ date }: { date: string }) {
-  const s = useSource(), p = useProfile(), b = useBody(s), h = useRec('health', date), workouts = useList('workout').filter(w => w.data.date === date), done = useWorkouts(), activities = useActivities(), diary = s.diary.filter(d => d.data.date === date), isToday = date === s.today, night = nightOf(h), slots = slotsOf(p), [weigh, setWeigh] = useState(false), [, tick] = useState(0)
+  const heavy = useHeavy(), s = useSource(), p = useProfile(), b = useBody(s), h = useRec('health', date), workouts = useList('workout').filter(w => w.data.date === date), done = useWorkouts(), activities = useActivities(), diary = s.diary.filter(d => d.data.date === date), isToday = date === s.today, night = nightOf(h), slots = slotsOf(p), [weigh, setWeigh] = useState(false), [, tick] = useState(0)
   useEffect(() => { const i = setInterval(() => tick(x => x + 1), 60000); return () => clearInterval(i) }, [])
   const hour = (iso: string) => (Date.parse(iso) - new Date(`${date}T00:00:00`).getTime()) / 3600000, items: BandItem[] = []
   if (night) items.push({ kind: 'sleep', from: hour(night.start), to: hour(night.end), text: `${L('sommeil', 'sleep')} ${timeOf(night.start)}–${timeOf(night.end)}` })
@@ -58,7 +58,7 @@ export function TodayPage({ date }: { date: string }) {
     recap: isToday && <><SeasonCard /><RecapPrompt /></>,
     tiles: tilesOf(p).length > 0 && <div className="tiles">{tilesOf(p).map(t => <Fragment key={t}>{t in tiles ? tiles[t] : <FoodTile id={t} date={date} />}</Fragment>)}</div>,
     rough: isToday && <RoughDay />,
-    train: moduleOn(p, 'train') && (active ? <Btn k="p" wide onClick={() => go('/session')}><Play size={18} />{L('Reprendre la séance', 'Resume the workout')}</Btn> : (workouts.length > 0 || planned.length > 0) && <div className="list">{workouts.map(w => <Item key={w.id} href={`/workout/${w.id}`} icon={<Dumbbell color="var(--sport)" />} title={w.data.name} sub={`${setsOf(w.data)} ${L('séries', 'sets')}${volumeOf(w.data) ? `, ${U.kg.s(volumeOf(w.data), 0)}` : ''}`} right={<CheckCheck size={20} color="var(--ok)" />} chevron={false} />)}{planned.map(x => <Item key={x.id} icon={<Dumbbell color="var(--sport)" />} title={x.r.name} sub={`${L('Prévue', 'Planned')}, ${x.r.items.length} ${L('exercices', 'exercises')}`} right={isToday ? <Btn sm k="p" onClick={() => { wakeSound(); startWorkout(x.id) }}>{L('Commencer', 'Start')}</Btn> : undefined} />)}</div>),
+    train: moduleOn(p, 'train') && (active ? <Btn k="p" wide onClick={() => go('/session')}><Play size={18} />{L('Reprendre la séance', 'Resume the workout')}</Btn> : (workouts.length > 0 || planned.length > 0) && <div className="list">{workouts.map(w => <Item key={w.id} href={`/workout/${w.id}`} icon={<Dumbbell color="var(--sport)" />} title={w.data.name} sub={`${setsOf(w.data)} ${L('séries', 'sets')}${(v => v ? `, ${U.kg.s(v, 0)}` : '')(volumeOf(heavy(w.data)))}`} right={<CheckCheck size={20} color="var(--ok)" />} chevron={false} />)}{planned.map(x => <Item key={x.id} icon={<Dumbbell color="var(--sport)" />} title={x.r.name} sub={`${L('Prévue', 'Planned')}, ${x.r.items.length} ${L('exercices', 'exercises')}`} right={isToday ? <Btn sm k="p" onClick={() => { wakeSound(); startWorkout(x.id) }}>{L('Commencer', 'Start')}</Btn> : undefined} />)}</div>),
     muscles: moduleOn(p, 'train') && <DayMuscles date={date} />,
     activities: <DayActivities date={date} />,
     plan: moduleOn(p, 'food') && <PlanCard date={date} />,

@@ -1,4 +1,4 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="health_rationale">openLife lit tes pas, ta distance, tes calories, ton sommeil, ton rythme cardiaque, ton poids et tes activités pour les afficher à côté de tes repas et de tes séances.\n\nSi tu l\'actives, il y écrit aussi tes séances, tes pesées, tes repas et ton eau.\n\nCes données vont uniquement sur le serveur que tu as choisi. Elles ne sont jamais vendues, partagées ni utilisées pour de la publicité. Tu peux retirer l\'accès à tout moment dans Santé Connect.</string>
+    <string name="health_rationale">openLife lit tes pas, ta distance, tes calories, ton sommeil, ton rythme cardiaque, ton poids, ta masse grasse et tes activités pour les afficher à côté de tes repas et de tes séances.\n\nSi tu l\'actives, il y écrit aussi tes séances, tes pesées, tes repas et ton eau.\n\nCes données vont uniquement sur le serveur que tu as choisi. Elles ne sont jamais vendues, partagées ni utilisées pour de la publicité. Tu peux retirer l\'accès à tout moment dans Santé Connect.</string>
 </resources>

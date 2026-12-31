@@ -2,11 +2,13 @@ import { useMemo, useSyncExternalStore } from 'react'
 import { isoOf, addDays } from '@openlife/shared/dates.ts'
 import { EXERCISES, exerciseById, type CatalogExercise } from '@openlife/shared/exercises.ts'
 import { plan as planSchema, profile as profileSchema, type Profile, type Workout } from '@openlife/shared/schema.ts'
-import { changePlan } from '@openlife/shared/session.ts'
+import { withBody } from '@openlife/shared/bodyload.ts'
+import { dailyWeights, trend } from '@openlife/shared/nutrition.ts'
+import { changePlan, withoutRoutine } from '@openlife/shared/session.ts'
 import { bodyOf, type Source } from '@openlife/shared/summary.ts'
 import { isWhole, useCatalog } from './catalog.ts'
 import { L, getLang } from './i18n.ts'
-import { get, put, useList, useRec } from './store.ts'
+import { get, list, put, save, useList, useRec } from './store.ts'
 
 const EMPTY = profileSchema.parse({})
 export const useProfile = (): Profile => useRec('profile', 'me') ?? EMPTY
@@ -28,7 +30,15 @@ export function useExercises(): { all: CatalogExercise[], of: (id: string) => Ca
     return { all: [...own.values(), ...EXERCISES], of, nameOf: (id, saved) => { const e = of(id); return e ? (getLang() === 'fr' ? e.name : e.en) : saved ?? (isWhole() ? L('Exercice supprimé', 'Deleted exercise') : '…') } }
   }, [mine, version])
 }
-export const useWorkouts = (): Workout[] => { const l = useList('workout'); return useMemo(() => l.map(r => r.data).filter(w => !w.active), [l]) }
+/** Gives a workout the body weight its pull-ups and push-ups lifted, so that its volume counts it. */
+export function useHeavy(): (w: Workout) => Workout {
+  const weights = useList('weight'), { of } = useExercises()
+  return useMemo(() => { const t = trend(dailyWeights(weights.map(w => w.data))); return w => withBody(w, t, of) }, [weights, of])
+}
+export const heavyNow = (w: Workout): Workout => withBody(w, trend(dailyWeights(list('weight').map(x => x.data))), id => get('exercise', id) ?? exerciseById.get(id))
+export const useWorkouts = (): Workout[] => { const l = useList('workout'), heavy = useHeavy(); return useMemo(() => l.map(r => r.data).filter(w => !w.active).map(heavy), [l, heavy]) }
+/** Deletes a routine and takes it out of the plan. Answers what undoes both. */
+export function dropRoutine(id: string) { const plan = withoutRoutine(get('plan', 'me'), x => x === id, isoOf(new Date())); return save([{ kind: 'routine', id }, ...(plan ? [{ kind: 'plan' as const, id: 'me', data: plan }] : [])]) }
 export const MODULES: [string, () => string][] = [['food', () => L('Nutrition', 'Nutrition')], ['train', () => L('Sport', 'Training')], ['coach', () => L('Coach IA', 'AI coach')], ['body', () => L('Poids et mesures', 'Weight and measurements')], ['health', () => L('Sommeil, pas et cœur', 'Sleep, steps and heart')], ['water', () => L('Eau', 'Water')], ['supplements', () => L('Compléments', 'Supplements')], ['fasting', () => L('Jeûne', 'Fasting')], ['feel', () => L('Ressenti du jour', 'How I feel')], ['photos', () => L('Photos de progression', 'Progress photos')],
   ['strength', () => L('Niveaux de force et équilibre', 'Strength levels and balance')], ['calc', () => L('Calculateurs', 'Calculators')], ['activities', () => L('Sports et récupération', 'Sports and recovery')], ['streak', () => L('Série de semaines, défis et trophées', 'Week streak, challenges and trophies')], ['recaps', () => L('Bilans en images', 'Recaps in pictures')], ['form', () => L('Forme du jour', 'Daily form')], ['journal', () => L('Toutes mes notes', 'All my notes')], ['pressure', () => L('Tension', 'Blood pressure')], ['season', () => L('Thèmes de saison', 'Seasonal themes')]]
 const OFF_BY_DEFAULT = new Set(['fasting', 'supplements', 'photos', 'season'])

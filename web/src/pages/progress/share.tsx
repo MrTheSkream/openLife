@@ -4,7 +4,7 @@ import { oneEach, recordLog } from '@openlife/shared/progress.ts'
 import { recap, type Period } from '@openlife/shared/recap.ts'
 import type { Muscle, Workout } from '@openlife/shared/schema.ts'
 import { byDate, muscleSets, setsOf, volumeOf } from '@openlife/shared/training.ts'
-import { useExercises, useProfile, useWorkouts } from '../../lib/derive.ts'
+import { useExercises, useHeavy, useProfile, useWorkouts } from '../../lib/derive.ts'
 import { L, cap, dayName, fmt } from '../../lib/i18n.ts'
 import { native } from '../../lib/native.ts'
 import { giveFile } from '../../lib/files.ts'
@@ -74,7 +74,7 @@ export function SharePeriod({ period, date }: { period: Period, date: string }) 
   return <Page title={L('Image à partager', 'Image to share')} parent="/recaps">{card.facts.length ? <Editor card={card} file={`${period}-${r.from}`} /> : <Empty>{L('Rien à montrer sur cette période.', 'Nothing to show for this period.')}</Empty>}</Page>
 }
 export function ShareWorkout({ id }: { id: string }) {
-  const w = useRec('workout', id), all = useWorkouts(), { of, nameOf } = useExercises(), p = useProfile(), card = useMemo((): Card | null => {
+  const raw = useRec('workout', id), heavy = useHeavy(), w = useMemo(() => raw && heavy(raw), [raw, heavy]), all = useWorkouts(), { of, nameOf } = useExercises(), p = useProfile(), card = useMemo((): Card | null => {
     if (!w) return null
     const hits = oneEach(recordLog(all.filter(x => byDate(x, w) < 0 && x !== w).concat({ ...w, active: false } as Workout), p.oneRm)).filter(h => h.date === w.date && w.exercises.some(e => e.exerciseId === h.exerciseId)), best = w.exercises.flatMap((e, i) => { const s = e.sets.filter(x => x.done && x.type !== 'warmup').sort((a, b) => (b.kg ?? 0) - (a.kg ?? 0) || (b.reps ?? 0) - (a.reps ?? 0))[0]; return s ? [{ id: `e${i}`, label: nameOf(e.exerciseId, e.name), value: s.kg ? `${s.reps ?? 0} × ${kgText(s.kg, 2, Ux(e.exerciseId))}` : s.reps ? `${s.reps} reps` : s.sec ? minText(s.sec / 60) : '' }] : [] })
     return { title: w.name, sub: cap(dayName(w.date)), facts: [volumeOf(w) > 0 && { id: 'volume', label: L('soulevés', 'lifted'), value: tonnes(volumeOf(w)) }, { id: 'sets', label: L('séries', 'sets'), value: fmt(setsOf(w)) }, w.durationSec && { id: 'minutes', label: L('de séance', 'of training'), value: minText(w.durationSec / 60) }, hits.length > 0 && { id: 'records', label: hits.length > 1 ? L('records', 'records') : L('record', 'record'), value: fmt(hits.length) }].filter(x => !!x) as Fact[], lines: best, muscles: muscleSets([w], of, w.date, w.date) }

@@ -33,7 +33,9 @@ object LiveStore {
     @Synchronized fun clear(c: Context) { if (prefs(c).contains("state")) keep(c, null) else LiveNotification.show(c, null) }
 
     /** From the notification or the watch. The same event twice, or a set already ticked, changes nothing. */
-    @Synchronized fun act(c: Context, e: LiveEvent) {
+    @Synchronized fun act(c: Context, given: LiveEvent) {
+        // Ticked on the lock screen: the strap knows the pulse of that set. A watch sends its own.
+        val e = if (given.type == "done" && given.hr == 0) given.copy(hr = Strap.peak(given.at) ?: 0) else given
         val p = prefs(c)
         val seen = (p.getString("seen", "") ?: "").split(',').filter { it.isNotEmpty() }
         if (e.id in seen) return

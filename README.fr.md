@@ -51,12 +51,15 @@ Quand on prend soin de soi, on finit souvent avec une app pour les repas, une po
 - Eau, compléments et jeûne, si tu en veux
 
 ### Sport
-- Séances par jour ou à la suite, supersets, circuits, échauffement, séries dégressives, pyramides, temps et cardio
+- Séances par jour, en semaines qui alternent ou à la suite, supersets, circuits, échauffement, séries dégressives, pyramides, temps et cardio
 - Une séance tapée ou collée en texte simple, lue sans aucune IA
 - Plus de 5 600 exercices (salle, maison, sport, étirements, yoga, Pilates, rééducation), variantes rangées sous l’exercice d’origine, chacun avec une animation dessinée pour openLife et des explications en français et en anglais ; favoris, ta photo ou ta vidéo, tes propres exercices, échelles de progression
 - Poids repris de la dernière fois, minuteur de repos, records, calcul des disques
 - Cinq façons de progresser, de la linéaire à la double progression, et des semaines allégées
 - Les séries faites avec un élastique ou une machine d’aide ne comptent jamais comme record sans aide
+- Un objectif pour chaque exercice, comme 100 kg ou 10 tractions, et où tu en es
+- Ton pouls en direct avec une ceinture cardio Bluetooth, sans montre
+- Les tractions, les dips et les pompes comptent ton poids dans le volume
 - Une carte des muscles : travaillés, en récupération, oubliés
 - Des séances au chrono avec un lecteur plein écran : circuit, AMRAP, EMOM, Tabata, intervalles
 - Niveaux de force, équilibre entre les mouvements, volume et effort par semaine, calculateurs, bilans à partager
@@ -71,7 +74,7 @@ Quand on prend soin de soi, on finit souvent avec une app pour les repas, une po
 </p>
 
 ### Santé
-- Pas, sommeil et ses phases, rythme cardiaque, pouls au repos, HRV, poids et activités depuis Santé Connect : Samsung Health, Fitbit, Garmin, Withings et d’autres
+- Pas, sommeil et ses phases, rythme cardiaque, pouls au repos, HRV, poids, masse grasse et activités depuis Santé Connect : Samsung Health, Fitbit, Garmin, Withings et d’autres
 - Envoi toutes les heures, même app fermée
 - Tendance de poids qui ignore un repas salé, mensurations, photos avant et après
 

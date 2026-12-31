@@ -25,12 +25,13 @@ import java.util.concurrent.Executors
 @CapacitorPlugin(name = "OpenLifePhone", permissions = [
     Permission(alias = "location", strings = [Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION]),
     Permission(alias = "always", strings = [Manifest.permission.ACCESS_BACKGROUND_LOCATION]),
+    Permission(alias = "strap", strings = [Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT]),
     Permission(alias = "notifications", strings = [Manifest.permission.POST_NOTIFICATIONS]),
 ])
 class PhonePlugin : Plugin() {
     private val bg = Executors.newSingleThreadExecutor()
-    override fun load() { LiveStore.onEvent = { notifyListeners("live", JSObject()) }; LiveNotification.channels(context) }
-    override fun handleOnDestroy() { LiveStore.onEvent = null; bg.shutdown() }
+    override fun load() { LiveStore.onEvent = { notifyListeners("live", JSObject()) }; LiveNotification.channels(context); Strap.onChange = { notifyListeners("pulse", pulse()) } }
+    override fun handleOnDestroy() { LiveStore.onEvent = null; Strap.onChange = null; bg.shutdown() }
     override fun handleOnResume() { LiveStore.visible = true }
     override fun handleOnPause() { LiveStore.visible = false }
 
@@ -47,8 +48,8 @@ class PhonePlugin : Plugin() {
     @PluginMethod fun askNotifications(call: PluginCall) { if (Build.VERSION.SDK_INT < 33 || getPermissionState("notifications") == PermissionState.GRANTED) answer(call) else requestPermissionForAlias("notifications", call, "asked") }
     @PermissionCallback private fun asked(call: PluginCall) { LiveStore.state(context)?.let { LiveNotification.show(context, it) }; answer(call) }
 
-    @PluginMethod fun live(call: PluginCall) { val s = LiveState.parse(call.getString("state")) ?: return call.reject("state", "state"); LiveStore.set(context, s); call.resolve(JSObject().put("shown", LiveNotification.allowed(context))) }
-    @PluginMethod fun liveClear(call: PluginCall) { LiveStore.clear(context); call.resolve() }
+    @PluginMethod fun live(call: PluginCall) { val s = LiveState.parse(call.getString("state")) ?: return call.reject("state", "state"); LiveStore.set(context, s); StrapService.follow(context, true); call.resolve(JSObject().put("shown", LiveNotification.allowed(context))) }
+    @PluginMethod fun liveClear(call: PluginCall) { StrapService.follow(context, false); LiveStore.clear(context); call.resolve() }
     @PluginMethod fun events(call: PluginCall) = call.resolve(JSObject().put("events", JSONArray(LiveStore.events(context).map { it.toJson() })))
     @PluginMethod fun ack(call: PluginCall) { val a = call.getArray("ids") ?: JSArray(); LiveStore.ack(context, (0 until a.length()).map { a.getString(it) }.toSet()); call.resolve() }
     @PluginMethod fun glance(call: PluginCall) { Glance.save(context, JSONObject(call.data.toString())); call.resolve() }
@@ -78,10 +79,27 @@ class PhonePlugin : Plugin() {
     }
     @PluginMethod fun forget(call: PluginCall) { Arrival.forget(context, call.getString("id") ?: ""); answer(call) }
 
+    // The heart-rate strap. Its permissions are only asked when the person looks for one.
+    private fun pulse() = JSObject().put("linked", Strap.linked).apply { Strap.now()?.let { put("bpm", it) } }
+    private fun strapOf() = JSObject().put("possible", Strap.possible(context)).put("on", Strap.on(context)).put("allowed", Strap.allowed(context)).put("linked", Strap.linked).apply { Strap.saved(context)?.let { put("name", it.name) }; Strap.now()?.let { put("bpm", it) } }
+    @PluginMethod fun strap(call: PluginCall) = call.resolve(strapOf())
+    private fun strapAlias() = if (Build.VERSION.SDK_INT >= 31) "strap" else "location"
+    @PluginMethod fun strapSearch(call: PluginCall) { if (Strap.allowed(context)) look(call) else requestPermissionForAlias(strapAlias(), call, "strapAsked") }
+    @PermissionCallback private fun strapAsked(call: PluginCall) { if (Strap.allowed(context)) look(call) else call.reject("permission", "permission") }
+    private fun look(call: PluginCall) {
+        if (!Strap.on(context)) return call.reject("off", "off")
+        if (Strap.search(context, { notifyListeners("strapFound", JSObject().put("address", it.address).put("name", it.name)) }, { notifyListeners("strapOver", JSObject()) })) call.resolve(strapOf()) else call.reject("off", "off")
+    }
+    @PluginMethod fun strapPick(call: PluginCall) { val a = call.getString("address") ?: return call.reject("address", "address"); Strap.stopSearch(context); Strap.disconnect(); Strap.save(context, Strap.Found(a, (call.getString("name") ?: a).take(60))); Strap.connect(context); if (LiveStore.state(context) != null) StrapService.follow(context, true); call.resolve(strapOf()) }
+    /** The page that shows the pulse links the strap for as long as it is open. A workout keeps its own link. */
+    @PluginMethod fun strapLink(call: PluginCall) { if (call.getBoolean("on") == true) Strap.connect(context) else { Strap.stopSearch(context); if (!StrapService.running) Strap.disconnect() }; call.resolve(strapOf()) }
+    @PluginMethod fun strapForget(call: PluginCall) { StrapService.follow(context, false); Strap.forget(context); LiveStore.state(context)?.let { LiveNotification.show(context, it) }; call.resolve(strapOf()) }
+    @PluginMethod fun strapPeak(call: PluginCall) = call.resolve(JSObject().apply { Strap.peak(call.getLong("at") ?: System.currentTimeMillis())?.let { put("bpm", it) } })
+
     @PluginMethod fun takeRoute(call: PluginCall) { val r = route; route = null; call.resolve(JSObject().apply { r?.let { put("route", it) } }) }
     fun arrive(r: String) { route = r; notifyListeners("route", JSObject()) }
     /** Signing out leaves nothing of this person on the phone. */
-    @PluginMethod fun forgetAll(call: PluginCall) { LiveStore.forget(context); Arrival.set(context, false); AppLock.set(context, false); Glance.prefs(context).edit().clear().commit(); GlanceWidget.refresh(context); activity.runOnUiThread { AppLock.guard(activity as FragmentActivity) }; call.resolve() }
+    @PluginMethod fun forgetAll(call: PluginCall) { StrapService.follow(context, false); Strap.forget(context); LiveStore.forget(context); Arrival.set(context, false); AppLock.set(context, false); Glance.prefs(context).edit().clear().commit(); GlanceWidget.refresh(context); activity.runOnUiThread { AppLock.guard(activity as FragmentActivity) }; call.resolve() }
 
     companion object { @Volatile var route: String? = null; fun clean(r: String?) = r?.takeIf { Regex("/[\\w/?=&.-]{0,200}").matches(it) } }
 }

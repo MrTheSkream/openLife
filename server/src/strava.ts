@@ -47,9 +47,10 @@ export class Strava {
       this.s.note(user, NAME, { okAt: Date.now(), error: null })
     } catch (e) { this.s.note(user, NAME, { error: e instanceof Hopeless ? e.message : whyNot(e), errorAt: Date.now() }); throw e }
   }
+  /** Reps next to a volume that counts the body would tell everybody on Strava what the person weighs: it is left out here. */
   private activity(user: string, w: Workout): Record<string, string> {
     const p = this.store.get(user, 'profile', 'me'), u = unitsOf(p), tz = p?.timeZone ?? 'UTC', n = (kg: number) => `${toShown(u, 'kg', kg)} ${unitName(u, 'kg')}`, sets = w.exercises.flatMap(e => e.sets.filter(counts)), metres = sets.reduce((a, s) => a + (s.distanceM ?? 0), 0)
-    const lines = w.exercises.flatMap(e => { const l = e.sets.filter(counts); return l.length ? [`${e.name}: ${l.map(s => [s.reps != null && `${s.reps}`, s.kg && `× ${n(s.kg)}`, s.sec && `${s.sec} s`].filter(Boolean).join(' ')).join(', ')}`] : [] }), vol = volumeOf(w)
+    const lines = w.exercises.flatMap(e => { const l = e.sets.filter(counts); return l.length ? [`${e.name}: ${l.map(s => [s.reps != null && `${s.reps}`, s.kg && `× ${n(s.kg)}`, s.sec && `${s.sec} s`].filter(Boolean).join(' ')).join(', ')}`] : [] }), vol = volumeOf({ ...w, exercises: w.exercises.map(({ bodyKg: _, ...e }) => e) })
     return { name: w.name, sport_type: sets.length && sets.every(s => s.distanceM) ? 'Workout' : 'WeightTraining', start_date_local: w.start ? localTime(new Date(w.start), tz) : `${w.date}T12:00:00Z`, elapsed_time: String(Math.max(60, Math.round(w.durationSec ?? 3600))), description: [...lines, vol ? `Volume: ${n(vol)}` : ''].filter(Boolean).join('\n').slice(0, 3000), ...(metres ? { distance: String(Math.round(metres)) } : {}) }
   }
 }

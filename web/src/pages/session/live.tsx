@@ -2,13 +2,15 @@ import { ArrowDown, ArrowUp, CheckCheck, ChevronLeft, ChevronRight, Dumbbell, Li
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { CatalogExercise } from '@openlife/shared/exercises.ts'
 import type { DoneSet, RoutineItem, Workout } from '@openlife/shared/schema.ts'
-import { nearRecord, ownNumbers, sessionExercise, sessionsAt, setRecords, tidy } from '@openlife/shared/session.ts'
+import { joining, nearRecord, ownNumbers, sessionExercise, sessionsAt, setRecords, standIn, tidy } from '@openlife/shared/session.ts'
 import { counts, emptyBar, grain, inUnitOf, loadNear, loadStep, nextTarget, plates, stepOf, volumeOf } from '@openlife/shared/training.ts'
 import { gymDefaults } from '@openlife/shared/units.ts'
 import { barOf } from '@openlife/shared/loads.ts'
 import { cue, wakeSound } from '../../lib/cues.ts'
-import { useExercises, useProfile, useWorkouts } from '../../lib/derive.ts'
+import { useExercises, useHeavy, useProfile, useWorkouts } from '../../lib/derive.ts'
 import { L, clock } from '../../lib/i18n.ts'
+import { native } from '../../lib/native.ts'
+import { pulseAt, usePulse } from '../../lib/strap.ts'
 import { U, Ux, units } from '../../lib/units.ts'
 import { gearOf } from '../../lib/loads.ts'
 import { go } from '../../lib/router.ts'
@@ -55,12 +57,7 @@ function Plates({ kg, id, onClose }: { kg: number, id: string, onClose: () => vo
   return <Sheet title={L('Quels disques ?', 'Which plates?')} onClose={onClose}><UStepper q="kg" u={u} label={L('Poids total', 'Total weight')} value={t} step={[2.5, 5]} onValue={setT} /><div className="chips">{bars.map(([n, w], i) => <Chip key={n} on={b === i} onClick={() => setB(i)}>{n} {u.kg.s(w, 1)}</Chip>)}</div><div className="row" style={{ justifyContent: 'center', gap: 3, minHeight: '7rem' }}><div style={{ width: '3rem', height: 9, background: 'var(--fig-prop)', borderRadius: 4 }} />{r.side.map((x, i) => <div key={i} className="num" style={{ width: '2.3rem', height: `${3.2 + Math.min(25, x) / 25 * 3.8}rem`, background: 'var(--act)', color: 'var(--on-act)', borderRadius: 7, display: 'grid', placeItems: 'center', fontSize: '.85rem' }}>{u.kg.n(x, 2)}</div>)}<div style={{ width: '1.4rem', height: 9, background: 'var(--fig-prop)', borderRadius: 4 }} /></div><p style={{ textAlign: 'center' }}>{r.side.length ? `${L('De chaque côté', 'Each side')} : ${r.side.map(x => u.kg.n(x, 2)).join(' + ')} ${u.kg.u()}` : L('Barre seule', 'Empty bar')}{Math.abs(r.reached - t) > 0.02 && <span className="bad"> ({L('au plus près', 'closest')} : {u.kg.s(r.reached, 2)})</span>}</p></Sheet>
 }
 const past = () => list('workout').map(w => w.data).filter(w => !w.active)
-/** Sets for an exercise that is not in the routine: last time's, or blank ones. */
-function freshFor(e: CatalogExercise, gymId: string | undefined, like?: RoutineItem): Ex {
-  const h = sessionsAt(e.id, past(), list('gym'), gymId, e), last = h.at(-1)?.sets.filter(counts), t = e.measure === 'time' ? { sec: 45 } : e.measure === 'distanceTime' ? { sec: 1200 } : {}
-  const sets = like ? like.sets.map(({ kg: _, band: _b, ...s }) => s) : last?.length ? last.map(({ done: _, at: _a, hr: _h, rir: _r, mini: _m, ...s }) => s) : Array.from({ length: e.measure === 'distanceTime' ? 1 : 3 }, () => ({ type: 'work' as const, ...t }))
-  return sessionExercise({ exerciseId: e.id, restSec: like?.restSec ?? 90, sets, group: like?.group, progression: { rule: 'none' } }, e.name, nextTarget({ exerciseId: e.id, restSec: 90, sets, progression: { rule: 'none', stepKg: like?.progression?.stepKg } }, h))
-}
+const freshFor = (e: CatalogExercise, gymId: string | undefined, like?: RoutineItem): Ex => joining(e, sessionsAt(e.id, past(), list('gym'), gymId, e), like)
 
 export function Session() {
   const rec = useList('workout').find(w => w.data.active)
@@ -69,7 +66,7 @@ export function Session() {
   return rec.data.timer ? <PlayerPage key={rec.id} id={rec.id} w={rec.data} /> : <Live key={rec.id} id={rec.id} w={rec.data} />
 }
 function Live({ id, w }: { id: string, w: Workout }) {
-  const { of, nameOf } = useExercises(), done = useWorkouts(), gyms = useList('gym'), p = useProfile(), { ask, toast } = useUi(), sec = useElapsed(w.start), paged = p.training?.view === 'page', count = w.exercises.length
+  const { of, nameOf } = useExercises(), done = useWorkouts(), gyms = useList('gym'), p = useProfile(), { ask, toast } = useUi(), sec = useElapsed(w.start), heavy = useHeavy(), pulse = usePulse(), paged = p.training?.view === 'page', count = w.exercises.length
   const [pick, setPick] = useState<'add' | number | null>(null), [menu, setMenu] = useState<number | null>(null), [info, setInfo] = useState<string | null>(null), [bar, setBar] = useState<{ id: string, kg: number } | null>(null), [opts, setOpts] = useState(false), [party, setParty] = useState<{ title: string, lines: string[] } | null>(null), [at, setAt] = useState(() => +(localStorage.getItem('ol.page') ?? 0) || 0)
   const page = Math.max(0, Math.min(count - 1, at)), turn = (n: number) => { const x = Math.max(0, Math.min(count - 1, n)); setAt(x); localStorage.setItem('ol.page', String(x)); if (paged) scrollTo(0, 0) }
   const gym = gyms.find(g => g.id === w.gymId), routine = w.routineId ? get('routine', w.routineId) : undefined
@@ -87,9 +84,11 @@ function Live({ id, w }: { id: string, w: Workout }) {
   const spoken = (e: Ex, s?: DoneSet) => { const n = nameOf(e.exerciseId, e.name), u = Ux(e.exerciseId); return !s ? n : [n, s.sec != null && s.reps == null ? L(`${s.sec} secondes`, `${s.sec} seconds`) : s.reps ? L(`${s.reps} répétitions`, `${s.reps} reps`) : '', s.kg ? u.imperial('kg') ? L(`à ${u.kg.n(s.kg)} livres`, `at ${u.kg.n(s.kg)} pounds`) : L(`à ${u.kg.n(s.kg)} kilos`, `at ${u.kg.n(s.kg)} kilos`) : '', s.failure ? L('jusqu’à l’échec', 'to failure') : ''].filter(Boolean).join(', ') }
   const shown = (e: Ex, s?: DoneSet) => `${nameOf(e.exerciseId, e.name)}${s ? `, ${setText(s, of(e.exerciseId)?.measure, Ux(e.exerciseId))}` : ''}`
   const show = (k: number) => { if (paged) turn(k); else document.getElementById(`ex-${k}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
+  /** The strap says how high the heart went. A few seconds later, because it still climbs once the set is over. */
+  const pulseOf = (when?: string) => { if (native && when) setTimeout(() => void pulseAt(Date.parse(when)).then(hr => hr && exs(l => l.map(e => ({ ...e, sets: e.sets.map(s => s.at === when ? { ...s, hr } : s) })))), 9000) }
   /** After a set: straight on to a drop set or the partner of a superset, or rest. */
   const after = (k: number, i: number) => {
-    const l = now().exercises, e = l[k]!, s = e.sets[i]!; claim(id); wakeSound(); cheer(e, [i])
+    const l = now().exercises, e = l[k]!, s = e.sets[i]!; claim(id); wakeSound(); cheer(e, [i]); pulseOf(s.at)
     const rest = (sec: number, up: { e: Ex, s?: DoneSet }) => startRest(sec, shown(up.e, up.s), spoken(up.e, up.s)), next = e.sets[i + 1]
     if (next?.type === 'drop' && !next.done) { stopRest(); const t = setText(next, of(e.exerciseId)?.measure, Ux(e.exerciseId)); toast(L(`Sans repos : ${t}`, `No rest: ${t}`)); return }
     const mates = e.group ? l.map((x, n) => ({ x, n })).filter(({ x }) => x.group === e.group) : [], mate = mates.find(({ x, n }) => n > k && x.sets[i] && !x.sets[i]!.done)
@@ -103,12 +102,21 @@ function Live({ id, w }: { id: string, w: Workout }) {
     if (paged) turn(up)
     rest(pause, { e: l[up]!, s: l[up]!.sets.find(y => !y.done)! })
   }
+  // An assistant changed the workout from a conversation: say so, and rest after a set it ticked.
+  const told = useRef(w.asked?.length ? w.asked.at(-1)!.id : '')
+  useEffect(() => {
+    const l = w.asked ?? [], fresh = l.slice(l.findIndex(x => x.id === told.current) + 1); if (!fresh.length) return
+    told.current = l.at(-1)!.id; if (!fresh.some(x => Date.now() - Date.parse(x.at) < 120000)) return
+    toast(L('Séance changée par ton assistant', 'Workout changed by your assistant'))
+    const last = fresh.findLast(x => x.do.type === 'done' && !x.do.undo)?.do, k = last?.type === 'done' ? w.exercises.findIndex((e, i) => last.exerciseId ? e.exerciseId === last.exerciseId : i === (last.ex ?? 0) - 1) : -1
+    if (k >= 0 && last?.type === 'done' && w.exercises[k]!.sets[last.set - 1]?.done) after(k, last.set - 1)
+  }, [w.asked])
   const all = (k: number) => { const e = now().exercises[k]!, idx = e.sets.flatMap((s, i) => s.done ? [] : [i]), t = new Date().toISOString(); one(k, { sets: e.sets.map(s => s.done ? s : { ...s, done: true, at: t }) }); wakeSound(); cheer(now().exercises[k]!, idx); toast(L('Tout est coché', 'All ticked'), () => one(k, { sets: now().exercises[k]!.sets.map((s, i) => idx.includes(i) ? tidy({ ...s, done: false, at: undefined }) : s) })) }
   const finish = async () => {
     if (nDone < nAll && !await ask({ title: L('Terminer la séance ?', 'Finish the workout?'), text: L(`${nAll - nDone} séries ne sont pas cochées, elles ne seront pas gardées.`, `${nAll - nDone} sets are not ticked and will not be kept.`), ok: L('Terminer', 'Finish') })) return
     cue('end'); finishNow(id)
   }
-  const swap = (k: number, e: CatalogExercise) => exs(l => { const was = l[k]!, i = item(was), x = freshFor(e, w.gymId, i ?? { exerciseId: was.exerciseId, restSec: was.restSec ?? 90, sets: was.sets.map(({ type, reps, sec }) => tidy({ type, reps, sec })), group: was.group }); l[k] = tidy({ ...x, name: nameOf(e.id, e.name), group: was.group, planned: was.planned ?? (i ? was.exerciseId : undefined) }); return l })
+  const swap = (k: number, e: CatalogExercise) => exs(l => { const was = l[k]!, i = item(was), x = freshFor(e, w.gymId, i ?? standIn(was)); l[k] = tidy({ ...x, name: nameOf(e.id, e.name), group: was.group, planned: was.planned ?? (i ? was.exerciseId : undefined) }); return l })
   /** Another gym: targets of the exercises not started yet are read again from its own numbers. */
   const moveTo = (gymId: string) => exs(l => { set({ gymId }); return l.map(e => { const i = item(e); return !i || e.sets.some(s => s.done) ? e : { ...sessionExercise(i, e.name, nextTarget(i, sessionsAt(e.exerciseId, done, gyms, gymId, of(e.exerciseId)), w.light)) } }) })
 
@@ -125,7 +133,7 @@ function Live({ id, w }: { id: string, w: Workout }) {
       <div className="row wrap" style={{ gap: '.2rem .6rem' }}>{left > 1 && <Btn sm k="g" onClick={() => all(k)}><CheckCheck size={17} />{L('Tout cocher', 'Tick all')}</Btn>}{ex?.equipment.some(x => x === 'barbell' || x === 'ezBar' || x === 'trapBar' || x === 'smith') && <Btn sm k="g" onClick={() => setBar({ id: e.exerciseId, kg: Math.max(0, ...e.sets.filter(s => !s.done).map(s => s.kg ?? 0)) || inUnitOf(e.exerciseId, emptyBar) })}>{L('Quels disques ?', 'Which plates?')}</Btn>}</div>
     </section>
   }
-  return <Page bare title={<>{w.name}<small className="soft tn" style={{ display: 'block', fontSize: '.9rem', fontWeight: 560 }}>{clock(sec)} · {nDone}/{nAll} {L('séries', 'sets')} · {U.kg.s(volumeOf(w), 0).replace(' ', '\u00a0')}</small></>} parent="/train" right={<><Icon label={L('Réglages de la séance', 'Workout settings')} onClick={() => setOpts(true)}><SlidersHorizontal size={21} /></Icon><Btn k="p" sm onClick={() => void finish()}>{L('Terminer', 'Finish')}</Btn></>}>
+  return <Page bare title={<>{w.name}<small className="soft tn" style={{ display: 'block', fontSize: '.9rem', fontWeight: 560 }}>{clock(sec)} · {nDone}/{nAll} {L('séries', 'sets')} · {U.kg.s(volumeOf(heavy(w)), 0).replace(' ', '\u00a0')}{pulse && <span style={{ color: 'var(--heart)' }}> · {'♥\ufe0e'}&nbsp;{pulse}</span>}</small></>} parent="/train" right={<><Icon label={L('Réglages de la séance', 'Workout settings')} onClick={() => setOpts(true)}><SlidersHorizontal size={21} /></Icon><Btn k="p" sm onClick={() => void finish()}>{L('Terminer', 'Finish')}</Btn></>}>
     {w.light && <p className="tag" style={{ justifySelf: 'start' }}>{L('Semaine allégée', 'Lighter week')}</p>}
     {paged && count > 0 ? <><div className="steps" role="group" aria-label={L('Exercices', 'Exercises')}>{w.exercises.map((e, k) => <button type="button" key={k} aria-label={nameOf(e.exerciseId, e.name)} aria-current={k === page} onClick={() => turn(k)}><i><b style={{ width: `${e.sets.length ? e.sets.filter(s => s.done).length / e.sets.length * 100 : 0}%` }} /></i></button>)}</div>
       {card(w.exercises[page]!, page)}

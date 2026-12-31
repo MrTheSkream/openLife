@@ -51,12 +51,15 @@ Most people who look after themselves end up with one app for meals, one for the
 - Water, supplements and fasting, if you want them
 
 ### Training
-- Routines by weekday or in rotation, supersets, circuits, warm-ups, drop sets, pyramids, timed work and cardio
+- Routines by weekday, in weeks that take turns or in rotation, supersets, circuits, warm-ups, drop sets, pyramids, timed work and cardio
 - A workout typed or pasted as plain text, read without any AI
 - More than 5,600 exercises (gym, home, sport, stretching, yoga, Pilates, rehabilitation), variants grouped under the exercise they come from, each with an animation drawn for openLife and instructions in French and English; favourites, your own photo or video, your own exercises, skill ladders
 - Weights filled in from last time, rest timer, records, plate calculator
 - Five ways to progress, from simple linear to double progression, and planned lighter weeks
 - Sets done with a band or a machine's help never count as unassisted records
+- A goal for any exercise, such as 100 kg or 10 pull-ups, and how close you are
+- Your live pulse from a Bluetooth heart-rate strap, without a watch
+- Pull-ups, dips and push-ups count your own weight in the volume
 - A muscle map: trained, recovering, neglected
 - Timed sessions with a full-screen player: circuit, AMRAP, EMOM, Tabata, intervals
 - Strength levels, balance between lifts, volume and effort by week, calculators, recaps to share
@@ -71,7 +74,7 @@ Most people who look after themselves end up with one app for meals, one for the
 </p>
 
 ### Health
-- Steps, sleep with its stages, heart rate, resting pulse, HRV, weight and activities from Health Connect: Samsung Health, Fitbit, Garmin, Withings and others
+- Steps, sleep with its stages, heart rate, resting pulse, HRV, weight, body fat and activities from Health Connect: Samsung Health, Fitbit, Garmin, Withings and others
 - Sent every hour, even with the app closed
 - Weight trend that ignores a salty meal, measurements, before and after photos
 

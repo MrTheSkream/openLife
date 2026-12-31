@@ -19,6 +19,7 @@ import { UNum } from '../ui/units.tsx'
 import { cleanImage } from './health.tsx'
 import { RepRecords } from './session/after.tsx'
 import { summary } from './session/text.tsx'
+import { GoalCard } from './goal.tsx'
 import { MergeSheet } from './merge.tsx'
 import { equipName, muscleName } from './train.tsx'
 
@@ -186,6 +187,7 @@ export function ExercisePage({ id }: { id: string }) {
   return <Page title={nameOf(id)} parent="/exercises" right={<><FavButton id={id} />{mine && <Icon label={L('Modifier', 'Edit')} onClick={() => setEdit('edit')}><Pencil size={20} /></Icon>}</>}><Figure ex={ex} /><Worked ex={ex} /><div className="chips">{[...ex.equipment.map(equipName), ...(ex.ownEquipment ?? [])].map(x => <span className="tag" key={x} style={{ border: '1px solid var(--line)' }}>{x}</span>)}</div>{ex.notes && <p>{ex.notes}</p>}
     {(exerciseById.has(id) || ex.baseId) && <section className="card"><HowToBlock id={id} /></section>}<MediaBox id={id} ex={ex} name={nameOf(id)} />
     {ladder && <div className="list"><Item href={`/ladders/${ladder}`} icon={<TrendingUp size={20} />} title={`${L('Échelle', 'Ladder')} : ${ladderName(ladder)}`} sub={`${L('Palier', 'Rung')} ${LADDERS[ladder].findIndex(r => r[0] === id) + 1} ${L('sur', 'of')} ${LADDERS[ladder].length}`} /></div>}
+    <GoalCard id={id} ex={ex} />
     {s.length ? <><div className="tiles">{([[L('Meilleur poids', 'Best load'), b.kg && `${u.kg.s(b.kg, 2)}`], [L('1RM estimé', 'Est. 1RM'), b.e1rm && `${u.kg.s(b.e1rm, 1)}`], [L('Le plus de reps', 'Most reps'), b.reps && String(b.reps)], [L('Le plus long', 'Longest'), b.sec && clock(b.sec)], [L('Par rapport à ton poids', 'Against your weight'), b.e1rm && body.kg && `× ${fmt(b.e1rm / body.kg, 2)}`]] as const).filter(x => x[1]).map(([a, v]) => <div className="tile" key={a} style={{ '--c': 'var(--sport)' } as never}><span className="lab">{a}</span><span className="num" style={{ fontSize: '1.25rem' }}>{v}</span></div>)}</div><section className="card"><h2>{b.e1rm ? L('1RM estimé', 'Estimated 1RM') : L('Meilleure série', 'Best set')}</h2><LineChart label={nameOf(id)} dots={pts} color="var(--sport)" unit={unit} show={show} from={pts[0]?.date ?? today} to={today} /></section><RepRecords id={id} /><h2 className="sec">{L('Séances', 'Sessions')}</h2><div className="list">{[...s].reverse().slice(0, 20).map((x, i) => <Item key={i} title={shortDay(x.date)} sub={summary(x.sets, ex.measure, u)} />)}</div></> : <Empty>{L('Pas encore fait. Ton historique apparaîtra ici.', 'Not done yet. Your history will show up here.')}</Empty>}
     <OwnSettings id={id} ex={ex} />
     <Btn onClick={() => setEdit('copy')}><Copy size={18} />{mine ? L('Dupliquer', 'Duplicate') : L('Créer ma version', 'Make my own version')}</Btn>

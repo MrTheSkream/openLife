@@ -35,10 +35,11 @@ class HealthReaderTest {
             StepsRecord(startTime = at(day, 12, 0), startZoneOffset = off(e), endTime = at(day, 13, 0), endZoneOffset = off(e), count = 7345, metadata = id("t-steps")),
             ActiveCaloriesBurnedRecord(startTime = at(day, 12, 0), startZoneOffset = off(e), endTime = at(day, 13, 0), endZoneOffset = off(e), energy = Energy.kilocalories(312.0), metadata = id("t-kcal")),
             HeartRateRecord(startTime = at(day, 12, 0), startZoneOffset = off(e), endTime = at(day, 12, 10), endZoneOffset = off(e), samples = listOf(58L, 120L, 152L).mapIndexed { i, b -> HeartRateRecord.Sample(at(day, 12, i * 3), b) }, metadata = id("t-hr")),
+            BodyFatRecord(time = at(day, 7, 58), zoneOffset = off(e), percentage = androidx.health.connect.client.units.Percentage(21.34), metadata = id("t-fat")),
             RestingHeartRateRecord(time = at(day, 8, 0), zoneOffset = off(e), beatsPerMinute = 57, metadata = id("t-rhr")),
         ).forEach { try { c.insertRecords(listOf(it)) } catch (x: Exception) { throw AssertionError("${it::class.simpleName}: ${x.message}") } }
         val r = HealthReader(context)
-        assertTrue(r.grantedTypes().containsAll(listOf("steps", "sleep", "heartRate", "weight")))
+        assertTrue(r.grantedTypes().containsAll(listOf("steps", "sleep", "heartRate", "weight", "bodyFat")))
         val out = r.collect(day, day)
         assertEquals(1, out.length())
         val d = out.getJSONObject(0)
@@ -49,6 +50,10 @@ class HealthReaderTest {
         assertEquals(58, d.getJSONObject("heart").getInt("min")); assertEquals(152, d.getJSONObject("heart").getInt("max"))
         val n = d.getJSONArray("sleep").getJSONObject(0)
         assertEquals(469, n.getInt("asleepMin")); assertEquals(104, n.getJSONObject("stages").getInt("deep")); assertEquals(47, n.getJSONObject("stages").getInt("awake")); assertEquals(516, n.getInt("inBedMin"))
+        // Written by this very app, so it does not come back; the same records seen as another app's do.
+        assertFalse(d.has("fats"))
+        val f = HealthReader(context, "somebody.else").collect(day, day).getJSONObject(0).getJSONArray("fats").getJSONObject(0)
+        assertEquals(21.3, f.getDouble("pct"), 0.001); assertEquals(at(day, 7, 58).toString(), f.getString("time")); assertEquals(context.packageName, f.getString("source"))
         assertEquals(3, r.heart(at(day, 12, 0), at(day, 12, 30)).length())
     }
 

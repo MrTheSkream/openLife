@@ -4,7 +4,7 @@ import { isRecovery, type Done } from './activities.ts'
 import { addDays, daysBetween, startOfWeek } from './dates.ts'
 import { BIG_LIFTS, liftHistory, oneEach, recordLog, strengthLevel, type BigLift, type RecordHit } from './progress.ts'
 import { nightOf } from './summary.ts'
-import { bodyOn } from './progress.ts'
+import { bodyOn } from './bodyload.ts'
 import { byDate, counts, muscleSets, volumeOf } from './training.ts'
 import type { Point } from './nutrition.ts'
 

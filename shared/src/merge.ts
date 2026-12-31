@@ -14,7 +14,7 @@ const tidy = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o)
 /** Puts `to` where `from` was in a workout or a routine. The same object comes back when there was nothing to change. */
 function inWorkout(w: DataOf<'workout'>, from: ReadonlySet<string>, to: string, name: string): DataOf<'workout'> {
   if (!w.exercises.some(e => from.has(e.exerciseId) || (e.planned && from.has(e.planned)))) return w
-  return { ...w, exercises: w.exercises.map(e => { const { planned, ...x } = e, id = from.has(e.exerciseId) ? to : e.exerciseId, p = planned && from.has(planned) ? to : planned; return { ...x, exerciseId: id, name: id === e.exerciseId ? e.name : name, ...(p && p !== id ? { planned: p } : {}) } }) }
+  return { ...w, exercises: w.exercises.map(e => { const { planned, ...x } = e, id = from.has(e.exerciseId) ? to : e.exerciseId, p = planned && from.has(planned) ? to : planned; if (id !== e.exerciseId) delete x.bodyKg; return { ...x, exerciseId: id, name: id === e.exerciseId ? e.name : name, ...(p && p !== id ? { planned: p } : {}) } }) }
 }
 function inRoutine(r: DataOf<'routine'>, from: ReadonlySet<string>, to: string): DataOf<'routine'> {
   if (!r.items.some(i => from.has(i.exerciseId) || (i.backupId && from.has(i.backupId)))) return r
