@@ -45,7 +45,7 @@ unilateral|unilaterale|unilateraux|unilaterales
 elastique|bande|band|resistance band|banded
 kettlebell|girya|kb|kettle bell
 sangle|trx|strap
-haltere|dumbbell|dumbell|db
+haltere|altere|halter|alter|dumbbell|dumbell|db
 barre|barbell|bb
 poulie|cable|cables|vis a vis
 smith|cadre guide|multipower

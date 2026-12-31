@@ -35,6 +35,17 @@ function lex(text: string): T[] {
   for (const m of text.matchAll(/\d+(?:[.,]\d+)?|\p{L}[\p{L}\p{M}\d]*|[^\s]|\n/gu)) out.push({ raw: m[0], s: /^\d/.test(m[0]) ? m[0].replace(',', '.') : plain(m[0]), a: m.index, b: m.index + m[0].length })
   return out
 }
+/** "quatre séries de dix" with its numbers in figures, the way a phone does not always write them. Names keep theirs: "à quatre pattes". */
+export function figures(text: string): string {
+  const t = lex(text); let out = '', from = 0
+  for (let i = 0; i < t.length; i++) {
+    if (digits(t[i]) || !/^\p{L}/u.test(t[i]!.raw) || /^(?:un|une|one|a|an|demie?s?|half|quarts?|tiers)$/.test(t[i]!.s)) continue
+    const n = number(t, i); if (!n || n.j <= i) continue
+    if (!/^(?:pattes|bras|jambes?|mains?|temps|appuis|points?|arms?|legs?|hands?|fours)$/.test(t[n.j]?.s ?? '')) { out += text.slice(from, t[i]!.a) + String(n.v).replace('.', ','); from = t[n.j - 1]!.b }
+    i = n.j - 1
+  }
+  return out + text.slice(from)
+}
 const digits = (t: T | undefined) => !!t && /^\d/.test(t.raw)
 /** The number that starts at `i`, in figures or in words, and where it ends. */
 function number(t: T[], i: number, lang?: 'fr' | 'en'): { v: number, j: number } | null {

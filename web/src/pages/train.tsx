@@ -1,4 +1,4 @@
-import { CalendarDays, Check, History, MessageCircle, Pencil, Play, Plus, Repeat2, Search, SlidersHorizontal, Sparkles, Trophy, Weight, X } from 'lucide-react'
+import { CalendarDays, Check, History, MessageCircle, Mic, Pencil, Play, Plus, Repeat2, Search, SlidersHorizontal, Sparkles, Trophy, Weight, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { addDays, range, startOfWeek, weekdayOf } from '@openlife/shared/dates.ts'
 import { findExercises, type CatalogExercise } from '@openlife/shared/exercises.ts'
@@ -40,7 +40,7 @@ export function TrainPage() {
       {todays.map(r => <section className="card stack" key={r.id}><div className="row"><div className="grow"><h2 style={{ fontSize: '1.3rem' }}>{r.data.name}</h2><p className="soft small">{did.some(w => w.routineId === r.id) ? L('Faite aujourd’hui', 'Done today') : L('Prévue aujourd’hui', 'Planned today')}, {L(`${r.data.items.length} exercice${r.data.items.length > 1 ? 's' : ''}`, `${r.data.items.length} exercise${r.data.items.length > 1 ? 's' : ''}`)}</p></div><Icon label={L('Déplacer', 'Move')} onClick={() => setMove(r.id)}><Repeat2 /></Icon></div>{r.data.notes && <p className="small soft" style={{ whiteSpace: 'pre-wrap' }}>{r.data.notes}</p>}<p className="small">{r.data.items.map(i => nameOf(i.exerciseId)).join(', ')}</p><Btn {...(did.some(w => w.routineId === r.id) ? {} : { k: 'p' as const })} onClick={() => { wakeSound(); startWorkout(r.id) }}><Play size={18} />{L('Commencer', 'Start')}</Btn></section>)}
       {!todays.length && <section className="card stack"><p>{L('Pas de séance prévue aujourd’hui.', 'No workout planned today.')}</p><div className="row wrap">{routines.filter(r => !r.data.archived).slice(0, 4).map(r => <Btn sm k="t" key={r.id} onClick={() => { wakeSound(); startWorkout(r.id) }}>{r.data.name}</Btn>)}<Btn sm onClick={() => { wakeSound(); startWorkout() }}>{L('Séance libre', 'Free workout')}</Btn></div></section>}</>}
     <LightAdvice />
-    <div className="row"><Btn k="t" className="grow" onClick={() => go('/build')}><Sparkles size={18} />{L('Me créer une séance', 'Make me a workout')}</Btn><Btn k="t" className="grow" onClick={() => go('/write')}><Pencil size={18} />{L('Écrire une séance', 'Write a workout')}</Btn></div>
+    <div className="row"><Btn k="t" className="grow" onClick={() => go('/build')}><Sparkles size={18} />{L('Me créer une séance', 'Make me a workout')}</Btn><Btn k="t" className="grow" onClick={() => go('/write')}><Mic size={18} />{L('Dicter ma séance', 'Say my workout')}</Btn></div>
     <h2 className="sec">{L('Mes séances types', 'My routines')}<Btn sm k="g" onClick={() => go('/routine/new')}><Plus size={17} />{L('Créer', 'Create')}</Btn></h2>
     <RoutineList />
     <h2 className="sec">{L('Dernières séances', 'Recent workouts')}</h2>

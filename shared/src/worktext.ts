@@ -1,6 +1,8 @@
 import { addDays, weekdayOf } from './dates.ts'
 import { COMMON, SYNONYMS, findExercises, type CatalogExercise } from './exercises.ts'
 import { plain } from './foods.ts'
+import { barOf } from './loads.ts'
+import { figures } from './mealtext.ts'
 import type { DoneSet, Exercise, Workout } from './schema.ts'
 import { LB, MILE } from './units.ts'
 
@@ -11,12 +13,12 @@ export type TextSet = Omit<DoneSet, 'done' | 'type'> & { type: DoneSet['type'], 
 export type TextItem = {
   /** Same words, same key: the choice made for an exercise survives while the text is still being written. */ key: string, raw: string, name: string,
   exerciseId: string | null, /** false: shown for a second look */ sure: boolean, others: string[],
-  sets: TextSet[], /** the numbers could be read another way */ doubt: boolean, group?: string, restSec?: number, tempo?: string, note?: string, /** what is counted, for an exercise to be created */ measure: Exercise['measure'],
+  sets: TextSet[], /** the numbers could be read another way */ doubt: boolean, group?: string, restSec?: number, tempo?: string, note?: string, /** kilos of the bar, counted because the load was given for one side of it */ barKg?: number, /** what is counted, for an exercise to be created */ measure: Exercise['measure'],
 }
 export type WorkoutText = { name?: string, date?: string, durationSec?: number, items: TextItem[], notes: string[] }
 export type ReadOptions = {
   all: readonly CatalogExercise[], today: string, /** how often each exercise was done: decides between look-alikes */ used?: ReadonlyMap<string, number>,
-  /** Unit of a load written without one. */ unitOf?: (exerciseId: string | null) => 'kg' | 'lb', miles?: boolean, /** Exercises picked by hand, by key. Null when a new one is to be made. */ chosen?: Readonly<Record<string, string | null>>,
+  /** Unit of a load written without one. */ unitOf?: (exerciseId: string | null) => 'kg' | 'lb', /** Kilos of the bar an exercise is done with. */ barKgOf?: (exerciseId: string) => number | undefined, miles?: boolean, /** Exercises picked by hand, by key. Null when a new one is to be made. */ chosen?: Readonly<Record<string, string | null>>,
 }
 
 // ---- Words and numbers ---------------------------------------------------------------------------------------------
@@ -57,6 +59,8 @@ function tokens(raw: string): Tok[] {
     const one = ({ ',': 'comma', ';': 'next', '/': 'slash', '|': 'next', '.': 'comma', '-': 'dash', '+': 'plus', ':': 'colon', '=': 'colon', '(': 'open', ')': 'close', '[': 'open', ']': 'close' } as const)[c]
     if (one) put({ t: one, s: i, e: i + 1 }); else i++
   }
+  // "4x10 - 10 kg": a dash with room on both sides, before a load, parts the two like a comma. "10-8" is one list.
+  out.forEach((t, k) => { const n = out[k + 1]; if (t.t === 'dash' && k && s[t.s - 1] === ' ' && s[t.e] === ' ' && n?.t === 'num' && (n.u === 'kg' || n.u === 'lb')) out[k] = { t: 'comma', s: t.s, e: t.e } })
   // "lesté 20 kg", "aide de 15 kg": what the load is, when a number follows. Without one the word is part of the name.
   out.forEach((t, k) => { if (t.t !== 'word') return; const k2 = /^(?:lestee?s?|lest|weighted|added)$/.test(t.w) ? 'added' : /^(?:assiste?e?s?|assisted|aide|assistance|help)$/.test(t.w) ? 'help' : null, n = out.slice(k + 1).find(x => x.t !== 'link' && x.t !== 'at' && x.t !== 'colon' && x.t !== 'dash'); if (k2 && n?.t === 'num' && out[k - 1] && out[k - 1]!.t !== 'word' && out.slice(0, k).some(x => x.t === 'num')) out[k] = { t: 'key', k: k2, s: t.s, e: t.e } })
   return out
@@ -72,7 +76,7 @@ lat-pulldown=tirage poitrine|tirage devant|tirage haut|poulie haute|pulldown|pul
 seated-cable-row=tirage bas|tirage assis|poulie basse|tirage ventre
 skull-crusher=barre front|barre au front|skullcrusher|skullcrushers|skull crushers
 leg-press=presse 45|presse a 45|presse inclinee|cuisses presse
-triceps-pushdown=pushdown|pushdowns|triceps corde|triceps poulie haute
+triceps-pushdown=extension triceps poulie|extension triceps a la poulie|extensions triceps poulie|extensions triceps a la poulie|pushdown|pushdowns|triceps corde|triceps poulie haute
 back-extension=hyperextension|hyperextensions|hyper extension|banc lombaire
 stair-climber=stairmaster|escaliers|escalator
 hip-adduction=adducteurs|machine adducteurs|adductor
@@ -265,7 +269,7 @@ const rangeOf = (l: Num[]) => l.length === 2 && !l[0]!.u && l[1]!.v > l[0]!.v &&
 const pairOf = (l: Num[]): [Num, Num] | null => l.length !== 2 || l.some(n => n.u && n.u !== 'kg' && n.u !== 'lb' && n.u !== 'reps') || (l[0]!.u && l[1]!.u && l[0]!.u === l[1]!.u) ? null : l[0]!.v > 30 && l[1]!.v <= 30 && l[1]!.v < l[0]!.v / 1.5 && !(l[1]!.u === 'kg' || l[1]!.u === 'lb') ? [l[0]!, l[1]!] : l[1]!.v > 30 && l[0]!.v <= 30 && !(l[0]!.u === 'kg' || l[0]!.u === 'lb') ? [l[1]!, l[0]!] : null
 
 // ---- Lines into exercises ------------------------------------------------------------------------------------------
-type Part = { name: string, toks: Tok[], raw: string, note: string[], group?: string }
+type Part = { name: string, toks: Tok[], raw: string, note: string[], group?: string, /** under a title that says warm-up */ warm?: boolean, /** what was really done, told after what was planned */ redo?: Tok[] }
 const DAYS = [['dimanche', 'sunday', 'dim', 'sun'], ['lundi', 'monday', 'lun', 'mon'], ['mardi', 'tuesday', 'mar', 'tue'], ['mercredi', 'wednesday', 'mer', 'wed'], ['jeudi', 'thursday', 'jeu', 'thu'], ['vendredi', 'friday', 'ven', 'fri'], ['samedi', 'saturday', 'sam', 'sat']], MONTHS = ['janvier|january|janv|jan', 'fevrier|february|fev|feb', 'mars|march', 'avril|april|avr|apr', 'mai|may', 'juin|june|jun', 'juillet|july|juil|jul', 'aout|august|aug', 'septembre|september|sept|sep', 'octobre|october|oct', 'novembre|november|nov', 'decembre|december|dec']
 /** A day named at the start of a text, and what is left without it. Never later than today: this is about something done. */
 export function dayIn(text: string, today: string): { date: string, rest: string } | null {
@@ -284,21 +288,40 @@ export function dayIn(text: string, today: string): { date: string, rest: string
 /** What people call a workout rather than an exercise. */
 const TITLE = new Set('push pull legs leg upper lower full fullbody body haut bas corps du de la le jambes jambe dos pecs pectoraux bras epaules poitrine chest back arms shoulders day seance workout training entrainement muscu musculation cardio abdos core jour session matin midi soir fessiers cuisses ppl et and bloc force volume salle gym a b c triceps biceps morning evening glutes'.split(' '))
 const isTitle = (n: string) => { const w = plain(n).split(' ').filter(x => !/^\d+$/.test(x)); return w.length > 0 && w.every(x => TITLE.has(x)) }
+const SUPER = /^(?:super[- ]?set|superserie|bi-?set|biserie|tri-?set|circuit|finisher|ss)(?: (?:de (?:la )?fin|final|finisher))?\s*\d*\s*[:\-]?\s*/
+/** Titles inside a workout: what follows is the warm-up, or the workout itself. */
+const WARM = /^(?:l')?(?:echauffements?|warm[- ]?up)(?: general| articulaire)?\s*:?$/, MAIN = /^(?:(?:la|le|corps de(?: la)?|the|main) )?(?:seance|exercices?|travail|workout|exercises?|work)(?: principale?)?\s*:?$/
+/** "J'ai fait 10, 8, 6": what was done, after what was planned. */
+const DID = /^(?:(?:mais|et|but|and),? )?(?:en vrai |finalement |au final |actually )?(?:j'? ?ai|on a|i|we)(?: (?:seulement|juste|only|just))? (?:fai[ts]e?s?|reussi|tenu|did|got|managed)(?: (?:que|seulement|juste|only|just))?\s*:?\s+(?=\d)/
+/** "Y a que les dips où j'ai fait 5, 1, 1": the one exercise that went another way. */
+const BUT = /^(?:(?:il )?(?:y a|n'y a|y avait) (?:que|juste)|sauf|a part|excepte|except(?: for)?|only)\s+(?:(?:pour|sur|for|on)\s+)?(?:(?:les?|la|the)\s+|l')?(.+?)\s*,?\s*(?:ou|where|:)?\s*(?:j'? ?ai|on a|i)\s+(?:fai[ts]e?s?|reussi|tenu|did|got)(?: (?:que|seulement|only))?\s*:?\s+(?=\d)/
+/** "10 kg de chaque côté": of a bar, that is half of what is on it. */
+const PER_SIDE = /(\d+(?:[.,]\d+)?) ?(?:kgs?|kilos?|lbs?)? ?(?:de |par |pour |on |per )?(?:chaque |each |par |per )?(?:cote|side)(?![a-z])/
 export function readWorkout(text: string, o: ReadOptions): WorkoutText {
   const out: WorkoutText = { items: [], notes: [] }, parts: Part[] = [], known = new Map<string, Match>(), match = (n: string) => { const k = plain(n); let m = known.get(k); if (!m) known.set(k, m = matchText(n, o.all, o.used)); return m }, exact = (n: string) => findExercises(o.all, n).length > 0 || !!ALIAS[plain(n)]
   const names = (n: string) => { const m = match(n); return !!m.id && (m.sure || exact(n)) }, group = () => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[new Set(parts.flatMap(p => p.group ?? [])).size % 26]!
-  let superset = 0, title = false
-  for (const line0 of text.slice(0, 20000).split(/\r?\n/).slice(0, 300)) {
-    let line = line0.trim().replace(/^(?:[-*•‣▪◦–—>]+\s+|[•‣▪◦]+|\d{1,2}[.)]\s+|\[[ x]?\]\s*)+/i, ''); if (!line) { if (superset !== 1) superset = 0; continue }
+  let superset = 0, title = false, warm = 0, sup1 = -1, tags = 0; const lines = figures(text.slice(0, 20000)).replace(/(\d[^\n]*?)[ ,]+((?:mais |but )?(?:j['’]ai|on a|i) (?:fai[ts]e?s?|did|got) (?=\d))/gi, '$1\n$2').split(/\r?\n/).slice(0, 300), titled = lines.map(l => flat(l).trim())
+  for (const [at, line0] of lines.entries()) {
+    let line = line0.trim().replace(/^(?:[-*•‣▪◦–—>]+\s+|[•‣▪◦]+|\d{1,2}[.)]\s+|\[[ x]?\]\s*)+/i, ''); if (!line) {
+      // Room under a title is only room. A warm-up lasts until the next title, or to the first gap when there is none.
+      if (superset === 3 && parts.length === sup1) continue
+      superset = 0; if (warm === 1 && parts.length) warm = 0; continue
+    }
+    if (WARM.test(flat(line))) { warm = titled.slice(at + 1).some(l => MAIN.test(l) || SUPER.exec(l)?.[0] === l) ? 2 : 1; superset = 0; continue }
+    if ((warm || parts.length) && MAIN.test(flat(line))) { warm = superset = 0; continue }
     // The day, the length and the name of the workout come before the first exercise.
     if (!out.date && !parts.length) { const d = dayIn(line, o.today), head = d && (/^[^:]*:\s*\S/.test(line) || line.endsWith(d.rest)); if (d && (head || !tokens(d.rest).some(t => t.t === 'num' && t.u !== 's' && t.u !== 'min'))) { out.date = d.date; line = d.rest.replace(/^[:\s]+/, ''); if (!line) continue } }
+    const did = parts.length ? flat(line).match(DID) : null, but = parts.length && !did ? flat(line).match(BUT) : null
+    const after = did && line.slice(did[0].length), words = after ? tokens(after).filter(t => t.t === 'word').map(t => after.slice(t.s, t.e)).join(' ') : ''
+    if (after && !(words && names(words))) { const p = parts.at(-1)!, toks = tokens(after).filter(t => t.t !== 'word'); if (words) p.note.push(words); p.raw += `\n${line}`; if (p.toks.some(t => t.t === 'num')) p.redo = toks; else p.toks = toks; continue }
+    if (but) { const n = match(but[1]!).id, p = parts.findLast(q => plain(q.name) === plain(but[1]!) || (!!n && match(q.name).id === n)); if (p) { const toks = tokens(line.slice(but[0].length)); p.raw += `\n${line}`; if (p.toks.some(t => t.t === 'num')) p.redo = toks; else p.toks = toks; continue } }
     line = line.replace(/^(?:j['’]ai fait|on a fait|fait|i did|did|today i did)\s*:?\s+(?=\S)/i, '')
     const len = flat(line).match(/^(?:duree|duration|temps total|total time|total)\s*:?\s*(.+)$/); if (len) { const n = tokens(len[1]!).find(t => t.t === 'num' && (t.u === 's' || t.u === 'min')) as Num | undefined; if (n) { out.durationSec = n.u === 'min' ? n.v * 60 : n.v; continue } }
     if (!parts.length && !title && !/\d ?(?:x|kg|lb|rep|km)/.test(flat(line))) { const m = flat(line).match(/^([a-z][a-z ,&+'/-]*?)[ ,:(-]*(\d{1,2} ?h ?\d{0,2}|\d{2,3} ?(?:min|mn)[a-z]*)\)?$/); if (m && (isTitle(m[1]!) || !match(m[1]!).id)) { const n = tokens(m[2]!)[0]; if (n?.t === 'num') { out.durationSec = n.u === 'min' ? n.v * 60 : n.v; line = line.slice(0, m[1]!.length).trim() } } }
     const letter = line.match(/^([A-H])([1-9])\s*[.:)\-]?\s+(?=\S)/i) ?? line.match(/^([A-H])([.)])\s+(?=\S)/); if (letter) line = line.slice(letter[0].length)
-    const sup = flat(line).match(/^(?:super[- ]?set|superserie|bi-?set|biserie|tri-?set|circuit|ss)\s*\d*\s*[:\-]?\s*/); if (sup) { line = line.slice(sup[0].length); superset = line ? 2 : 1; if (!line) { superset = 3; continue } }
+    const sup = flat(line).match(SUPER); if (sup) { line = line.slice(sup[0].length); superset = line ? 2 : 3; warm = 0; if (!line) { sup1 = parts.length; tags++; continue } }
     line = line.replace(/^(?:s[ée]rie|set|s)\s*(?:n°\s*)?\d+\s*[:.)\-]?\s+(?=\S)/i, '')
-    const l = cut(line, exact, names), mark = letter ? `@${letter[1]!.toUpperCase()}` : superset === 3 ? '@+' : undefined
+    const l = cut(line, exact, names), mark = letter ? `@${letter[1]!.toUpperCase()}` : superset === 3 ? `@+${tags}` : undefined
     if (!l.length) continue
     // Numbers alone go on with the exercise above; words alone are its name when numbers follow, a title at the top, or a note.
     const first = l[0]!, lead = /^[\d@+(]/.test(line)
@@ -309,10 +332,10 @@ export function readWorkout(text: string, o: ReadOptions): WorkoutText {
     if (l.length === 1 && !l[0]!.toks.some(t => t.t === 'num' || (t.t === 'key' && t.k === 'fail'))) {
       const n = l[0]!.name
       if (!parts.length && !title && (isTitle(n) || !match(n).sure)) { out.name = line.replace(/(?:\s+(?:du|de|le|la|of|on|the|and|et))+$|[\s:–-]+$/gi, '').slice(0, 120); title = true; continue }
-      if (!(exact(n) && match(n).sure) || (n.split(' ').length > 6 && !match(n).sure)) { out.notes.push(line); if (plain(n).split(' ').length < 6) parts.push({ ...l[0]!, note: ['?'] }); continue }
+      if (!(exact(n) && match(n).sure) || (n.split(' ').length > 6 && !match(n).sure)) { out.notes.push(line); if (plain(n).split(' ').length < 6) parts.push({ ...l[0]!, note: ['?'], ...(mark ? { group: mark } : {}), ...(warm ? { warm: true } : {}) }); continue }
     }
     const both = l.length > 1 && (superset === 2 || (l as Part[] & { plus?: boolean }).plus) ? group() : undefined
-    for (const p of l) { if (both) p.group = both; else if (mark) p.group = mark; parts.push(p) }
+    for (const p of l) { if (both) p.group = both; else if (mark) p.group = mark; if (warm) p.warm = true; parts.push(p) }
     if (superset === 2) superset = 0
   }
   // A name that was only words, with no number under it: the note it already is.
@@ -321,14 +344,23 @@ export function readWorkout(text: string, o: ReadOptions): WorkoutText {
   kept.forEach((p, i) => {
     const key = plain(p.name) || `?${i}`, chosen = o.chosen?.[key], m = chosen !== undefined ? { id: chosen, sure: true, others: match(p.name).others } : rower(match(p.name), p), ex = m.id ? o.all.find(e => e.id === m.id) : undefined
     const guess = (): Exercise['measure'] => { const n = p.toks.filter((t): t is Num => t.t === 'num'); return n.some(t => t.u === 'km' || t.u === 'mi') ? 'distanceTime' : n.some(t => t.u === 'kg' || t.u === 'lb' || t.u === 'k') ? 'weightReps' : n.length && n.some(t => t.u === 's' || t.u === 'min') && !p.toks.some(t => t.t === 'key' && t.k === 'rest') ? 'time' : p.toks.some(t => t.t === 'at') || n.length > 2 ? 'weightReps' : 'reps' }, measure = ex?.measure ?? guess()
-    const r = setsOf(p.toks, { measure, lb: (o.unitOf?.(m.id) ?? 'kg') === 'lb', miles: !!o.miles }), mates = p.group ? kept.filter(q => q.group === p.group).length : 0
+    const c: Ctx = { measure, lb: (o.unitOf?.(m.id) ?? 'kg') === 'lb', miles: !!o.miles }, half = ex ? bar(p, ex, o) : undefined, r = setsOf(half != null ? p.toks.filter(t => !(t.t === 'key' && t.k === 'side')) : p.toks, c), mates = p.group ? kept.filter(q => q.group === p.group).length : 0
     const last = out.items.at(-1); if (p.group && last?.group && last.sets.length && r.sets.length === 1 && r.sets[0]!.kg && !r.sets[0]!.reps && !r.sets[0]!.sec) r.sets = last.sets.map(s => ({ ...s, kg: r.sets[0]!.kg! }))
+    // What was done replaces what was planned; the loads stay unless others are given.
+    if (p.redo) { const d = setsOf(p.redo, c); if (d.sets.length) { r.sets = d.sets.map((s, k) => { const was = r.sets[k] ?? r.sets.at(-1); return s.kg == null && was?.kg != null ? { ...s, kg: was.kg, ...(was.assisted ? { assisted: true } : {}) } : s }); r.doubt ||= d.doubt } }
+    if (half != null) r.sets = r.sets.map(s => s.kg ? { ...s, kg: both(2 * s.kg + half) } : s)
+    if (p.warm) r.sets = r.sets.map(s => s.type === 'work' && s.reps ? { ...s, type: 'warmup' as const } : s)
     if (ex && /assist/i.test(`${ex.id} ${ex.en}`)) r.sets = r.sets.map(s => ({ ...s, assisted: true }))
-    out.items.push({ key, raw: p.raw, name: p.name, exerciseId: m.id, sure: m.sure, others: m.others, sets: r.sets, doubt: r.doubt || !r.sets.length, measure, ...(mates > 1 ? { group: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[letters.filter(g => kept.filter(q => q.group === g).length > 1).indexOf(p.group!) % 26]! } : {}), ...(r.restSec ? { restSec: r.restSec } : {}), ...(r.tempo ? { tempo: r.tempo } : {}), ...(p.note.length ? { note: p.note.join(', ').slice(0, 500) } : {}) })
+    out.items.push({ key, raw: p.raw, name: p.name, exerciseId: m.id, sure: m.sure, others: m.others, sets: r.sets, doubt: r.doubt || !r.sets.length, measure, ...(mates > 1 ? { group: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[letters.filter(g => kept.filter(q => q.group === g).length > 1).indexOf(p.group!) % 26]! } : {}), ...(r.restSec ? { restSec: r.restSec } : {}), ...(r.tempo ? { tempo: r.tempo } : {}), ...(p.note.length ? { note: p.note.join(', ').slice(0, 500) } : {}), ...(half != null && r.sets.some(s => s.kg) ? { barKg: half } : {}) })
   })
   // Two lines about the same exercise in a row are one exercise.
   out.items = out.items.reduce<TextItem[]>((l, x) => { const p = l.at(-1); if (p && p.key === x.key && !x.group && !p.group) { p.sets.push(...x.sets); p.raw += `\n${x.raw}`; p.doubt ||= x.doubt; if (p.restSec == null && x.restSec) p.restSec = x.restSec; if (x.note) p.note = [p.note, x.note].filter(Boolean).join(', ').slice(0, 500) } else l.push(x); return l }, [])
   return out
+}
+/** The bar to add when the load was given for one side of it. Nothing for dumbbells or machines: there a side is a side. */
+function bar(p: Part, ex: CatalogExercise, o: ReadOptions): number | undefined {
+  const m = flat(p.raw).match(PER_SIDE); if (!m || !p.toks.some(t => t.t === 'num' && t.v === +m[1]!.replace(',', '.') && (t.u === 'kg' || t.u === 'lb'))) return undefined
+  return barOf({ equipment: ex.equipment, unit: 'kg', mine: 'kg' }) ? o.barKgOf?.(ex.id) ?? barOf({ equipment: ex.equipment, unit: 'kg', mine: 'kg' })!.barKg : undefined
 }
 /** Cuts one line into exercises: a run of words, then its numbers, or the numbers first ("10 pompes, 20 squats"). */
 function cut(line: string, exact: (n: string) => boolean, names: (n: string) => boolean): Part[] {
@@ -355,7 +387,7 @@ function cut(line: string, exact: (n: string) => boolean, names: (n: string) => 
       const k = s.l.findLastIndex((t, n) => (t.t === 'next' || t.t === 'plus' || (t.t === 'comma') || (t.t === 'slash' && line[t.s - 1] === ' ')) && nums(s.l.slice(n))), load = k < 0 && s.l[0]!.t !== 'num' ? s.l.findIndex(t => t.t === 'num') + 1 : k < 0 && s.l[0]!.t === 'num' && (s.l[0]!.u === 'kg' || s.l[0]!.u === 'lb') ? 1 : 0
       cur.toks.push(...s.l.slice(0, k < 0 ? load : k)); pending = s.l.slice(k < 0 ? load : k + 1); continue
     }
-    const name = say(s.l), open = prev && !prev.run && prev.l.at(-1)?.t === 'open', gap = prev && !prev.run ? prev.l.at(-1)! : undefined, parted = !!gap && SEP.has(gap.t)
+    const name = say(s.l).replace(/^(?:apr[èe]s|ensuite|enfin|finally|after)\s+(?=\S)/i, ''), open = prev && !prev.run && prev.l.at(-1)?.t === 'open', gap = prev && !prev.run ? prev.l.at(-1)! : undefined, parted = !!gap && SEP.has(gap.t)
     if (!cur) { out.push({ name, toks: pending, raw: line, note: [] }); pending = []; continue }
     if (after && pending.length) { out.push({ name, toks: pending, raw: line, note: [] }); pending = []; if (gap?.t === 'plus') out.plus = true; continue }
     const goes = nums(next?.l) || (parted && !next && !after)

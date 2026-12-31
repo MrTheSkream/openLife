@@ -2,8 +2,10 @@
 
 What changed for the people using openLife, newest first.
 
-## Unreleased
+## 0.4.3 (2026-12-31)
 
+- A workout can be said, not only written: a microphone on the page “Write or say a workout”, reached by “Say my workout”. Each go adds a line, numbers may be spoken.
+- That page understands more: titles such as Warm-up, Workout and Circuit, plates given per side (the bar is added and shown), and “I did 10, 8, 6, 6” under what was planned.
 - Watch: when openLife may not read your heart rate, the workout screen says so. Tap the line to allow it; if you had refused for good, it opens the watch settings. Until the first value comes, it shows a dash.
 
 ## 0.4.2 (2026-12-30)

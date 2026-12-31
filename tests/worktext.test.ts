@@ -92,6 +92,23 @@ describe('pounds', () => {
     expect(sets('leg press 3x10 200\nsquat 3x5 100', { unitOf: id => id === 'leg-press' ? 'lb' : 'kg' })).toEqual([['leg-press', times(3, '10@90.72')], ['squat', times(3, '5@100')]])
   })
 })
+describe('told after the workout, the way it is said', () => {
+  const push = 'Aujourd\'hui \n\nEchauffement\n\nPompes 3x10\n\nSéance :\n\nDévelopper incliné a la Smith 4x10 - 10kg de chaque côté \n\nDévelopper militaire bar 4x10 5kg de chaque côté \nJ’ai fais 1 x 10, 1x 8 et 2x6\n\nÉlévation latéral altère 4x5 a 8kg\n\nCircuit de fin :\n\nExtension triceps poulie 3x10 a 13,5kg\nPompe diamant\n\nY a que pompe diamant où j’ai fait 5 rep, 1 rep, 1 rep'
+  test('titles, plates on each side, what was really done', () => {
+    const r = read(push); expect(r.date).toBe(today); expect(r.notes).toEqual([]); expect(r.items.every(i => i.sure && !i.doubt)).toBe(true)
+    expect(sets(push)).toEqual([['push-up', times(3, 'W10')], ['smith-incline', times(4, '10@35')], ['ohp', '10@30 8@30 6@30 6@30'], ['lateral-raise', times(4, '5@8')], ['triceps-pushdown', times(3, '10@13.5')], ['push-up-diamond', '5 1 1']])
+    expect(r.items.map(i => i.group)).toEqual([undefined, undefined, undefined, undefined, 'A', 'A']); expect(r.items.map(i => i.barKg)).toEqual([undefined, 15, 20, undefined, undefined, undefined])
+    expect(sets('Smith incliné 4x10 10kg par côté', { barKgOf: () => 7 })).toEqual([['smith-incline', times(4, '10@27')]])
+  })
+  test('a side is a side for dumbbells, and a leg is a leg', () => { expect(sets('Curl haltères 3x10 12 kg de chaque côté')[0]![1]).toMatch(/@12/); expect(one('fentes 3x10 par jambe 16kg')).toBe(times(3, '10/10@16')) })
+  test('a warm-up without a title after it ends at the first gap', () => { expect(sets('Échauffement\nPompes 2x10\n\nSquat 5x5 100kg\nJ’ai fait 5, 5, 4')).toEqual([['push-up', 'W10 W10'], ['squat', '5@100 5@100 4@100']]) })
+  test('"j’ai fait" before another exercise is that exercise', () => { expect(sets('Squat 3x8 80kg\nJ’ai fait 20 min de vélo')).toEqual([['squat', times(3, '8@80')], ['cycling', '1200s']]); expect(sets('Squat 3x8 80kg\nCurl 3x10 10kg\nSauf le squat où j’ai fait 8, 6, 5')).toEqual([['squat', '8@80 6@80 5@80'], ['curl-barbell', times(3, '10@10')]]) })
+  test('spoken in one go, numbers in words', () => {
+    expect(sets('développé couché quatre séries de dix à soixante kilos ensuite tractions trois fois huit et après gainage 3 fois 45 secondes')).toEqual([['bench-press', times(4, '10@60')], ['pull-up', times(3, '8')], ['plank', times(3, '45s')]])
+    expect(sets('développé militaire à la barre 4 fois 10 à 5 kilos de chaque côté j’ai fait 10 8 6 et 6')).toEqual([['ohp', '10@30 8@30 6@30 6@30']]); expect(sets('bench press three sets of ten at sixty kilos')).toEqual([['bench-press', times(3, '10@60')]]); expect(read('Marche à quatre pattes 3x30s').items[0]!.name).toBe('Marche à quatre pattes')
+  })
+  test('two circuits stay two', () => { expect(read('Circuit :\nPompes 3x10\nDips 3x8\n\nSuperset\nCurl 3x10 10kg\nMollets 3x20').items.map(i => i.group)).toEqual(['A', 'A', 'B', 'B']) })
+})
 test('it becomes a workout that can be saved', () => {
   const r = read('Push\nA1. Développé couché 3x8 80 kg repos 2 min\nA2. truc 3x10\nTractions 3xmax\nCourse 20 min 3,5 km'), e = exercisesOf(r.items, i => i.exerciseId ? { id: i.exerciseId, name: i.name } : null), w = workout.parse({ date: today, name: r.name, exercises: e })
   expect(w.exercises.map(x => [x.exerciseId, x.sets.length, x.restSec])).toEqual([['bench-press', 3, 120], ['pull-up', 3, undefined], ['running', 1, undefined]]); expect(w.exercises.every(x => x.sets.every(s => s.done))).toBe(true)

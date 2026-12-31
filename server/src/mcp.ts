@@ -22,7 +22,7 @@ import type { FoodTables } from './foodtables.ts'
 import { progressTools } from './mcp-progress.ts'
 import { Invalid, type Store } from './store.ts'
 
-export const VERSION = '0.4.2'
+export const VERSION = '0.4.3'
 const date = S.isoDate.describe('YYYY-MM-DD, the person\'s local day. Defaults to today.').optional()
 const macros = z.object({ energy: z.number().min(0).describe('kcal'), protein: z.number().min(0), carbs: z.number().min(0), fat: z.number().min(0), fiber: z.number().min(0).optional(), sugar: z.number().min(0).optional(), satFat: z.number().min(0).optional(), salt: z.number().min(0).optional(), alcohol: z.number().min(0).optional() }).partial()
 
