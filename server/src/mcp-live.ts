@@ -3,7 +3,7 @@ import { exerciseById, type CatalogExercise } from '@openlife/shared/exercises.t
 import { Cannot, ask } from '@openlife/shared/live-edit.ts'
 import { stepsOf } from '@openlife/shared/live.ts'
 import * as S from '@openlife/shared/schema.ts'
-import { finished, joining, sessionFrom, sessionsAt, standIn } from '@openlife/shared/session.ts'
+import { elapsedSec, finished, joining, sessionFrom, sessionsAt, standIn } from '@openlife/shared/session.ts'
 import { counts, sessionsOf, volumeOf } from '@openlife/shared/training.ts'
 import { Invalid, type Store } from './store.ts'
 
@@ -19,7 +19,7 @@ export function liveTools(o: { tool: Tool, store: Store, user: string, exOf: (id
   const view = (w: Workout) => {
     const all = past(), next = stepsOf(w, { title: e => e.name, sub: () => '' })[0], place = next?.k.split(':').map(Number)
     return {
-      name: w.name, startedAt: w.start, minutes: w.start ? Math.max(0, Math.round((Date.now() - Date.parse(w.start)) / 60000)) : null, ...(w.routineId ? { routineId: w.routineId } : {}), ...(w.light ? { light: true } : {}), ...(w.timer ? { timed: w.timer.mode, note: 'A timed session runs on the phone\'s clock: it can be read here, not changed' } : {}), ...(w.notes ? { notes: w.notes } : {}),
+      name: w.name, startedAt: w.start, minutes: w.start ? Math.max(0, Math.round(elapsedSec(w, new Date()) / 60)) : null, ...(w.routineId ? { routineId: w.routineId } : {}), ...(w.light ? { light: true } : {}), ...(w.timer ? { timed: w.timer.mode, note: 'A timed session runs on the phone\'s clock: it can be read here, not changed' } : {}), ...(w.notes ? { notes: w.notes } : {}), ...(w.pausedAt ? { pausedSince: w.pausedAt } : {}),
       setsDone: w.exercises.reduce((n, e) => n + e.sets.filter(s => s.done).length, 0), setsPlanned: w.exercises.reduce((n, e) => n + e.sets.length, 0), volumeKg: volumeOf(o.heavy(w)),
       next: next && place ? { ex: place[0]! + 1, exercise: next.title, set: place[1]! + 1, of: w.exercises[place[0]!]!.sets.length } : null,
       exercises: w.exercises.map((e, i) => { const last = sessionsOf(e.exerciseId, all).at(-1); return { ex: i + 1, exerciseId: e.exerciseId, name: e.name, ...(e.group ? { group: e.group } : {}), ...(e.note ? { note: e.note } : {}), restSec: e.restSec ?? 90, sets: e.sets.map(setView), ...(last ? { lastTime: { date: last.date, sets: last.sets.filter(counts).map(({ done: _, at: _a, hr: _h, type: _t, ...s }) => s) } } : {}) } }),
@@ -51,7 +51,7 @@ export function liveTools(o: { tool: Tool, store: Store, user: string, exOf: (id
     }
     return { ...a, name: e.name, sets: todo(a.sets ?? joining(e, history, like).sets) }
   }
-  tool('change_live_workout', `Change the workout running now, one or several things at once, in order: {type: "done", ex: 1, set: 2, reps: 8, kg: 60, rir: 2} ticks a set with what was really done; "set" changes sets not done yet; "addSet", "removeSet"; "replace" puts another exercise instead (by: its id), with its own loads from last time; "add", "remove", "move"; "note"; "rest". ex and set are the numbers of get_live_workout: read it just before. Give exerciseId with ex, so that a list moved meanwhile is no problem. All or nothing: one that cannot be done stops them all.`, { actions: z.array(S.liveAct).min(1).max(40), dryRun: o.dryRun }, 'write', a => {
+  tool('change_live_workout', `Change the workout running now, one or several things at once, in order: {type: "done", ex: 1, set: 2, reps: 8, kg: 60, rir: 2} ticks a set with what was really done; "set" changes sets not done yet; "addSet", "removeSet"; "replace" puts another exercise instead (by: its id), with its own loads from last time; "add", "remove", "move"; "note"; "rest"; {type: "pause", on: true} stops the clock, false goes on. ex and set are the numbers of get_live_workout: read it just before. Give exerciseId with ex, so that a list moved meanwhile is no problem. All or nothing: one that cannot be done stops them all.`, { actions: z.array(S.liveAct).min(1).max(40), dryRun: o.dryRun }, 'write', a => {
     const r = need(); if (r.data.timer) throw new Invalid('A timed session runs on the phone\'s clock and cannot be changed from here')
     let w = r.data
     try { for (const x of a.actions) w = ask(w, [{ id: S.newId(), at: new Date().toISOString(), do: ready(w, x as Told as S.LiveAct) }]) } catch (e) { if (e instanceof Cannot) throw new Invalid(`${e.message}. Nothing was changed`); throw e }

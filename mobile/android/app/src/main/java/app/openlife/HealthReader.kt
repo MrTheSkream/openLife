@@ -206,6 +206,17 @@ class HealthReader(context: Context, /** Records of this app are its own writing
         return out
     }
 
+    /**
+     * Active calories a watch counted for a workout. Only records that lie within it: a block for the whole day says
+     * nothing about one hour. Two apps passing on the same workout are never added up.
+     */
+    suspend fun burned(from: Instant, to: Instant): Long? {
+        val a = from.minusSeconds(300); val b = to.plusSeconds(300); val long = Duration.between(from, to).seconds
+        return readAll(ActiveCaloriesBurnedRecord::class, a, b).filter { !it.startTime.isBefore(a) && !it.endTime.isAfter(b) }.groupBy { it.metadata.dataOrigin.packageName }.values
+            // Records that cover too little of it would read far too low.
+            .filter { l -> l.sumOf { Duration.between(it.startTime, it.endTime).seconds } >= long * 0.6 }.maxOfOrNull { l -> l.sumOf { it.energy.inKilocalories } }?.takeIf { it >= 1 }?.let { Math.round(it) }
+    }
+
     /** Writes finished workouts and typed weigh-ins. The same id written again replaces, so nothing doubles. */
     suspend fun write(workouts: JSONArray, weights: JSONArray): Int {
         val g = granted()

@@ -1,14 +1,15 @@
 import { isoOf } from '@openlife/shared/dates.ts'
 import { exerciseById } from '@openlife/shared/exercises.ts'
 import { endPlayer, startPlayer } from '@openlife/shared/player.ts'
-import type { Routine, Workout } from '@openlife/shared/schema.ts'
-import { finished, sessionFrom } from '@openlife/shared/session.ts'
+import { newId, type Routine, type Workout } from '@openlife/shared/schema.ts'
+import { finished, letGo, sessionFrom } from '@openlife/shared/session.ts'
 import { isDeloadWeek } from '@openlife/shared/training.ts'
 import { heavyNow } from '../../lib/derive.ts'
+import { keepPulse } from '../../lib/strap.ts'
 import { stopRest } from '../../lib/timer.ts'
 import { L, getLang } from '../../lib/i18n.ts'
 import { go } from '../../lib/router.ts'
-import { add, get, list, put, remove } from '../../lib/store.ts'
+import { add, get, list, put, remove, save, type Edit } from '../../lib/store.ts'
 
 export const exerciseOf = (id: string) => { const own = get('exercise', id); return own ? { ...own, en: own.name } : exerciseById.get(id) }
 const nameOf = (id: string) => { const e = exerciseOf(id); return e ? (getLang() === 'en' && 'en' in e ? e.en : e.name) : '?' }
@@ -30,6 +31,13 @@ export function begin(r: Routine | undefined, routineId?: string) {
   claim(add('workout', { date, start: now.toISOString(), name: r?.name || L('Séance libre', 'Free workout'), active: true, exercises, ...(routineId ? { routineId } : {}), ...(gymId ? { gymId } : {}), ...(light ? { light } : {}), ...(r?.timed ? { timer: startPlayer(r.timed, now.getTime()) } : {}) }))
   go('/session')
 }
+/** Takes up what was left of an earlier workout, by itself or on top of the one running. It is not that routine again: a rotation does not move. */
+export function pickUp(from: string, name: string, left: NonNullable<Workout['left']>) {
+  const w = get('workout', from), run = list('workout').find(x => x.data.active), exercises = left.map(e => ({ ...e, name: nameOf(e.exerciseId) === '?' ? e.name : nameOf(e.exerciseId), sets: e.sets.map(s => ({ ...s, done: false })) })), edits: Edit[] = w ? [{ kind: 'workout', id: from, data: letGo(w) }] : []
+  if (run && !run.data.timer) save([...edits, { kind: 'workout', id: run.id, data: { ...run.data, exercises: [...run.data.exercises, ...exercises].slice(0, 60) } }])
+  else if (!run) { const now = new Date(), id = newId(), gymId = currentGym()?.id; localStorage.removeItem('ol.page'); claim(id); save([...edits, { kind: 'workout', id, data: { date: isoOf(now), start: now.toISOString(), name, active: true, exercises, ...(gymId ? { gymId } : {}) } }]) }
+  go('/session')
+}
 export const startWorkout = (routineId?: string) => begin(routineId ? get('routine', routineId) : undefined, routineId)
 /** A session done another day, filled in with what was planned then, ready to correct. */
 export function logPast(date: string, routineId?: string) {
@@ -43,5 +51,5 @@ export function finishNow(id: string) {
   stopRest(); localStorage.removeItem('ol.hold')
   if (w.timer) { const x = endPlayer(w, now.getTime()); if (!x.exercises.length) { remove('workout', id); return go('/train', true) } put('workout', id, x); return go(`/workout/${id}?new=1`, true) }
   const x = finished(w, now); if (!x) { remove('workout', id); return go('/train', true) }
-  put('workout', id, heavyNow(x)); go(`/workout/${id}?new=1`, true)
+  put('workout', id, heavyNow(x)); void keepPulse(id); go(`/workout/${id}?new=1`, true)
 }

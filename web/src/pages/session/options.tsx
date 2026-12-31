@@ -1,4 +1,5 @@
 import { CheckCheck, Volume2, Zap } from 'lucide-react'
+import { WARM_REST } from '@openlife/shared/live.ts'
 import type { Profile } from '@openlife/shared/schema.ts'
 import { MOMENTS, VOICES, canSpeak, cue, momentName, speak, voiceName, wakeSound } from '../../lib/cues.ts'
 import { setProfile, useProfile } from '../../lib/derive.ts'
@@ -17,6 +18,8 @@ export function SessionOptions({ gymId, onGym, onAll, timed, onClose }: { gymId?
     {!timed && <Group label={L('Affichage', 'View')}><Seg label={L('Affichage', 'View')} value={t.view ?? 'list'} onValue={v => set({ view: v })} options={[['list', L('Liste', 'List')], ['page', L('Un exercice par page', 'One per page')]]} /></Group>}
     {onGym && gyms.length > 0 && <div className="field"><span>{L('Où tu t’entraînes', 'Where you train')}</span><div className="chips">{gyms.map(g => <Chip key={g.id} on={g.id === gymId} onClick={() => onGym(g.id)}>{g.data.name}</Chip>)}</div></div>}
     {onAll && <Btn onClick={onAll}><CheckCheck size={18} />{L('Cocher toute la séance', 'Tick the whole workout')}</Btn>}
+    {!timed && <><Group label={L('Repos après un échauffement', 'Rest after a warm-up set')} hint={t.warmRestSec === 0 ? L('Le même que pour l’exercice.', 'The same as the exercise.') : undefined}><Stepper label={L('Repos après un échauffement', 'Rest after a warm-up set')} unit="s" value={t.warmRestSec ?? WARM_REST} step={15} max={600} onValue={v => set({ warmRestSec: v })} /></Group>
+      <Group label={L('Repos avant de changer d’exercice', 'Rest before the next exercise')} hint={!t.nextRestSec ? L('0 : le même que pour l’exercice. Mets plus si tu dois changer de machine ou de disques.', '0: the same as the exercise. Set more if you change machines or plates.') : undefined}><Stepper label={L('Repos avant de changer d’exercice', 'Rest before the next exercise')} unit="s" value={t.nextRestSec ?? 0} step={15} max={900} onValue={v => set({ nextRestSec: v || undefined })} /></Group></>}
     <label className="row between">{L('Sons', 'Sounds')}<Switch label={L('Sons', 'Sounds')} on={t.sound !== false} onChange={v => { set({ sound: v }); if (v) { wakeSound(); setTimeout(() => cue('next'), 60) } }} /></label>
     <label className="row between"><span className="grow">{L('Flash à l’écran', 'Screen flash')}<small className="soft" style={{ display: 'block' }}>{L('À la fin du repos et quand un exercice au chrono change. Utile sans le son. Trois éclats lents au plus.', 'When the rest ends and when a timed exercise changes. Handy without sound. Three slow flashes at most.')}</small></span><Switch label={L('Flash à l’écran', 'Screen flash')} on={!!t.flash} onChange={v => set({ flash: v || undefined })} /></label>
     {t.flash && <Btn sm onClick={() => flash(true)}><Zap size={17} />{L('Essayer le flash', 'Try the flash')}</Btn>}

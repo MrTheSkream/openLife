@@ -37,7 +37,7 @@ export const ingredient = z.object({
 })
 export const recipe = z.object({
   name: text(200).min(1), servings: num(0.1, 200), cookedG: num(1, 100000).optional(),
-  ingredients: z.array(ingredient).max(100), steps: text(20000).optional(), url: text(500).optional(),
+  ingredients: z.array(ingredient).max(100), steps: text(20000).optional(), url: text(500).optional(), /** a photo of the dish */ mediaId: id.optional(),
   /** 'meal' is a saved meal logged as it is; 'recipe' is cooked and shared out. */
   type: z.enum(['recipe', 'meal']).default('recipe'),
 })
@@ -105,7 +105,7 @@ export const exercise = z.object({
 export type Exercise = z.infer<typeof exercise>
 
 /** What a person adds to any exercise, built in or their own; the id is the exercise's. */
-export const exercisePref = z.object({ favorite: z.boolean().optional(), mediaId: id.optional(), mediaType: text(40).optional(), note: text(3000).optional(),
+export const exercisePref = z.object({ favorite: z.boolean().optional(), mediaId: id.optional(), mediaType: text(40).optional(), note: text(3000).optional(), /** What the person calls it, as written on the machine. */ alias: text(80).optional(),
   /** This exercise counts in kilos or in pounds, whatever the person's own unit: a machine marked in pounds in a gym in kilos. */ unit: z.enum(['kg', 'lb']).optional(),
   /** Gap between two loads of this machine, when its stack is known. */ stackKg: num(0.05, 100).optional(),
   /** Exercises merged into this one. A phone that was offline can still send workouts under the old id. */ merged: z.array(id).max(100).optional(),
@@ -167,6 +167,7 @@ export const liveAct = z.discriminatedUnion('type', [
   z.object({ type: z.literal('remove'), ...at }),
   z.object({ type: z.literal('move'), ...at, to: num(1, 60).describe('New place, from 1') }),
   z.object({ type: z.literal('note'), ...at, text: text(500) }).describe('Note on an exercise, or on the whole workout when no exercise is given'),
+  z.object({ type: z.literal('pause'), on: z.boolean() }).describe('Pause the whole workout, or go on with it'),
   z.object({ type: z.literal('rest'), ...at, sec: num(0, 3600) }).describe('Rest after the sets of an exercise'),
 ])
 export type LiveAct = z.infer<typeof liveAct>
@@ -184,6 +185,13 @@ export const workout = z.object({
   })).max(60),
   /** A lighter session: progression reads past it. */
   light: z.boolean().optional(), autoEnded: z.boolean().optional(), seenAt: instant.optional(), timer: player.optional(),
+  /** Paused since, and seconds of the pauses already over: they are no part of the length. */
+  pausedAt: instant.optional(), pausedSec: num(0, 172800).optional(),
+  /** Pulse from start to end, as [seconds from the start, beats a minute], and the active calories a watch counted. */
+  heart: z.object({ avg: num(20, 260), max: num(20, 260), line: z.array(z.tuple([num(0, 172800), num(20, 260)])).max(400) }).optional(), kcal: num(0, 20000).optional(),
+  /** What was planned and not done when it ended, to pick up another day. */
+  left: z.array(z.object({ exerciseId: id, name: text(120), restSec: num(0, 3600).optional(), group: text(20).optional(), planned: id.optional(), sets: z.array(doneSet).min(1).max(100) })).max(60).optional(),
+  locker: text(16).optional(),
   /** Changes an assistant asked for while the workout runs, so that a phone that had not heard of them yet does not undo them (live-edit.ts). */
   asked: z.array(z.object({ id: text(40), at: instant, do: liveAct })).max(60).optional(),
 })
@@ -314,6 +322,8 @@ export const profile = z.object({
   restingKcal: num(500, 5000).optional(),
   /** Targets that apply from a date, and until another one when it is given. */
   datedTargets: z.array(z.object({ from: isoDate, to: isoDate.optional(), name: text(60).optional(), hold: z.boolean().optional(), kcal: num(500, 10000).optional(), protein: num(0, 600).optional(), carbs: num(0, 1500).optional(), fat: num(0, 400).optional() })).max(40).optional(),
+  /** Days that do not follow the weekly meal plan. */ planOff: z.array(isoDate).max(200).optional(),
+  /** Records count from this day on; everything before stays in the history. */ recordsFrom: isoDate.optional(),
   /** Days the person marked by hand, for their calories only. */
   dayTypes: z.record(isoDate, z.enum(['training', 'rest'])).optional(),
   /** Day screen. A name starting with "-" is a hidden card; a card not listed keeps its usual place. */
@@ -327,6 +337,7 @@ export const profile = z.object({
   coach: z.object({ share: z.partialRecord(z.enum(['training', 'food', 'body', 'health', 'notes']), z.boolean()).optional(), weekly: z.boolean().optional(), about: text(1500).optional() }).optional(),
   training: z.object({
     view: z.enum(['list', 'page']).optional(), sound: z.boolean().optional(), voice: z.enum(['off', 'calm', 'coach', 'short']).optional(), prepSec: num(0, 60).optional(),
+    /** Rest after a warm-up set, a minute at most when not chosen; and before another exercise. 0 is the rest of the exercise. */ warmRestSec: num(0, 900).optional(), nextRestSec: num(0, 900).optional(),
     mute: z.array(text(20)).max(20).optional(), stillMin: num(0, 600).optional(), autoEndMin: num(0, 1440).optional(), flash: z.boolean().optional(),
   }).optional(),
 })

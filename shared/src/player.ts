@@ -74,7 +74,8 @@ export function endPlayer(w: Workout, now: number): Workout {
 }
 /** Milliseconds without a sign of life. A segment that runs by itself is one. */
 export function idle(w: Workout, now: number): number {
-  if (!w.timer) return now - lastActivity(w)
+  // A pause is a sign of life for two hours; after that it was forgotten.
+  if (!w.timer) return w.pausedAt ? Math.max(0, now - Date.parse(w.pausedAt) - 2 * 3600000) : now - lastActivity(w)
   const at = playAt(segments(w.timer, w.exercises.map(e => ({ exerciseId: e.exerciseId, ...e.sets[0] }))), w.timer, now), seen = w.seenAt ? Date.parse(w.seenAt) : 0
   return w.timer.paused ? now - Math.max(seen, Date.parse(w.timer.paused)) : at.over ? now - Math.max(seen, at.since + at.elapsed * 1000) : at.left != null ? 0 : now - Math.max(seen, at.since)
 }

@@ -1,15 +1,26 @@
-import type { DoneSet, Workout } from './schema.ts'
+import { goOn } from './session.ts'
+import type { DoneSet, Profile, Workout } from './schema.ts'
 
 /** One set still to do, with what a notification or a watch needs to show and tick it without the app. */
 export type Step = { k: string, title: string, sub: string, n: string, rest: number, set: Partial<DoneSet> }
-export type Live = { id: string, name: string, start: number, done: number, total: number, steps: Step[], restEnd: number, restTotal: number }
+export type Live = { id: string, name: string, start: number, done: number, total: number, steps: Step[], restEnd: number, restTotal: number, /** since when it is paused, 0 when it runs */ paused?: number, locker?: string }
 /** Something done outside the app: a set ticked, a rest skipped or made longer. */
 export type LiveEvent = { id: string, workout: string, type: 'done' | 'skip' | 'add', k?: string, title?: string, set?: Partial<DoneSet>, /** Seconds added to a rest, or really held in a timed set. */ sec?: number, at: number, hr?: number }
 type Ex = Workout['exercises'][number]
 export const keyOf = (e: Ex, ex: number, set: number) => `${ex}:${set}:${e.exerciseId}`
 
+type Pace = Pick<NonNullable<Profile['training']>, 'warmRestSec' | 'nextRestSec'> | undefined
+/** Warm-ups are light: a minute is plenty, unless the person says otherwise. */
+export const WARM_REST = 60
+/** Seconds to rest after a set. What was said for this very set comes first, then a warm-up, then a change of exercise. */
+export function restAfter(e: Ex, s: DoneSet, moving: boolean, t: Pace): number {
+  const own = e.restSec ?? 90
+  if (s.restSec != null) return s.restSec
+  if (s.type === 'warmup') return t?.warmRestSec === 0 ? own : t?.warmRestSec ?? Math.min(own, WARM_REST)
+  return moving && t?.nextRestSec ? t.nextRestSec : own
+}
 /** The sets left, in the order they will be done: a superset goes round by round, and we go on from the last set ticked. */
-export function stepsOf(w: Workout, say: { title: (e: Ex) => string, sub: (s: DoneSet, e: Ex) => string }): Step[] {
+export function stepsOf(w: Workout, say: { title: (e: Ex) => string, sub: (s: DoneSet, e: Ex) => string }, pace?: Pace): Step[] {
   const order: { ex: number, set: number, last: boolean }[] = [], seen = new Set<number>()
   w.exercises.forEach((e, i) => {
     if (seen.has(i)) return
@@ -21,7 +32,7 @@ export function stepsOf(w: Workout, say: { title: (e: Ex) => string, sub: (s: Do
   const left = [...order.slice(from + 1), ...order.slice(0, from + 1)].filter(o => !setAt(o).done)
   return left.map((o, i) => {
     const e = w.exercises[o.ex]!, s = setAt(o)
-    return { k: keyOf(e, o.ex, o.set), title: say.title(e), sub: say.sub(s, e), n: `${o.set + 1}/${e.sets.length}`, rest: i === left.length - 1 || !o.last || s.type === 'drop' ? 0 : e.restSec ?? 90, set: Object.fromEntries((['type', 'reps', 'repsRight', 'kg', 'sec', 'distanceM', 'assisted'] as const).flatMap(k => s[k] === undefined ? [] : [[k, s[k]]])) }
+    return { k: keyOf(e, o.ex, o.set), title: say.title(e), sub: say.sub(s, e), n: `${o.set + 1}/${e.sets.length}`, rest: i === left.length - 1 || !o.last || s.type === 'drop' ? 0 : restAfter(e, s, !left.slice(i + 1).some(x => x.ex === o.ex || (!!e.group && w.exercises[x.ex]!.group === e.group)), pace), set: Object.fromEntries((['type', 'reps', 'repsRight', 'kg', 'sec', 'distanceM', 'assisted'] as const).flatMap(k => s[k] === undefined ? [] : [[k, s[k]]])) }
   })
 }
 /** Ticks the set a notification or a watch reported. Null when it is already ticked or no longer there. */
@@ -36,5 +47,5 @@ export function applyDone(w: Workout, ev: LiveEvent): Workout | null {
   // The list may have been reordered since: the exercise decides, not its place.
   if (w.exercises[ex]?.exerciseId !== exerciseId) { const l = w.exercises.flatMap((e, i) => e.exerciseId === exerciseId ? [i] : []); if (l.length !== 1) return null; ex = l[0]! }
   const s = w.exercises[ex]?.sets[set]; if (!s || s.done) return null
-  return { ...w, exercises: w.exercises.map((e, i) => i !== ex ? e : { ...e, sets: e.sets.map((x, k) => k !== set ? x : { ...x, ...held, done: true, at, ...hr }) }) }
+  return { ...goOn(w, new Date(ev.at)), exercises: w.exercises.map((e, i) => i !== ex ? e : { ...e, sets: e.sets.map((x, k) => k !== set ? x : { ...x, ...held, done: true, at, ...hr }) }) }
 }

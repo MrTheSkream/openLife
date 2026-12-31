@@ -42,6 +42,8 @@ object Strap {
     @Volatile var onChange: (() -> Unit)? = null
     @Volatile var linked = false; private set
     private val beats = ArrayDeque<Beat>()
+    /** One every five seconds, for the curve of the workout. It outlives the link: the workout is filed just after it ends. */
+    private val line = ArrayDeque<Beat>()
     private val main = Handler(Looper.getMainLooper())
     private var gatt: BluetoothGatt? = null
     private var scan: ScanCallback? = null
@@ -49,7 +51,7 @@ object Strap {
     private fun prefs(c: Context) = c.getSharedPreferences("openlife-strap", Context.MODE_PRIVATE)
     fun saved(c: Context): Found? = prefs(c).getString("address", null)?.let { Found(it, prefs(c).getString("name", null) ?: it) }
     fun save(c: Context, f: Found) { prefs(c).edit().putString("address", f.address).putString("name", f.name).apply() }
-    fun forget(c: Context) { disconnect(); prefs(c).edit().clear().apply() }
+    fun forget(c: Context) { disconnect(); synchronized(this) { line.clear() }; prefs(c).edit().clear().apply() }
 
     fun permissions(): List<String> = if (Build.VERSION.SDK_INT >= 31) listOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT) else listOf(Manifest.permission.ACCESS_FINE_LOCATION)
     fun allowed(c: Context) = permissions().all { ContextCompat.checkSelfPermission(c, it) == PackageManager.PERMISSION_GRANTED }
@@ -65,7 +67,8 @@ object Strap {
         val bpm = if (flags and 0x01 == 0) v[1].toInt() and 0xff else if (v.size < 3) return null else (v[1].toInt() and 0xff) or ((v[2].toInt() and 0xff) shl 8)
         return bpm.takeIf { it in 25..250 }
     }
-    @Synchronized fun beat(bpm: Int, at: Long) { beats.addLast(Beat(at, bpm)); while (beats.size > 1 && beats.first().at < at - 900000) beats.removeFirst() }
+    @Synchronized fun beat(bpm: Int, at: Long) { beats.addLast(Beat(at, bpm)); while (beats.size > 1 && beats.first().at < at - 900000) beats.removeFirst(); if (at - (line.lastOrNull()?.at ?: 0) >= 5000) line.addLast(Beat(at, bpm)); while (line.size > 6000) line.removeFirst() }
+    @Synchronized fun line(from: Long, to: Long) = org.json.JSONArray(line.filter { it.at in from..to }.map { org.json.JSONArray().put(it.at).put(it.bpm) })
     /** The pulse now, or null when the last one is too old to mean anything. */
     @Synchronized fun now(at: Long = System.currentTimeMillis()): Int? = beats.lastOrNull()?.takeIf { at - it.at < 8000 }?.bpm
     /** The highest pulse of a set that has just ended: it peaks in the last reps and the seconds after. */

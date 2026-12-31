@@ -3,10 +3,9 @@ import { bodyLimit } from 'hono/body-limit'
 import { HTTPException } from 'hono/http-exception'
 import { z } from 'zod'
 import { CATEGORIES, canRead, canWrite, cleanGrants } from '@openlife/shared/access.ts'
-import { isoIn } from '@openlife/shared/dates.ts'
+import { addDays, isoIn } from '@openlife/shared/dates.ts'
 import * as S from '@openlife/shared/schema.ts'
-import { bodyOf, dayTotals, targetsOn } from '@openlife/shared/summary.ts'
-import { plannedFor } from '@openlife/shared/training.ts'
+import { glanceOf } from '@openlife/shared/glance.ts'
 import { View } from './access.ts'
 import { Audit } from './audit.ts'
 import { Limiter, clientIp, secret, sha, type Auth, type Env } from './auth.ts'
@@ -113,9 +112,8 @@ export function platform(auth: Auth, store: Store) {
   /** The few numbers of the phone's widget, and what is new for its hourly check. */
   app.get('/api/glance', need, c => {
     const u = c.var.user.id, profile = S.profile.parse(store.get(u, 'profile', 'me') ?? {}), today = isoIn(new Date(), profile.timeZone ?? 'UTC', profile.dayStartH), workouts = store.list(u, 'workout'), plan = store.get(u, 'plan', 'me')
-    const s = { profile, plan, today, diary: store.list(u, 'diary'), weights: store.list(u, 'weight'), workouts }, t = targetsOn(s, bodyOf(s), today), eat = dayTotals(s.diary.filter(d => d.data.date === today).map(d => d.data)).eaten, done = workouts.filter(w => w.data.date === today && !w.data.active).map(w => w.data.name)
-    const next = plannedFor(plan, today, workouts.map(w => w.data)).ids.filter(id => !workouts.some(w => w.data.date === today && w.data.routineId === id)).map(id => store.get(u, 'routine', id)?.name).filter(Boolean)
-    return c.json({ date: today, kcal: Math.round(eat.energy ?? 0), kcalTarget: t?.kcal ?? 0, protein: Math.round(eat.protein ?? 0), proteinTarget: t?.protein ?? 0, steps: store.get(u, 'health', today)?.steps ?? 0, stepsTarget: profile.stepsGoal, workout: next[0] ?? done[0] ?? '', workoutDone: !next.length && done.length > 0, energyUnit: profile.energyUnit, notices: store.list(u, 'notice').filter(n => !n.data.seen).slice(-5).map(n => ({ id: n.id, ...n.data })) })
+    const s = { profile, plan, today, diary: store.list(u, 'diary', { from: addDays(today, -400) }), weights: store.list(u, 'weight'), workouts }, o = { routineName: (id: string) => store.get(u, 'routine', id)?.name, health: store.list(u, 'health', { from: addDays(today, profile.weekSports ? -400 : -7) }), water: store.list(u, 'water', { from: today, to: today }), activity: store.list(u, 'activity', { from: addDays(today, profile.weekSports ? -400 : -7) }), pauses: store.list(u, 'pause').map(x => x.data) }
+    return c.json({ ...glanceOf(s, o), notices: store.list(u, 'notice').filter(n => !n.data.seen).slice(-5).map(n => ({ id: n.id, ...n.data })) })
   })
 
   // The administrator's log

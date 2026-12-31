@@ -146,16 +146,34 @@ export const lastActivity = (w: Workout) => Math.max(...[w.start, w.seenAt, w.ti
  * nowhere, and "resume" brings the session back exactly as it was.
  */
 export function autoEnd(w: Workout): Workout {
-  const { active: _, seenAt: _s, asked: _q, ...x } = w, start = Date.parse(w.start ?? ''), last = Math.max(0, ...w.exercises.flatMap(e => e.sets.map(s => s.done && s.at ? Date.parse(s.at) || 0 : 0))), end = last || start || lastActivity(w)
-  return { ...x, autoEnded: true, end: new Date(end).toISOString(), durationSec: Math.min(172800, Math.max(0, Math.round((end - (start || end)) / 1000))) }
+  const { active: _, seenAt: _s, asked: _q, pausedAt: _p, locker: _l, ...x } = w, start = Date.parse(w.start ?? ''), last = Math.max(0, ...w.exercises.flatMap(e => e.sets.map(s => s.done && s.at ? Date.parse(s.at) || 0 : 0))), end = last || start || lastActivity(w)
+  return { ...x, autoEnded: true, end: new Date(end).toISOString(), durationSec: Math.min(172800, Math.max(0, Math.round((end - (start || end)) / 1000) - (w.pausedSec ?? 0))) }
 }
 /** The running session once it is over: ticked sets only. Null when nothing was ticked, there is nothing to keep then. */
 export function finished(w: Workout, now: Date): Workout | null {
   const exercises = w.exercises.map(e => ({ ...e, sets: e.sets.filter(s => s.done) })).filter(e => e.sets.length); if (!exercises.length) return null
-  const { active: _, seenAt: _s, asked: _q, ...x } = w
-  return { ...x, exercises, end: now.toISOString(), durationSec: Math.min(172800, Math.max(0, Math.round((now.getTime() - (Date.parse(w.start ?? '') || now.getTime())) / 1000))) }
+  // Left paused: it ended when the pause began.
+  const end = w.pausedAt ? new Date(Math.min(now.getTime(), Date.parse(w.pausedAt) || now.getTime())) : now, left = leftOf(w), { active: _, seenAt: _s, asked: _q, pausedAt: _p, locker: _l, ...x } = w
+  return { ...x, exercises, end: end.toISOString(), durationSec: Math.min(172800, Math.max(0, elapsedSec(w, now))), ...(left.length ? { left } : {}) }
 }
-export function resume(w: Workout, now: Date): Workout { const { end: _, durationSec: _d, autoEnded: _a, ...x } = w; return { ...x, active: true, seenAt: now.toISOString() } }
+/** Seconds of training so far, pauses out. */
+export const elapsedSec = (w: Pick<Workout, 'start' | 'pausedAt' | 'pausedSec'>, now: Date) => { const at = Date.parse(w.start ?? '') || now.getTime(), stop = w.pausedAt ? Math.min(now.getTime(), Date.parse(w.pausedAt) || now.getTime()) : now.getTime(); return Math.round((stop - at) / 1000 - (w.pausedSec ?? 0)) }
+export const pauseWorkout = (w: Workout, now: Date): Workout => w.pausedAt || !w.active ? w : { ...w, pausedAt: now.toISOString() }
+export function goOn(w: Workout, now: Date): Workout { if (!w.pausedAt) return w; const { pausedAt, ...x } = w; return { ...x, pausedSec: Math.min(172800, (w.pausedSec ?? 0) + Math.max(0, Math.round((now.getTime() - (Date.parse(pausedAt) || now.getTime())) / 1000))), seenAt: now.toISOString() } }
+/** Sets planned and not done. Warm-ups alone are not worth coming back for. */
+export function leftOf(w: Workout): NonNullable<Workout['left']> {
+  if (w.timer) return []
+  return w.exercises.flatMap(e => { const sets = e.sets.filter(s => !s.done).map(({ at: _, hr: _h, mini: _m, ...s }) => s); return sets.some(s => s.type !== 'warmup') ? [tidy({ exerciseId: e.exerciseId, name: e.name, restSec: e.restSec, group: e.group, planned: e.planned, sets })] : [] }).slice(0, 60)
+}
+/** The last workout when something of it was left undone, within a week, minus what was done since. */
+export function toPickUp(workouts: { id: string, data: Workout }[], today: string): { id: string, name: string, date: string, left: NonNullable<Workout['left']> } | null {
+  const l = workouts.filter(w => !w.data.active).sort((a, b) => byDate(a.data, b.data)), at = l.findLastIndex(w => (w.data.left?.length || (w.data.autoEnded && leftOf(w.data).length)) && w.data.date >= addDays(today, -7)); if (at < 0) return null
+  const w = l[at]!, since = new Set(l.slice(at + 1).flatMap(x => x.data.exercises.map(e => e.exerciseId))), left = (w.data.left ?? leftOf(w.data)).filter(e => !since.has(e.exerciseId))
+  return left.length ? { id: w.id, name: w.data.name, date: w.data.date, left } : null
+}
+/** Once taken up or let go, it is not offered again. */
+export function letGo(w: Workout): Workout { const { left: _, ...x } = w; return x.autoEnded ? { ...x, exercises: x.exercises.map(e => ({ ...e, sets: e.sets.filter(s => s.done) })).filter(e => e.sets.length) } : x }
+export function resume(w: Workout, now: Date): Workout { const { end: _, durationSec: _d, autoEnded: _a, left: _l, heart: _h, kcal: _k, ...x } = w; return { ...x, active: true, seenAt: now.toISOString() } }
 
 // --- Calendar and lighter weeks ----------------------------------------------------------------------------------
 export type DayState = { date: string, done: string[], planned: string[], missed: string[], light: boolean }

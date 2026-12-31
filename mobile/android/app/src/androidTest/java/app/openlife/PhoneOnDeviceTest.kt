@@ -41,7 +41,7 @@ class PhoneOnDeviceTest {
     }
     @Test fun widgetIsDrawn() {
         Glance.save(c, JSONObject().put("date", LocalDate.now().toString()).put("kcal", 1240).put("kcalTarget", 2200).put("protein", 84).put("proteinTarget", 165).put("steps", 6120).put("stepsTarget", 8000).put("workout", "Push"))
-        InstrumentationRegistry.getInstrumentation().runOnMainSync { val v = GlanceWidget.views(c).apply(c, FrameLayout(c)); assertEquals("960", v.findViewById<TextView>(R.id.w_kcal).text.toString()); assertEquals("Push", v.findViewById<TextView>(R.id.w_workout).text.toString()) }
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { val v = Widgets.dayOf(c, 1).apply(c, FrameLayout(c)); assertEquals("960", v.findViewById<TextView>(R.id.w_kcal).text.toString()); assertEquals("Push", v.findViewById<TextView>(R.id.w_workout).text.toString()) }
     }
     @Test fun arrivalSpeaksOnlyWhenSwitchedOn() {
         assertFalse(Arrival.arrived(c, "g")); Arrival.set(c, true); Arrival.save(c, Arrival.Place("g", "Gym", 48.85, 2.35)); assertTrue(Arrival.arrived(c, "g")); wait("notification") { shown(4203) != null }

@@ -88,7 +88,8 @@ class HealthPlugin : Plugin() {
         val r = HealthReader(context)
         val from = Instant.parse(call.getString("from")!!)
         val to = Instant.parse(call.getString("to")!!)
-        call.resolve(JSObject().put("samples", if ("heartRate" in r.grantedTypes()) r.heart(from, to) else org.json.JSONArray()))
+        val g = r.grantedTypes()
+        call.resolve(JSObject().put("samples", if ("heartRate" in g) r.heart(from, to) else org.json.JSONArray()).apply { if ("activeCalories" in g) r.burned(from, to)?.let { put("kcal", it) } })
     }
 
     @PluginMethod fun write(call: PluginCall) = run(call) {

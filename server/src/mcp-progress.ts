@@ -9,6 +9,7 @@ import { dots, ipfGl, liftBalance, lifts, muscleBalance, total, weeklyLoad, wilk
 import { journal, pressureClass, recap } from '@openlife/shared/recap.ts'
 import * as S from '@openlife/shared/schema.ts'
 import { bodyOf, type Source } from '@openlife/shared/summary.ts'
+import { forRecords } from '@openlife/shared/training.ts'
 import { Invalid, type Store } from './store.ts'
 
 type Tool = <T extends z.ZodRawShape>(name: string, description: string, shape: T, kind: 'read' | 'write' | 'delete', f: (a: z.infer<z.ZodObject<T>>) => unknown) => void
@@ -23,7 +24,7 @@ export function progressTools(tool: Tool, store: Store, user: string, source: ()
   tool('get_progress', 'Strength and motivation: key lifts with their estimated 1RM range and level at the body weight of the day, total and points (DOTS, Wilks, IPF GL), balance between lifts and muscles, volume and effort by week, week streak, level, monthly challenges, trophies won, and the goals set on exercises with how close they are. Levels are a share of what 100 IPF GL points ask at that weight, cut in steps of 15 %: say so when you quote them.', { weeks: z.number().int().min(1).max(52).optional() }, 'read', a => {
     const l = log(), done = l.workouts.filter(w => !w.active), t = total({ ...l, workouts: done }), m = motivation(l), sex = l.profile.sex
     return {
-      lifts: lifts({ ...l, workouts: done }).map(x => ({ ...x, name: l.of(x.exerciseId)?.name })), total: { ...t, points: t.total && t.body && sex !== 'other' ? { dots: dots(sex, t.body, t.total), wilks: wilks(sex, t.body, t.total), ipfGl: ipfGl(sex, t.body, t.total) } : null },
+      lifts: lifts({ ...l, workouts: forRecords(done, l.profile.recordsFrom) }).map(x => ({ ...x, name: l.of(x.exerciseId)?.name })), total: { ...t, points: t.total && t.body && sex !== 'other' ? { dots: dots(sex, t.body, t.total), wilks: wilks(sex, t.body, t.total), ipfGl: ipfGl(sex, t.body, t.total) } : null },
       liftBalance: liftBalance(t, sex), muscleBalance: muscleBalance(done, l.of, addDays(l.today, -27), l.today), weeks: weeklyLoad(done, l.today, a.weeks ?? 12, l.profile.weekStart),
       streak: { ...m.streak, history: m.streak.history.slice(-12) }, points: m.points, challenges: m.challenges, trophies: m.trophies.filter(x => x.date), recentRecords: m.hits.slice(-10),
       goals: all('exercisePref').flatMap(({ id, data: { goal } }) => validGoal(goal) ? [{ exerciseId: id, name: l.of(id)?.name, ...goalState(goal, id, done, l.profile.oneRm) }] : []),

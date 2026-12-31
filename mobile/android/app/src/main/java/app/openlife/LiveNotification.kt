@@ -39,15 +39,17 @@ object LiveNotification {
     private fun press(c: Context, action: String, k: String? = null): PendingIntent = PendingIntent.getBroadcast(c, action.hashCode(), Intent(c, LiveReceiver::class.java).setAction(action).putExtra("k", k), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
     fun build(c: Context, s: LiveState, now: Long = System.currentTimeMillis()): Notification {
-        val t = Texts.of(c); val step = s.current; val rest = s.resting(now)
+        val t = Texts.of(c); val step = s.current; val rest = s.resting(now) && s.paused == 0L
         val b = NotificationCompat.Builder(c, LIVE).setSmallIcon(R.drawable.ic_stat_workout).setOngoing(true).setSilent(true).setOnlyAlertOnce(true)
             .setCategory(NotificationCompat.CATEGORY_WORKOUT).setVisibility(NotificationCompat.VISIBILITY_PUBLIC).setColor(0xFF1F3FD6.toInt()).setContentIntent(open(c, "/session"))
-            .setProgress(maxOf(1, s.total), s.done, false).setShowWhen(true).setUsesChronometer(true).setRequestPromotedOngoing(true).setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
+            .setProgress(maxOf(1, s.total), s.done, false).setShowWhen(s.paused == 0L).setUsesChronometer(s.paused == 0L).setRequestPromotedOngoing(true).setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
         if (step == null) return b.setContentTitle(t.getString(R.string.live_all_done)).setContentText(t.getString(R.string.live_finish, s.name)).setWhen(s.start).build()
+        val place = if (s.locker.isEmpty()) "" else " · " + t.getString(R.string.live_locker, s.locker)
+        if (s.paused != 0L) return b.setContentTitle(t.getString(R.string.live_paused)).setContentText(s.name).setSubText(t.getString(R.string.live_sets, s.done, s.total) + place).build()
         val set = listOf(step.n, step.sub).filter { it.isNotEmpty() }.joinToString(" · ")
         if (rest) b.setContentTitle(t.getString(R.string.live_rest)).setContentText(t.getString(R.string.live_next, step.title, set)).setWhen(s.restEnd).setChronometerCountDown(true)
         else b.setContentTitle(step.title).setContentText(set).setWhen(s.start).setShortCriticalText(step.n)
-        b.setSubText(t.getString(R.string.live_sets, s.done, s.total))
+        b.setSubText(t.getString(R.string.live_sets, s.done, s.total) + place)
         b.addAction(0, t.getString(R.string.live_done), press(c, LiveReceiver.DONE, step.k))
         if (rest) { b.addAction(0, t.getString(R.string.live_skip), press(c, LiveReceiver.SKIP)); b.addAction(0, t.getString(R.string.live_add), press(c, LiveReceiver.ADD)) }
         return b.build()

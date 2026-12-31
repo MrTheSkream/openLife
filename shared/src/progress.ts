@@ -168,9 +168,11 @@ export function weeklyLoad(workouts: Workout[], today: string, weeks: number, we
 
 export type RecordHit = { date: string, index: number, exerciseId: string, name: string, what: Exclude<keyof Best, 'volume'>, value: number, was: number }
 /** Every record, in one walk through the history. A first session sets no record. `index` is the workout's place in time. */
-export function recordLog(workouts: Workout[], f: Formula = 'epley'): RecordHit[] {
-  const best = new Map<string, Best>(), out: RecordHit[] = []
+export function recordLog(workouts: Workout[], f: Formula = 'epley', from?: string): RecordHit[] {
+  let best = new Map<string, Best>(), fresh = !from; const out: RecordHit[] = []
   workouts.filter(w => !w.active).sort(byDate).forEach((w, index) => {
+    // Records won before stay won. From the day chosen, the count starts again from nothing.
+    if (!fresh && w.date >= from!) { best = new Map(); fresh = true }
     for (const e of w.exercises) {
       if (!e.sets.some(counts)) continue
       const now = bestOf(e.sets, f), old = best.get(e.exerciseId); delete now.volume

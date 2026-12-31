@@ -125,6 +125,6 @@ export function trophies(l: Log, s: Streak, hits: RecordHit[]): Trophy[] {
   return (Object.keys(TROPHIES) as TrophyId[]).flatMap(id => TROPHIES[id].map((need, tier) => ({ id, tier, need, date: won.get(`${id}-${need}`) ?? null, value: top.get(id) ?? 0 })))
 }
 export function motivation(l: Log) {
-  const s = streak(l), hits = oneEach(recordLog(l.workouts, l.profile.oneRm))
+  const s = streak(l), hits = oneEach(recordLog(l.workouts, l.profile.oneRm, l.profile.recordsFrom))
   return { streak: s, hits, points: points(l, s, hits), trophies: trophies(l, s, hits), challenges: challenges(l, l.today.slice(0, 7)) }
 }

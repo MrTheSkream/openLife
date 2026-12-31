@@ -16,7 +16,7 @@ export const EVENTS = ['workout', 'record', 'weighin', 'workoutChanged', 'workou
 const BULK = 20
 export type Event = typeof EVENTS[number]
 /** A workout without what the app writes by itself. */
-const plain = (w: Workout) => JSON.stringify({ ...w, seenAt: undefined, asked: undefined, exercises: w.exercises.map(e => ({ ...e, bodyKg: undefined, sets: e.sets.map(s => ({ ...s, hr: undefined })) })) })
+const plain = (w: Workout) => JSON.stringify({ ...w, seenAt: undefined, asked: undefined, left: undefined, heart: undefined, kcal: undefined, exercises: w.exercises.map(e => ({ ...e, bodyKg: undefined, sets: e.sets.map(s => ({ ...s, hr: undefined })) })) })
 /** What just happened, worked out from the writes. Imports and old days say nothing. */
 export function happenings(store: Store, user: string, list: Written[], now = new Date()): { event: Event, ref: string, data: Record<string, unknown> }[] {
   if (!list.some(w => w.kind === 'workout' || (w.now && w.kind === 'weight'))) return []
@@ -37,7 +37,7 @@ export function happenings(store: Store, user: string, list: Written[], now = ne
     if (w.kind !== 'workout') continue
     const d = JSON.parse(w.now) as Workout, was = w.was ? JSON.parse(w.was) as Workout : null
     if (d.active || d.importId || (was && !was.active) || !fresh(d.date) || !d.exercises.some(e => e.sets.some(counts))) continue
-    const all = store.list(user, 'workout').filter(x => x.id !== w.id && !x.data.active).map(x => x.data).filter(x => x.date < d.date || (x.date === d.date && (x.start ?? '') <= (d.start ?? '~')))
+    const all = store.list(user, 'workout', { from: p?.recordsFrom }).filter(x => x.id !== w.id && !x.data.active).map(x => x.data).filter(x => x.date < d.date || (x.date === d.date && (x.start ?? '') <= (d.start ?? '~')))
     const beaten = [...new Set(d.exercises.map(e => e.exerciseId))].flatMap(id => { const sets = d.exercises.filter(e => e.exerciseId === id).flatMap(e => e.sets); return records(sets, sessionsOf(id, all), p?.oneRm).filter(r => r.what !== 'volume').map(r => ({ exerciseId: id, exercise: name(id, d.exercises.find(e => e.exerciseId === id)!.name), what: r.what, value: r.value, before: r.was })) })
     out.push({ event: 'workout', ref: w.id, data: { ...about(w.id, d), records: beaten.length, exercises: detail(d) } })
     for (const r of beaten) out.push({ event: 'record', ref: `${w.id}:${r.exerciseId}:${r.what}`, data: { workoutId: w.id, date: d.date, ...r } })

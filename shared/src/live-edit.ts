@@ -1,7 +1,7 @@
 // The running workout, changed by an assistant while the phone has it too. Each change is a small order kept in the
 // workout (`asked`): when a phone that had not heard of it sends its own version, the server puts the order back on top.
 import type { DoneSet, LiveAct, Workout } from './schema.ts'
-import { tidy } from './session.ts'
+import { goOn, pauseWorkout, tidy } from './session.ts'
 
 type Asked = NonNullable<Workout['asked']>[number]
 /** Why an order cannot be carried out, in words for the assistant. */
@@ -25,10 +25,11 @@ function find(w: Workout, a: { ex?: number | undefined, exerciseId?: string | un
 export function applyAct(w: Workout, a: LiveAct, at: string): Workout {
   const put = (k: number, f: (e: Workout['exercises'][number]) => Workout['exercises'][number]) => ({ ...w, exercises: w.exercises.map((e, i) => i === k ? f(e) : e) })
   if (a.type === 'note' && !a.ex && !a.exerciseId) return tidy({ ...w, notes: a.text || undefined })
+  if (a.type === 'pause') return a.on ? pauseWorkout(w, new Date(at)) : goOn(w, new Date(at))
   if (a.type === 'add') { const l = [...w.exercises]; if (l.length >= 60) throw new Cannot('A workout holds 60 exercises at most'); l.splice(a.before ? Math.min(l.length, a.before - 1) : l.length, 0, { exerciseId: a.exerciseId, name: a.name ?? a.exerciseId, sets: a.sets ?? [{ type: 'work', done: false }] }); return { ...w, exercises: l } }
   const k = find(w, a), e = w.exercises[k]!, at0 = (n: number) => { if (!e.sets[n - 1]) throw new Cannot(`${e.name} has ${e.sets.length} sets, not ${n}`); return n - 1 }
   switch (a.type) {
-    case 'done': { const n = at0(a.set); return put(k, x => ({ ...x, sets: x.sets.map((s, i) => i !== n ? s : a.undo ? tidy({ ...s, done: false, at: undefined, hr: undefined }) : { ...s, ...valuesOf(a), done: true, at: s.done && s.at ? s.at : at }) })) }
+    case 'done': { const n = at0(a.set); w = goOn(w, new Date(at)); return put(k, x => ({ ...x, sets: x.sets.map((s, i) => i !== n ? s : a.undo ? tidy({ ...s, done: false, at: undefined, hr: undefined }) : { ...s, ...valuesOf(a), done: true, at: s.done && s.at ? s.at : at }) })) }
     case 'set': { const n = a.set == null ? null : at0(a.set), v = valuesOf(a); return put(k, x => ({ ...x, sets: x.sets.map((s, i) => (n == null ? s.done || s.type === 'warmup' : i !== n) ? s : tidy({ ...s, ...v, ...(v.kg != null ? { pct: undefined, underKg: undefined } : {}) })) })) }
     case 'addSet': return put(k, x => { const { done: _, at: _a, hr: _h, mini: _m, ...last } = x.sets.at(-1) ?? { type: 'work' as const, done: false }; return { ...x, sets: [...x.sets, { ...last, ...valuesOf(a), done: false }].slice(0, 100) } })
     case 'removeSet': { const n = at0(a.set); return put(k, x => ({ ...x, sets: x.sets.filter((_, i) => i !== n) })) }

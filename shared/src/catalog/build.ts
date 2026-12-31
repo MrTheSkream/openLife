@@ -14,6 +14,7 @@ export { TYPES, type ExerciseType } from './types.ts'
 
 type Equip = typeof EQUIPMENT[number]
 export type CatalogExercise = Exercise & {
+  /** What the person calls it, when they named it themselves. */ alias?: string,
   id: string, en: string,
   /** family of instructions */ how?: string, /** line of the table it comes from */ stem?: string, /** variants it was built from */ mods?: string[], type?: ExerciseType,
   /** what is needed: one of each inner list */ gear?: Equip[][], /** the exercise it is a variant of; its own id when it stands alone */ group?: string,

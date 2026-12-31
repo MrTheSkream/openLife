@@ -54,12 +54,13 @@ Most people who look after themselves end up with one app for meals, one for the
 - Routines by weekday, in weeks that take turns or in rotation, supersets, circuits, warm-ups, drop sets, pyramids, timed work and cardio
 - A workout typed or pasted as plain text, read without any AI
 - More than 5,600 exercises (gym, home, sport, stretching, yoga, Pilates, rehabilitation), variants grouped under the exercise they come from, each with an animation drawn for openLife and instructions in French and English; favourites, your own photo or video, your own exercises, skill ladders
-- Weights filled in from last time, rest timer, records, plate calculator
+- Weights filled in from last time, rests that adapt, a pause, records, plate calculator; what you did not finish is offered another day
 - Five ways to progress, from simple linear to double progression, and planned lighter weeks
 - Sets done with a band or a machine's help never count as unassisted records
 - A goal for any exercise, such as 100 kg or 10 pull-ups, and how close you are
 - Your live pulse from a Bluetooth heart-rate strap, without a watch
 - Pull-ups, dips and push-ups count your own weight in the volume
+- The pulse and calories of each workout, and the week's sets per muscle, done and planned
 - A muscle map: trained, recovering, neglected
 - Timed sessions with a full-screen player: circuit, AMRAP, EMOM, Tabata, intervals
 - Strength levels, balance between lifts, volume and effort by week, calculators, recaps to share
@@ -86,6 +87,10 @@ Most people who look after themselves end up with one app for meals, one for the
 - Imports from Samsung Health, Apple Health, Strong, Hevy, FitNotes, MyFitnessPal, Cronometer, Lose It, FatSecret, Lifesum and any CSV, with a preview and undo
 - A day screen in your order, quiet hours, a one-minute tour and short tutorials
 - A read-only link for a coach or a doctor, which you can turn off
+
+### On Android
+- Six widgets that do things: add a glass of water, tick a set, start a workout, see your day, week and weight
+- The workout on the lock screen and on a Wear OS watch, app lock, and a reminder on arriving at the gym
 
 ### Coaches and gyms
 - A coach or a gym joins with a code, and you choose what they see or may change, category by category

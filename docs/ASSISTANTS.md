@@ -48,14 +48,14 @@ Ask to see something before it is saved: workouts, routines and plans have a pre
 | `log_workout` | Save a finished workout. The start can be a clock time such as 18:30, your own. The same sets are not saved twice. Mark band or machine help as assisted: those sets never count as unassisted records. |
 | `get_live_workout` | The workout running now: what is done, what comes next, and last time's sets. |
 | `start_live_workout` | Start a workout, from a routine or free. It opens on the phone. |
-| `change_live_workout` | Tick a set, change loads, swap, add or move an exercise, while you train. |
+| `change_live_workout` | Tick a set, change loads, swap, add or move an exercise, pause, while you train. |
 | `finish_live_workout` | End the running workout, or throw it away. |
 | `update_workout` | Replace fields of a finished workout. `exercises`, when given, replaces the whole list. |
 | `get_exercise_history` | All sessions, bests and estimated 1RM of one exercise. |
 | `get_training_plan` | Routines with their next targets and why, the plan, the next 7 days, your gyms, your settings and goals per exercise, and hard sets per muscle over the last 7 days. |
 | `save_routine` | Create a routine, or replace one when id is given, pyramids included. Show the person the result first. |
 | `save_gym` | Add or change a gym: bars, plates, dumbbells, equipment. |
-| `set_exercise_settings` | The unit of a machine, the gap of its stack, a note that stays on the exercise, and your goal. |
+| `set_exercise_settings` | The unit of a machine, the gap of its stack, a note that stays on the exercise, your own name for it, and your goal. |
 | `set_plan` | One week (weekday 0 = Sunday), several weeks that take turns, or a rotation, planned deloads, and changes for single dates (an empty list means rest). Fields left out are kept. |
 | `list_recipes` | Saved recipes and meals. |
 | `save_recipe` | Create or replace a recipe or a saved meal. Ingredient nutrients are totals for the amount used. |

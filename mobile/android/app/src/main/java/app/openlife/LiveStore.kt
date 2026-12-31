@@ -19,7 +19,7 @@ object LiveStore {
     fun events(c: Context): List<LiveEvent> = LiveEvent.list(prefs(c).getString("events", null))
 
     private fun keep(c: Context, s: LiveState?) { prefs(c).edit().apply { if (s == null) remove("state") else putString("state", s.toJson().toString()) }.commit(); show(c, s) }
-    private fun show(c: Context, s: LiveState?) { LiveNotification.show(c, s); WatchLink.push(c, s) }
+    private fun show(c: Context, s: LiveState?) { LiveNotification.show(c, s); WatchLink.push(c, s); Widgets.workout(c) }
 
     /** From the app. Sets ticked here that it has not filed yet stay ticked. */
     @Synchronized fun set(c: Context, incoming: LiveState) {
@@ -30,7 +30,7 @@ object LiveStore {
         if (waiting.isNotEmpty() && was?.id == incoming.id) s = s.copy(restEnd = was.restEnd, restTotal = was.restTotal)
         if (s != was) { keep(c, s); if (was?.id != s.id) WatchLink.open(c) }
     }
-    @Synchronized fun clear(c: Context) { if (prefs(c).contains("state")) keep(c, null) else LiveNotification.show(c, null) }
+    @Synchronized fun clear(c: Context) { if (prefs(c).contains("state")) keep(c, null) else { LiveNotification.show(c, null); Widgets.workout(c) } }
 
     /** From the notification or the watch. The same event twice, or a set already ticked, changes nothing. */
     @Synchronized fun act(c: Context, given: LiveEvent) {

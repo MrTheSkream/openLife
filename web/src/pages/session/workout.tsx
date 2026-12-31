@@ -2,7 +2,7 @@ import { Check, Pencil, Plus, Trash2, Trophy, MessageCircle, Share2 } from 'luci
 import { useState } from 'react'
 import type { Workout } from '@openlife/shared/schema.ts'
 import { routineFrom } from '@openlife/shared/session.ts'
-import { byDate, records, sessionsOf, setsOf, volumeOf } from '@openlife/shared/training.ts'
+import { byDate, forRecords, records, sessionsOf, setsOf, volumeOf } from '@openlife/shared/training.ts'
 import { moduleOn, useExercises, useHeavy, useProfile, useWorkouts } from '../../lib/derive.ts'
 import { L, cap, dayName, fmt, hm } from '../../lib/i18n.ts'
 import { U, Ux } from '../../lib/units.ts'
@@ -12,6 +12,7 @@ import { add, get, put, remove, useRec } from '../../lib/store.ts'
 import { Btn, Empty, Field, Icon, Input, Num, Page, Stepper, useUi } from '../../ui/kit.tsx'
 import { PickExercise } from '../train.tsx'
 import { AutoEnded, RoutineChanges, TimedResult } from './after.tsx'
+import { EnergyLine, PulseCard } from './pulse.tsx'
 import { Group, SetGrid } from './sets.tsx'
 import { recordText, setText, tagColor, typeMark } from './text.tsx'
 
@@ -19,12 +20,13 @@ import { recordText, setText, tagColor, typeMark } from './text.tsx'
 export function WorkoutPage({ id, fresh, editing }: { id: string, fresh: boolean, editing?: boolean }) {
   const w = useRec('workout', id), heavy = useHeavy(), all = useWorkouts(), { of, nameOf } = useExercises(), p = useProfile(), { ask, toast } = useUi(), [edit, setEdit] = useState(!!editing), [pick, setPick] = useState(false)
   if (!w) return <Page title={L('Séance', 'Workout')} parent="/history"><Empty>{L('Cette séance n’existe plus.', 'This workout no longer exists.')}</Empty></Page>
-  const before = all.filter(x => byDate(x, w) < 0 && x !== w), prs = w.exercises.flatMap(e => records(e.sets, sessionsOf(e.exerciseId, before), p.oneRm).filter(r => r.what !== 'volume').map(r => ({ n: nameOf(e.exerciseId, e.name), r, u: Ux(e.exerciseId) }))), set = (c: Partial<Workout>) => put('workout', id, { ...(get('workout', id) ?? w), ...c }), shown = edit ? w.exercises : w.exercises.filter(e => e.sets.some(s => s.done))
+  const before = forRecords(all, p.recordsFrom).filter(x => byDate(x, w) < 0 && x !== w), prs = w.exercises.flatMap(e => records(e.sets, sessionsOf(e.exerciseId, before), p.oneRm).filter(r => r.what !== 'volume').map(r => ({ n: nameOf(e.exerciseId, e.name), r, u: Ux(e.exerciseId) }))), set = (c: Partial<Workout>) => put('workout', id, { ...(get('workout', id) ?? w), ...c }), shown = edit ? w.exercises : w.exercises.filter(e => e.sets.some(s => s.done))
   return <Page title={fresh ? L('Séance terminée', 'Workout done') : w.name} parent="/history" right={<><Icon label={edit ? L('Fin des modifications', 'Done editing') : L('Modifier', 'Edit')} onClick={() => setEdit(!edit)}>{edit ? <Check /> : <Pencil size={20} />}</Icon><Icon label={L('Supprimer', 'Delete')} onClick={async () => { if (await ask({ title: L('Supprimer cette séance ?', 'Delete this workout?'), ok: L('Supprimer', 'Delete'), danger: true })) { toast(L('Séance supprimée', 'Workout deleted'), remove('workout', id)); leave('/history') } }}><Trash2 size={20} /></Icon></>}>
     {edit ? <section className="card stack"><Field label={L('Nom', 'Name')}><Input value={w.name} onChange={e => e.target.value && set({ name: e.target.value })} /></Field><Field label={L('Date', 'Date')}><Input type="date" value={w.date} onChange={e => e.target.value && set({ date: e.target.value })} /></Field><Field label={L('Durée (min)', 'Duration (min)')}><Num int value={w.durationSec ? Math.round(w.durationSec / 60) : undefined} onValue={v => v && set({ durationSec: Math.min(2880, v) * 60 })} /></Field></section> : <p className="soft">{fresh ? `${w.name}, ${dayName(w.date)}` : cap(dayName(w.date))}{w.light ? ` · ${L('semaine allégée', 'lighter week')}` : ''}</p>}
     <AutoEnded id={id} w={w} />
     <div className="tiles" style={{ gridTemplateColumns: 'repeat(3,1fr)' }}>{[[L('Séries', 'Sets'), String(setsOf(w))], [L('Volume', 'Volume'), `${U.kg.s(volumeOf(heavy(w)), 0)}`], [L('Durée', 'Time'), w.durationSec ? hm(w.durationSec / 60) : '–']].map(([a, b]) => <div className="tile" key={a} style={{ '--c': 'var(--sport)' } as never}><span className="lab">{a}</span><span className="num" style={{ fontSize: '1.15rem' }}>{b}</span></div>)}</div>
     {heavy(w).exercises.some(e => e.bodyKg) && <p className="small soft">{L('Le volume compte ton poids sur les tractions, les dips et les pompes.', 'The volume counts your own weight on pull-ups, dips and push-ups.')}</p>}
+    <EnergyLine w={w} /><PulseCard w={w} />
     <TimedResult w={w} />
     {prs.length > 0 && <section className="card"><h2><Trophy size={18} style={{ verticalAlign: '-3px' }} color="var(--ok)" /> {L('Records battus', 'Records beaten')}</h2>{prs.map((x, i) => <p key={i}>{x.n} : <b>{recordText(x.r, x.u)}</b> <span className="soft">({L('avant', 'was')} {recordText({ what: x.r.what, value: x.r.was }, x.u)})</span></p>)}</section>}
     {fresh && !edit && <RoutineChanges w={w} />}

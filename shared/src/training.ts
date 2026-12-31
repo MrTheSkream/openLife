@@ -260,6 +260,21 @@ export function muscleSets(workouts: Workout[], exerciseOf: (id: string) => Exer
 }
 /** When a workout ended. Noon of its day when no real instant was kept. */
 export const endOf = (w: Workout) => new Date([w.end, w.start].find(x => x && !Number.isNaN(Date.parse(x))) ?? `${w.date}T12:00:00`)
+/**
+ * A week of hard sets per muscle: done so far, and what the plan holds on top. In a rotation the days are open, so
+ * the routines still to come count until the weekly goal is met.
+ */
+export function weekSets(o: { plan: Plan | undefined, routine: (id: string) => { items: RoutineItem[] } | undefined, workouts: Workout[], of: (id: string) => Exercise | undefined, today: string, weekStart?: 0 | 1, goal?: number | undefined }): Partial<Record<Muscle, { done: number, planned: number }>> {
+  const from = startOfWeek(o.today, o.weekStart ?? 1), to = addDays(from, 6), all = o.workouts.filter(w => !w.active), done = muscleSets(all, o.of, from, to), ids: string[] = []
+  if (o.plan?.mode === 'rotation' && o.plan.rotation.length) {
+    const r = o.plan.rotation, first = r.indexOf(plannedFor({ ...o.plan, overrides: {} }, addDays(o.today, 1), all).ids[0]!), n = Math.max(0, (o.goal ?? r.length) - all.filter(w => w.date >= from && w.date <= to).length)
+    for (let i = 0; i < Math.min(n, 7); i++) ids.push(r[(first + i) % r.length]!)
+  } else for (let d = o.today; d <= to; d = addDays(d, 1)) ids.push(...plannedFor(o.plan, d, all).ids.filter(id => d !== o.today || !all.some(w => w.date === d && w.routineId === id)))
+  const coming = muscleSets([{ date: o.today, name: '', exercises: ids.flatMap(id => (o.routine(id)?.items ?? []).map(i => ({ exerciseId: i.exerciseId, name: '', sets: i.sets.map(s => ({ type: s.type, done: true })) }))) }], o.of, from, to)
+  return Object.fromEntries([...new Set([...Object.keys(done), ...Object.keys(coming)] as Muscle[])].map(m => [m, { done: done[m] ?? 0, planned: (done[m] ?? 0) + (coming[m] ?? 0) }]))
+}
+/** Workouts that count for records: all of them, or those since the day the person started afresh. */
+export const forRecords = (l: Workout[], from: string | undefined): Workout[] => from ? l.filter(w => w.date >= from) : l
 /** 0 = just worked, 1 = rested. More hard sets need more time, from about 1 to 3 days. */
 export function recovery(workouts: Workout[], exerciseOf: (id: string) => Exercise | undefined, now: Date): Partial<Record<Muscle, number>> {
   const out: Partial<Record<Muscle, number>> = {}

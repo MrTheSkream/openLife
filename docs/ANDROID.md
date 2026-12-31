@@ -20,6 +20,10 @@ Android 8 or newer. Health Connect is part of Android 14 and newer, and an app f
 
 **Weigh-ins twice?** The same weight within ten minutes is kept once, even when two apps pass it on.
 
+## Widgets
+
+**Settings, Phone and watch, Widgets** lists six of them: tap one to place it, then resize it. Water, Workout and Shortcuts act by themselves. A glass added there goes to your server within seconds, or when the network is back; without an account it waits for the app. Numbers are renewed when the app closes and once an hour.
+
 ## Heart-rate strap
 
 In **Settings, Phone and watch**, put the strap on and choose **Look for my strap**. Any strap or armband that speaks the standard Bluetooth heart-rate profile works, and so do watches that broadcast their pulse. Android asks for the *Nearby devices* permission only then; openLife declares that it never uses it to work out where you are.
@@ -72,6 +76,7 @@ Tests:
 |---|---|
 | `./gradlew testDebugUnitTest` in the build container | Notification, widget, arrival, outbox and watch screens, without a device. Drawings land in `build/shots` |
 | `scripts/emulator.sh` | Health Connect, live notification and widget on a throwaway Android phone. Needs KVM and about 11 GB of disk |
+| `e2e/widgets.mjs` | On that phone: places widgets, adds water, starts a workout and ticks a set from the home screen |
 | `e2e/strap.mjs` | On that phone: finds a pretend heart-rate strap, trains with it, also locked |
 | `e2e/phone.mjs` | On that phone, signed in: ticks sets from the lock screen, also with the app closed |
 | `scripts/weartest.sh` | The watch app on the same phone, or on a Wear OS emulator with `ADB=…` |

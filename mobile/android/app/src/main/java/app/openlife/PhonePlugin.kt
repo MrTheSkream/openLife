@@ -30,9 +30,9 @@ import java.util.concurrent.Executors
 ])
 class PhonePlugin : Plugin() {
     private val bg = Executors.newSingleThreadExecutor()
-    override fun load() { LiveStore.onEvent = { notifyListeners("live", JSObject()) }; LiveNotification.channels(context); Strap.onChange = { notifyListeners("pulse", pulse()) } }
-    override fun handleOnDestroy() { LiveStore.onEvent = null; Strap.onChange = null; bg.shutdown() }
-    override fun handleOnResume() { LiveStore.visible = true }
+    override fun load() { LiveStore.onEvent = { notifyListeners("live", JSObject()) }; LiveNotification.channels(context); Water.onChange = { notifyListeners("water", JSObject()) }; Strap.onChange = { notifyListeners("pulse", pulse()) } }
+    override fun handleOnDestroy() { LiveStore.onEvent = null; Strap.onChange = null; Water.onChange = null; bg.shutdown() }
+    override fun handleOnResume() { LiveStore.visible = true; if (Water.queue(context).length() > 0) notifyListeners("water", JSObject()) }
     override fun handleOnPause() { LiveStore.visible = false }
 
     private fun answer(call: PluginCall) = bg.execute {
@@ -43,7 +43,7 @@ class PhonePlugin : Plugin() {
             .put("arrival", JSObject().put("on", Arrival.on(context)).put("location", Arrival.location(context)).put("possible", Arrival.possible(context)).put("places", JSArray(Arrival.places(context).map { it.id }))))
     }
     @PluginMethod fun status(call: PluginCall) = answer(call)
-    @PluginMethod fun language(call: PluginCall) { Texts.setLang(context, call.getString("lang") ?: ""); LiveNotification.channels(context); GlanceWidget.refresh(context); call.resolve() }
+    @PluginMethod fun language(call: PluginCall) { Texts.setLang(context, call.getString("lang") ?: ""); LiveNotification.channels(context); Widgets.refresh(context); call.resolve() }
 
     @PluginMethod fun askNotifications(call: PluginCall) { if (Build.VERSION.SDK_INT < 33 || getPermissionState("notifications") == PermissionState.GRANTED) answer(call) else requestPermissionForAlias("notifications", call, "asked") }
     @PermissionCallback private fun asked(call: PluginCall) { LiveStore.state(context)?.let { LiveNotification.show(context, it) }; answer(call) }
@@ -53,6 +53,11 @@ class PhonePlugin : Plugin() {
     @PluginMethod fun events(call: PluginCall) = call.resolve(JSObject().put("events", JSONArray(LiveStore.events(context).map { it.toJson() })))
     @PluginMethod fun ack(call: PluginCall) { val a = call.getArray("ids") ?: JSArray(); LiveStore.ack(context, (0 until a.length()).map { a.getString(it) }.toSet()); call.resolve() }
     @PluginMethod fun glance(call: PluginCall) { Glance.save(context, JSONObject(call.data.toString())); call.resolve() }
+
+    /** Glasses added from the home screen that the app has not filed yet. */
+    @PluginMethod fun waterTaken(call: PluginCall) = call.resolve(JSObject().put("list", Water.queue(context)))
+    @PluginMethod fun waterFiled(call: PluginCall) { val a = call.getArray("keys") ?: JSArray(); Water.filed(context, (0 until a.length()).map { a.getString(it) }.toSet()); call.resolve() }
+    @PluginMethod fun pinWidget(call: PluginCall) = call.resolve(JSObject().put("asked", Widgets.pin(context, call.getString("kind") ?: "")))
 
     /** Both ways need the person: otherwise anybody holding the open phone could take the lock off. */
     @PluginMethod fun setLock(call: PluginCall) {
@@ -96,10 +101,12 @@ class PhonePlugin : Plugin() {
     @PluginMethod fun strapForget(call: PluginCall) { StrapService.follow(context, false); Strap.forget(context); LiveStore.state(context)?.let { LiveNotification.show(context, it) }; call.resolve(strapOf()) }
     @PluginMethod fun strapPeak(call: PluginCall) = call.resolve(JSObject().apply { Strap.peak(call.getLong("at") ?: System.currentTimeMillis())?.let { put("bpm", it) } })
 
+    @PluginMethod fun strapLine(call: PluginCall) = call.resolve(JSObject().put("samples", Strap.line(call.getLong("from") ?: 0, call.getLong("to") ?: Long.MAX_VALUE)))
+
     @PluginMethod fun takeRoute(call: PluginCall) { val r = route; route = null; call.resolve(JSObject().apply { r?.let { put("route", it) } }) }
     fun arrive(r: String) { route = r; notifyListeners("route", JSObject()) }
     /** Signing out leaves nothing of this person on the phone. */
-    @PluginMethod fun forgetAll(call: PluginCall) { StrapService.follow(context, false); Strap.forget(context); LiveStore.forget(context); Arrival.set(context, false); AppLock.set(context, false); Glance.prefs(context).edit().clear().commit(); GlanceWidget.refresh(context); activity.runOnUiThread { AppLock.guard(activity as FragmentActivity) }; call.resolve() }
+    @PluginMethod fun forgetAll(call: PluginCall) { StrapService.follow(context, false); Strap.forget(context); LiveStore.forget(context); Arrival.set(context, false); AppLock.set(context, false); Glance.prefs(context).edit().clear().commit(); Glance.prefs(context).edit().clear().commit(); Water.forget(context); Widgets.refresh(context); activity.runOnUiThread { AppLock.guard(activity as FragmentActivity) }; call.resolve() }
 
     companion object { @Volatile var route: String? = null; fun clean(r: String?) = r?.takeIf { Regex("/[\\w/?=&.-]{0,200}").matches(it) } }
 }

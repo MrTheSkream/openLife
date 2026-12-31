@@ -13,12 +13,14 @@ data class Step(val k: String, val title: String, val sub: String, val n: String
     companion object { fun of(o: JSONObject) = Step(o.getString("k"), o.optString("title"), o.optString("sub"), o.optString("n"), o.optInt("rest"), o.optJSONObject("set") ?: JSONObject()) }
 }
 
-data class LiveState(val id: String, val name: String, val start: Long, val done: Int, val total: Int, val steps: List<Step>, val restEnd: Long, val restTotal: Int) {
+data class LiveState(val id: String, val name: String, val start: Long, val done: Int, val total: Int, val steps: List<Step>, val restEnd: Long, val restTotal: Int, /** Since when it is paused, 0 when it runs. */ val paused: Long = 0, val locker: String = "") {
     val current get() = steps.firstOrNull()
     fun resting(now: Long) = restEnd > now
     /** One set ticked: the next one comes up, after its rest. A set that is not there any more changes nothing. */
     fun finish(k: String, at: Long): LiveState {
         val s = steps.find { it.k == k } ?: return this
+        // A set ticked while paused: the pause is over, and is no part of the length.
+        if (paused != 0L) return copy(paused = 0, start = start + maxOf(0, at - paused)).finish(k, at)
         val left = steps.filter { it.k != k }
         val rest = if (left.isEmpty()) 0 else s.rest
         return copy(steps = left, done = done + 1, restEnd = if (rest > 0) at + rest * 1000L else 0, restTotal = rest)
@@ -26,12 +28,12 @@ data class LiveState(val id: String, val name: String, val start: Long, val done
     fun skip() = copy(restEnd = 0, restTotal = 0)
     fun add(sec: Int, now: Long) = if (!resting(now)) this else copy(restEnd = maxOf(now + 1000, restEnd + sec * 1000L), restTotal = maxOf(5, restTotal + sec))
     fun after(e: LiveEvent) = if (e.workout != id) this else when (e.type) { "done" -> finish(e.k ?: "", e.at); "skip" -> skip(); "add" -> add(e.sec, e.at); else -> this }
-    fun toJson(): JSONObject = JSONObject().put("id", id).put("name", name).put("start", start).put("done", done).put("total", total).put("restEnd", restEnd).put("restTotal", restTotal).put("steps", JSONArray(steps.map { it.toJson() }))
+    fun toJson(): JSONObject = JSONObject().put("id", id).put("name", name).put("start", start).put("done", done).put("total", total).put("restEnd", restEnd).put("restTotal", restTotal).put("paused", paused).put("locker", locker).put("steps", JSONArray(steps.map { it.toJson() }))
     companion object {
         fun parse(s: String?): LiveState? = try {
             if (s.isNullOrEmpty()) null else JSONObject(s).let { o ->
                 val l = o.getJSONArray("steps")
-                LiveState(o.getString("id"), o.optString("name"), o.optLong("start"), o.optInt("done"), o.optInt("total"), (0 until l.length()).map { Step.of(l.getJSONObject(it)) }, o.optLong("restEnd"), o.optInt("restTotal"))
+                LiveState(o.getString("id"), o.optString("name"), o.optLong("start"), o.optInt("done"), o.optInt("total"), (0 until l.length()).map { Step.of(l.getJSONObject(it)) }, o.optLong("restEnd"), o.optInt("restTotal"), o.optLong("paused"), o.optString("locker"))
             }
         } catch (_: Exception) { null }
     }

@@ -24,11 +24,14 @@ export function useSource(): Source {
 }
 export function useBody(s: Source) { return useMemo(() => bodyOf(s), [s]) }
 export function useExercises(): { all: CatalogExercise[], of: (id: string) => CatalogExercise | undefined, nameOf: (id: string, saved?: string) => string } {
-  const mine = useList('exercise'), version = useCatalog()
+  const mine = useList('exercise'), prefs = useList('exercisePref'), version = useCatalog(), aka = useMemo(() => prefs.flatMap(r => r.data.alias ? [[r.id, r.data.alias] as const] : []), [prefs]), key = JSON.stringify(aka)
   return useMemo(() => {
-    const own = new Map(mine.map(r => [r.id, { id: r.id, en: r.data.name, ...r.data } as CatalogExercise])), of = (id: string) => own.get(id) ?? exerciseById.get(id)
-    return { all: [...own.values(), ...EXERCISES], of, nameOf: (id, saved) => { const e = of(id); return e ? (getLang() === 'fr' ? e.name : e.en) : saved ?? (isWhole() ? L('Exercice supprimé', 'Deleted exercise') : '…') } }
-  }, [mine, version])
+    const own = new Map(mine.map(r => [r.id, { id: r.id, en: r.data.name, ...r.data } as CatalogExercise])), named = new Map<string, CatalogExercise>()
+    // A name given by the person comes first everywhere, and the usual one is still found by the search.
+    for (const [id, alias] of aka) { const e = own.get(id) ?? exerciseById.get(id); if (e) named.set(id, { ...e, alias }) }
+    const of = (id: string) => named.get(id) ?? own.get(id) ?? exerciseById.get(id), all = [...own.values(), ...EXERCISES]
+    return { all: named.size ? all.map(e => named.get(e.id) ?? e) : all, of, nameOf: (id, saved) => { const e = of(id); return e?.alias ? e.alias : e ? (getLang() === 'fr' ? e.name : e.en) : saved ?? (isWhole() ? L('Exercice supprimé', 'Deleted exercise') : '…') } }
+  }, [mine, version, key])
 }
 /** Gives a workout the body weight its pull-ups and push-ups lifted, so that its volume counts it. */
 export function useHeavy(): (w: Workout) => Workout {

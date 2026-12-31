@@ -1,6 +1,13 @@
 import { L } from './i18n.ts'
 /** What changed, newest first. Add an entry with the next number when something is worth telling; it shows once after the update. */
 export const NEWS: { n: number, title: () => string, items: () => [string, string, string?][] }[] = [
+  { n: 5, title: () => L('Des widgets qui agissent', 'Widgets that do things'), items: () => [
+    [L('Six widgets', 'Six widgets'), L('Un verre d’eau, une série cochée ou une séance commencée depuis l’écran d’accueil.', 'A glass of water, a set ticked or a workout started from the home screen.'), '/phone'],
+    [L('Repos plus malin', 'Smarter rests'), L('Court après un échauffement, plus long avant de changer d’exercice, et il continue de compter une fois fini.', 'Short after a warm-up, longer before the next exercise, and it keeps counting once over.'), '/train'],
+    [L('Ton pouls en courbe', 'Your pulse as a curve'), L('Avec les calories de la séance, et tu sais d’où vient le chiffre.', 'With the calories of the workout, and you know where the number comes from.'), '/history'],
+    [L('Prévu et fait', 'Planned and done'), L('Tes séries de la semaine, muscle par muscle.', 'Your sets of the week, muscle by muscle.'), '/stats'],
+    [L('N’importe quel jour', 'Any day'), L('Prévois un repas à une date précise, et mets une photo sur tes recettes.', 'Plan a meal for a given date, and put a photo on your recipes.'), '/food-ahead'],
+  ] },
   { n: 4, title: () => L('Tes objectifs, et ton assistant pendant la séance', 'Your goals, and your assistant during the workout'), items: () => [
     [L('Un objectif par exercice', 'A goal for each exercise'), L('100 kg au développé couché, 10 tractions : l’app dit où tu en es.', '100 kg on the bench, 10 pull-ups: the app says how close you are.'), '/strength'],
     [L('Des semaines qui changent', 'Weeks that differ'), L('Alterne deux semaines ou plus dans ton planning.', 'Alternate two weeks or more in your plan.'), '/plan'],

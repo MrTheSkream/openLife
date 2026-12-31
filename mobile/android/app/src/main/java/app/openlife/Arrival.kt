@@ -68,4 +68,4 @@ class ArrivalReceiver : BroadcastReceiver() {
         if (!e.hasError() && e.geofenceTransition == Geofence.GEOFENCE_TRANSITION_ENTER) e.triggeringGeofences?.firstOrNull { Arrival.arrived(c, it.requestId) }
     }
 }
-class BootReceiver : BroadcastReceiver() { override fun onReceive(c: Context, i: Intent) { if (i.action == Intent.ACTION_BOOT_COMPLETED || i.action == Intent.ACTION_MY_PACKAGE_REPLACED) { Arrival.register(c); GlanceWidget.refresh(c) } } }
+class BootReceiver : BroadcastReceiver() { override fun onReceive(c: Context, i: Intent) { if (i.action == Intent.ACTION_BOOT_COMPLETED || i.action == Intent.ACTION_MY_PACKAGE_REPLACED) { Arrival.register(c); Widgets.refresh(c) } } }

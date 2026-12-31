@@ -1,4 +1,5 @@
 import { addDays, isoOf } from '@openlife/shared/dates.ts'
+import { heartOf } from '@openlife/shared/effort.ts'
 import { FIRST_DAYS, foodOut, type Sent } from '@openlife/shared/health-out.ts'
 import { hollowDay, newId, type HealthDay } from '@openlife/shared/schema.ts'
 import { api, getSession, isLocal } from './api.ts'
@@ -44,11 +45,11 @@ export async function exchange(): Promise<void> {
     }
   }
   if (st.types?.includes('heartRate')) for (const w of list('workout')) {
-    const d = w.data; if (d.active || d.date < addDays(isoOf(new Date()), -3) || !d.start || !d.end || !d.exercises.some(e => e.sets.some(s => s.at && !s.hr))) continue
-    const { samples } = await Health.heart({ from: d.start, to: d.end }); if (samples.length < 10) continue
-    let n = 0
+    const d = w.data; if (d.active || d.date < addDays(isoOf(new Date()), -3) || !d.start || !d.end || (d.heart && d.kcal && !d.exercises.some(e => e.sets.some(s => s.at && !s.hr)))) continue
+    const { samples, kcal } = await Health.heart({ from: d.start, to: d.end }), heart = d.heart ?? heartOf(samples, d.start, d.end), more = { ...(heart && !d.heart ? { heart } : {}), ...(kcal && !d.kcal ? { kcal } : {}) }
+    let n = Object.keys(more).length
     const exercises = d.exercises.map(e => ({ ...e, sets: e.sets.map(s => { if (!s.at || s.hr) return s; const t = Date.parse(s.at), near = samples.filter(([x]) => x > t - 45000 && x < t + 15000).map(([, v]) => v); if (!near.length) return s; n++; return { ...s, hr: Math.max(...near) } }) }))
-    if (n) { put('workout', w.id, { ...d, exercises }); const now = list('workout').find(x => x.id === w.id); if (now && sent[w.id]) { sent[w.id] = now.updatedAt; localStorage.setItem('ol.hc', JSON.stringify(sent)) } }
+    if (n) { put('workout', w.id, { ...d, ...more, exercises }); const now = list('workout').find(x => x.id === w.id); if (now && sent[w.id]) { sent[w.id] = now.updatedAt; localStorage.setItem('ol.hc', JSON.stringify(sent)) } }
   }
 }
 /** Meals and water to Health Connect: this phone's choice, off until the person turns it on. */

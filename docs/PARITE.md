@@ -21,6 +21,8 @@ La liste complète des fonctions visées, tenue à jour. `[x]` fait et vérifié
 - [x] Écarts avec la séance type en fin de séance, à reprendre ou non ; séance type depuis une séance passée
 - [x] « Toujours en train de t'entraîner ? » et fin automatique ; choix par salle (chiffres et notes)
 - [x] Semaines différentes qui alternent, objectif par exercice, poids du corps compté dans le volume
+- [x] Repos selon la série et le changement d'exercice, dépassement compté, pause, reprise de ce qui restait, casier
+- [x] Courbe du pouls et calories de la séance, séries prévues et faites par muscle, records depuis une date, nom personnel d'un exercice
 - [x] Dossiers de séances, note de séance type, plusieurs séances par jour, calendrier du mois, semaines allégées suggérées
 - [x] Séance créée depuis la carte des muscles (20/40/60 min) ; programmes sans matériel, haltères, élastiques, hôtel
 
@@ -49,6 +51,7 @@ La liste complète des fonctions visées, tenue à jour. `[x]` fait et vérifié
 - [x] Coach IA : discussion, programme proposé puis validé, avis sur une séance, revue régulière ; clé chiffrée
 - [x] Livres/pouces/onces, partout ; kJ ; autres langues
 - [x] Assistant (MCP) : séance en cours suivie et modifiée, aperçu avant d'enregistrer, champs inconnus refusés, mensurations, tension, salles et réglages d'exercice
+- [x] Six widgets Android avec boutons, raccourcis de l'icône (vérifiés sur un Android 16 virtuel)
 - [x] Ceinture cardio Bluetooth sur Android, vérifiée avec une ceinture simulée, pas encore avec une vraie
 - [x] Webhooks signés, flux calendrier, sauvegarde WebDAV, Strava, jetons d'accès par catégorie, OIDC
 - [x] Coachs et salles : rôles, partage par catégorie, séance assignée, commentaires

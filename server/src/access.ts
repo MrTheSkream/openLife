@@ -9,11 +9,23 @@ export class View extends Store {
   grants: Grants; base: Store
   constructor(base: Store, grants: Grants) { super(base.db); this.base = base; this.grants = grants }
   override apply(user: string, changes: Change[], now = Date.now()) {
-    const ok = changes.filter(c => canWrite(this.grants, c.kind)), r = this.base.apply(user, ok, now)
+    const ok = changes.filter(c => canWrite(this.grants, c.kind)).map(c => this.whole(user, c)), r = this.base.apply(user, ok, now)
     return { ...r, kept: r.kept.map(c => c.data ? { ...c, data: this.bare(c.kind, c.data) } : c), invalid: [...r.invalid, ...changes.filter(c => !canWrite(this.grants, c.kind)).map(c => ({ kind: c.kind, id: c.id, error: `not allowed to change ${c.kind}` }))] }
   }
-  /** A workout knows how much of the body was lifted. Without the right to the weight, that part is not given. */
-  private bare<T>(kind: Kind, data: T): T { return kind !== 'workout' || !data || canRead(this.grants, 'weight') ? data : { ...data, exercises: (data as unknown as Workout).exercises.map(({ bodyKg: _, ...e }) => e) } }
+  /** A workout holds a little of the other drawers: the body weight lifted, and the pulse. Each is given with its own right only. */
+  private bare<T>(kind: Kind, data: T): T {
+    if (kind !== 'workout' || !data) return data
+    const weight = canRead(this.grants, 'weight'), pulse = canRead(this.grants, 'health'); if (weight && pulse) return data
+    const { heart, kcal, ...w } = data as unknown as Workout
+    return { ...w, ...(pulse && heart ? { heart } : {}), ...(pulse && kcal != null ? { kcal } : {}), exercises: w.exercises.map(({ bodyKg, ...e }) => ({ ...e, ...(weight && bodyKg != null ? { bodyKg } : {}), sets: pulse ? e.sets : e.sets.map(({ hr: _, ...s }) => s) })) } as T
+  }
+  /** What was kept from the program is put back when it saves the workout, or it would erase what it never saw. */
+  private whole(user: string, c: Change): Change {
+    if (c.kind !== 'workout' || c.deleted || !c.data || canRead(this.grants, 'health')) return c
+    const old = super.get(user, 'workout', c.id), w = c.data as Workout; if (!old || !Array.isArray(w.exercises)) return c
+    const hr = new Map(old.exercises.flatMap(e => e.sets.flatMap(s => s.at && s.hr ? [[s.at, s.hr] as const] : [])))
+    return { ...c, data: { ...w, ...(old.heart ? { heart: old.heart } : {}), ...(old.kcal != null ? { kcal: old.kcal } : {}), exercises: w.exercises.map(e => ({ ...e, sets: (e.sets ?? []).map(s => s.at && hr.has(s.at) ? { ...s, hr: hr.get(s.at) } : s) })) } }
+  }
   override since(user: string, rev: number, limit = 2000) { const r = super.since(user, rev, limit); return { ...r, changes: r.changes.filter(c => canRead(this.grants, c.kind)).map(c => c.data ? { ...c, data: this.bare(c.kind, c.data) } : c) } }
   override get<K extends Kind>(user: string, kind: K, id: string): DataOf<K> | undefined {
     if (canRead(this.grants, kind)) return this.bare(kind, super.get(user, kind, id))

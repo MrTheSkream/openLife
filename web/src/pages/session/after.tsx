@@ -2,8 +2,8 @@ import { Play } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import type { Workout } from '@openlife/shared/schema.ts'
 import { changeKey, keepChanges, repRecords, resume, routineChanges, type Change } from '@openlife/shared/session.ts'
-import { counts, sessionsOf } from '@openlife/shared/training.ts'
-import { useExercises, useWorkouts } from '../../lib/derive.ts'
+import { counts, forRecords, sessionsOf } from '@openlife/shared/training.ts'
+import { useExercises, useProfile, useWorkouts } from '../../lib/derive.ts'
 import { L, shortDay, timeOf } from '../../lib/i18n.ts'
 import { Ux } from '../../lib/units.ts'
 import { go } from '../../lib/router.ts'
@@ -38,7 +38,7 @@ export function TimedResult({ w }: { w: Workout }) {
 }
 /** Heaviest load for each number of reps, from 1 to 12. */
 export function RepRecords({ id, sheet }: { id: string, sheet?: boolean }) {
-  const done = useWorkouts(), l = useMemo(() => repRecords(sessionsOf(id, done)), [id, done])
+  const done = useWorkouts(), since = useProfile().recordsFrom, l = useMemo(() => repRecords(sessionsOf(id, forRecords(done, since))), [id, done, since])
   if (!l.length) return null
   const body = <><h2 style={sheet ? { fontSize: '1.02rem' } : undefined}>{L('Records par répétitions', 'Records by reps')}</h2><div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '.5rem' }}>{l.map(r => <div key={r.reps} style={{ background: 'var(--bg)', borderRadius: '.8rem', padding: '.45rem .6rem' }}><span className="small soft">{r.reps} rep{r.reps > 1 ? 's' : ''}</span><b className="num" style={{ display: 'block' }}>{Ux(id).kg.s(r.kg, 2)}</b><span className="small soft">{shortDay(r.date)}</span></div>)}</div></>
   return sheet ? <div className="stack" style={{ gap: '.5rem' }}>{body}</div> : <section className="card">{body}</section>

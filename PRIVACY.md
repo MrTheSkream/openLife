@@ -14,7 +14,11 @@ The Android app reads steps, distance, calories, sleep, heart rate, resting hear
 
 ## Heart-rate strap
 
-The Android app talks to a Bluetooth strap only if you look for one, and only during a workout or while its settings page is open. Which strap it is stays on the phone. The highest pulse of each set is saved with the workout.
+The Android app talks to a Bluetooth strap only if you look for one, and only during a workout or while its settings page is open. Which strap it is stays on the phone. The highest pulse of each set and the curve of the workout are saved with it. Someone you let see your workouts only sees them if you also opened your health to them.
+
+## Widgets
+
+What a widget shows is kept on the phone and can be read by anybody looking at your home screen. Signing out empties them.
 
 ## What leaves the server
 

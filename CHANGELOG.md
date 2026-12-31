@@ -2,6 +2,24 @@
 
 What changed for the people using openLife, newest first.
 
+## 0.4.5 (2026-12-31)
+
+New:
+- Android: six widgets instead of one. My day (three sizes), Workout (start it, tick sets, follow the rest), Water (a glass more without opening the app), My week, My weight and Shortcuts. Add them from Settings, Phone and watch. Press and hold the icon of the app for its shortcuts.
+- Smarter rests: a minute after a warm-up set, a longer one before the next exercise if you want it, and the clock goes on once the rest is over. All in the workout settings.
+- Pause a workout. The pause is no part of its length, and ticking a set goes on.
+- What you did not finish is offered again for a week: do it, add it to the workout you are in, or let it go.
+- The pulse of a workout as a curve, from Health Connect or a strap, with its active calories: counted by the watch, or estimated and shown as such.
+- Sets of the week per muscle, done and still planned.
+- Plan my meals: the coming weeks on one page, a dish on any date, copy a day, and take a day out of the weekly plan.
+- A photo on your recipes.
+- Your locker number during the workout, also in the notification and the widget.
+- Your own name for an exercise, such as the one on the machine. Search finds both.
+- After a long break, records can be counted from a day you choose.
+
+Changed:
+- Someone allowed to see your workouts but not your health no longer sees the pulse of your sets.
+
 ## 0.4.4 (2026-12-31)
 
 New:

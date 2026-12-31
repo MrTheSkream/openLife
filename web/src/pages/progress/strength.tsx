@@ -3,12 +3,13 @@ import { useMemo, useState } from 'react'
 import { Goals } from '../goal.tsx'
 import { addDays } from '@openlife/shared/dates.ts'
 import { LEVELS, dots, ipfGl, liftBalance, liftHistory, lifts, muscleBalance, total, wilks, type Lift } from '@openlife/shared/progress.ts'
+import { forRecords } from '@openlife/shared/training.ts'
 import { setProfile, useBody, useExercises, useProfile, useSource, useWorkouts } from '../../lib/derive.ts'
 import { L, dayName, fmt, signed } from '../../lib/i18n.ts'
 import { Ux } from '../../lib/units.ts'
 import { go } from '../../lib/router.ts'
 import { LineChart } from '../../ui/charts.tsx'
-import { Btn, Empty, Page, Sheet } from '../../ui/kit.tsx'
+import { Btn, Empty, Input, Page, Sheet } from '../../ui/kit.tsx'
 import { LevelBar, Tug } from './charts.tsx'
 import { Why, kgText, levelName, liftName } from './common.tsx'
 
@@ -19,7 +20,7 @@ const LevelWhy = () => <Why title={L('D’où viennent les niveaux', 'Where the 
   <p>{L('Ton niveau est ta part de ce repère : débutant à 25 %, intermédiaire à 40, confirmé à 55, avancé à 70, élite à 85. Ces paliers réguliers sont notre choix. Ils ne disent pas combien de personnes sont derrière toi.', 'Your level is your share of that mark: beginner from 25%, intermediate 40, skilled 55, advanced 70, elite 85. These even steps are our choice. They do not say how many people are behind you.')}</p>
   <p>{L('Seuls le squat, le couché et le soulevé de terre à la barre ont un niveau : pour les autres exercices, nous n’avons pas trouvé de base publiée assez solide.', 'Only the barbell squat, bench press and deadlift get a level: for other exercises we found no published basis solid enough.')}</p></Why>
 export function StrengthPage() {
-  const s = useSource(), body = useBody(s), done = useWorkouts(), p = useProfile(), { nameOf } = useExercises(), [open, setOpen] = useState<string | null>(null)
+  const s = useSource(), body = useBody(s), every = useWorkouts(), p = useProfile(), done = useMemo(() => forRecords(every, p.recordsFrom), [every, p.recordsFrom]), { nameOf } = useExercises(), [open, setOpen] = useState<string | null>(null)
   const l = useMemo(() => lifts({ workouts: done, trend: body.trend, profile: p, today: s.today, max: 14 }), [done, body, p, s.today]), t = useMemo(() => total({ workouts: done, trend: body.trend, profile: p, today: s.today }), [done, body, p, s.today]), sel = l.find(x => x.exerciseId === open), pins = p.pins ?? []
   const card = (x: Lift) => { const u = Ux(x.exerciseId); return <button type="button" key={x.exerciseId} className="card stack" style={{ gap: '.45rem' }} onClick={() => setOpen(x.exerciseId)}>
     <span className="row between" style={{ alignItems: 'start' }}><span className="b grow">{x.pinned && <Pin size={15} style={{ verticalAlign: '-2px', marginRight: '.3rem' }} aria-label={L('épinglé', 'pinned')} />}{nameOf(x.exerciseId)}</span><b className="num" style={{ fontSize: '1.25rem', whiteSpace: 'nowrap' }}>{kgText(x.best.kg, 1, u)}</b></span>
@@ -32,6 +33,7 @@ export function StrengthPage() {
     <section className="card stack"><h2 style={{ margin: 0 }}>{L('Squat, couché et soulevé de terre', 'Squat, bench and deadlift')}</h2><div className="stack" style={{ gap: '.4rem' }}>{(['squat', 'bench', 'deadlift'] as const).map(k => <div key={k} className="row between"><span>{liftName(k)}</span><b className="tn">{t.best[k] ? kgText(t.best[k]!.kg) : '–'}</b></div>)}</div>{t.total && t.body ? <><p className="big num">{kgText(t.total, 0)}</p>{p.sex === 'other' ? <p className="small soft">{L('Les points existent en version homme et en version femme. Choisis dans le calculateur.', 'Points come in a men’s and a women’s version. Pick one in the calculator.')}</p> : <p className="soft tn">DOTS {fmt(dots(p.sex, t.body, t.total), 1)} · Wilks {fmt(wilks(p.sex, t.body, t.total), 1)} · IPF GL {fmt(ipfGl(p.sex, t.body, t.total), 1)}</p>}<p className="small soft">{L(`Meilleurs 1RM estimés des 6 derniers mois, à ${kgText(t.body)} aujourd’hui.`, `Best estimated 1RMs of the last 6 months, at ${kgText(t.body)} today.`)}</p></> : <p className="small soft">{L('Il faut les trois mouvements dans les 6 derniers mois, et une pesée.', 'It takes all three lifts in the last 6 months, and a weigh-in.')}</p>}</section>
     <section className="card"><LevelWhy /><Why title={L('Pourquoi une fourchette', 'Why a range')}><p>{L('Six formules publiées (Epley, Brzycki, Lombardi, Mayhew, O’Conner, Wathan) lisent la même série. Elles s’accordent sur 2 à 5 répétitions et s’écartent au-delà de 10. Le chiffre en gras suit celle choisie dans ton profil.', 'Six published formulas (Epley, Brzycki, Lombardi, Mayhew, O’Conner, Wathan) read the same set. They agree at 2 to 5 reps and drift apart past 10. The bold figure follows the one picked in your profile.')}</p></Why></section>
   </> : <Empty action={<Btn k="p" onClick={() => go('/train')}>{L('Voir mes séances', 'See my workouts')}</Btn>}>{L('Note une série avec un poids : ton 1RM estimé apparaîtra ici.', 'Log a set with a weight: your estimated 1RM will show up here.')}</Empty>}
+    <section className="card stack"><h2 style={{ margin: 0 }}>{L('Repartir de zéro', 'Start afresh')}</h2><p className="soft">{L('Après une longue pause, compte tes records à partir d’un jour choisi. Ton historique et tes trophées restent.', 'After a long break, count your records from a day you choose. Your history and trophies stay.')}</p><div className="row"><div className="grow"><Input type="date" max={s.today} value={p.recordsFrom ?? ''} aria-label={L('Compter mes records depuis le', 'Count my records from')} onChange={e => setProfile({ recordsFrom: e.target.value || undefined })} /></div>{p.recordsFrom && <Btn sm onClick={() => setProfile({ recordsFrom: undefined })}>{L('Tout compter', 'Count everything')}</Btn>}</div></section>
     {sel && <LiftSheet x={sel} onClose={() => setOpen(null)} />}</Page>
 }
 function LiftSheet({ x, onClose }: { x: Lift, onClose: () => void }) {

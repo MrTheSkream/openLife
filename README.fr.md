@@ -54,12 +54,13 @@ Quand on prend soin de soi, on finit souvent avec une app pour les repas, une po
 - Séances par jour, en semaines qui alternent ou à la suite, supersets, circuits, échauffement, séries dégressives, pyramides, temps et cardio
 - Une séance tapée ou collée en texte simple, lue sans aucune IA
 - Plus de 5 600 exercices (salle, maison, sport, étirements, yoga, Pilates, rééducation), variantes rangées sous l’exercice d’origine, chacun avec une animation dessinée pour openLife et des explications en français et en anglais ; favoris, ta photo ou ta vidéo, tes propres exercices, échelles de progression
-- Poids repris de la dernière fois, minuteur de repos, records, calcul des disques
+- Poids repris de la dernière fois, repos qui s’adaptent, pause, records, calcul des disques ; ce que tu n’as pas fini t’est reproposé
 - Cinq façons de progresser, de la linéaire à la double progression, et des semaines allégées
 - Les séries faites avec un élastique ou une machine d’aide ne comptent jamais comme record sans aide
 - Un objectif pour chaque exercice, comme 100 kg ou 10 tractions, et où tu en es
 - Ton pouls en direct avec une ceinture cardio Bluetooth, sans montre
 - Les tractions, les dips et les pompes comptent ton poids dans le volume
+- Le pouls et les calories de chaque séance, et les séries de la semaine par muscle, faites et prévues
 - Une carte des muscles : travaillés, en récupération, oubliés
 - Des séances au chrono avec un lecteur plein écran : circuit, AMRAP, EMOM, Tabata, intervalles
 - Niveaux de force, équilibre entre les mouvements, volume et effort par semaine, calculateurs, bilans à partager
@@ -86,6 +87,10 @@ Quand on prend soin de soi, on finit souvent avec une app pour les repas, une po
 - Imports Samsung Health, Apple Santé, Strong, Hevy, FitNotes, MyFitnessPal, Cronometer, Lose It, FatSecret, Lifesum et tout tableau CSV, avec aperçu et retour arrière
 - Un écran du jour dans ton ordre, des heures de silence, une visite d’une minute et des tutoriels
 - Un lien en lecture seule pour un coach ou un médecin, que tu peux couper
+
+### Sur Android
+- Six widgets qui agissent : ajouter un verre d’eau, cocher une série, commencer une séance, voir ta journée, ta semaine et ton poids
+- La séance sur l’écran verrouillé et sur une montre Wear OS, verrouillage de l’app, et rappel en arrivant à la salle
 
 ### Coachs et salles
 - Un coach ou une salle te donne un code, et tu choisis ce qu’ils voient ou peuvent modifier, catégorie par catégorie

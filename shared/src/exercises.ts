@@ -147,7 +147,7 @@ planche-elbow-lever|mayurasana, paon, peacock pose
 dead-bug|insecte mort
 power-clean|clean, épaulé
 ohp|strict press, military press`.split('\n').map(l => l.split('|') as [string, string]))
-type Searchable = { id?: string, name: string, en?: string, primary?: readonly Muscle[], secondary?: readonly Muscle[], equipment?: readonly Equip[], ownEquipment?: readonly string[], perSide?: boolean, mods?: readonly string[], how?: string, stem?: string }
+type Searchable = { id?: string, name: string, /** what the person calls it */ alias?: string | undefined, en?: string, primary?: readonly Muscle[], secondary?: readonly Muscle[], equipment?: readonly Equip[], ownEquipment?: readonly string[], perSide?: boolean, mods?: readonly string[], how?: string, stem?: string }
 type Index = { fr: string, en: string, tf: string, te: string, all: string, /** other names, each between commas */ also: string }
 const index = new WeakMap<object, Index>()
 function indexOf(e: Searchable): Index {
@@ -155,7 +155,7 @@ function indexOf(e: Searchable): Index {
   if (!i) {
     const fr = plain(e.name), en = plain(e.en ?? ''), tf = ` ${tokens(e.name).join(' ')}`, te = ` ${tokens(e.en ?? '').join(' ')}`
     const side = e.perSide ? ` unilateral ${e.primary?.some(m => LEGS.has(m)) ? 'unejamb' : 'unbras'}` : ''
-    const said = e.id ? ALSO[e.id] : undefined, also = said ? `,${said.split(', ').map(plain).join(',')},` : ''
+    const said = [e.alias, e.id ? ALSO[e.id] : undefined].filter(Boolean).join(', ') || undefined, also = said ? `,${said.split(', ').map(plain).join(',')},` : ''
     const more = [said ?? '', HOW_WORDS[e.how ?? ''] ?? '', ...(e.primary ?? []).map(m => MUSCLE_WORDS[m] ?? ''), ...(e.equipment ?? []).map(x => EQUIP_WORDS[x] ?? ''), ...(e.ownEquipment ?? [])].join(' ')
     index.set(e, i = { fr, en, tf, te, also, all: `${tf}${te}${side} ${wordsOf(more)}` })
   }

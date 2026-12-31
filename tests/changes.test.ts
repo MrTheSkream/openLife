@@ -24,6 +24,18 @@ test('who may see workouts but not the weight cannot work it out', async () => {
   expect(seen({ train: 'read' }).map(w => w.exercises[0]!.bodyKg)).toEqual([undefined, undefined, undefined]); expect(seen({ train: 'read', body: 'read' }).map(w => w.exercises[0]!.bodyKg)).toEqual([80, 80, 80])
   const kept = new View(store, { train: 'write' }).apply(user, [{ kind: 'workout', id: 'w', updatedAt: 1, data: { date: '2026-01-10', name: 'x', exercises: [] } }]).kept; expect(JSON.stringify(kept)).not.toContain('bodyKg')
 })
+test('the pulse of a workout is only for those who may see health, and is not lost when a program saves the workout', async () => {
+  const { store, user } = await setup(), { View } = await import('../server/src/access.ts'), at = '2026-01-10T10:00:00.000Z', w = { date: '2026-01-10', name: 'Dos', kcal: 300, heart: { avg: 120, max: 160, line: [[0, 100], [60, 160]] }, exercises: [{ exerciseId: 'row', name: 'x', sets: [{ reps: 10, done: true, at, hr: 150 }] }] }; store.put(user, 'workout', 'w', w)
+  const v = new View(store, { train: 'write' }), seen = v.get(user, 'workout', 'w')!; expect(JSON.stringify(seen)).not.toMatch(/heart|kcal|"hr"/); v.put(user, 'workout', 'w', { ...seen, name: 'Dos et biceps' })
+  expect(store.get(user, 'workout', 'w')).toMatchObject({ name: 'Dos et biceps', kcal: 300, heart: { max: 160 }, exercises: [{ sets: [{ hr: 150 }] }] }); expect(new View(store, { train: 'read', health: 'read' }).get(user, 'workout', 'w')).toMatchObject({ kcal: 300, heart: { avg: 120 } })
+})
+test('a glass added from the home screen: sent twice it counts once, taken back it is gone', async () => {
+  const db = openDb(':memory:'), { app } = buildApp(db, { setupCode: 'SETUP12345' }), { token } = await (await app.request('https://life.test/api/auth/register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'ada', password: 'long enough pass', code: 'SETUP12345', device: 'phone' }) })).json() as { token: string }
+  // Word for word what Water.kt sends.
+  const send = (changes: object[]) => app.request('https://life.test/api/sync', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify({ since: 9007199254740991, changes }) }), glance = async () => (await (await app.request('https://life.test/api/glance', { headers: { authorization: `Bearer ${token}` } })).json()) as { waterMl: number, week: string, date: string }
+  const date = (await glance()).date, x = { kind: 'water', id: 'wdabc', updatedAt: Date.now(), data: { date, ml: 250, time: new Date().toISOString() } }; expect((await send([x])).status).toBe(200); await send([x]); expect(await glance()).toMatchObject({ waterMl: 250 }); expect((await glance()).week).toHaveLength(7)
+  expect((await send([{ kind: 'water', id: 'wdabc', updatedAt: Date.now() + 5, deleted: true }, { kind: 'water', id: 'wdnever', updatedAt: Date.now(), deleted: true }])).status).toBe(200); expect((await glance()).waterMl).toBe(0)
+})
 test('body fat from the phone is kept once a day and never comes back once deleted', async () => {
   const { store, user } = await setup(), send = (fats: object[], date = '2026-05-02') => ingest(store, user, { days: [{ date, fats }] }), at = (h: string, pct: number) => ({ id: `f${h}`, time: `2026-05-02T${h}:00:00Z`, pct }), list = () => store.list(user, 'measurement').map(r => r.data)
   expect(send([at('19', 23.4), at('07', 21.34)])).toMatchObject({ fats: 1 }); expect(list()).toEqual([{ date: '2026-05-02', values: { bodyFat: 21.3 } }]); expect(send([at('07', 21.34)])).not.toHaveProperty('fats')

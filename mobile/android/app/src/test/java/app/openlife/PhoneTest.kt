@@ -78,7 +78,7 @@ class PhoneTest {
     }
     @Test fun refusedNotificationsStillKeepTheWorkout() { shadowOf(c as android.app.Application).denyPermissions("android.permission.POST_NOTIFICATIONS"); LiveStore.set(c, state(step("0:0:a"))); assertNull(shown()); assertNotNull(LiveStore.state(c)) }
 
-    private fun widget(): View = GlanceWidget.views(c).apply(c, FrameLayout(c))
+    private fun widget(): View = Widgets.dayOf(c, 1).apply(c, FrameLayout(c))
     private fun View.t(id: Int) = findViewById<TextView>(id).text.toString()
     private fun day(date: String = LocalDate.now().toString()) = JSONObject().put("date", date).put("kcal", 1240).put("kcalTarget", 2200).put("protein", 84).put("proteinTarget", 165).put("steps", 6120).put("stepsTarget", 8000).put("workout", "Push").put("workoutDone", false).put("energyUnit", "kcal")
     @Test fun theWidgetShowsTheDay() {
@@ -86,10 +86,6 @@ class PhoneTest {
         Glance.save(c, day().put("kcal", 2500).put("workoutDone", true).put("energyUnit", "kJ")); val w = widget(); assertEquals("1,255", w.t(R.id.w_kcal)); assertEquals("kJ over", w.t(R.id.w_kcal_label)); assertEquals("Push, done", w.t(R.id.w_workout))
         Texts.setLang(c, "fr"); assertEquals("kJ en trop", widget().t(R.id.w_kcal_label)); Texts.setLang(c, "en")
     }
-    /** Draws the widget into build/shots, to look at. */
-    private fun shot(name: String) { Glance.save(c, day()); val v = widget(); val d = c.resources.displayMetrics.density; val w = (250 * d).toInt(); val h = (160 * d).toInt(); v.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY)); v.layout(0, 0, w, h); val b = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888); v.draw(android.graphics.Canvas(b)); val f = java.io.File("build/shots/$name.png"); f.parentFile!!.mkdirs(); f.outputStream().use { b.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) } }
-    @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE) @Config(sdk = [36], qualifiers = "en-xhdpi") @Test fun shotLight() = shot("widget")
-    @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE) @Config(sdk = [36], qualifiers = "fr-night-xhdpi") @Test fun shotDark() = shot("widget-dark")
     @Test fun yesterdayIsNotToday() {
         val d = LocalDate.of(2026, 12, 30); Glance.save(c, day("2026-12-29")); assertEquals(0, Glance.today(c, d, LocalTime.NOON)!!.optInt("kcal")); assertEquals(2200, Glance.today(c, d, LocalTime.NOON)!!.optInt("kcalTarget")); assertEquals(1240, Glance.today(c, d, LocalTime.of(1, 0))!!.optInt("kcal"))
     }
