@@ -1,7 +1,6 @@
 services:
   openlife:
-    build: .
-    image: openlife:latest
+    image: ${IMAGE:-ghcr.io/mrtheskream/openlife:latest}
     restart: unless-stopped
     user: "${RUN_AS:-1000:1000}"
     env_file: .env

@@ -4,7 +4,7 @@ openLife is one container and one data folder. It runs on small servers: the mem
 
 ## Install
 
-Follow the four commands in the [README](../README.md#install). `docker compose logs` shows a setup code: the first account needs it, so nobody can take over a fresh server before you.
+Follow the commands in the [README](../README.md#install). The image is ready for ordinary servers (amd64) and ARM ones such as a Raspberry Pi 4 or 5 (arm64). `docker compose logs` shows a setup code: the first account needs it, so nobody can take over a fresh server before you.
 
 If the container stops with a permission error on `/data`, set `RUN_AS` in `.env` to the owner of the `data` folder, for example `1001:1001` (`id -u` and `id -g` give yours).
 
@@ -89,14 +89,22 @@ An account that already exists is linked by its owner, in **Settings, Devices**:
 ## Update
 
 ```bash
-git pull && docker compose up -d --build
+docker compose pull && docker compose up -d
 ```
 
-The database updates itself on start. Make a backup first.
+The database updates itself on start. Make a backup first. To stay on a version, set `IMAGE=ghcr.io/mrtheskream/openlife:0.4.6` in `.env`.
+
+## Build it yourself
+
+```bash
+git clone https://github.com/MrTheSkream/openLife.git && cd openLife
+cp .env.example .env && mkdir data
+docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+```
 
 ## Back up and restore
 
-`scripts/backup.sh` writes a consistent copy of the database and the photos to `~/backups/openlife` (`OL_BACKUPS` changes it) and keeps the last 30. Run it every night with cron or a systemd timer, and copy the files to another machine.
+`scripts/backup.sh` (from a copy of this repository) writes a consistent copy of the database and the photos to `~/backups/openlife` (`OL_BACKUPS` changes it) and keeps the last 30. Run it every night with cron or a systemd timer, and copy the files to another machine.
 
 The archive leaves out `platform.key`, the file that opens the passwords of connected services. Keep a copy of it somewhere else, or enter those passwords again after a restore.
 

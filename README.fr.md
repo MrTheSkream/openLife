@@ -105,20 +105,16 @@ Quand on prend soin de soi, on finit souvent avec une app pour les repas, une po
 - Jetons pour tes scripts, limités aux catégories que tu choisis
 - Connexion unique avec ton propre fournisseur d’identité
 
-### Sur Android
-- La séance dans les notifications : coche une série et passe le repos depuis l’écran verrouillé
-- Widget, verrouillage de l’app, et rappel en arrivant à la salle
-- App Wear OS avec la série en cours, le repos et ton rythme cardiaque
-
 ## Installer
 
 Il te faut Docker et une adresse en HTTPS.
 
 ```bash
-git clone https://github.com/MrTheSkream/openLife.git && cd openLife
-cp .env.example .env          # mets ton adresse https dans PUBLIC_URL
-mkdir data
-docker compose up -d --build
+mkdir -p openlife/data && cd openlife
+curl -fsSLO https://raw.githubusercontent.com/MrTheSkream/openLife/main/docker-compose.yml
+curl -fsSL -o .env https://raw.githubusercontent.com/MrTheSkream/openLife/main/.env.example
+nano .env                     # mets ton adresse https dans PUBLIC_URL
+docker compose up -d
 docker compose logs           # affiche le code d’installation du premier compte
 ```
 

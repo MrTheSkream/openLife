@@ -105,20 +105,16 @@ Most people who look after themselves end up with one app for meals, one for the
 - Tokens for your scripts, limited to the categories you pick
 - Single sign-on with your own identity provider
 
-### On Android
-- The workout in the notifications: tick a set and skip the rest from the lock screen
-- Home screen widget, app lock, and a reminder when you arrive at the gym
-- Wear OS app with the current set, the rest and your heart rate
-
 ## Install
 
 You need Docker and an address with HTTPS.
 
 ```bash
-git clone https://github.com/MrTheSkream/openLife.git && cd openLife
-cp .env.example .env          # set PUBLIC_URL to your https address
-mkdir data
-docker compose up -d --build
+mkdir -p openlife/data && cd openlife
+curl -fsSLO https://raw.githubusercontent.com/MrTheSkream/openLife/main/docker-compose.yml
+curl -fsSL -o .env https://raw.githubusercontent.com/MrTheSkream/openLife/main/.env.example
+nano .env                     # set PUBLIC_URL to your https address
+docker compose up -d
 docker compose logs           # shows the setup code for the first account
 ```
 
