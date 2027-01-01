@@ -2,6 +2,10 @@
 
 What changed for the people using openLife, newest first.
 
+## 0.4.6 (2027-01-01)
+
+- A new logo: an L with a leaf, on the phone, the watch and the web.
+
 ## 0.4.5 (2026-12-31)
 
 New:

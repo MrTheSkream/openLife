@@ -27,7 +27,7 @@ import { progressTools } from './mcp-progress.ts'
 import { Invalid, type Store } from './store.ts'
 import { onlyGiven, strict } from './strict.ts'
 
-export const VERSION = '0.4.5'
+export const VERSION = '0.4.6'
 const S_DAY = 86400000
 const dryRun = z.boolean().optional().describe('Show what would be saved, save nothing')
 const date = S.isoDate.describe('YYYY-MM-DD, the person\'s local day. Defaults to today.').optional()
