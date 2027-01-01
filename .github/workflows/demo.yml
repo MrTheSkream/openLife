@@ -1,0 +1,30 @@
+name: Demo
+# The online demo: the app alone, without a server, on GitHub Pages.
+on:
+  push:
+    branches: [main]
+    paths: [web/**, shared/**, assets/social-preview.jpg, package-lock.json, .github/workflows/demo.yml]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: demo, cancel-in-progress: true }
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write, contents: read }
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build:demo
+      - name: Walk through it before it goes online
+        run: |
+          mkdir -p "$RUNNER_TEMP/site" "$RUNNER_TEMP/out" && cp -r out/demo "$RUNNER_TEMP/site/openLife"
+          (cd "$RUNNER_TEMP/site" && python3 -m http.server 8099 --bind 127.0.0.1 >/dev/null 2>&1 &)
+          npx playwright install --with-deps chromium >/dev/null
+          node e2e/demo.mjs http://127.0.0.1:8099/openLife/ "$RUNNER_TEMP/out" | tee demo.log && ! grep -q FAIL demo.log
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: out/demo }
+      - id: deploy
+        uses: actions/deploy-pages@v5

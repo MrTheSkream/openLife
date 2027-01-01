@@ -9,7 +9,7 @@
 
 **English** · [Français](README.fr.md)
 
-[Features](#features) · [Install](#install) · [Android app](#android-app) · [Connect Claude](#connect-an-assistant) · [Docs](#documentation) · [Changelog](CHANGELOG.md)
+[Live demo](https://mrtheskream.github.io/openLife/) · [Features](#features) · [Install](#install) · [Android app](#android-app) · [Connect Claude](#connect-an-assistant) · [Docs](#documentation) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -24,6 +24,10 @@ Most people who look after themselves end up with one app for meals, one for the
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/en-sleep-dark.png"><img src="assets/screenshots/en-sleep-light.png" width="196" alt="Sleep: last night with its stages, and the week"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/en-weight-dark.png"><img src="assets/screenshots/en-weight-light.png" width="196" alt="Weight: weigh-ins as dots and the trend as a line"></picture>
 </p>
+
+<p align="center"><a href="https://mrtheskream.github.io/openLife/"><img src="assets/demo.gif" width="260" alt="A meal typed in plain words, a workout with a new record, the muscles trained, the weight trend and last night"></a></p>
+
+**[Try it in your browser](https://mrtheskream.github.io/openLife/)**, no account and nothing to install. The data is invented and stays on your device.
 
 ## Why openLife
 

@@ -92,3 +92,4 @@ svg.ch{display:block;width:100%;height:auto;overflow:visible}svg text{font:560 1
 .flash{position:fixed;inset:0;z-index:90;pointer-events:none;background:#1f3fd6;opacity:0;animation:flash .6s ease-in-out 3}:root[data-theme=dark] .flash{background:#ffe9a8}.flash.still{opacity:.85}@keyframes flash{0%,100%{opacity:0}35%,60%{opacity:.92}}
 /* Shown from the very first moment, until the records are read. */
 .splash{min-height:100dvh;display:grid;place-items:center}.splash img{border-radius:22px}
+.demo{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 1rem;padding:calc(var(--st) + .125rem) .75rem .125rem;background:var(--act);color:var(--on-act,#fff);font-size:.875rem}.demo button,.demo a{min-height:2.25rem;display:inline-flex;align-items:center;font-weight:700;text-decoration:underline;color:inherit}

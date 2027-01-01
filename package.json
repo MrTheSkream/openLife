@@ -14,6 +14,7 @@
     "dev:web": "npm run dev -w web",
     "build": "npm run build -w web",
     "build:mobile": "npm run build:mobile -w web",
+    "build:demo": "npm run build:demo -w web && cp assets/social-preview.jpg out/demo/preview.jpg",
     "check": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run"
   },

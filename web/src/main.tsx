@@ -13,6 +13,7 @@ import { PhoneBridge } from './lib/live.tsx'
 import { ownUnit, realLoad } from './lib/loads.ts'
 import { applyLook } from './lib/look.ts'
 import { native } from './lib/native.ts'
+import { sawNews } from './lib/news.ts'
 import { planReminders } from './lib/reminders.ts'
 import { back, go, useRoute } from './lib/router.ts'
 import { dropLocal, get, localRecords, save, start, syncNow, useList } from './lib/store.ts'
@@ -35,7 +36,9 @@ import { Btn, Ui, useUi } from './ui/kit.tsx'
 
 applyLook(); matchMedia('(prefers-color-scheme:dark)').addEventListener('change', applyLook)
 const loadRest = () => import('./pages/rest.tsx'), Rest = lazy(loadRest)
-const Splash = () => <div className="splash"><img src="/icon.svg" alt="" width="88" height="88" /></div>
+const Splash = () => <div className="splash"><img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" width="88" height="88" /></div>
+const Demo = __DEMO__ ? lazy(() => import('./demo/demo.tsx').then(m => ({ default: m.DemoBar }))) : null
+if (__DEMO__) { if (!getSession()) setSession({ local: true }); sawNews() }
 const DATE = /^\d{4}-\d{2}-\d{2}$/
 function Screen() {
   const r = useRoute(), today = useToday(), [a = '', b = ''] = r.parts, d = DATE.test(b) ? b : today
@@ -70,7 +73,7 @@ function Shell() {
   const tab = (to: string, icon: ReactNode, label: string) => <a href={`#${to}`} aria-current={here === to ? 'page' : undefined}>{icon}{label}</a>
   if (a === 'session' || a === 'setup') return <><Screen /><T.StillTraining /></>
   const food = moduleOn(p, 'food'), body = moduleOn(p, 'health') || moduleOn(p, 'body'), here = !food && a === 'stats' ? '/stats' : !body && a === 'history' ? '/history' : cur
-  return <><Screen /><SeasonLayer home={a === '' || a === 'day' || a === 'advent'} /><Tour /><NewsSheet /><T.StillTraining /><LateMerges />{run && <div className="live"><button onClick={() => go('/session')}><Timer size={20} /><span className="grow">{L('Séance en cours', 'Workout running')}</span>{rest && <span className="tn">{L('repos', 'rest')} {clock((rest.end - Date.now()) / 1000)}</span>}</button></div>}
+  return <>{Demo && <Suspense fallback={null}><Demo /></Suspense>}<Screen /><SeasonLayer home={a === '' || a === 'day' || a === 'advent'} /><Tour /><NewsSheet /><T.StillTraining /><LateMerges />{run && <div className="live"><button onClick={() => go('/session')}><Timer size={20} /><span className="grow">{L('Séance en cours', 'Workout running')}</span>{rest && <span className="tn">{L('repos', 'rest')} {clock((rest.end - Date.now()) / 1000)}</span>}</button></div>}
     <nav className="tabs" aria-label={L('Navigation', 'Navigation')}><div>{tab('/', <CalendarDays size={23} />, L('Journée', 'Day'))}{food ? tab('/food', <UtensilsCrossed size={23} />, L('Repas', 'Food')) : tab('/stats', <TrendingUp size={23} />, L('Progrès', 'Progress'))}<button className="plus" aria-label={food ? L('Ajouter un aliment', 'Add a food') : L('Commencer une séance', 'Start a workout')} onClick={() => go(food ? '/add' : run ? '/session' : '/train')}>{food ? <Plus size={28} strokeWidth={2.6} /> : <Play size={26} strokeWidth={2.6} />}</button>{moduleOn(p, 'train') ? tab('/train', <Dumbbell size={23} />, L('Sport', 'Training')) : <span />}{body ? tab('/health', <Heart size={23} />, L('Santé', 'Health')) : tab('/history', <History size={23} />, L('Historique', 'History'))}</div></nav></>
 }
 class Guard extends Component<{ children: ReactNode }, { e: Error | null }> {
@@ -82,7 +85,7 @@ function App() {
   const [ready, setReady] = useState(false), [s, setS] = useState(getSession())
   // Back from the identity provider with a cookie: ask who we are.
   useEffect(() => { const q = new URLSearchParams(location.search); if (q.get('sso') !== 'ok') return; void api<{ user: Me }>('/api/me', undefined, { server: '' }).then(r => { history.replaceState(null, '', '/'); setSession({ server: '', user: r.user }); location.reload() }, () => {}) }, [])
-  useEffect(() => { if (s) void start().then(() => missingNames() ? Promise.race([wantCatalog(), new Promise(ok => setTimeout(ok, 4000))]) : null).then(() => setReady(true)) }, [s])
+  useEffect(() => { if (s) void start().then(() => __DEMO__ ? import('./demo/demo.tsx').then(m => m.fill()) : undefined).then(() => missingNames() ? Promise.race([wantCatalog(), new Promise(ok => setTimeout(ok, 4000))]) : null).then(() => setReady(true)) }, [s])
   if (!s) return <LoginPage onDone={() => { const next = new URLSearchParams(location.search).get('next'); if (next?.startsWith('/oauth/authorize?')) location.href = next; else setS(getSession()) }} />
   return ready ? <><PhoneBridge /><Shell /></> : <Splash />
 }
@@ -90,4 +93,4 @@ function App() {
 const next = new URLSearchParams(location.search).get('next')
 if (next?.startsWith('/oauth/authorize?') && getSession()) { sessionStorage.setItem('ol.next', next); void fetch('/api/me').then(r => { if (r.ok) location.replace(next); else { localStorage.removeItem('ol.session'); location.reload() } }) }
 createRoot(document.getElementById('root')!).render(<StrictMode><Guard><Ui><App /></Ui></Guard></StrictMode>)
-if (!__MOBILE__ && 'serviceWorker' in navigator && import.meta.env.PROD) void navigator.serviceWorker.register('/sw.js')
+if (!__MOBILE__ && !__DEMO__ && 'serviceWorker' in navigator && import.meta.env.PROD) void navigator.serviceWorker.register('/sw.js')

@@ -9,7 +9,7 @@
 
 [English](README.md) · **Français**
 
-[Fonctions](#fonctions) · [Installer](#installer) · [App Android](#app-android) · [Connecter Claude](#connecter-un-assistant) · [Documentation](#documentation) · [Nouveautés](CHANGELOG.md)
+[Démo](https://mrtheskream.github.io/openLife/) · [Fonctions](#fonctions) · [Installer](#installer) · [App Android](#app-android) · [Connecter Claude](#connecter-un-assistant) · [Documentation](#documentation) · [Nouveautés](CHANGELOG.md)
 
 </div>
 
@@ -24,6 +24,10 @@ Quand on prend soin de soi, on finit souvent avec une app pour les repas, une po
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/fr-sleep-dark.png"><img src="assets/screenshots/fr-sleep-light.png" width="196" alt="Sommeil : la dernière nuit avec ses phases, et la semaine"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/fr-weight-dark.png"><img src="assets/screenshots/fr-weight-light.png" width="196" alt="Poids : les pesées en points et la tendance en ligne"></picture>
 </p>
+
+<p align="center"><a href="https://mrtheskream.github.io/openLife/"><img src="assets/demo.gif" width="260" alt="Un repas écrit en une phrase, une séance avec un record, les muscles travaillés, le poids et la nuit"></a></p>
+
+**[Essaie-la dans ton navigateur](https://mrtheskream.github.io/openLife/)**, sans compte ni installation. Les données sont inventées et restent sur ton appareil.
 
 ## Pourquoi openLife
 
