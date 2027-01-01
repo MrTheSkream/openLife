@@ -113,6 +113,7 @@ Il te faut Docker et une adresse en HTTPS.
 mkdir -p openlife/data && cd openlife
 curl -fsSLO https://raw.githubusercontent.com/MrTheSkream/openLife/main/docker-compose.yml
 curl -fsSL -o .env https://raw.githubusercontent.com/MrTheSkream/openLife/main/.env.example
+echo "RUN_AS=$(id -u):$(id -g)" >> .env   # le dossier des données t’appartient
 nano .env                     # mets ton adresse https dans PUBLIC_URL
 docker compose up -d
 docker compose logs           # affiche le code d’installation du premier compte

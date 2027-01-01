@@ -99,6 +99,7 @@ The database updates itself on start. Make a backup first. To stay on a version,
 ```bash
 git clone https://github.com/MrTheSkream/openLife.git && cd openLife
 cp .env.example .env && mkdir data
+echo "RUN_AS=$(id -u):$(id -g)" >> .env
 docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
 ```
 

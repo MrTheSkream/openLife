@@ -1,3 +1,4 @@
+import { accessSync, constants } from 'node:fs'
 import { serve } from '@hono/node-server'
 import { buildApp } from './app.ts'
 import { shortCode } from './auth.ts'
@@ -6,6 +7,10 @@ import { openDb } from './db.ts'
 import { startCoach } from './ai-coach.ts'
 import { pushTo, startPush, vapid } from './push.ts'
 
+// The usual first trouble in Docker, said plainly instead of a stack of errors.
+try { accessSync(config.dataDir, constants.W_OK) } catch (e) {
+  if ((e as NodeJS.ErrnoException).code === 'EACCES') { console.error(`openLife cannot write in its data folder. On the server, set RUN_AS in .env to the owner of that folder (it runs as ${process.getuid?.()}:${process.getgid?.()} now; "id -u" and "id -g" give yours), then run: docker compose up -d`); process.exit(1) }
+}
 const db = openDb(config.dataDir)
 const empty = (db.prepare('SELECT count(*) n FROM users').get() as { n: number }).n === 0
 const setupCode = empty ? process.env.SETUP_CODE || shortCode(10) : undefined
