@@ -92,7 +92,7 @@ An account that already exists is linked by its owner, in **Settings, Devices**:
 docker compose pull && docker compose up -d
 ```
 
-The database updates itself on start. Make a backup first. To stay on a version, set `IMAGE=ghcr.io/mrtheskream/openlife:0.4.6` in `.env`.
+The database updates itself on start. Make a backup first. To stay on a version, set `IMAGE=ghcr.io/mrtheskream/openlife:0.4.7` in `.env`.
 
 ## Build it yourself
 

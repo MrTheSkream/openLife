@@ -2,6 +2,10 @@
 
 What changed for the people using openLife, newest first.
 
+## 0.4.7 (2027-01-02)
+
+- A night cut in two counts in full. Getting up for a while and going back to sleep made the app show only the longest part; the average, the nights at goal and the recaps follow, for past nights too.
+
 ## 0.4.6 (2027-01-01)
 
 - A new logo: an L with a leaf, on the phone, the watch and the web.

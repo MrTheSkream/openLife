@@ -45,10 +45,32 @@ export const proteinMeals = (list: DiaryEntry[], kg: number) => {
   for (const e of list) if (isEaten(e)) by.set(e.slot, (by.get(e.slot) ?? 0) + (e.nutrients.protein ?? 0))
   return [...by.values()].filter(p => p >= kg * 0.4).length
 }
-/** The night people remember: the longest session of the day, not the naps. */
+const slept = (s: Night) => s.asleepMin ?? s.inBedMin ?? 0
+type Night = NonNullable<HealthDay['sleep']>[number]
+/** Awake for less than this, then asleep again: still the same night. Watches cut it in two. */
+const SAME_NIGHT = 2 * 3600_000
+/** Two parts of one night as one. Time up in between is neither sleep nor bed, as on the watch. */
+const join = (a: Night, b: Night): Night => {
+  const plus = (x?: number, y?: number) => x == null && y == null ? undefined : (x ?? 0) + (y ?? 0), bed = plus(a.inBedMin, b.inBedMin)
+  const stages = a.stages || b.stages ? { ...a.stages } : undefined
+  if (stages) for (const [k, v] of Object.entries(b.stages ?? {}) as [keyof typeof stages, number][]) stages[k] = (stages[k] ?? 0) + v
+  return { ...a, end: b.end, asleepMin: slept(a) + slept(b), ...(bed != null ? { inBedMin: bed } : {}), ...(stages ? { stages } : {}) }
+}
+/** The night people remember: the longest sleep of the day, put back together when they got up in the middle, without the naps. */
 export const nightOf = (h: HealthDay | undefined) => {
-  const s = [...(h?.sleep ?? [])].sort((a, b) => (b.asleepMin ?? b.inBedMin ?? 0) - (a.asleepMin ?? a.inBedMin ?? 0))[0]
-  return s ? { ...s, min: s.asleepMin ?? s.inBedMin ?? 0 } : null
+  const nights: Night[] = []
+  for (const source of new Set((h?.sleep ?? []).map(s => s.source))) {
+    const kept: Night[] = []
+    // The same hours sent twice count once: the longest stays.
+    for (const s of h!.sleep!.filter(x => x.source === source).sort((a, b) => slept(b) - slept(a))) if (!kept.some(k => Date.parse(s.start) < Date.parse(k.end) && Date.parse(k.start) < Date.parse(s.end))) kept.push(s)
+    let last: Night | undefined
+    for (const s of kept.sort((a, b) => Date.parse(a.start) - Date.parse(b.start))) {
+      if (last && Date.parse(s.start) - Date.parse(last.end) <= SAME_NIGHT) nights[nights.length - 1] = last = join(last, s)
+      else nights.push(last = s)
+    }
+  }
+  const s = nights.sort((a, b) => slept(b) - slept(a))[0]
+  return s ? { ...s, min: slept(s) } : null
 }
 const avg = (l: number[]) => l.length ? l.reduce((a, b) => a + b, 0) / l.length : null
 export type Report = {
