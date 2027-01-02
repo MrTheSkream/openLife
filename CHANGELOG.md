@@ -2,6 +2,10 @@
 
 What changed for the people using openLife, newest first.
 
+## 0.4.8 (2027-01-02)
+
+- Android: walks, runs and rides recorded by the watch now come with their distance, calories and pulse, next to their length. They show on the day page and in Sports and recovery.
+
 ## 0.4.7 (2027-01-02)
 
 - A night cut in two counts in full. Getting up for a while and going back to sleep made the app show only the longest part; the average, the nights at goal and the recaps follow, for past nights too.

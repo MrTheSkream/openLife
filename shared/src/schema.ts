@@ -269,7 +269,7 @@ export const healthDay = z.object({
   steps: num(0, 300000).optional(), distanceM: num(0, 1e6).optional(), activeKcal: num(0, 20000).optional(), totalKcal: num(0, 30000).optional(),
   heart: z.object({ min: num(15, 260).optional(), avg: num(15, 260), max: num(15, 260).optional() }).optional(),
   restingHr: num(15, 200).optional(), hrvMs: num(0, 500).optional(), sleep: z.array(sleepSession).max(12).optional(),
-  activities: z.array(z.object({ id: text(120), start: instant, end: instant, type: z.number(), title: text(200).optional(), source: text(120).optional() })).max(60).optional(),
+  activities: z.array(z.object({ id: text(120), start: instant, end: instant, type: z.number(), title: text(200).optional(), source: text(120).optional(), distanceM: num(0, 1e6).optional(), kcal: num(0, 20000).optional(), hrAvg: num(15, 260).optional(), hrMax: num(15, 260).optional() })).max(60).optional(),
   manual: z.boolean().optional(),
 })
 export type HealthDay = z.infer<typeof healthDay>

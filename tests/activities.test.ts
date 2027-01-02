@@ -35,3 +35,10 @@ test('calendar data', () => {
   const l = allActivities([mine('a', {}), mine('b', { type: 'sauna', min: 15 })], [], []), c = calendar({ workouts: [legs], activities: l, pauses: [{ from: '2026-12-28', to: '2026-12-28' }] }, ['2026-12-28', '2026-12-29'])
   expect(c.get('2026-12-28')).toEqual({ workouts: [], sports: [], recovery: [], paused: true }); expect(c.get('2026-12-29')).toMatchObject({ workouts: [{ name: 'Legs' }], sports: [{ id: 'a' }], recovery: [{ id: 'b' }], paused: false })
 })
+
+test('what the watch measured during an outing is kept, also after an edit', () => {
+  const walk = { id: 'w', start: '2026-12-29T10:56:00Z', end: '2026-12-29T12:29:00Z', type: 79, title: '', distanceM: 7220, kcal: 628, hrAvg: 116, hrMax: 140 }
+  expect(allActivities([], phone([walk]), [])[0]).toMatchObject({ type: 'walk', min: 93, distanceM: 7220, kcal: 628, hrAvg: 116, hrMax: 140 })
+  const mine = [{ kind: 'activity' as const, id: 'm', updatedAt: 1, data: { date: '2026-12-29', type: 'hike', min: 89, distanceM: 7220, effort: 'easy' as const, healthId: 'w' } }]
+  expect(allActivities(mine, phone([walk]), [])).toMatchObject([{ type: 'hike', min: 89, distanceM: 7220, kcal: 628, hrAvg: 116 }])
+})

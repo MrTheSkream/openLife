@@ -47,7 +47,7 @@ export const isRecovery = (type: string) => !!ACTIVITIES[type]?.recovery
 const FROM_PHONE = new Map(Object.entries(ACTIVITIES).flatMap(([k, a]) => (a.hc ?? []).map(n => [n, k] as const)))
 export const typeOfPhone = (n: number) => FROM_PHONE.get(n) ?? 'other'
 
-export type Done = { id: string, date: string, type: string, name?: string | undefined, start?: string | undefined, end?: string | undefined, min: number, distanceM?: number | undefined, effort: Activity['effort'], note?: string | undefined, from: 'me' | 'phone', source?: string | undefined, healthId?: string | undefined }
+export type Done = { id: string, date: string, type: string, name?: string | undefined, start?: string | undefined, end?: string | undefined, min: number, distanceM?: number | undefined, /** counted by the watch */ kcal?: number | undefined, hrAvg?: number | undefined, hrMax?: number | undefined, effort: Activity['effort'], note?: string | undefined, from: 'me' | 'phone', source?: string | undefined, healthId?: string | undefined }
 const span = (start: string, min: number): [number, number] => [Date.parse(start), Date.parse(start) + min * 60000]
 const overlap = (a: [number, number], b: [number, number]) => Math.max(0, Math.min(a[1], b[1]) - Math.max(a[0], b[0])) / Math.max(1, Math.min(a[1] - a[0], b[1] - b[0]))
 /**
@@ -56,18 +56,20 @@ const overlap = (a: [number, number], b: [number, number]) => Math.max(0, Math.m
  */
 export function allActivities(mine: Rec<'activity'>[], health: Rec<'health'>[], workouts: Workout[]): Done[] {
   const out: Done[] = [], fixed = new Set(mine.flatMap(a => a.data.healthId ?? [])), busy = new Map<string, [number, number][]>()
+  const sent = new Map(health.flatMap(h => (h.data.activities ?? []).map(a => [a.id, a] as const)))
   const taken = (date: string, s: [number, number]) => (busy.get(date) ?? []).some(b => overlap(b, s) > 0.5), take = (date: string, s: [number, number]) => busy.set(date, [...(busy.get(date) ?? []), s])
   for (const w of workouts) if (w.start && Date.parse(w.start)) take(w.date, [Date.parse(w.start), w.end ? Date.parse(w.end) : Date.parse(w.start) + (w.durationSec ?? 3600) * 1000])
   for (const { id, data: a } of mine) {
     if (a.hidden) continue
     const s = a.start ? span(a.start, a.min) : null; if (s) take(a.date, s)
-    out.push({ id, date: a.date, type: ACTIVITIES[a.type] ? a.type : 'other', name: a.name, start: a.start, end: s ? new Date(s[1]).toISOString() : undefined, min: a.min, distanceM: a.distanceM, effort: a.effort, note: a.note, healthId: a.healthId, from: 'me' })
+    const phone = a.healthId ? sent.get(a.healthId) : undefined
+    out.push({ id, date: a.date, type: ACTIVITIES[a.type] ? a.type : 'other', name: a.name, start: a.start, end: s ? new Date(s[1]).toISOString() : undefined, min: a.min, distanceM: a.distanceM, kcal: phone?.kcal, hrAvg: phone?.hrAvg, hrMax: phone?.hrMax, effort: a.effort, note: a.note, healthId: a.healthId, from: 'me' })
   }
   for (const { id: date, data: h } of health) for (const a of [...h.activities ?? []].sort((x, y) => (Date.parse(y.end) - Date.parse(y.start)) - (Date.parse(x.end) - Date.parse(x.start)))) {
     const s: [number, number] = [Date.parse(a.start), Date.parse(a.end)], min = Math.round((s[1] - s[0]) / 60000), type = typeOfPhone(a.type)
     // Phones record every short walk to the shop: those are already in the steps.
     if (fixed.has(a.id) || !(min >= (type === 'walk' ? 15 : 3)) || taken(date, s)) continue
-    take(date, s); out.push({ id: a.id, healthId: a.id, date, type, name: a.title || undefined, start: a.start, end: a.end, min, effort: 'medium', from: 'phone', source: a.source })
+    take(date, s); out.push({ id: a.id, healthId: a.id, date, type, name: a.title || undefined, start: a.start, end: a.end, min, distanceM: a.distanceM || undefined, kcal: a.kcal || undefined, hrAvg: a.hrAvg, hrMax: a.hrMax, effort: 'medium', from: 'phone', source: a.source })
   }
   return out.sort((a, b) => a.date + (a.start ?? '') < b.date + (b.start ?? '') ? -1 : 1)
 }

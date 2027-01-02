@@ -172,13 +172,42 @@ class HealthReader(context: Context, /** Records of this app are its own writing
             for (e in readAll(ExerciseSessionRecord::class, start, end)) {
                 if (e.metadata.dataOrigin.packageName == self) continue
                 list(e.startTime.atZone(zone).toLocalDate(), "activities").put(
-                    JSONObject().put("id", e.metadata.id).put("start", e.startTime.toString()).put("end", e.endTime.toString())
+                    measured(e, types).put("id", e.metadata.id).put("start", e.startTime.toString()).put("end", e.endTime.toString())
                         .put("type", e.exerciseType).put("title", e.title ?: "")
                         .put("source", e.metadata.dataOrigin.packageName))
             }
         }
         // Total calories come with a resting estimate even on days nobody recorded: those say nothing.
         return JSONArray(days.values.filter { d -> d.keys().asSequence().any { it != "date" && it != "totalKcal" } })
+    }
+
+    /** What the app that recorded an outing also measured during it: distance, calories and pulse. */
+    private suspend fun measured(e: ExerciseSessionRecord, types: Collection<String>): JSONObject {
+        val o = JSONObject(); val origin = setOf(e.metadata.dataOrigin)
+        if ("distance" in types) during(e, DistanceRecord::class, { it.startTime to it.endTime }) { it.distance.inMeters }?.let { o.put("distanceM", Math.round(it)) }
+        val burned = (if ("activeCalories" in types) during(e, ActiveCaloriesBurnedRecord::class, { it.startTime to it.endTime }) { it.energy.inKilocalories } else null)
+            ?: if ("totalCalories" in types) during(e, TotalCaloriesBurnedRecord::class, { it.startTime to it.endTime }) { it.energy.inKilocalories } else null
+        burned?.let { o.put("kcal", Math.round(it)) }
+        if ("heartRate" in types && e.endTime.isAfter(e.startTime)) {
+            val r = client.aggregate(AggregateRequest(setOf(HeartRateRecord.BPM_AVG, HeartRateRecord.BPM_MAX), TimeRangeFilter.between(e.startTime, e.endTime), origin))
+            r[HeartRateRecord.BPM_AVG]?.takeIf { it in 15..260 }?.let { o.put("hrAvg", it) }
+            r[HeartRateRecord.BPM_MAX]?.takeIf { it in 15..260 }?.let { o.put("hrMax", it) }
+        }
+        return o
+    }
+
+    /**
+     * Sum of one kind of record within an outing, from the app that recorded it. A block for the whole day says nothing
+     * about one hour, and hours covered twice (the whole outing, then minute by minute) count once.
+     */
+    private suspend fun <T : Record> during(e: ExerciseSessionRecord, type: KClass<T>, span: (T) -> Pair<Instant, Instant>, value: (T) -> Double): Double? {
+        val a = e.startTime.minusSeconds(60); val b = e.endTime.plusSeconds(60)
+        var last = Instant.MIN; var sum = 0.0; var covered = 0L
+        readAll(type, a, b).filter { it.metadata.dataOrigin == e.metadata.dataOrigin }.map { span(it) to it }
+            .filter { (s, _) -> !s.first.isBefore(a) && !s.second.isAfter(b) }
+            .sortedWith(compareBy<Pair<Pair<Instant, Instant>, T>> { it.first.first }.thenByDescending { it.first.second })
+            .forEach { (s, r) -> if (!s.first.isBefore(last)) { sum += value(r); covered += Duration.between(s.first, s.second).seconds; last = s.second } }
+        return sum.takeIf { it >= 1 && covered >= Duration.between(e.startTime, e.endTime).seconds * 0.5 }
     }
 
     private suspend fun <T : Record> fill(from: LocalDate, to: LocalDate, now: Instant, days: MutableMap<LocalDate, JSONObject>, key: String, type: KClass<T>, time: (T) -> Instant, value: (T) -> Double) {
