@@ -60,6 +60,8 @@ Ask to see something before it is saved: workouts, routines and plans have a pre
 | `list_recipes` | Saved recipes and meals. |
 | `save_recipe` | Create or replace a recipe or a saved meal. Ingredient nutrients are totals for the amount used. |
 | `save_food` | Create or replace one of the person's own foods, per 100 g. |
+| `get_pantry` | What you have at home, what to eat first, and what you do not eat. |
+| `update_pantry` | Add foods at home, change what is left, take out what is finished. |
 | `get_shopping_list` | The shopping list. |
 | `add_to_shopping_list` | Add items to buy. |
 | `check_shopping_item` | Tick or untick an item. |

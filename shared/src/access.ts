@@ -7,7 +7,7 @@ export type Right = 'read' | 'write'
 export type Grants = Partial<Record<Category, Right>>
 /** Where each kind of record lives. A kind missing here, or set to null, is never given to anybody else. */
 export const CATEGORY_OF: Partial<Record<Kind, Category | null>> = {
-  food: 'food', recipe: 'food', diary: 'food', water: 'food', supplement: 'food', intake: 'food', fast: 'food', shopping: 'food', mealPlan: 'food', importLog: null,
+  food: 'food', recipe: 'food', diary: 'food', water: 'food', supplement: 'food', intake: 'food', fast: 'food', shopping: 'food', pantry: 'food', mealPlan: 'food', importLog: null,
   plan: 'train', gym: 'train', exercise: 'train', routine: 'train', workout: 'train', comment: 'train', exercisePref: 'train', band: 'train', activity: 'train', pause: 'train', challenge: 'train', chat: null,
   weight: 'body', measurement: 'body', photo: 'body', checkin: 'body', measureType: 'body',
   health: 'health', dayNote: 'health', pressure: 'health', profile: 'profile', avatar: 'profile', notice: null,
@@ -29,7 +29,7 @@ export const COACH_FIELDS = ['goal', 'goalKg', 'paceKgWeek', 'pacePctWeek', 'kca
 export const TOOL_NEEDS: Record<string, [Category, Right] | null> = {
   get_profile: ['profile', 'read'], update_profile: ['profile', 'write'], get_day: null, get_report: null,
   search_food: ['food', 'read'], log_meal: ['food', 'write'], update_entry: ['food', 'write'], log_water: ['food', 'write'], list_recipes: ['food', 'read'], save_recipe: ['food', 'write'], save_food: ['food', 'write'],
-  get_shopping_list: ['food', 'read'], add_to_shopping_list: ['food', 'write'], check_shopping_item: ['food', 'write'], list_supplements: ['food', 'read'], save_supplement: ['food', 'write'], log_supplement: ['food', 'write'],
+  get_pantry: ['food', 'read'], update_pantry: ['food', 'write'], get_shopping_list: ['food', 'read'], add_to_shopping_list: ['food', 'write'], check_shopping_item: ['food', 'write'], list_supplements: ['food', 'read'], save_supplement: ['food', 'write'], log_supplement: ['food', 'write'],
   log_weight: ['body', 'write'], log_measurements: ['body', 'write'], get_measurements: ['body', 'read'], log_health: ['health', 'write'], set_day_note: ['health', 'write'],
   search_exercises: ['train', 'read'], create_exercise: ['train', 'write'], list_workouts: ['train', 'read'], log_workout: ['train', 'write'], update_workout: ['train', 'write'], get_exercise_history: ['train', 'read'], get_training_plan: ['train', 'read'], save_routine: ['train', 'write'], set_plan: ['train', 'write'],
   get_exercise: ['train', 'read'], get_skill_ladders: ['train', 'read'], set_favorite_exercise: ['train', 'write'], save_band: ['train', 'write'],

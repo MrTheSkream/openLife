@@ -259,6 +259,10 @@ export const dayNote = z.object({ text: text(2000).optional(), sleepFeel: num(1,
 export type DayNote = z.infer<typeof dayNote>
 export const fast = z.object({ start: instant, end: instant.optional(), goalH: num(1, 168) })
 export const shopping = z.object({ name: text(200).min(1), amount: text(80).optional(), checked: z.boolean().optional(), fromPlan: z.boolean().optional() })
+/** What is at home to cook with. The amount is free text: what people write on a list. */
+export const PLACES = ['fridge', 'freezer', 'cupboard'] as const
+export const pantry = z.object({ name: text(200).min(1), amount: text(80).optional(), place: z.enum(PLACES).default('cupboard'), /** to be eaten first */ soon: z.boolean().optional() })
+export type Pantry = z.infer<typeof pantry>
 export const photo = z.object({ date: isoDate, mediaId: id, view: z.enum(['front', 'side', 'back']).optional(), note: text(300).optional() })
 
 export const sleepSession = z.object({
@@ -307,7 +311,7 @@ export const profile = z.object({
   weekdayAdjust: z.partialRecord(z.enum(['0', '1', '2', '3', '4', '5', '6']), num(-2000, 2000)).default({}), trainingDayKcal: num(0, 1000).default(0),
   meals: z.array(z.object({ id: text(40), name: text(60), share: num(0, 100).optional(), proteinG: num(0, 300).optional() })).max(10).optional(),
   waterGoalMl: num(0, 10000).default(2000), stepsGoal: num(0, 100000).default(8000), sleepGoalMin: num(0, 1000).default(450),
-  nutrientTargets: nutrients.default({}), allergens: z.array(text(40)).default([]), /** Families of food never suggested: meat, fish, eggs, dairy. */ avoid: z.array(text(40)).max(20).optional(), effort: z.enum(['off', 'rir', 'rpe']).default('off'),
+  nutrientTargets: nutrients.default({}), allergens: z.array(text(40)).default([]), /** Families of food never suggested: meat, fish, eggs, dairy. */ avoid: z.array(text(40)).max(20).optional(), /** What they never eat and how they cook, in their own words. */ kitchen: text(500).optional(), effort: z.enum(['off', 'rir', 'rpe']).default('off'),
   oneRm: z.enum(['epley', 'brzycki', 'lombardi']).default('epley'), modules: z.record(z.string(), z.boolean()).default({}), cards: z.array(text(40)).optional(),
   reminders: z.record(z.string(), z.object({ on: z.boolean(), time: text(5).optional(), days: z.array(num(0, 6)).optional(), everyDays: num(1, 365).optional() })).default({}),
   onboarded: z.boolean().optional(),
@@ -352,7 +356,7 @@ export const notice = z.object({ type: z.enum(NOTICES), by: text(80), what: text
 export const avatar = z.object({ image: text(60000).regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/) })
 
 export const KINDS = {
-  profile, plan, gym, band, food, recipe, diary, water, weight, measurement, exercise, exercisePref, routine, workout, supplement, intake, dayNote, fast, shopping, photo, health: healthDay, checkin, activity, pressure, measureType, pause, challenge, mealPlan, importLog, chat, comment, notice, avatar,
+  profile, plan, gym, band, food, recipe, diary, water, weight, measurement, exercise, exercisePref, routine, workout, supplement, intake, dayNote, fast, shopping, pantry, photo, health: healthDay, checkin, activity, pressure, measureType, pause, challenge, mealPlan, importLog, chat, comment, notice, avatar,
 } as const
 export type Kind = keyof typeof KINDS
 export const kindNames = Object.keys(KINDS) as Kind[]

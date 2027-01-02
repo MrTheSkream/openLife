@@ -56,7 +56,7 @@ A token opens only the categories you pick, for reading or also for changing: fo
 
 | Category | Kinds |
 |---|---|
-| food | `diary`, `food`, `recipe`, `water`, `supplement`, `intake`, `fast`, `shopping` |
+| food | `diary`, `food`, `recipe`, `water`, `supplement`, `intake`, `fast`, `shopping`, `pantry` |
 | train | `workout`, `routine`, `plan`, `exercise`, `exercisePref`, `gym`, `comment` |
 | body | `weight`, `measurement`, `photo`, `checkin` |
 | health | `health`, `dayNote` |

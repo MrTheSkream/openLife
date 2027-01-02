@@ -2,6 +2,10 @@
 
 What changed for the people using openLife, newest first.
 
+## 0.4.9 (2027-01-02)
+
+- My cupboards, in Food: what you have in the fridge, the freezer and the cupboard. Write or paste a list, or put away the shopping you ticked. The in-app coach and your assistant suggest meals from it, within what is left today, and you can copy the question for any other AI.
+
 ## 0.4.8 (2027-01-02)
 
 - Android: walks, runs and rides recorded by the watch now come with their distance, calories and pulse, next to their length. They show on the day page and in Sports and recovery.
